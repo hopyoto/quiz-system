@@ -1,0 +1,12 @@
+{
+  "name": "quiz-system",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "admin": "npm --prefix local-admin start",
+    "admin:dev": "npm --prefix local-admin run dev",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "install:all": "npm --prefix web install && npm --prefix local-admin install"
+  }
+}

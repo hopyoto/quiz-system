@@ -1,0 +1,31 @@
+# 環境變數與機密金鑰（嚴禁提交至版本庫）
+.env
+.env.*
+local-admin/.env
+local-admin/.env.*
+web/.env
+web/.env.*
+
+# 本機原始講義與考古題 PDF（避免誤推公開倉庫）
+raw-exams/
+
+# 相依套件
+node_modules/
+web/node_modules/
+local-admin/node_modules/
+
+# 建置產物與暫存檔
+web/dist/
+dist/
+.vite/
+*.tsbuildinfo
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db

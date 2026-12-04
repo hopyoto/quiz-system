@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-04T01:00:00+08:00",
+  "questions": [
+    {
+      "id": "q-sample-001",
+      "question": "在部署於 GitHub Pages 的純靜態 Vite React 應用程式中，為何絕對不可使用 `VITE_` 開頭的環境變數來存放 AI API Key？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vite 無法讀取 `VITE_` 開頭的環境變數，會導致建置直接失敗"
+        },
+        {
+          "key": "B",
+          "text": "Vite 會在建置時將 `VITE_` 變數直接寫入公開的前端 JS 程式碼中，任何人都能透過瀏覽器開發者工具檢視並竊取金鑰"
+        },
+        {
+          "key": "C",
+          "text": "GitHub Pages 會自動刪除所有包含 `VITE_` 字串的靜態檔案"
+        },
+        {
+          "key": "D",
+          "text": "`VITE_` 變數只能在 Node.js 後端伺服器中使用，瀏覽器無法讀取"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "Vite 為了讓前端程式碼取得公開設定，會在打包（build）階段將 `import.meta.env.VITE_*` 的值靜態替換為明文字串並嵌入前端 bundle 中。由於 GitHub Pages 提供的所有資源皆為公開可下載的純靜態檔案，任何敏感金鑰一旦使用 `VITE_` 前綴就會直接外洩。",
+      "tags": [
+        "資訊安全",
+        "前端架構"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "第3章講義",
+      "createdAt": "2026-12-04T01:00:00+08:00"
+    },
+    {
+      "id": "q-sample-002",
+      "question": "依據 HTTP 語意標準（RFC 9110），下列哪些 HTTP 請求方法在規範定義上屬於「冪等（Idempotent）」方法？（多選）",
+      "type": "multiple",
+      "options": [
+        {
+          "key": "A",
+          "text": "GET"
+        },
+        {
+          "key": "B",
+          "text": "POST"
+        },
+        {
+          "key": "C",
+          "text": "PUT"
+        },
+        {
+          "key": "D",
+          "text": "DELETE"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "冪等性（Idempotency）是指對同一資源重複執行多次相同請求時，對伺服器狀態產生的最終效果與執行一次相同。依據 RFC 9110，GET（僅讀取資源，亦屬安全方法）、PUT（以完整內容取代指定資源）與 DELETE（刪除指定資源）皆定義為冪等方法；而 POST 用於建立或觸發非固定狀態變更，重複送出可能產生多筆資料，因此不具冪等性。",
+      "tags": [
+        "網路基礎",
+        "HTTP"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "第5章講義",
+      "createdAt": "2026-12-04T01:00:00+08:00"
+    },
+    {
+      "id": "q-sample-003",
+      "question": "在已排序且長度為 n 的陣列中執行二分搜尋法（Binary Search），其最壞情況（Worst-case）的時間複雜度為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(n)"
+        },
+        {
+          "key": "C",
+          "text": "O(log n)"
+        },
+        {
+          "key": "D",
+          "text": "O(n log n)"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "二分搜尋法每次比較後都會將搜尋區間縮小為原本的一半，直到找到目標值或區間為空。對於長度為 n 的已排序陣列，最多需要比較 ⌊log₂(n)⌋ + 1 次，因此最壞情況的時間複雜度為 O(log n)。",
+      "tags": [
+        "資料結構",
+        "演算法"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "113年考古題",
+      "createdAt": "2026-12-04T01:00:00+08:00"
+    }
+  ]
+}

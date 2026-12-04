@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "questions": {
+      "type": "array",
+      "description": "產出或解析出的題目陣列",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "完整題幹內容"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["single", "multiple"],
+            "description": "題型：single 為單選題，multiple 為多選題"
+          },
+          "options": {
+            "type": "array",
+            "description": "選項陣列，至少包含 2 個選項",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "選項代號，例如 A、B、C、D"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "選項文字內容"
+                }
+              },
+              "required": ["key", "text"],
+              "additionalProperties": false
+            }
+          },
+          "answer": {
+            "type": "array",
+            "description": "正確答案選項 key 陣列，例如 [\"A\"] 或 [\"A\", \"C\"]",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "description": "詳解內容；純解析考古題且未要求補齊詳解、原文亦無詳解時可為空字串"
+          },
+          "tags": {
+            "type": "array",
+            "description": "科目或章節標籤陣列",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["question", "type", "options", "answer", "explanation", "tags"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["questions"],
+  "additionalProperties": false
+}

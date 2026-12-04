@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本機出題與題庫管理工具</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <h1>本機出題與題庫管理工具</h1>
+          <p class="subtitle">
+            100% 本機執行（<code>localhost:3001</code>）· 不使用 API Key · 直接讀寫
+            <code>web/public/data/questions.json</code>
+          </p>
+        </div>
+
+        <div class="status-cluster">
+          <div id="bank-count-pill" class="pill pill-neutral">題庫讀取中...</div>
+          <div id="agy-status-pill" class="pill pill-neutral" title="正在檢查本機 agy 狀態">
+            <span class="dot"></span>
+            <span id="agy-status-text">檢查 agy 中...</span>
+          </div>
+          <button id="refresh-health-btn" type="button" class="btn btn-ghost btn-sm">
+            重新偵測
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div id="agy-warning-banner" class="alert alert-danger hidden" role="alert"></div>
+      <div id="global-toast" class="toast hidden" role="status"></div>
+
+      <nav class="tabs" aria-label="功能分頁">
+        <button type="button" class="tab-btn active" data-tab="generate">
+          功能 A：AI 學習資料出題
+        </button>
+        <button type="button" class="tab-btn" data-tab="import">
+          功能 B：匯入考古題
+        </button>
+        <button type="button" class="tab-btn" data-tab="manage">
+          功能 C：現有題庫管理
+        </button>
+        <button type="button" id="tab-review-btn" class="tab-btn tab-review" data-tab="review">
+          待審核預覽區 <span id="review-badge" class="badge">0</span>
+        </button>
+      </nav>
+
+      <!-- 功能 A：AI 學習資料出題 -->
+      <section id="panel-generate" class="tab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <h2>上傳學習資料並由本機 agy 出題</h2>
+            <p class="help-text">
+              後端於 Node.js 萃取純文字後以無頭沙盒模式呼叫 <code>agy</code> 出題，產出後先進入待審核預覽區供您確認與修改。
+            </p>
+          </div>
+
+          <form id="generate-form" class="form-grid">
+            <div class="field col-span-2">
+              <label for="gen-file">上傳學習資料（支援 .pdf、.md、.txt，最大 20 MB）</label>
+              <input id="gen-file" name="file" type="file" accept=".pdf,.md,.txt,.markdown" />
+            </div>
+
+            <div class="field col-span-2">
+              <div class="label-row">
+                <label for="gen-text">或直接貼上重點文字（若同時上傳檔案會一併合併送出）</label>
+                <span id="gen-char-counter" class="char-counter">0 字元</span>
+              </div>
+              <textarea
+                id="gen-text"
+                name="text"
+                rows="7"
+                placeholder="請貼上講義重點、課文摘要或筆記內容..."
+              ></textarea>
+              <p id="gen-length-warning" class="field-warning hidden">
+                輸入文字超過 35,000 字元；建議維持勾選下方「自動分段」，或自行分批處理以避免超過系統參數上限（E2BIG）。
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="gen-count">出題數量（1–30）</label>
+              <input id="gen-count" name="count" type="number" min="1" max="30" value="5" required />
+            </div>
+
+            <div class="field">
+              <label for="gen-difficulty">題目難度</label>
+              <select id="gen-difficulty" name="difficulty">
+                <option value="easy">簡單（基礎概念）</option>
+                <option value="medium" selected>中等（理解與應用）</option>
+                <option value="hard">困難（進階分析推論）</option>
+                <option value="mixed">難易混合</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gen-type">題型設定</label>
+              <select id="gen-type" name="questionType">
+                <option value="single">純單選題</option>
+                <option value="multiple">純多選題</option>
+                <option value="mixed" selected>單選 / 多選混合</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gen-effort">推理強度（--effort）</label>
+              <select id="gen-effort" name="effort">
+                <option value="" selected>自動（不傳入 --effort，預設）</option>
+                <option value="low">low（快速，限支援模型）</option>
+                <option value="medium">medium（均衡推理，限支援模型）</option>
+                <option value="high">high（深度推理，限支援模型）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gen-model">指定模型（--model，選填）</label>
+              <input
+                id="gen-model"
+                name="model"
+                type="text"
+                placeholder="留空則使用 agy 預設模型"
+              />
+            </div>
+
+            <div class="field">
+              <label for="gen-source-label">來源名稱（sourceLabel）</label>
+              <input
+                id="gen-source-label"
+                name="sourceLabel"
+                type="text"
+                placeholder="例如：第3章講義（留空則依檔名自動帶入）"
+              />
+            </div>
+
+            <div class="field col-span-2">
+              <label for="gen-tags">自訂分類標籤（tags，請以半形或全形逗號分隔）</label>
+              <input
+                id="gen-tags"
+                name="tags"
+                type="text"
+                placeholder="例如：計算機概論, 資訊安全"
+              />
+            </div>
+
+            <div class="field col-span-2">
+              <label for="gen-style">額外出題風格指示（選填）</label>
+              <input
+                id="gen-style"
+                name="styleInstructions"
+                type="text"
+                placeholder="例如：偏重實務情境應用、避免直接照抄定義"
+              />
+            </div>
+
+            <div class="field col-span-2 checkbox-row">
+              <label class="checkbox-label">
+                <input id="gen-auto-chunk" name="autoChunk" type="checkbox" checked />
+                <span>超過 35,000 字元時自動分段處理（避免超過系統 CLI 參數上限）</span>
+              </label>
+            </div>
+
+            <div class="actions col-span-2">
+              <button id="gen-submit-btn" type="submit" class="btn btn-primary">
+                開始由 AI 出題並送入待審核區
+              </button>
+              <span id="gen-progress" class="progress-text hidden"></span>
+            </div>
+          </form>
+
+          <div id="gen-error-box" class="alert alert-danger hidden"></div>
+        </div>
+      </section>
+
+      <!-- 功能 B：匯入考古題 -->
+      <section id="panel-import" class="tab-panel">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <h2>1. 結構化匯入（CSV / JSON 範本）</h2>
+              <p class="help-text">
+                先下載標準範本填寫考古題，上傳後可選擇「直接寫入題庫」或先送入「待審核預覽區」檢查。
+              </p>
+            </div>
+
+            <div class="template-bar">
+              <a class="btn btn-secondary" href="/api/templates/past-exam.csv" download>
+                下載 CSV 範本
+              </a>
+              <a class="btn btn-secondary" href="/api/templates/past-exam.json" download>
+                下載 JSON 範本
+              </a>
+            </div>
+
+            <form id="structured-import-form" class="form-grid">
+              <div class="field col-span-2">
+                <label for="struct-file">上傳已整理好的 .csv 或 .json 檔案</label>
+                <input id="struct-file" name="file" type="file" accept=".csv,.json" required />
+              </div>
+
+              <div class="field">
+                <label for="struct-source-label">預設來源名稱（當檔案內未填寫時套用）</label>
+                <input
+                  id="struct-source-label"
+                  name="sourceLabel"
+                  type="text"
+                  placeholder="例如：113年考古題"
+                />
+              </div>
+
+              <div class="field">
+                <label for="struct-tags">補充分類標籤（逗號分隔，選填）</label>
+                <input
+                  id="struct-tags"
+                  name="tags"
+                  type="text"
+                  placeholder="例如：考古題, 資料庫"
+                />
+              </div>
+
+              <div class="actions col-span-2">
+                <button
+                  type="button"
+                  id="struct-commit-btn"
+                  class="btn btn-primary"
+                >
+                  直接上傳寫入題庫
+                </button>
+                <button
+                  type="button"
+                  id="struct-preview-btn"
+                  class="btn btn-secondary"
+                >
+                  上傳至待審核區預覽
+                </button>
+              </div>
+            </form>
+
+            <div id="struct-error-box" class="alert alert-danger hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>2. 非結構化考古題 AI 純格式解析匯入</h2>
+              <p class="help-text">
+                由 Node.js 萃取 PDF 或純文字後交由 <code>agy</code> 執行純格式解析，嚴禁改寫原題幹與標準答案；解析結果將進入待審核預覽區（<code>sourceType: "past_exam"</code>）。
+              </p>
+            </div>
+
+            <form id="past-exam-ai-form" class="form-grid">
+              <div class="field col-span-2">
+                <label for="exam-file">上傳考古題檔案（.pdf、.md、.txt）</label>
+                <input id="exam-file" name="file" type="file" accept=".pdf,.md,.txt,.markdown" />
+              </div>
+
+              <div class="field col-span-2">
+                <div class="label-row">
+                  <label for="exam-text">或直接貼上考古題原始文字</label>
+                  <span id="exam-char-counter" class="char-counter">0 字元</span>
+                </div>
+                <textarea
+                  id="exam-text"
+                  name="text"
+                  rows="7"
+                  placeholder="請貼上包含題目、選項與解答的原始考古題文字..."
+                ></textarea>
+                <p id="exam-length-warning" class="field-warning hidden">
+                  輸入文字超過 35,000 字元；建議維持勾選下方「自動分段」，或分批貼上解析。
+                </p>
+              </div>
+
+              <div class="field col-span-2 checkbox-row">
+                <label class="checkbox-label">
+                  <input id="exam-auto-explain" name="autoExplain" type="checkbox" />
+                  <span>若原題無詳解，由 AI 自動補齊詳解（絕不更動原題文字與正確答案）</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="exam-effort">推理強度（--effort）</label>
+                <select id="exam-effort" name="effort">
+                  <option value="" selected>自動（不傳入 --effort，預設）</option>
+                  <option value="low">low（快速解析，限支援模型）</option>
+                  <option value="medium">medium（均衡推理，限支援模型）</option>
+                  <option value="high">high（深度推理，限支援模型）</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="exam-model">指定模型（--model，選填）</label>
+                <input
+                  id="exam-model"
+                  name="model"
+                  type="text"
+                  placeholder="留空則使用 agy 預設模型"
+                />
+              </div>
+
+              <div class="field">
+                <label for="exam-source-label">來源名稱（sourceLabel）</label>
+                <input
+                  id="exam-source-label"
+                  name="sourceLabel"
+                  type="text"
+                  placeholder="例如：113年考古題"
+                />
+              </div>
+
+              <div class="field">
+                <label for="exam-tags">分類標籤（逗號分隔，選填）</label>
+                <input
+                  id="exam-tags"
+                  name="tags"
+                  type="text"
+                  placeholder="例如：考古題, 作業系統"
+                />
+              </div>
+
+              <div class="field col-span-2 checkbox-row">
+                <label class="checkbox-label">
+                  <input id="exam-auto-chunk" name="autoChunk" type="checkbox" checked />
+                  <span>超過 35,000 字元時自動分段解析</span>
+                </label>
+              </div>
+
+              <div class="actions col-span-2">
+                <button id="exam-submit-btn" type="submit" class="btn btn-primary">
+                  開始 AI 解析考古題並送入待審核區
+                </button>
+                <span id="exam-progress" class="progress-text hidden"></span>
+              </div>
+            </form>
+
+            <div id="exam-error-box" class="alert alert-danger hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 功能 C：現有題庫管理 -->
+      <section id="panel-manage" class="tab-panel">
+        <div class="card">
+          <div class="card-header row-between">
+            <div>
+              <h2>現有題庫管理</h2>
+              <p id="manage-summary" class="help-text">正在讀取題庫...</p>
+            </div>
+            <button id="manage-refresh-btn" type="button" class="btn btn-secondary">
+              重新載入題庫
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              id="filter-search"
+              type="search"
+              placeholder="搜尋題幹、選項、詳解、標籤、來源或 ID..."
+            />
+            <select id="filter-source-type">
+              <option value="">全部來源類型</option>
+              <option value="ai_generated">AI 出題（ai_generated）</option>
+              <option value="past_exam">考古題（past_exam）</option>
+            </select>
+            <select id="filter-type">
+              <option value="">全部題型</option>
+              <option value="single">單選題</option>
+              <option value="multiple">多選題</option>
+            </select>
+            <select id="filter-tag">
+              <option value="">全部標籤</option>
+            </select>
+          </div>
+
+          <div id="manage-list" class="question-list"></div>
+        </div>
+      </section>
+
+      <!-- 待審核預覽區 -->
+      <section id="panel-review" class="tab-panel">
+        <div class="card">
+          <div class="card-header row-between">
+            <div>
+              <h2>待審核預覽區</h2>
+              <p class="help-text">
+                請確認或逐題修改題幹、選項、答案與詳解；確認無誤後按下「確認寫入題庫」，才會正式儲存至
+                <code>web/public/data/questions.json</code>。
+              </p>
+            </div>
+            <div class="actions">
+              <button id="review-clear-btn" type="button" class="btn btn-ghost" disabled>
+                清空全部
+              </button>
+              <button id="review-commit-btn" type="button" class="btn btn-primary" disabled>
+                確認寫入題庫（0 題）
+              </button>
+            </div>
+          </div>
+
+          <div id="review-meta-banner" class="alert alert-info hidden"></div>
+          <div id="review-list" class="question-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 編輯既有題目 Modal -->
+    <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-backdrop" data-close-modal="1"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="edit-modal-title">編輯題目</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="1">關閉</button>
+        </div>
+        <div id="edit-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,727 @@
+(() => {
+  const MAX_DIRECT_CHARS = 35000;
+
+  const state = {
+    activeTab: 'generate',
+    reviewQueue: [],
+    reviewMeta: null,
+    bankQuestions: [],
+    availableTags: [],
+    totalCount: 0,
+    editingBankId: null,
+  };
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const el = document.getElementById('global-toast');
+    el.textContent = message;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.add('hidden');
+    }, 3800);
+  }
+
+  function renderErrorBox(boxEl, title, detail = '', stderr = '', rowErrors = []) {
+    if (!title) {
+      boxEl.classList.add('hidden');
+      boxEl.innerHTML = '';
+      return;
+    }
+
+    let html = `<strong>${escapeHtml(title)}</strong>`;
+    if (detail) {
+      html += `<div>${escapeHtml(detail)}</div>`;
+    }
+    if (Array.isArray(rowErrors) && rowErrors.length > 0) {
+      const items = rowErrors
+        .map(
+          (r) =>
+            `<li>第 ${escapeHtml(r.row)} 筆（${escapeHtml(r.questionPreview)}）：${escapeHtml(
+              (r.errors || []).join('；')
+            )}</li>`
+        )
+        .join('');
+      html += `<ul>${items}</ul>`;
+    }
+    if (stderr) {
+      html += `<pre>stderr:\n${escapeHtml(stderr)}</pre>`;
+    }
+
+    boxEl.innerHTML = html;
+    boxEl.classList.remove('hidden');
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+    });
+  }
+
+  async function apiFetch(url, options = {}) {
+    const res = await fetch(url, options);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `HTTP ${res.status}`);
+      err.stderr = data.stderr || '';
+      err.rowErrors = data.rowErrors || [];
+      throw err;
+    }
+    return data;
+  }
+
+  async function loadHealth(refresh = false) {
+    const pill = document.getElementById('agy-status-pill');
+    const textEl = document.getElementById('agy-status-text');
+    const banner = document.getElementById('agy-warning-banner');
+
+    try {
+      const data = await apiFetch(`/api/health${refresh ? '?refresh=1' : ''}`);
+      const agy = data.agy || {};
+
+      if (agy.available) {
+        pill.className = 'pill pill-ok';
+        pill.title = `路徑：${agy.path}`;
+        textEl.textContent = `agy 就緒 (${agy.version || 'OK'})`;
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+      } else {
+        pill.className = 'pill pill-error';
+        pill.title = agy.error || '找不到 agy';
+        textEl.textContent = '找不到 agy';
+        banner.innerHTML = `
+          <strong>找不到本機 Antigravity CLI（agy）</strong>
+          <div>${escapeHtml(agy.error || '請確認 ~/.local/bin/agy 或 PATH 已安裝 agy 並具備執行權限。')}</div>
+        `;
+        banner.classList.remove('hidden');
+      }
+    } catch (err) {
+      pill.className = 'pill pill-error';
+      textEl.textContent = '健康檢查失敗';
+      banner.textContent = err.message;
+      banner.classList.remove('hidden');
+    }
+  }
+
+  async function loadBankQuestions() {
+    const q = document.getElementById('filter-search').value.trim();
+    const sourceType = document.getElementById('filter-source-type').value;
+    const type = document.getElementById('filter-type').value;
+    const tag = document.getElementById('filter-tag').value;
+
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (sourceType) params.set('sourceType', sourceType);
+    if (type) params.set('type', type);
+    if (tag) params.set('tag', tag);
+
+    const data = await apiFetch(`/api/questions?${params.toString()}`);
+    state.bankQuestions = data.questions || [];
+    state.availableTags = data.availableTags || [];
+    state.totalCount = data.totalCount || 0;
+
+    document.getElementById('bank-count-pill').textContent = `目前題庫：${state.totalCount} 題`;
+    document.getElementById('manage-summary').textContent =
+      `共 ${state.totalCount} 題（篩選顯示 ${data.filteredCount} 題）· 最後更新：${data.updatedAt}`;
+
+    const tagSelect = document.getElementById('filter-tag');
+    const prevTag = tagSelect.value;
+    tagSelect.innerHTML = '<option value="">全部標籤</option>';
+    state.availableTags.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      tagSelect.appendChild(opt);
+    });
+    if (state.availableTags.includes(prevTag)) {
+      tagSelect.value = prevTag;
+    }
+
+    renderManageList();
+  }
+
+  function renderManageList() {
+    const container = document.getElementById('manage-list');
+    if (state.bankQuestions.length === 0) {
+      container.innerHTML = '<div class="empty-state">目前沒有符合篩選條件的題目。</div>';
+      return;
+    }
+
+    container.innerHTML = state.bankQuestions
+      .map((item) => {
+        const sourceChip =
+          item.sourceType === 'past_exam'
+            ? `<span class="chip chip-exam">考古題 · ${escapeHtml(item.sourceLabel)}</span>`
+            : `<span class="chip chip-ai">AI 出題 · ${escapeHtml(item.sourceLabel)}</span>`;
+        const typeChip =
+          item.type === 'multiple'
+            ? '<span class="chip chip-primary">多選題</span>'
+            : '<span class="chip chip-primary">單選題</span>';
+        const tagChips = (item.tags || [])
+          .map((t) => `<span class="chip">${escapeHtml(t)}</span>`)
+          .join('');
+
+        const optionsHtml = (item.options || [])
+          .map((opt) => {
+            const isCorrect = (item.answer || []).includes(opt.key);
+            return `<li class="q-option ${isCorrect ? 'is-correct' : ''}">
+              <strong>${escapeHtml(opt.key)}.</strong> ${escapeHtml(opt.text)}
+              ${isCorrect ? ' ✓' : ''}
+            </li>`;
+          })
+          .join('');
+
+        return `
+          <article class="q-card" data-id="${escapeHtml(item.id)}">
+            <div class="q-card-top">
+              <div class="q-tags">
+                <span class="chip">${escapeHtml(item.id)}</span>
+                ${typeChip}
+                ${sourceChip}
+                ${tagChips}
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-bank" data-id="${escapeHtml(item.id)}">編輯</button>
+                <button type="button" class="btn btn-danger btn-sm btn-delete-bank" data-id="${escapeHtml(item.id)}">刪除</button>
+              </div>
+            </div>
+            <p class="q-stem">${escapeHtml(item.question)}</p>
+            <ul class="q-options">${optionsHtml}</ul>
+            <div class="q-explanation"><strong>答案：</strong>${escapeHtml(
+              (item.answer || []).join('、')
+            )}<br /><strong>詳解：</strong>${
+              item.explanation ? escapeHtml(item.explanation) : '（未附詳解）'
+            }</div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function buildQuestionEditorHtml(q, indexPrefix, onBankModal = false) {
+    const optionsRows = (q.options || [])
+      .map((opt, idx) => {
+        const checked = (q.answer || []).includes(opt.key) ? 'checked' : '';
+        const inputType = q.type === 'multiple' ? 'checkbox' : 'radio';
+        return `
+          <div class="option-edit-row" data-opt-index="${idx}">
+            <input
+              type="${inputType}"
+              name="${indexPrefix}-ans"
+              class="ed-ans-toggle"
+              value="${escapeHtml(opt.key)}"
+              ${checked}
+              title="設為正確答案"
+            />
+            <input type="text" class="ed-opt-key" value="${escapeHtml(opt.key)}" maxlength="4" />
+            <input type="text" class="ed-opt-text" value="${escapeHtml(opt.text)}" />
+            <button type="button" class="btn btn-ghost btn-sm ed-remove-opt">移除</button>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <div class="form-grid">
+        <div class="field col-span-2">
+          <label>題幹</label>
+          <textarea class="ed-question" rows="3">${escapeHtml(q.question)}</textarea>
+        </div>
+
+        <div class="field">
+          <label>題型</label>
+          <select class="ed-type">
+            <option value="single" ${q.type === 'single' ? 'selected' : ''}>單選題（single）</option>
+            <option value="multiple" ${q.type === 'multiple' ? 'selected' : ''}>多選題（multiple）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>來源類型（sourceType）</label>
+          <select class="ed-source-type">
+            <option value="ai_generated" ${q.sourceType === 'ai_generated' ? 'selected' : ''}>AI 出題（ai_generated）</option>
+            <option value="past_exam" ${q.sourceType === 'past_exam' ? 'selected' : ''}>考古題（past_exam）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>來源名稱（sourceLabel）</label>
+          <input type="text" class="ed-source-label" value="${escapeHtml(q.sourceLabel)}" />
+        </div>
+
+        <div class="field">
+          <label>標籤（逗號分隔）</label>
+          <input type="text" class="ed-tags" value="${escapeHtml((q.tags || []).join(', '))}" />
+        </div>
+
+        <div class="field col-span-2">
+          <div class="label-row">
+            <label>選項與正確答案（勾選左側表示正確答案）</label>
+            <button type="button" class="btn btn-secondary btn-sm ed-add-opt">+ 新增選項</button>
+          </div>
+          <div class="options-editor">${optionsRows}</div>
+        </div>
+
+        <div class="field col-span-2">
+          <label>詳解（explanation）</label>
+          <textarea class="ed-explanation" rows="4">${escapeHtml(q.explanation || '')}</textarea>
+        </div>
+
+        ${
+          onBankModal
+            ? `<div class="actions col-span-2">
+                 <button type="button" class="btn btn-primary ed-save-bank">儲存變更</button>
+                 <button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+               </div>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
+  function readEditorElementValues(containerEl, original) {
+    const question = containerEl.querySelector('.ed-question').value.trim();
+    const type = containerEl.querySelector('.ed-type').value;
+    const sourceType = containerEl.querySelector('.ed-source-type').value;
+    const sourceLabel = containerEl.querySelector('.ed-source-label').value.trim();
+    const explanation = containerEl.querySelector('.ed-explanation').value.trim();
+    const tags = containerEl
+      .querySelector('.ed-tags')
+      .value.split(/[,，|、]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const options = [];
+    const answer = [];
+    containerEl.querySelectorAll('.option-edit-row').forEach((row) => {
+      const key = row.querySelector('.ed-opt-key').value.trim().toUpperCase();
+      const text = row.querySelector('.ed-opt-text').value.trim();
+      const isChecked = row.querySelector('.ed-ans-toggle').checked;
+      if (key && text) {
+        options.push({ key, text });
+        if (isChecked) {
+          answer.push(key);
+        }
+      }
+    });
+
+    return {
+      ...original,
+      question,
+      type,
+      sourceType,
+      sourceLabel,
+      tags,
+      options,
+      answer: type === 'single' ? answer.slice(0, 1) : answer,
+      explanation,
+    };
+  }
+
+  function bindEditorInteractions(containerEl, onChange) {
+    const syncAnswerInputTypes = () => {
+      const type = containerEl.querySelector('.ed-type').value;
+      const inputType = type === 'multiple' ? 'checkbox' : 'radio';
+      let sawChecked = false;
+      containerEl.querySelectorAll('.ed-ans-toggle').forEach((toggle) => {
+        toggle.type = inputType;
+        if (inputType === 'radio' && toggle.checked) {
+          if (sawChecked) toggle.checked = false;
+          sawChecked = true;
+        }
+      });
+    };
+
+    containerEl.addEventListener('change', (e) => {
+      if (e.target.classList.contains('ed-type')) {
+        syncAnswerInputTypes();
+      }
+      if (onChange) onChange();
+    });
+
+    containerEl.addEventListener('input', () => {
+      if (onChange) onChange();
+    });
+
+    containerEl.addEventListener('click', (e) => {
+      if (e.target.classList.contains('ed-remove-opt')) {
+        const rows = containerEl.querySelectorAll('.option-edit-row');
+        if (rows.length <= 2) {
+          showToast('每題至少需保留 2 個選項');
+          return;
+        }
+        e.target.closest('.option-edit-row').remove();
+        if (onChange) onChange();
+      } else if (e.target.classList.contains('ed-add-opt')) {
+        const editor = containerEl.querySelector('.options-editor');
+        const count = editor.querySelectorAll('.option-edit-row').length;
+        const nextLetter = String.fromCharCode(65 + count);
+        const type = containerEl.querySelector('.ed-type').value;
+        const inputType = type === 'multiple' ? 'checkbox' : 'radio';
+        const row = document.createElement('div');
+        row.className = 'option-edit-row';
+        row.innerHTML = `
+          <input type="${inputType}" name="new-ans-${Date.now()}" class="ed-ans-toggle" value="${nextLetter}" />
+          <input type="text" class="ed-opt-key" value="${nextLetter}" maxlength="4" />
+          <input type="text" class="ed-opt-text" value="" placeholder="請輸入選項內容" />
+          <button type="button" class="btn btn-ghost btn-sm ed-remove-opt">移除</button>
+        `;
+        editor.appendChild(row);
+        if (onChange) onChange();
+      }
+    });
+  }
+
+  function renderReviewQueue() {
+    const badge = document.getElementById('review-badge');
+    const commitBtn = document.getElementById('review-commit-btn');
+    const clearBtn = document.getElementById('review-clear-btn');
+    const metaBanner = document.getElementById('review-meta-banner');
+    const list = document.getElementById('review-list');
+
+    const count = state.reviewQueue.length;
+    badge.textContent = String(count);
+    commitBtn.textContent = `確認寫入題庫（${count} 題）`;
+    commitBtn.disabled = count === 0;
+    clearBtn.disabled = count === 0;
+
+    if (state.reviewMeta) {
+      const m = state.reviewMeta;
+      const parts = [
+        `來源字數：${(m.charCount || 0).toLocaleString()} 字元`,
+        `處理段數：${m.chunksProcessed || 1} 段`,
+      ];
+      if (m.effort) parts.push(`effort=${m.effort}`);
+      if (m.model) parts.push(`model=${m.model}`);
+      const warningsHtml =
+        Array.isArray(m.warnings) && m.warnings.length > 0
+          ? `<br /><strong>提醒：</strong>${escapeHtml(m.warnings.join('；'))}`
+          : '';
+      metaBanner.innerHTML = `${escapeHtml(parts.join(' · '))}${warningsHtml}`;
+      metaBanner.classList.remove('hidden');
+    } else {
+      metaBanner.classList.add('hidden');
+      metaBanner.innerHTML = '';
+    }
+
+    if (count === 0) {
+      list.innerHTML =
+        '<div class="empty-state">待審核預覽區目前是空的。請從「功能 A」或「功能 B」產生或解析題目。</div>';
+      return;
+    }
+
+    list.innerHTML = '';
+    state.reviewQueue.forEach((q, idx) => {
+      const card = document.createElement('article');
+      card.className = 'editor-card';
+      card.innerHTML = `
+        <div class="q-card-top">
+          <div class="q-tags">
+            <span class="chip chip-primary">待審核 #${idx + 1}</span>
+            <span class="chip">${escapeHtml(q.id)}</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm review-remove-btn">刪除此題</button>
+        </div>
+        <div class="review-editor-body">${buildQuestionEditorHtml(q, `rev-${idx}`, false)}</div>
+      `;
+
+      const bodyEl = card.querySelector('.review-editor-body');
+      bindEditorInteractions(bodyEl, () => {
+        state.reviewQueue[idx] = readEditorElementValues(bodyEl, state.reviewQueue[idx]);
+      });
+
+      card.querySelector('.review-remove-btn').addEventListener('click', () => {
+        state.reviewQueue.splice(idx, 1);
+        renderReviewQueue();
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function addCandidatesToReview(questions, meta = null) {
+    state.reviewQueue = [...state.reviewQueue, ...questions];
+    state.reviewMeta = meta;
+    renderReviewQueue();
+    switchTab('review');
+  }
+
+  function bindCharCounter(textareaId, counterId, warningId) {
+    const textarea = document.getElementById(textareaId);
+    const counter = document.getElementById(counterId);
+    const warning = document.getElementById(warningId);
+
+    const update = () => {
+      const len = textarea.value.length;
+      counter.textContent = `${len.toLocaleString()} 字元`;
+      const over = len > MAX_DIRECT_CHARS;
+      counter.classList.toggle('warn', over);
+      warning.classList.toggle('hidden', !over);
+    };
+
+    textarea.addEventListener('input', update);
+    update();
+  }
+
+  function startElapsedTimer(el, label) {
+    const started = Date.now();
+    el.classList.remove('hidden');
+    el.textContent = `${label}（0 秒）`;
+    return setInterval(() => {
+      const sec = Math.floor((Date.now() - started) / 1000);
+      el.textContent = `${label}（已耗時 ${sec} 秒）`;
+    }, 1000);
+  }
+
+  function openBankEditModal(questionObj) {
+    state.editingBankId = questionObj.id;
+    const modal = document.getElementById('edit-modal');
+    const body = document.getElementById('edit-modal-body');
+    document.getElementById('edit-modal-title').textContent = `編輯題目（${questionObj.id}）`;
+    body.innerHTML = buildQuestionEditorHtml(questionObj, 'modal', true);
+    bindEditorInteractions(body);
+
+    body.querySelector('.ed-save-bank').addEventListener('click', async () => {
+      const updated = readEditorElementValues(body, questionObj);
+      try {
+        await apiFetch(`/api/questions/${encodeURIComponent(questionObj.id)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updated),
+        });
+        modal.classList.add('hidden');
+        showToast('已更新題目並寫入 questions.json');
+        await loadBankQuestions();
+      } catch (err) {
+        showToast(`更新失敗：${err.message}`);
+      }
+    });
+
+    modal.classList.remove('hidden');
+  }
+
+  function wireEvents() {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('refresh-health-btn').addEventListener('click', () => {
+      loadHealth(true);
+    });
+
+    bindCharCounter('gen-text', 'gen-char-counter', 'gen-length-warning');
+    bindCharCounter('exam-text', 'exam-char-counter', 'exam-length-warning');
+
+    // 功能 A：AI 出題
+    document.getElementById('generate-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const submitBtn = document.getElementById('gen-submit-btn');
+      const progressEl = document.getElementById('gen-progress');
+      const errBox = document.getElementById('gen-error-box');
+      renderErrorBox(errBox, '');
+
+      const formData = new FormData(form);
+      formData.set('autoChunk', document.getElementById('gen-auto-chunk').checked ? 'true' : 'false');
+
+      submitBtn.disabled = true;
+      const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 出題中...');
+      try {
+        const res = await apiFetch('/api/ai/generate', {
+          method: 'POST',
+          body: formData,
+        });
+        addCandidatesToReview(res.questions || [], res.meta || null);
+        showToast(`已產出 ${(res.questions || []).length} 題，請於待審核區確認`);
+      } catch (err) {
+        renderErrorBox(errBox, 'AI 出題失敗', err.message, err.stderr);
+      } finally {
+        clearInterval(timer);
+        progressEl.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+    });
+
+    // 功能 B-1：結構化匯入
+    async function submitStructuredImport(commit) {
+      const form = document.getElementById('structured-import-form');
+      const fileInput = document.getElementById('struct-file');
+      const errBox = document.getElementById('struct-error-box');
+      renderErrorBox(errBox, '');
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        renderErrorBox(errBox, '請先選擇要上傳的 .csv 或 .json 檔案');
+        return;
+      }
+
+      const formData = new FormData(form);
+      formData.set('commit', commit ? 'true' : 'false');
+
+      try {
+        const res = await apiFetch('/api/import/structured', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (commit) {
+          showToast(`已直接寫入 ${res.added} 題考古題至題庫（目前共 ${res.total} 題）`);
+          fileInput.value = '';
+          await loadBankQuestions();
+          switchTab('manage');
+        } else {
+          if (res.rowErrors && res.rowErrors.length > 0) {
+            renderErrorBox(
+              errBox,
+              `有 ${res.rowErrors.length} 筆資料格式驗證未通過`,
+              '其餘有效題目已放入待審核區，請修正錯誤筆數後再補充匯入。',
+              '',
+              res.rowErrors
+            );
+          }
+          if ((res.questions || []).length > 0) {
+            addCandidatesToReview(res.questions, null);
+            showToast(`已解析 ${res.questions.length} 題進入待審核預覽區`);
+          }
+        }
+      } catch (err) {
+        renderErrorBox(errBox, '結構化匯入失敗', err.message, '', err.rowErrors);
+      }
+    }
+
+    document
+      .getElementById('struct-commit-btn')
+      .addEventListener('click', () => submitStructuredImport(true));
+    document
+      .getElementById('struct-preview-btn')
+      .addEventListener('click', () => submitStructuredImport(false));
+
+    // 功能 B-2：非結構化考古題 AI 解析
+    document.getElementById('past-exam-ai-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const submitBtn = document.getElementById('exam-submit-btn');
+      const progressEl = document.getElementById('exam-progress');
+      const errBox = document.getElementById('exam-error-box');
+      renderErrorBox(errBox, '');
+
+      const formData = new FormData(form);
+      formData.set(
+        'autoExplain',
+        document.getElementById('exam-auto-explain').checked ? 'true' : 'false'
+      );
+      formData.set(
+        'autoChunk',
+        document.getElementById('exam-auto-chunk').checked ? 'true' : 'false'
+      );
+
+      submitBtn.disabled = true;
+      const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 解析考古題中...');
+      try {
+        const res = await apiFetch('/api/ai/parse-past-exam', {
+          method: 'POST',
+          body: formData,
+        });
+        addCandidatesToReview(res.questions || [], res.meta || null);
+        showToast(`已解析 ${(res.questions || []).length} 題考古題，請於待審核區確認`);
+      } catch (err) {
+        renderErrorBox(errBox, '考古題 AI 解析失敗', err.message, err.stderr);
+      } finally {
+        clearInterval(timer);
+        progressEl.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+    });
+
+    // 待審核預覽區
+    document.getElementById('review-clear-btn').addEventListener('click', () => {
+      if (!confirm('確定要清空待審核預覽區的所有題目嗎？')) return;
+      state.reviewQueue = [];
+      state.reviewMeta = null;
+      renderReviewQueue();
+    });
+
+    document.getElementById('review-commit-btn').addEventListener('click', async () => {
+      if (state.reviewQueue.length === 0) return;
+      const btn = document.getElementById('review-commit-btn');
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/questions/batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questions: state.reviewQueue }),
+        });
+        state.reviewQueue = [];
+        state.reviewMeta = null;
+        renderReviewQueue();
+        await loadBankQuestions();
+        switchTab('manage');
+        showToast(`已成功寫入 ${res.added} 題（題庫總計 ${res.total} 題）`);
+      } catch (err) {
+        showToast(`寫入題庫失敗：${err.message}`);
+        btn.disabled = false;
+      }
+    });
+
+    // 功能 C：篩選與編輯刪除
+    ['filter-search', 'filter-source-type', 'filter-type', 'filter-tag'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        loadBankQuestions().catch((err) => showToast(err.message));
+      });
+    });
+
+    document.getElementById('manage-refresh-btn').addEventListener('click', () => {
+      loadBankQuestions().catch((err) => showToast(err.message));
+    });
+
+    document.getElementById('manage-list').addEventListener('click', async (e) => {
+      const editBtn = e.target.closest('.btn-edit-bank');
+      const deleteBtn = e.target.closest('.btn-delete-bank');
+
+      if (editBtn) {
+        const item = state.bankQuestions.find((q) => q.id === editBtn.dataset.id);
+        if (item) openBankEditModal(item);
+      } else if (deleteBtn) {
+        const id = deleteBtn.dataset.id;
+        if (!confirm(`確定要從 questions.json 永久刪除題目「${id}」嗎？`)) return;
+        try {
+          const res = await apiFetch(`/api/questions/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          });
+          showToast(`已刪除 ${id}（剩餘 ${res.total} 題）`);
+          await loadBankQuestions();
+        } catch (err) {
+          showToast(`刪除失敗：${err.message}`);
+        }
+      }
+    });
+
+    document.getElementById('edit-modal').addEventListener('click', (e) => {
+      if (e.target.dataset.closeModal === '1') {
+        document.getElementById('edit-modal').classList.add('hidden');
+      }
+    });
+  }
+
+  async function init() {
+    wireEvents();
+    renderReviewQueue();
+    await Promise.all([loadHealth(false), loadBankQuestions()]);
+  }
+
+  init().catch((err) => {
+    showToast(`初始化失敗：${err.message}`);
+  });
+})();

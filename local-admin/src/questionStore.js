@@ -1,0 +1,437 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const VALID_QUESTION_TYPES = new Set(['single', 'multiple']);
+const VALID_SOURCE_TYPES = new Set(['ai_generated', 'past_exam']);
+
+let writeQueue = Promise.resolve();
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+/**
+ * Create an Error with an HTTP status code attached.
+ * @param {string} message
+ * @param {number} statusCode
+ */
+export function createHttpError(message, statusCode) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
+/**
+ * Generate a collision-free question ID using timestamp + random hex suffix.
+ * @param {string} prefix
+ */
+export function generateQuestionId(prefix = 'q') {
+  const now = new Date();
+  const datePart = [
+    now.getUTCFullYear(),
+    String(now.getUTCMonth() + 1).padStart(2, '0'),
+    String(now.getUTCDate()).padStart(2, '0'),
+  ].join('');
+  const rand = crypto.randomBytes(3).toString('hex');
+  return `${prefix}-${datePart}-${rand}`;
+}
+
+/**
+ * Normalize a raw candidate question into the canonical 10-field schema.
+ * @param {object} raw
+ * @param {object} defaults
+ */
+export function normalizeCandidateQuestion(raw = {}, defaults = {}) {
+  const options = Array.isArray(raw.options)
+    ? raw.options
+        .map((opt) => ({
+          key: String(opt?.key ?? '')
+            .trim()
+            .toUpperCase(),
+          text: String(opt?.text ?? '').trim(),
+        }))
+        .filter((opt) => opt.key.length > 0 && opt.text.length > 0)
+    : [];
+
+  const validOptionKeys = new Set(options.map((opt) => opt.key));
+
+  const rawAnswer = Array.isArray(raw.answer)
+    ? raw.answer
+    : isNonEmptyString(raw.answer)
+      ? raw.answer.split(/[|,、;；\s]+/)
+      : [];
+
+  const dedupedAnswers = [];
+  const seenAnswers = new Set();
+  for (const item of rawAnswer) {
+    const key = String(item ?? '')
+      .trim()
+      .toUpperCase();
+    if (!key || seenAnswers.has(key)) continue;
+    if (validOptionKeys.size > 0 && !validOptionKeys.has(key)) continue;
+    seenAnswers.add(key);
+    dedupedAnswers.push(key);
+  }
+
+  let type = raw.type === 'multiple' ? 'multiple' : 'single';
+  if (dedupedAnswers.length > 1) {
+    type = 'multiple';
+  }
+  const answer = type === 'single' ? dedupedAnswers.slice(0, 1) : dedupedAnswers;
+
+  const defaultTags = Array.isArray(defaults.tags) ? defaults.tags : [];
+  const rawTags = Array.isArray(raw.tags) ? raw.tags : [];
+  const mergedTags = [];
+  const seenTags = new Set();
+  for (const tag of [...defaultTags, ...rawTags]) {
+    const cleaned = String(tag ?? '').trim();
+    if (!cleaned || seenTags.has(cleaned)) continue;
+    seenTags.add(cleaned);
+    mergedTags.push(cleaned);
+  }
+
+  const sourceType = VALID_SOURCE_TYPES.has(defaults.sourceType)
+    ? defaults.sourceType
+    : VALID_SOURCE_TYPES.has(raw.sourceType)
+      ? raw.sourceType
+      : 'ai_generated';
+
+  const sourceLabel = isNonEmptyString(defaults.sourceLabel)
+    ? defaults.sourceLabel.trim()
+    : isNonEmptyString(raw.sourceLabel)
+      ? raw.sourceLabel.trim()
+      : '未分類來源';
+
+  const id = isNonEmptyString(raw.id)
+    ? raw.id.trim()
+    : generateQuestionId(sourceType === 'past_exam' ? 'q-exam' : 'q-ai');
+
+  const createdAt =
+    isNonEmptyString(raw.createdAt) && !Number.isNaN(Date.parse(raw.createdAt))
+      ? raw.createdAt.trim()
+      : new Date().toISOString();
+
+  return {
+    id,
+    question: String(raw.question ?? '').trim(),
+    type,
+    options,
+    answer,
+    explanation: typeof raw.explanation === 'string' ? raw.explanation.trim() : '',
+    tags: mergedTags,
+    sourceType,
+    sourceLabel,
+    createdAt,
+  };
+}
+
+/**
+ * Validate a single question object against the standard quiz schema.
+ * @param {unknown} q
+ * @returns {{ valid: boolean, errors: string[] }}
+ */
+export function validateQuestion(q) {
+  const errors = [];
+
+  if (!q || typeof q !== 'object' || Array.isArray(q)) {
+    return { valid: false, errors: ['題目必須為物件格式'] };
+  }
+
+  if (!isNonEmptyString(q.id)) errors.push('缺少有效的 id 字串');
+  if (!isNonEmptyString(q.question)) errors.push('缺少有效的 question 題幹字串');
+  if (!VALID_QUESTION_TYPES.has(q.type)) {
+    errors.push('type 必須為 "single" 或 "multiple"');
+  }
+
+  const optionKeys = new Set();
+  if (!Array.isArray(q.options) || q.options.length < 2) {
+    errors.push('options 必須為至少包含 2 個選項的陣列');
+  } else {
+    q.options.forEach((opt, idx) => {
+      if (!opt || typeof opt !== 'object' || Array.isArray(opt)) {
+        errors.push(`options[${idx}] 必須為物件`);
+        return;
+      }
+      if (!isNonEmptyString(opt.key)) {
+        errors.push(`options[${idx}].key 必須為非空字串`);
+      } else if (optionKeys.has(opt.key)) {
+        errors.push(`options[${idx}].key "${opt.key}" 重複`);
+      } else {
+        optionKeys.add(opt.key);
+      }
+      if (!isNonEmptyString(opt.text)) {
+        errors.push(`options[${idx}].text 必須為非空字串`);
+      }
+    });
+  }
+
+  if (!Array.isArray(q.answer) || q.answer.length === 0) {
+    errors.push('answer 必須為非空字串陣列');
+  } else {
+    if (q.type === 'single' && q.answer.length !== 1) {
+      errors.push('單選題（type: "single"）的 answer 長度必須為 1');
+    }
+    const seenAnswers = new Set();
+    q.answer.forEach((ansKey, idx) => {
+      if (!isNonEmptyString(ansKey)) {
+        errors.push(`answer[${idx}] 必須為非空字串`);
+        return;
+      }
+      if (optionKeys.size > 0 && !optionKeys.has(ansKey)) {
+        errors.push(`answer[${idx}] ("${ansKey}") 不存在於 options 中`);
+      }
+      if (seenAnswers.has(ansKey)) {
+        errors.push(`answer[${idx}] ("${ansKey}") 重複`);
+      }
+      seenAnswers.add(ansKey);
+    });
+  }
+
+  // Pure past-exam parsing without auto-explanation allows empty string "".
+  if (typeof q.explanation !== 'string') {
+    errors.push('explanation 必須為字串（若無詳解可為空字串）');
+  }
+
+  if (!Array.isArray(q.tags) || q.tags.some((t) => !isNonEmptyString(t))) {
+    errors.push('tags 必須為非空字串所組成的陣列');
+  }
+
+  if (!VALID_SOURCE_TYPES.has(q.sourceType)) {
+    errors.push('sourceType 必須為 "ai_generated" 或 "past_exam"');
+  }
+
+  if (!isNonEmptyString(q.sourceLabel)) errors.push('缺少有效的 sourceLabel 字串');
+
+  if (!isNonEmptyString(q.createdAt) || Number.isNaN(Date.parse(q.createdAt))) {
+    errors.push('createdAt 必須為有效的 ISO-8601 時間字串');
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Validate the full question bank JSON object.
+ * @param {unknown} bank
+ * @returns {{ valid: boolean, errors: string[] }}
+ */
+export function validateQuestionBank(bank) {
+  const errors = [];
+
+  if (!bank || typeof bank !== 'object' || Array.isArray(bank)) {
+    return { valid: false, errors: ['題庫根結構必須為物件'] };
+  }
+
+  if (!isNonEmptyString(bank.schemaVersion)) {
+    errors.push('缺少有效的 schemaVersion 字串');
+  }
+
+  if (!isNonEmptyString(bank.updatedAt) || Number.isNaN(Date.parse(bank.updatedAt))) {
+    errors.push('updatedAt 必須為有效的 ISO-8601 時間字串');
+  }
+
+  if (!Array.isArray(bank.questions)) {
+    errors.push('questions 必須為陣列');
+    return { valid: false, errors };
+  }
+
+  const seenIds = new Set();
+  bank.questions.forEach((q, idx) => {
+    const label = isNonEmptyString(q?.id) ? q.id : `index:${idx}`;
+    if (isNonEmptyString(q?.id)) {
+      if (seenIds.has(q.id)) {
+        errors.push(`題目 ${label}: id 重複`);
+      }
+      seenIds.add(q.id);
+    }
+    const result = validateQuestion(q);
+    if (!result.valid) {
+      result.errors.forEach((err) => {
+        errors.push(`題目 ${label}: ${err}`);
+      });
+    }
+  });
+
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Read and parse the question bank JSON file.
+ * @param {string} filePath
+ */
+export async function readQuestionBank(filePath) {
+  const raw = await fs.readFile(filePath, 'utf8');
+  return JSON.parse(raw);
+}
+
+/**
+ * Validate and atomically write the question bank JSON file.
+ * @param {object} bank
+ * @param {string} filePath
+ */
+export async function writeQuestionBank(bank, filePath) {
+  const nextBank = {
+    ...bank,
+    schemaVersion: isNonEmptyString(bank.schemaVersion) ? bank.schemaVersion : '1.0.0',
+    updatedAt: new Date().toISOString(),
+  };
+
+  const validation = validateQuestionBank(nextBank);
+  if (!validation.valid) {
+    throw createHttpError(`題庫格式驗證失敗：\n${validation.errors.join('\n')}`, 400);
+  }
+
+  const dir = path.dirname(filePath);
+  await fs.mkdir(dir, { recursive: true });
+
+  const tmpPath = path.join(
+    dir,
+    `.${path.basename(filePath)}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`
+  );
+  await fs.writeFile(tmpPath, `${JSON.stringify(nextBank, null, 2)}\n`, 'utf8');
+  await fs.rename(tmpPath, filePath);
+  return nextBank;
+}
+
+function enqueueMutation(fn) {
+  const next = writeQueue.then(fn, fn);
+  writeQueue = next.catch(() => {});
+  return next;
+}
+
+/**
+ * Validate and append new questions to the bank atomically.
+ * @param {object[]} newQuestions
+ * @param {string} filePath
+ */
+export function appendQuestions(newQuestions, filePath) {
+  if (!Array.isArray(newQuestions) || newQuestions.length === 0) {
+    return Promise.reject(createHttpError('請至少提供 1 筆欲寫入的題目', 400));
+  }
+
+  return enqueueMutation(async () => {
+    const bank = await readQuestionBank(filePath);
+    const existingIds = new Set(bank.questions.map((q) => q.id));
+
+    const prepared = [];
+    for (let i = 0; i < newQuestions.length; i += 1) {
+      const normalized = normalizeCandidateQuestion(newQuestions[i]);
+      if (existingIds.has(normalized.id)) {
+        normalized.id = generateQuestionId(
+          normalized.sourceType === 'past_exam' ? 'q-exam' : 'q-ai'
+        );
+      }
+      existingIds.add(normalized.id);
+
+      const check = validateQuestion(normalized);
+      if (!check.valid) {
+        throw createHttpError(
+          `第 ${i + 1} 題驗證失敗：${check.errors.join('；')}`,
+          400
+        );
+      }
+      prepared.push(normalized);
+    }
+
+    const updatedBank = await writeQuestionBank(
+      {
+        ...bank,
+        questions: [...bank.questions, ...prepared],
+      },
+      filePath
+    );
+
+    return {
+      added: prepared.length,
+      total: updatedBank.questions.length,
+      questions: prepared,
+      bank: updatedBank,
+    };
+  });
+}
+
+/**
+ * Update a single existing question by ID atomically.
+ * @param {string} id
+ * @param {object} updates
+ * @param {string} filePath
+ */
+export function updateQuestion(id, updates, filePath) {
+  return enqueueMutation(async () => {
+    const bank = await readQuestionBank(filePath);
+    const index = bank.questions.findIndex((q) => q.id === id);
+    if (index === -1) {
+      throw createHttpError(`找不到題目 ID：${id}`, 404);
+    }
+
+    const existing = bank.questions[index];
+    const merged = normalizeCandidateQuestion(
+      {
+        ...existing,
+        ...updates,
+        id: existing.id,
+        createdAt: existing.createdAt,
+      },
+      {
+        sourceType: VALID_SOURCE_TYPES.has(updates?.sourceType)
+          ? updates.sourceType
+          : existing.sourceType,
+        sourceLabel: isNonEmptyString(updates?.sourceLabel)
+          ? updates.sourceLabel
+          : existing.sourceLabel,
+      }
+    );
+
+    const check = validateQuestion(merged);
+    if (!check.valid) {
+      throw createHttpError(`題目驗證失敗：${check.errors.join('；')}`, 400);
+    }
+
+    const nextQuestions = [...bank.questions];
+    nextQuestions[index] = merged;
+
+    const updatedBank = await writeQuestionBank(
+      {
+        ...bank,
+        questions: nextQuestions,
+      },
+      filePath
+    );
+
+    return {
+      question: merged,
+      total: updatedBank.questions.length,
+      updatedAt: updatedBank.updatedAt,
+    };
+  });
+}
+
+/**
+ * Delete a single existing question by ID atomically.
+ * @param {string} id
+ * @param {string} filePath
+ */
+export function deleteQuestion(id, filePath) {
+  return enqueueMutation(async () => {
+    const bank = await readQuestionBank(filePath);
+    const index = bank.questions.findIndex((q) => q.id === id);
+    if (index === -1) {
+      throw createHttpError(`找不到題目 ID：${id}`, 404);
+    }
+
+    const nextQuestions = bank.questions.filter((q) => q.id !== id);
+    const updatedBank = await writeQuestionBank(
+      {
+        ...bank,
+        questions: nextQuestions,
+      },
+      filePath
+    );
+
+    return {
+      deletedId: id,
+      total: updatedBank.questions.length,
+      updatedAt: updatedBank.updatedAt,
+    };
+  });
+}
