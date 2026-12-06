@@ -32,6 +32,23 @@ function resolveBuildBase(): string {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'dev-csp-hmr-compat',
+      apply: 'serve',
+      transformIndexHtml(html) {
+        // Allow Vite React Fast Refresh inline preamble and HMR WebSocket only during local `vite` dev server.
+        // Production `vite build` preserves the strict `script-src 'self'` CSP in index.html untouched.
+        return html.replace(
+          "script-src 'self';",
+          "script-src 'self' 'unsafe-inline';"
+        ).replace(
+          "connect-src 'self';",
+          "connect-src 'self' ws: wss:;"
+        );
+      },
+    },
+  ],
   base: command === 'build' ? resolveBuildBase() : '/',
 }));

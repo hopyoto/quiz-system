@@ -49,6 +49,9 @@ export function filterQuestions(
   records: Record<string, QuestionUserRecord>,
   criteria: FilterCriteria
 ): Question[] {
+  const tagSet =
+    criteria.selectedTags.length > 0 ? new Set(criteria.selectedTags) : null;
+
   return questions.filter((q) => {
     const rec = getQuestionRecord(records, q.id);
     if (criteria.mode === 'wrong_review' && !rec?.needsReview) {
@@ -60,8 +63,8 @@ export function filterQuestions(
     if (criteria.sourceFilter !== 'all' && q.sourceType !== criteria.sourceFilter) {
       return false;
     }
-    if (criteria.selectedTags.length > 0) {
-      const hasMatch = q.tags.some((t) => criteria.selectedTags.includes(t));
+    if (tagSet) {
+      const hasMatch = q.tags.some((t) => tagSet.has(t));
       if (!hasMatch) return false;
     }
     return true;

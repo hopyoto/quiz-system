@@ -35,6 +35,7 @@ import {
   appendQuestions,
   createHttpError,
   deleteQuestion,
+  findDuplicateQuestions,
   normalizeCandidateQuestion,
   readQuestionBank,
   updateQuestion,
@@ -74,10 +75,19 @@ const ALLOWED_ORIGINS = new Set([
   `http://127.0.0.1:${PORT}`,
 ]);
 
+function extractRefererOrigin(rawReferer) {
+  if (typeof rawReferer !== 'string' || !rawReferer.trim()) return '';
+  try {
+    return new URL(rawReferer.trim()).origin;
+  } catch {
+    return '__invalid__';
+  }
+}
+
 const app = express();
 app.disable('x-powered-by');
 
-// L10 Defense: Apply strict browser security headers on all local-admin responses.
+// Security headers on all local-admin responses.
 app.use((_req, res, next) => {
   res.setHeader(
     'Content-Security-Policy',
@@ -85,13 +95,13 @@ app.use((_req, res, next) => {
   );
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   next();
 });
 
-// H2 Defense: Strict Host header allowlist to block DNS Rebinding attacks.
+// Strict Host header allowlist to block DNS Rebinding attacks.
 app.use((req, res, next) => {
   const rawHost = String(req.headers.host ?? '')
     .trim()
@@ -104,9 +114,10 @@ app.use((req, res, next) => {
   return next();
 });
 
-// H1 Defense: Strict Origin, Sec-Fetch-Site, and X-Local-Admin header enforcement to block CSRF.
+// Strict Origin, Referer, Sec-Fetch-Site, and X-Local-Admin enforcement to block CSRF (no wildcard CORS).
 app.use((req, res, next) => {
   const origin = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  const refererOrigin = extractRefererOrigin(req.headers.referer);
   const secFetchSite =
     typeof req.headers['sec-fetch-site'] === 'string'
       ? req.headers['sec-fetch-site'].trim().toLowerCase()
@@ -127,6 +138,12 @@ app.use((req, res, next) => {
     !req.path.startsWith('/api/') &&
     secFetchMode === 'navigate';
 
+  if (!isTopLevelStaticNavigate && refererOrigin && !ALLOWED_ORIGINS.has(refererOrigin)) {
+    return res.status(403).json({
+      error: '拒絕跨站存取：Referer 不在允許的本機清單內',
+    });
+  }
+
   if (
     !isTopLevelStaticNavigate &&
     secFetchSite &&
@@ -143,9 +160,11 @@ app.use((req, res, next) => {
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+    const hasTrustedOrigin = Boolean(origin && ALLOWED_ORIGINS.has(origin));
+    const hasTrustedReferer = Boolean(refererOrigin && ALLOWED_ORIGINS.has(refererOrigin));
+    if (!hasTrustedOrigin && !hasTrustedReferer) {
       return res.status(403).json({
-        error: '拒絕存取：狀態變更請求必須包含合法的本機 Origin 標頭（防範 CSRF）',
+        error: '拒絕存取：狀態變更請求必須包含合法的本機 Origin 或 Referer 標頭（防範 CSRF）',
       });
     }
     if (req.get('x-local-admin') !== '1') {
@@ -185,9 +204,9 @@ function sanitizeSourceLabel(raw, fallback) {
 
 function validateOptionalModelId(raw) {
   const cleaned = typeof raw === 'string' ? stripControlChars(raw).trim() : '';
-  if (cleaned && !VALID_MODEL_ID_REGEX.test(cleaned)) {
+  if (cleaned && (!VALID_MODEL_ID_REGEX.test(cleaned) || cleaned.includes('..'))) {
     throw createHttpError(
-      '無效的模型 ID 格式（僅允許英數字、連字號、底線、點號與冒號，且須以英數字開頭）',
+      '無效的模型 ID 格式（僅允許英數字、.、_、-、/、:，不可為 - 開頭或包含 ..）',
       400
     );
   }
@@ -324,6 +343,11 @@ function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATIO
   };
 
   const onReqAborted = () => triggerAbort('client_disconnected');
+  const onReqClose = () => {
+    if (!req.complete && !res.writableEnded) {
+      triggerAbort('client_disconnected');
+    }
+  };
   const onResClose = () => {
     if (!res.writableEnded) {
       triggerAbort('client_disconnected');
@@ -331,6 +355,7 @@ function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATIO
   };
 
   req.on('aborted', onReqAborted);
+  req.on('close', onReqClose);
   res.on('close', onResClose);
 
   const deadlineTimer = setTimeout(() => {
@@ -341,6 +366,7 @@ function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATIO
   const cleanup = () => {
     clearTimeout(deadlineTimer);
     req.off('aborted', onReqAborted);
+    req.off('close', onReqClose);
     res.off('close', onResClose);
   };
 
@@ -439,6 +465,10 @@ app.get('/api/questions', async (req, res, next) => {
       totalCount: bank.questions.length,
       filteredCount: filtered.length,
       availableTags: Array.from(tagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      allQuestionStems: bank.questions.map((item) => ({
+        id: item.id,
+        question: item.question,
+      })),
       questions: filtered,
     });
   } catch (err) {
@@ -449,15 +479,30 @@ app.get('/api/questions', async (req, res, next) => {
 app.post('/api/questions/batch', async (req, res, next) => {
   try {
     const questions = req.body?.questions;
+    const allowDuplicates = parseBooleanFlag(req.body?.allowDuplicates, false);
+
+    if (!Array.isArray(questions) || questions.length === 0) {
+      throw createHttpError('請至少提供 1 筆欲寫入的題目', 400);
+    }
+
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(questions, bank.questions);
+    if (duplicates.length > 0 && !allowDuplicates) {
+      return res.status(409).json({
+        error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，請確認後再決定是否強制寫入。`,
+        duplicates,
+      });
+    }
+
     const result = await appendQuestions(questions, QUESTIONS_FILE_PATH);
-    res.status(201).json({
+    return res.status(201).json({
       added: result.added,
       total: result.total,
       updatedAt: result.bank.updatedAt,
       questions: result.questions,
     });
   } catch (err) {
-    next(err);
+    return next(err);
   }
 });
 
@@ -501,9 +546,21 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
     if (req.file) {
       const filename = decodeUploadFilename(req.file.originalname);
       const ext = path.extname(filename).toLowerCase();
+      if (ext !== '.csv' && ext !== '.json') {
+        throw createHttpError(
+          `不支援的結構化匯入檔案副檔名「${ext || '無'}」，僅允許上傳 .csv 或 .json 檔案`,
+          400
+        );
+      }
+      const prefix = req.file.buffer.subarray(0, Math.min(req.file.buffer.length, 8));
+      if (
+        prefix.indexOf('%PDF-') === 0 ||
+        (prefix.length >= 4 && prefix[0] === 0x50 && prefix[1] === 0x4b)
+      ) {
+        throw createHttpError('上傳檔案為 PDF 或壓縮檔二進位內容，非純文字 CSV / JSON', 400);
+      }
       if (!format) {
-        if (ext === '.csv') format = 'csv';
-        else if (ext === '.json') format = 'json';
+        format = ext === '.csv' ? 'csv' : 'json';
       }
       rawText = req.file.buffer.toString('utf8');
     }
@@ -515,6 +572,7 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
     const fallbackSourceLabel = sanitizeSourceLabel(req.body?.sourceLabel, '考古題匯入');
     const fallbackTags = parseTagsInput(req.body?.tags);
     const commit = parseBooleanFlag(req.body?.commit, false);
+    const allowDuplicates = parseBooleanFlag(req.body?.allowDuplicates, false);
 
     const { validQuestions, rowErrors } = parseStructuredPastExam({
       format,
@@ -522,6 +580,9 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
       fallbackSourceLabel,
       fallbackTags,
     });
+
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(validQuestions, bank.questions);
 
     if (commit) {
       if (rowErrors.length > 0) {
@@ -534,6 +595,13 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
       if (validQuestions.length === 0) {
         throw createHttpError('沒有可寫入的有效題目', 400);
       }
+      if (duplicates.length > 0 && !allowDuplicates) {
+        return res.status(409).json({
+          error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，建議先上傳至待審核區確認或選擇強制寫入。`,
+          duplicates,
+          rowErrors: [],
+        });
+      }
 
       const saved = await appendQuestions(validQuestions, QUESTIONS_FILE_PATH);
       return res.status(201).json({
@@ -542,6 +610,7 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
         total: saved.total,
         updatedAt: saved.bank.updatedAt,
         questions: saved.questions,
+        duplicates,
         rowErrors: [],
       });
     }
@@ -549,6 +618,7 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
     return res.json({
       committed: false,
       questions: validQuestions,
+      duplicates,
       rowErrors,
     });
   } catch (err) {
@@ -746,8 +816,15 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
       throw createHttpError('agy 未產出任何符合題庫格式的題目，請檢查輸入資料或重試。', 502);
     }
 
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(normalizedQuestions, bank.questions);
+    if (duplicates.length > 0) {
+      warnings.push(`偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似，已於待審核卡片標註提醒。`);
+    }
+
     res.json({
       questions: normalizedQuestions,
+      duplicates,
       meta: {
         sourceFormat,
         pageCount,
@@ -918,8 +995,15 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
       );
     }
 
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(normalizedQuestions, bank.questions);
+    if (duplicates.length > 0) {
+      warnings.push(`偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似，已於待審核卡片標註提醒。`);
+    }
+
     res.json({
       questions: normalizedQuestions,
+      duplicates,
       meta: {
         sourceFormat,
         pageCount,

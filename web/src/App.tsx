@@ -174,8 +174,15 @@ export default function App() {
           role="alert"
           className="mx-auto mt-4 max-w-5xl px-4 sm:px-6"
         >
-          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
-            {storageError}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+            <span>{storageError}</span>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+            >
+              匯出備份
+            </button>
           </div>
         </div>
       )}

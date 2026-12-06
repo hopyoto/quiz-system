@@ -1,5 +1,6 @@
 (() => {
   const DEFAULT_MAX_DIRECT_CHARS = 15000;
+  const HIGH_SIMILARITY_THRESHOLD = 0.82;
   let maxDirectChars = DEFAULT_MAX_DIRECT_CHARS;
 
   const state = {
@@ -7,12 +8,129 @@
     reviewQueue: [],
     reviewMeta: null,
     bankQuestions: [],
+    allBankStems: [],
     availableTags: [],
     availableModels: [],
     modelsError: '',
     totalCount: 0,
-    editingBankId: null,
   };
+
+  function normalizeStemForDedup(stem) {
+    return String(stem ?? '')
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\p{P}\p{S}]+/gu, '');
+  }
+
+  function computeStemSimilarity(normA, normB) {
+    if (!normA || !normB) return 0;
+    if (normA === normB) return 1;
+    if (normA.length < 4 || normB.length < 4) return 0;
+
+    const mapA = new Map();
+    for (let i = 0; i < normA.length - 1; i += 1) {
+      const bg = normA.slice(i, i + 2);
+      mapA.set(bg, (mapA.get(bg) || 0) + 1);
+    }
+    const mapB = new Map();
+    for (let i = 0; i < normB.length - 1; i += 1) {
+      const bg = normB.slice(i, i + 2);
+      mapB.set(bg, (mapB.get(bg) || 0) + 1);
+    }
+
+    let inter = 0;
+    for (const [bg, countA] of mapA.entries()) {
+      const countB = mapB.get(bg) || 0;
+      if (countB > 0) inter += Math.min(countA, countB);
+    }
+    return (2 * inter) / (normA.length - 1 + (normB.length - 1));
+  }
+
+  function detectReviewDuplicates() {
+    const bankEntries = state.allBankStems
+      .map((item) => ({
+        id: String(item.id || ''),
+        question: String(item.question || ''),
+        norm: normalizeStemForDedup(item.question),
+      }))
+      .filter((item) => item.norm.length >= 4);
+
+    const seenInReview = [];
+    const results = new Map();
+
+    state.reviewQueue.forEach((cand, idx) => {
+      const norm = normalizeStemForDedup(cand.question);
+      if (norm.length >= 4) {
+        let best = null;
+
+        for (const ex of bankEntries) {
+          if (cand.id && ex.id && cand.id === ex.id) continue;
+          if (norm === ex.norm) {
+            best = {
+              source: 'bank',
+              matchedId: ex.id,
+              matchedQuestion: ex.question,
+              similarity: 1,
+              exact: true,
+            };
+            break;
+          }
+          if (norm.length >= 10 && ex.norm.length >= 10) {
+            const sim = computeStemSimilarity(norm, ex.norm);
+            if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
+              best = {
+                source: 'bank',
+                matchedId: ex.id,
+                matchedQuestion: ex.question,
+                similarity: sim,
+                exact: false,
+              };
+            }
+          }
+        }
+
+        if (!best || !best.exact) {
+          for (const prev of seenInReview) {
+            if (!prev.norm) continue;
+            if (norm === prev.norm) {
+              best = {
+                source: 'batch',
+                matchedId: `待審核 #${prev.idx + 1}`,
+                matchedQuestion: prev.question,
+                similarity: 1,
+                exact: true,
+              };
+              break;
+            }
+            if (norm.length >= 10 && prev.norm.length >= 10) {
+              const sim = computeStemSimilarity(norm, prev.norm);
+              if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
+                best = {
+                  source: 'batch',
+                  matchedId: `待審核 #${prev.idx + 1}`,
+                  matchedQuestion: prev.question,
+                  similarity: sim,
+                  exact: false,
+                };
+              }
+            }
+          }
+        }
+
+        if (best) {
+          results.set(idx, best);
+        }
+      }
+
+      seenInReview.push({
+        idx,
+        question: String(cand.question || ''),
+        norm,
+      });
+    });
+
+    return results;
+  }
 
   function escapeHtml(value) {
     return String(value ?? '')
@@ -84,8 +202,10 @@
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.error || `HTTP ${res.status}`);
+      err.status = res.status;
       err.stderr = data.stderr || '';
       err.rowErrors = data.rowErrors || [];
+      err.duplicates = data.duplicates || [];
       throw err;
     }
     return data;
@@ -236,6 +356,14 @@
 
     const data = await apiFetch(`/api/questions?${params.toString()}`);
     state.bankQuestions = data.questions || [];
+    if (Array.isArray(data.allQuestionStems)) {
+      state.allBankStems = data.allQuestionStems;
+    } else if (!q && !sourceType && !type && !tag) {
+      state.allBankStems = state.bankQuestions.map((item) => ({
+        id: item.id,
+        question: item.question,
+      }));
+    }
     state.availableTags = data.availableTags || [];
     state.totalCount = data.totalCount || 0;
 
@@ -318,6 +446,7 @@
   }
 
   function buildQuestionEditorHtml(q, indexPrefix, onBankModal = false) {
+    const safeGroupName = `${escapeHtml(indexPrefix)}-ans`;
     const optionsRows = (q.options || [])
       .map((opt, idx) => {
         const checked = (q.answer || []).includes(opt.key) ? 'checked' : '';
@@ -326,7 +455,7 @@
           <div class="option-edit-row" data-opt-index="${idx}">
             <input
               type="${inputType}"
-              name="${indexPrefix}-ans"
+              name="${safeGroupName}"
               class="ed-ans-toggle"
               value="${escapeHtml(opt.key)}"
               ${checked}
@@ -474,14 +603,21 @@
       } else if (e.target.classList.contains('ed-add-opt')) {
         const editor = containerEl.querySelector('.options-editor');
         const count = editor.querySelectorAll('.option-edit-row').length;
+        if (count >= 10) {
+          showToast('每題最多支援 10 個選項');
+          return;
+        }
         const nextLetter = String.fromCharCode(65 + count);
         const type = containerEl.querySelector('.ed-type').value;
         const inputType = type === 'multiple' ? 'checkbox' : 'radio';
+        const existingToggle = editor.querySelector('.ed-ans-toggle');
+        const groupName = existingToggle ? existingToggle.name : `opt-ans-${Date.now()}`;
+
         const row = document.createElement('div');
         row.className = 'option-edit-row';
         row.innerHTML = `
-          <input type="${inputType}" name="new-ans-${Date.now()}" class="ed-ans-toggle" value="${nextLetter}" />
-          <input type="text" class="ed-opt-key" value="${nextLetter}" maxlength="4" />
+          <input type="${escapeHtml(inputType)}" name="${escapeHtml(groupName)}" class="ed-ans-toggle" value="${escapeHtml(nextLetter)}" title="設為正確答案" />
+          <input type="text" class="ed-opt-key" value="${escapeHtml(nextLetter)}" maxlength="4" />
           <input type="text" class="ed-opt-text" value="" placeholder="請輸入選項內容" />
           <button type="button" class="btn btn-ghost btn-sm ed-remove-opt">移除</button>
         `;
@@ -489,6 +625,36 @@
         if (onChange) onChange();
       }
     });
+  }
+
+  function formatDuplicateNotice(dup) {
+    if (!dup) return '';
+    const pct = Math.round(dup.similarity * 100);
+    const targetLabel =
+      dup.source === 'bank' ? `現有題庫 ${dup.matchedId}` : dup.matchedId;
+    const kindLabel = dup.exact ? '題幹完全重複' : `題幹高度相似（${pct}%）`;
+    const snippet = String(dup.matchedQuestion || '').slice(0, 72);
+    return `⚠️ ${kindLabel} — 對照${targetLabel}：「${snippet}${dup.matchedQuestion.length > 72 ? '…' : ''}」`;
+  }
+
+  function refreshReviewDuplicateIndicators() {
+    const dupMap = detectReviewDuplicates();
+    const cards = document.querySelectorAll('#review-list .editor-card');
+    cards.forEach((card, idx) => {
+      const dup = dupMap.get(idx);
+      const alertEl = card.querySelector('.dup-warning-banner');
+      card.classList.toggle('has-duplicate', Boolean(dup));
+      if (alertEl) {
+        if (dup) {
+          alertEl.textContent = formatDuplicateNotice(dup);
+          alertEl.classList.remove('hidden');
+        } else {
+          alertEl.textContent = '';
+          alertEl.classList.add('hidden');
+        }
+      }
+    });
+    return dupMap;
   }
 
   function renderReviewQueue() {
@@ -499,17 +665,18 @@
     const list = document.getElementById('review-list');
 
     const count = state.reviewQueue.length;
+    const dupMap = detectReviewDuplicates();
+
     badge.textContent = String(count);
     commitBtn.textContent = `確認寫入題庫（${count} 題）`;
     commitBtn.disabled = count === 0;
     clearBtn.disabled = count === 0;
 
-    if (state.reviewMeta) {
-      const m = state.reviewMeta;
-      const parts = [
-        `來源字數：${(m.charCount || 0).toLocaleString()} 字元`,
-        `處理段數：${m.chunksProcessed || 1} 段`,
-      ];
+    if (state.reviewMeta || dupMap.size > 0) {
+      const m = state.reviewMeta || {};
+      const parts = [];
+      if (m.charCount) parts.push(`來源字數：${Number(m.charCount).toLocaleString()} 字元`);
+      if (m.chunksProcessed) parts.push(`處理段數：${m.chunksProcessed} 段`);
       if (m.batchesProcessed) {
         parts.push(
           m.plannedBatches && m.partialResult
@@ -519,9 +686,14 @@
       }
       if (m.effort) parts.push(`effort=${m.effort}`);
       if (m.model) parts.push(`model=${m.model}`);
+      if (dupMap.size > 0) {
+        parts.push(`重複／相似警示：${dupMap.size} 題`);
+      }
+
+      const warningsList = Array.isArray(m.warnings) ? [...m.warnings] : [];
       const warningsHtml =
-        Array.isArray(m.warnings) && m.warnings.length > 0
-          ? `<br /><strong>提醒：</strong>${escapeHtml(m.warnings.join('；'))}`
+        warningsList.length > 0
+          ? `<br /><strong>提醒：</strong>${escapeHtml(warningsList.join('；'))}`
           : '';
       metaBanner.innerHTML = `${escapeHtml(parts.join(' · '))}${warningsHtml}`;
       metaBanner.classList.remove('hidden');
@@ -538,8 +710,9 @@
 
     list.innerHTML = '';
     state.reviewQueue.forEach((q, idx) => {
+      const dup = dupMap.get(idx);
       const card = document.createElement('article');
-      card.className = 'editor-card';
+      card.className = `editor-card${dup ? ' has-duplicate' : ''}`;
       card.innerHTML = `
         <div class="q-card-top">
           <div class="q-tags">
@@ -548,12 +721,14 @@
           </div>
           <button type="button" class="btn btn-danger btn-sm review-remove-btn">刪除此題</button>
         </div>
+        <div class="dup-warning-banner${dup ? '' : ' hidden'}">${dup ? escapeHtml(formatDuplicateNotice(dup)) : ''}</div>
         <div class="review-editor-body">${buildQuestionEditorHtml(q, `rev-${idx}`, false)}</div>
       `;
 
       const bodyEl = card.querySelector('.review-editor-body');
       bindEditorInteractions(bodyEl, () => {
         state.reviewQueue[idx] = readEditorElementValues(bodyEl, state.reviewQueue[idx]);
+        refreshReviewDuplicateIndicators();
       });
 
       card.querySelector('.review-remove-btn').addEventListener('click', () => {
@@ -600,7 +775,6 @@
   }
 
   function openBankEditModal(questionObj) {
-    state.editingBankId = questionObj.id;
     const modal = document.getElementById('edit-modal');
     const body = document.getElementById('edit-modal-body');
     document.getElementById('edit-modal-title').textContent = `編輯題目（${questionObj.id}）`;
@@ -711,10 +885,27 @@
       formData.set('commit', commit ? 'true' : 'false');
 
       try {
-        const res = await apiFetch('/api/import/structured', {
-          method: 'POST',
-          body: formData,
-        });
+        let res;
+        try {
+          res = await apiFetch('/api/import/structured', {
+            method: 'POST',
+            body: formData,
+          });
+        } catch (firstErr) {
+          if (commit && firstErr.status === 409 && Array.isArray(firstErr.duplicates) && firstErr.duplicates.length > 0) {
+            const proceed = confirm(
+              `偵測到 ${firstErr.duplicates.length} 題與現有題庫或同批題目高度相似／重複。\n確定仍要直接寫入題庫嗎？（建議按「取消」改用「上傳至待審核區預覽」逐題檢查）`
+            );
+            if (!proceed) return;
+            formData.set('allowDuplicates', 'true');
+            res = await apiFetch('/api/import/structured', {
+              method: 'POST',
+              body: formData,
+            });
+          } else {
+            throw firstErr;
+          }
+        }
 
         if (commit) {
           showToast(`已直接寫入 ${res.added} 題考古題至題庫（目前共 ${res.total} 題）`);
@@ -814,18 +1005,49 @@
 
     document.getElementById('review-commit-btn').addEventListener('click', async () => {
       if (state.reviewQueue.length === 0) return;
+
+      const localDups = detectReviewDuplicates();
+      let allowDuplicates = false;
+      if (localDups.size > 0) {
+        const ok = confirm(
+          `待審核區中有 ${localDups.size} 題與現有題庫或同批題幹高度相似／完全重複。\n確定仍要全部寫入題庫嗎？`
+        );
+        if (!ok) return;
+        allowDuplicates = true;
+      }
+
       const btn = document.getElementById('review-commit-btn');
       btn.disabled = true;
       try {
-        const res = await apiFetch('/api/questions/batch', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ questions: state.reviewQueue }),
-        });
+        let res;
+        try {
+          res = await apiFetch('/api/questions/batch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questions: state.reviewQueue, allowDuplicates }),
+          });
+        } catch (firstErr) {
+          if (firstErr.status === 409 && Array.isArray(firstErr.duplicates) && firstErr.duplicates.length > 0) {
+            const ok = confirm(
+              `後端比對發現 ${firstErr.duplicates.length} 題與題庫高度相似／重複，確定強制寫入嗎？`
+            );
+            if (!ok) {
+              btn.disabled = false;
+              return;
+            }
+            res = await apiFetch('/api/questions/batch', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ questions: state.reviewQueue, allowDuplicates: true }),
+            });
+          } else {
+            throw firstErr;
+          }
+        }
         state.reviewQueue = [];
         state.reviewMeta = null;
-        renderReviewQueue();
         await loadBankQuestions();
+        renderReviewQueue();
         switchTab('manage');
         showToast(`已成功寫入 ${res.added} 題（題庫總計 ${res.total} 題）`);
       } catch (err) {
@@ -876,8 +1098,8 @@
 
   async function init() {
     wireEvents();
-    renderReviewQueue();
     await Promise.all([loadHealth(false), loadModels(false), loadBankQuestions()]);
+    renderReviewQueue();
   }
 
   init().catch((err) => {

@@ -4,11 +4,166 @@ import path from 'node:path';
 
 const VALID_QUESTION_TYPES = new Set(['single', 'multiple']);
 const VALID_SOURCE_TYPES = new Set(['ai_generated', 'past_exam']);
+const DANGEROUS_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const HIGH_SIMILARITY_THRESHOLD = 0.82;
 
 let writeQueue = Promise.resolve();
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+/**
+ * Normalize a question stem by applying NFKC normalization, lowercasing,
+ * and removing all whitespace, punctuation, and symbol characters.
+ * @param {unknown} stem
+ */
+export function normalizeStemForComparison(stem = '') {
+  return String(stem ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\p{P}\p{S}]+/gu, '');
+}
+
+function buildCharBigrams(normText) {
+  const counts = new Map();
+  if (normText.length < 2) return { counts, total: 0 };
+  for (let i = 0; i < normText.length - 1; i += 1) {
+    const bg = normText.slice(i, i + 2);
+    counts.set(bg, (counts.get(bg) || 0) + 1);
+  }
+  return { counts, total: normText.length - 1 };
+}
+
+/**
+ * Compute Sørensen-Dice character bigram similarity in [0, 1] between two normalized stems.
+ * @param {string} normA
+ * @param {string} normB
+ */
+export function computeStemSimilarity(normA, normB) {
+  if (!normA || !normB) return 0;
+  if (normA === normB) return 1;
+  if (normA.length < 4 || normB.length < 4) return 0;
+
+  const a = buildCharBigrams(normA);
+  const b = buildCharBigrams(normB);
+  if (a.total === 0 || b.total === 0) return 0;
+
+  let intersection = 0;
+  for (const [bg, countA] of a.counts.entries()) {
+    const countB = b.counts.get(bg) || 0;
+    if (countB > 0) {
+      intersection += Math.min(countA, countB);
+    }
+  }
+
+  return (2 * intersection) / (a.total + b.total);
+}
+
+/**
+ * Detect exact or highly similar question stems against existing bank questions
+ * and earlier items in the same candidate batch.
+ * @param {Array<{ id?: string, question?: string }>} candidates
+ * @param {Array<{ id?: string, question?: string }>} existingQuestions
+ */
+export function findDuplicateQuestions(candidates = [], existingQuestions = []) {
+  const preparedExisting = Array.isArray(existingQuestions)
+    ? existingQuestions
+        .map((q) => ({
+          id: String(q?.id ?? ''),
+          question: String(q?.question ?? ''),
+          norm: normalizeStemForComparison(q?.question),
+        }))
+        .filter((item) => item.norm.length >= 4)
+    : [];
+
+  const seenCandidates = [];
+  const duplicates = [];
+
+  (Array.isArray(candidates) ? candidates : []).forEach((cand, index) => {
+    const norm = normalizeStemForComparison(cand?.question);
+    if (norm.length < 4) {
+      seenCandidates.push({ index, id: String(cand?.id ?? ''), question: String(cand?.question ?? ''), norm });
+      return;
+    }
+
+    let bestMatch = null;
+
+    for (const ex of preparedExisting) {
+      if (cand?.id && ex.id && cand.id === ex.id) continue;
+      if (norm === ex.norm) {
+        bestMatch = {
+          candidateIndex: index,
+          candidateQuestion: String(cand?.question ?? '').slice(0, 80),
+          matchedSource: 'bank',
+          matchedId: ex.id,
+          matchedQuestion: ex.question.slice(0, 80),
+          similarity: 1,
+          exact: true,
+        };
+        break;
+      }
+      if (norm.length >= 10 && ex.norm.length >= 10) {
+        const sim = computeStemSimilarity(norm, ex.norm);
+        if (sim >= HIGH_SIMILARITY_THRESHOLD && (!bestMatch || sim > bestMatch.similarity)) {
+          bestMatch = {
+            candidateIndex: index,
+            candidateQuestion: String(cand?.question ?? '').slice(0, 80),
+            matchedSource: 'bank',
+            matchedId: ex.id,
+            matchedQuestion: ex.question.slice(0, 80),
+            similarity: Number(sim.toFixed(2)),
+            exact: false,
+          };
+        }
+      }
+    }
+
+    if (!bestMatch || !bestMatch.exact) {
+      for (const prev of seenCandidates) {
+        if (!prev.norm) continue;
+        if (norm === prev.norm) {
+          bestMatch = {
+            candidateIndex: index,
+            candidateQuestion: String(cand?.question ?? '').slice(0, 80),
+            matchedSource: 'batch',
+            matchedId: prev.id || `#${prev.index + 1}`,
+            matchedQuestion: prev.question.slice(0, 80),
+            similarity: 1,
+            exact: true,
+          };
+          break;
+        }
+        if (norm.length >= 10 && prev.norm.length >= 10) {
+          const sim = computeStemSimilarity(norm, prev.norm);
+          if (sim >= HIGH_SIMILARITY_THRESHOLD && (!bestMatch || sim > bestMatch.similarity)) {
+            bestMatch = {
+              candidateIndex: index,
+              candidateQuestion: String(cand?.question ?? '').slice(0, 80),
+              matchedSource: 'batch',
+              matchedId: prev.id || `#${prev.index + 1}`,
+              matchedQuestion: prev.question.slice(0, 80),
+              similarity: Number(sim.toFixed(2)),
+              exact: false,
+            };
+          }
+        }
+      }
+    }
+
+    if (bestMatch) {
+      duplicates.push(bestMatch);
+    }
+
+    seenCandidates.push({
+      index,
+      id: String(cand?.id ?? ''),
+      question: String(cand?.question ?? ''),
+      norm,
+    });
+  });
+
+  return duplicates;
 }
 
 /**
@@ -118,9 +273,10 @@ export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}) {
 
   const rawId =
     typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
-  const id = rawId
-    ? rawId
-    : generateQuestionId(sourceType === 'past_exam' ? 'q-exam' : 'q-ai');
+  const id =
+    rawId && !DANGEROUS_OBJECT_KEYS.has(rawId)
+      ? rawId
+      : generateQuestionId(sourceType === 'past_exam' ? 'q-exam' : 'q-ai');
 
   const createdAt =
     isNonEmptyString(raw.createdAt) && !Number.isNaN(Date.parse(raw.createdAt))
@@ -153,7 +309,9 @@ export function validateQuestion(q) {
     return { valid: false, errors: ['題目必須為物件格式'] };
   }
 
-  if (!isNonEmptyString(q.id)) errors.push('缺少有效的 id 字串');
+  if (!isNonEmptyString(q.id) || DANGEROUS_OBJECT_KEYS.has(q.id.trim())) {
+    errors.push('缺少有效且安全的 id 字串');
+  }
   if (!isNonEmptyString(q.question)) errors.push('缺少有效的 question 題幹字串');
   if (!VALID_QUESTION_TYPES.has(q.type)) {
     errors.push('type 必須為 "single" 或 "multiple"');
@@ -305,7 +463,8 @@ export async function writeQuestionBank(bank, filePath) {
   );
   const serialized = `${JSON.stringify(nextBank, null, 2)}\n`;
 
-  // L1 Defense: fsync before atomic rename, and unlink orphaned temp file on any error.
+  // Atomic write with fsync and guaranteed temp file cleanup in finally on failure.
+  let renamed = false;
   try {
     const fh = await fs.open(tmpPath, 'w', 0o600);
     try {
@@ -315,9 +474,11 @@ export async function writeQuestionBank(bank, filePath) {
       await fh.close();
     }
     await fs.rename(tmpPath, filePath);
-  } catch (err) {
-    await fs.unlink(tmpPath).catch(() => {});
-    throw err;
+    renamed = true;
+  } finally {
+    if (!renamed) {
+      await fs.unlink(tmpPath).catch(() => {});
+    }
   }
 
   return nextBank;

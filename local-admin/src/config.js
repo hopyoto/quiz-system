@@ -34,7 +34,7 @@ export const MAX_REQUEST_DURATION_MS = 86 * 60 * 1000;
 export const SERVER_SOCKET_TIMEOUT_MS = 90 * 60 * 1000;
 
 export const VALID_EFFORT_LEVELS = ['low', 'medium', 'high'];
-export const VALID_MODEL_ID_REGEX = /^[a-z0-9][a-z0-9._:-]{1,79}$/i;
+export const VALID_MODEL_ID_REGEX = /^[a-z0-9][a-z0-9._:/-]{1,79}$/i;
 
 export const MANDATORY_PROMPT_PREFIX =
   'Do not call any tools, read files, or run shell commands. Output only valid JSON matching the schema.';

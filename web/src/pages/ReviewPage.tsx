@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import NoteEditor from '../components/NoteEditor';
 import SafeMarkdown from '../components/SafeMarkdown';
 import type { Question } from '../types/question';
 import type { FeedbackMode, PracticeMode, QuestionUserRecord } from '../types/records';
 import { getQuestionRecord } from '../utils/storage';
+
+const PAGE_SIZE = 30;
 
 interface ReviewPageProps {
   questions: Question[];
@@ -27,6 +29,142 @@ const SOURCE_TYPE_LABEL: Record<Question['sourceType'], string> = {
   past_exam: '考古題',
 };
 
+interface ReviewCardProps {
+  question: Question;
+  index: number;
+  record?: QuestionUserRecord;
+  expanded: boolean;
+  storageError: string | null;
+  onToggleExpand: (id: string, currentExpanded: boolean) => void;
+  onToggleFavorite: (questionId: string) => void;
+  onSetNeedsReview: (questionId: string, needsReview: boolean) => void;
+  onSaveNote: (questionId: string, nextNote: string) => void;
+}
+
+const ReviewCard = memo(function ReviewCard({
+  question: q,
+  index,
+  record: rec,
+  expanded,
+  storageError,
+  onToggleExpand,
+  onToggleFavorite,
+  onSetNeedsReview,
+  onSaveNote,
+}: ReviewCardProps) {
+  const isFav = rec?.isFavorite ?? false;
+  const needsReview = rec?.needsReview ?? false;
+
+  return (
+    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+            #{index + 1}
+          </span>
+          <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-indigo-700">
+            {q.type === 'multiple' ? '多選題' : '單選題'}
+          </span>
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">
+            {SOURCE_TYPE_LABEL[q.sourceType]} · {q.sourceLabel}
+          </span>
+          {rec && (
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+              錯 {rec.wrongCount} 次 · 對 {rec.correctCount} 次
+            </span>
+          )}
+          {q.tags.map((t) => (
+            <span
+              key={t}
+              className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onSetNeedsReview(q.id, !needsReview)}
+            className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+              needsReview
+                ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {needsReview ? '標記為已掌握（移出待複習）' : '加入待複習錯題'}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleFavorite(q.id)}
+            className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+              isFav
+                ? 'border-rose-300 bg-rose-50 text-rose-700'
+                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            {isFav ? '♥ 已最愛' : '♡ 最愛'}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleExpand(q.id, expanded)}
+            className="min-h-[38px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            {expanded ? '隱藏答案' : '顯示答案'}
+          </button>
+        </div>
+      </div>
+
+      <SafeMarkdown
+        content={q.question}
+        className="mb-4 select-text text-[15px] font-semibold leading-relaxed text-slate-900 sm:text-base"
+      />
+
+      <ul className="mb-4 space-y-2">
+        {q.options.map((opt) => {
+          const isAns = expanded && q.answer.includes(opt.key);
+          return (
+            <li
+              key={opt.key}
+              className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed ${
+                isAns
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-950 font-medium'
+                  : 'border-slate-200 bg-slate-50/70 text-slate-700'
+              }`}
+            >
+              <span className="shrink-0 font-bold">{opt.key}.</span>
+              <SafeMarkdown content={opt.text} className="select-text" />
+            </li>
+          );
+        })}
+      </ul>
+
+      {expanded && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm leading-relaxed text-slate-800">
+          <p className="mb-1.5 font-bold text-emerald-900">
+            正確答案：{q.answer.join('、')}
+          </p>
+          {q.explanation.trim() ? (
+            <SafeMarkdown content={q.explanation} className="select-text text-slate-700" />
+          ) : (
+            <p className="text-xs italic text-slate-600">
+              本題暫無詳解，可於下方個人筆記補充
+            </p>
+          )}
+        </div>
+      )}
+
+      <NoteEditor
+        questionId={q.id}
+        note={rec?.personalNote ?? ''}
+        storageError={storageError}
+        onSaveNote={onSaveNote}
+      />
+    </article>
+  );
+});
+
 export default function ReviewPage({
   questions,
   records,
@@ -41,6 +179,11 @@ export default function ReviewPage({
   const [selectedTag, setSelectedTag] = useState('');
   const [expandAll, setExpandAll] = useState(true);
   const [perCardExpanded, setPerCardExpanded] = useState<Record<string, boolean>>({});
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeTab, searchQuery, selectedTag]);
 
   const counts = useMemo(() => {
     let needsReview = 0;
@@ -94,16 +237,21 @@ export default function ReviewPage({
     });
   }, [questions, records, activeTab, selectedTag, searchQuery]);
 
-  const handleToggleAllAnswers = () => {
-    const next = !expandAll;
-    setExpandAll(next);
+  const visibleQuestions = useMemo(
+    () => filteredQuestions.slice(0, visibleCount),
+    [filteredQuestions, visibleCount]
+  );
+
+  const handleToggleAllAnswers = useCallback(() => {
+    setExpandAll((prev) => !prev);
     setPerCardExpanded({});
-  };
+  }, []);
 
-  const isCardExpanded = (id: string) =>
-    Object.prototype.hasOwnProperty.call(perCardExpanded, id) ? perCardExpanded[id] : expandAll;
+  const handleToggleCardExpand = useCallback((id: string, currentExpanded: boolean) => {
+    setPerCardExpanded((prev) => ({ ...prev, [id]: !currentExpanded }));
+  }, []);
 
-  const handlePracticeFiltered = () => {
+  const handlePracticeFiltered = useCallback(() => {
     if (filteredQuestions.length === 0) return;
     const modeMap: Record<ReviewTab, PracticeMode> = {
       needs_review: 'wrong_review',
@@ -121,7 +269,9 @@ export default function ReviewPage({
       selectedQuestions: filteredQuestions,
       title: titleMap[activeTab],
     });
-  };
+  }, [filteredQuestions, activeTab, onStartQuiz]);
+
+  const remainingCount = Math.max(0, filteredQuestions.length - visibleQuestions.length);
 
   return (
     <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6">
@@ -137,7 +287,7 @@ export default function ReviewPage({
             type="button"
             disabled={filteredQuestions.length === 0}
             onClick={handlePracticeFiltered}
-            className="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="min-h-[42px] w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
           >
             將目前篩選結果轉為測驗重練（{filteredQuestions.length} 題）
           </button>
@@ -160,7 +310,7 @@ export default function ReviewPage({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   active
                     ? 'border-indigo-600 bg-indigo-600 text-white'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
@@ -186,12 +336,12 @@ export default function ReviewPage({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="搜尋題幹、選項、詳解或個人筆記..."
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
+            className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
           />
           <select
             value={selectedTag}
             onChange={(e) => setSelectedTag(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
+            className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
           >
             <option value="">全部標籤</option>
             {counts.allTags.map((tag) => (
@@ -203,7 +353,7 @@ export default function ReviewPage({
           <button
             type="button"
             onClick={handleToggleAllAnswers}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             {expandAll ? '一鍵全部隱藏答案與詳解' : '一鍵全部展開答案與詳解'}
           </button>
@@ -216,128 +366,58 @@ export default function ReviewPage({
           目前此分類或篩選條件下沒有符合的題目。
         </div>
       ) : (
-        <section className="space-y-4">
-          {filteredQuestions.map((q, idx) => {
-            const rec = getQuestionRecord(records, q.id);
-            const expanded = isCardExpanded(q.id);
-            const isFav = rec?.isFavorite ?? false;
-            const needsReview = rec?.needsReview ?? false;
+        <>
+          <section className="space-y-4">
+            {visibleQuestions.map((q, idx) => {
+              const rec = getQuestionRecord(records, q.id);
+              const expanded = Object.prototype.hasOwnProperty.call(perCardExpanded, q.id)
+                ? perCardExpanded[q.id]
+                : expandAll;
 
-            return (
-              <article
-                key={q.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
-              >
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
-                      #{idx + 1}
-                    </span>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-indigo-700">
-                      {q.type === 'multiple' ? '多選題' : '單選題'}
-                    </span>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">
-                      {SOURCE_TYPE_LABEL[q.sourceType]} · {q.sourceLabel}
-                    </span>
-                    {rec && (
-                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
-                        錯 {rec.wrongCount} 次 · 對 {rec.correctCount} 次
-                      </span>
-                    )}
-                    {q.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onSetNeedsReview(q.id, !needsReview)}
-                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
-                        needsReview
-                          ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      {needsReview ? '標記為已掌握（移出待複習）' : '加入待複習錯題'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onToggleFavorite(q.id)}
-                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
-                        isFav
-                          ? 'border-rose-300 bg-rose-50 text-rose-700'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      {isFav ? '♥ 已最愛' : '♡ 最愛'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPerCardExpanded((prev) => ({ ...prev, [q.id]: !expanded }))
-                      }
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                      {expanded ? '隱藏答案' : '顯示答案'}
-                    </button>
-                  </div>
-                </div>
-
-                <SafeMarkdown
-                  content={q.question}
-                  className="mb-4 text-base font-semibold text-slate-900"
-                />
-
-                <ul className="mb-4 space-y-2">
-                  {q.options.map((opt) => {
-                    const isAns = expanded && q.answer.includes(opt.key);
-                    return (
-                      <li
-                        key={opt.key}
-                        className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm ${
-                          isAns
-                            ? 'border-emerald-300 bg-emerald-50 text-emerald-950 font-medium'
-                            : 'border-slate-200 bg-slate-50/70 text-slate-700'
-                        }`}
-                      >
-                        <span className="font-bold">{opt.key}.</span>
-                        <SafeMarkdown content={opt.text} />
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                {expanded && (
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm text-slate-800">
-                    <p className="mb-1.5 font-bold text-emerald-900">
-                      正確答案：{q.answer.join('、')}
-                    </p>
-                    {q.explanation.trim() ? (
-                      <SafeMarkdown content={q.explanation} className="text-slate-700" />
-                    ) : (
-                      <p className="text-xs italic text-slate-600">
-                        本題暫無詳解，可於下方個人筆記補充
-                      </p>
-                    )}
-                  </div>
-                )}
-
-                <NoteEditor
-                  questionId={q.id}
-                  note={rec?.personalNote ?? ''}
+              return (
+                <ReviewCard
+                  key={q.id}
+                  question={q}
+                  index={idx}
+                  record={rec}
+                  expanded={expanded}
                   storageError={storageError}
+                  onToggleExpand={handleToggleCardExpand}
+                  onToggleFavorite={onToggleFavorite}
+                  onSetNeedsReview={onSetNeedsReview}
                   onSaveNote={onSaveNote}
                 />
-              </article>
-            );
-          })}
-        </section>
+              );
+            })}
+          </section>
+
+          {remainingCount > 0 && (
+            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:px-6">
+              <p className="text-xs font-medium text-slate-600">
+                目前已載入 <strong className="text-slate-900">{visibleQuestions.length}</strong> /{' '}
+                {filteredQuestions.length} 題（尚有 {remainingCount} 題）
+              </p>
+              <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  className="min-h-[42px] flex-1 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white hover:bg-indigo-700 sm:flex-initial"
+                >
+                  載入更多（+{Math.min(PAGE_SIZE, remainingCount)} 題）
+                </button>
+                {remainingCount > PAGE_SIZE && remainingCount <= 150 && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(filteredQuestions.length)}
+                    className="min-h-[42px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    一次展開全部
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </main>
   );

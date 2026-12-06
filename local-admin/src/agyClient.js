@@ -464,11 +464,19 @@ export function buildAgyArgs({
   }
 
   const normalizedModel = typeof model === 'string' ? stripControlChars(model).trim() : '';
-  if (normalizedModel && !VALID_MODEL_ID_REGEX.test(normalizedModel)) {
+  if (
+    normalizedModel &&
+    (!VALID_MODEL_ID_REGEX.test(normalizedModel) || normalizedModel.includes('..'))
+  ) {
     throw createHttpError(
-      '無效的模型 ID 格式（僅允許英數字、連字號、底線、點號與冒號，且必須以英數字開頭）',
+      '無效的模型 ID 格式（僅允許英數字、.、_、-、/、:，不可為 - 開頭或包含 ..）',
       400
     );
+  }
+
+  const resolvedSchemaPath = path.resolve(String(schemaPath || SCHEMA_FILE_PATH));
+  if (resolvedSchemaPath !== SCHEMA_FILE_PATH) {
+    throw createHttpError('無效的 JSON Schema 路徑', 400);
   }
 
   const args = ['--sandbox', '--disable-slash-commands'];
@@ -483,7 +491,7 @@ export function buildAgyArgs({
     '--output-format',
     'json',
     '--json-schema',
-    schemaPath
+    resolvedSchemaPath
   );
 
   if (normalizedModel) {

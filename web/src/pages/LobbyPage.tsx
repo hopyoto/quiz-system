@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Question } from '../types/question';
 import type {
@@ -61,11 +61,11 @@ export default function LobbyPage({
     [questions, records, mode, sourceFilter, selectedTags]
   );
 
-  const toggleTag = (tag: string) => {
+  const toggleTag = useCallback((tag: string) => {
     setSelectedTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
-  };
+  }, []);
 
   const zeroReason = useMemo(() => {
     if (filteredQuestions.length > 0) return null;
@@ -79,7 +79,7 @@ export default function LobbyPage({
     return '目前篩選條件（來源 / 分類標籤）下沒有符合的題目，請放寬條件再試。';
   }, [filteredQuestions.length, questions.length, mode, stats.needsReviewCount, stats.favoriteCount]);
 
-  const handleStart = () => {
+  const handleStart = useCallback(() => {
     if (filteredQuestions.length === 0) return;
     const picked = buildQuizQuestionList(filteredQuestions, records, {
       mode,
@@ -97,7 +97,7 @@ export default function LobbyPage({
       selectedQuestions: picked,
       title: modeTitleMap[mode],
     });
-  };
+  }, [filteredQuestions, records, mode, preferUnanswered, count, feedbackMode, onStartQuiz]);
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6">
@@ -349,7 +349,7 @@ export default function LobbyPage({
             type="button"
             disabled={filteredQuestions.length === 0}
             onClick={handleStart}
-            className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="min-h-[48px] w-full rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
           >
             開始練習（
             {count === 'all'

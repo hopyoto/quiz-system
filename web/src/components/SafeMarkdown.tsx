@@ -6,11 +6,34 @@ interface SafeMarkdownProps {
 }
 
 /**
- * Render inline markdown (`code`, **bold**, *italic*) purely with React JSX nodes.
- * Preserves `<`, `>`, `&` literally without dangerouslySetInnerHTML.
+ * Strictly allow only http: and https: absolute URLs; block javascript:, data:, vbscript:, file:, etc.
+ */
+export function sanitizeHttpUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /[\x00-\x1F\x7F]/.test(trimmed)) {
+    return null;
+  }
+  if (!/^https?:\/\//i.test(trimmed)) {
+    return null;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return null;
+    }
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Render inline markdown (`code`, **bold**, *italic*, [label](https://...)) purely with React JSX nodes.
+ * Preserves `<`, `>`, `&` literally without dangerouslySetInnerHTML, and blocks non-HTTP(S) schemes.
  */
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
-  const tokenRegex = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g;
+  const tokenRegex =
+    /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[([^\]\n]+)\]\(([^)\s\n]+)\))/g;
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -45,6 +68,28 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           {token.slice(1, -1)}
         </em>
       );
+    } else if (match[2] !== undefined && match[3] !== undefined) {
+      const linkLabel = match[2];
+      const safeHref = sanitizeHttpUrl(match[3]);
+      if (safeHref) {
+        nodes.push(
+          <a
+            key={key}
+            href={safeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800"
+          >
+            {linkLabel}
+          </a>
+        );
+      } else {
+        // Unsafe scheme (e.g. javascript:, data:) falls back to inert plain text.
+        nodes.push(token);
+      }
+    } else {
+      nodes.push(token);
     }
 
     lastIndex = match.index + token.length;

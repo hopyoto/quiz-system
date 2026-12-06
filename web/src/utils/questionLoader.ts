@@ -1,4 +1,5 @@
 import type { Question, QuestionBank, QuestionOption } from '../types/question';
+import { DANGEROUS_PROTO_KEYS } from './storage';
 
 function isNonEmptyString(val: unknown): val is string {
   return typeof val === 'string' && val.trim().length > 0;
@@ -17,8 +18,8 @@ function validateQuestionItem(item: unknown, index: number): Question {
 
   const q = item as Record<string, unknown>;
 
-  if (!isNonEmptyString(q.id)) {
-    throw new Error(`第 ${index + 1} 題缺少有效的 id`);
+  if (!isNonEmptyString(q.id) || DANGEROUS_PROTO_KEYS.has(q.id.trim())) {
+    throw new Error(`第 ${index + 1} 題缺少有效且安全的 id`);
   }
   if (!isNonEmptyString(q.question)) {
     throw new Error(`題目 ${q.id} 缺少有效的 question 題幹`);

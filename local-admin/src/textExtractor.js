@@ -49,6 +49,23 @@ export async function extractTextFromBuffer({ buffer, originalname = '', mimetyp
   const isText = ext === '.md' || ext === '.txt' || ext === '.markdown';
 
   if (isText) {
+    const headerPrefix = buffer.subarray(0, Math.min(buffer.length, 8));
+    if (headerPrefix.indexOf('%PDF-') === 0) {
+      throw createHttpError('此檔案內容實際為 PDF 格式，請將副檔名改為 .pdf 後重新上傳。', 400);
+    }
+    if (
+      headerPrefix.length >= 4 &&
+      headerPrefix[0] === 0x50 &&
+      headerPrefix[1] === 0x4b &&
+      headerPrefix[2] === 0x03 &&
+      headerPrefix[3] === 0x04
+    ) {
+      throw createHttpError(
+        '偵測到 ZIP 或 Word (.docx / .pptx) 壓縮格式檔頭，請先匯出為 .pdf、.md 或純文字 .txt。',
+        400
+      );
+    }
+
     const raw = stripControlChars(buffer.toString('utf8').replace(/^\uFEFF/, ''));
     return {
       text: raw.trim(),

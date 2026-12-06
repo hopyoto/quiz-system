@@ -4,6 +4,12 @@ export const STORAGE_KEY = 'quiz_system_user_records_v1';
 export const MAX_IMPORT_FILE_BYTES = 5 * 1024 * 1024;
 export const MAX_IMPORT_RECORDS = 20000;
 export const MAX_PERSONAL_NOTE_CHARS = 5000;
+export const DANGEROUS_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+export function isSafeRecordKey(key: string): boolean {
+  const trimmed = key.trim();
+  return trimmed.length > 0 && trimmed.length <= 160 && !DANGEROUS_PROTO_KEYS.has(trimmed);
+}
 
 type StorageWriteListener = (error: string | null) => void;
 
@@ -44,7 +50,11 @@ export function getQuestionRecord(
   records: Record<string, QuestionUserRecord>,
   questionId: string
 ): QuestionUserRecord | undefined {
-  if (!records || !Object.prototype.hasOwnProperty.call(records, questionId)) {
+  if (
+    !records ||
+    DANGEROUS_PROTO_KEYS.has(questionId) ||
+    !Object.prototype.hasOwnProperty.call(records, questionId)
+  ) {
     return undefined;
   }
   return records[questionId];
@@ -55,6 +65,9 @@ export function setQuestionRecordEntry(
   questionId: string,
   value: QuestionUserRecord
 ): void {
+  if (!isSafeRecordKey(questionId)) {
+    return;
+  }
   Object.defineProperty(records, questionId, {
     value,
     writable: true,
@@ -139,7 +152,7 @@ export function loadUserRecords(): UserRecordsStore {
 
     const records = createNullProtoRecords();
     for (const [id, value] of Object.entries(storeObj.records as Record<string, unknown>)) {
-      if (!id.trim()) continue;
+      if (!isSafeRecordKey(id)) continue;
       const normalized = normalizeRecord(value);
       if (normalized) {
         setQuestionRecordEntry(records, id, normalized);
@@ -160,7 +173,7 @@ export function loadUserRecords(): UserRecordsStore {
 export function saveUserRecords(store: UserRecordsStore): UserRecordsStore {
   const safeRecords = createNullProtoRecords();
   for (const [id, rec] of Object.entries(store.records)) {
-    if (!id.trim()) continue;
+    if (!isSafeRecordKey(id)) continue;
     const normalized = normalizeRecord(rec);
     if (normalized) {
       setQuestionRecordEntry(safeRecords, id, normalized);
@@ -176,9 +189,16 @@ export function saveUserRecords(store: UserRecordsStore): UserRecordsStore {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     notifyStorageWriteStatus(null);
-  } catch {
+  } catch (err) {
+    const isQuota =
+      err instanceof DOMException &&
+      (err.name === 'QuotaExceededError' ||
+        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        err.code === 22);
     notifyStorageWriteStatus(
-      '本機瀏覽器儲存空間已滿或受隱私模式限制（localStorage 寫入失敗），目前作答與筆記無法持久保存，請先匯出備份。'
+      isQuota
+        ? '瀏覽器本機儲存空間已滿（QuotaExceededError），最新作答與筆記無法寫入，請立即點擊「紀錄與設定」匯出 JSON 備份。'
+        : '本機瀏覽器儲存空間受限（localStorage 寫入失敗），目前作答與筆記無法持久保存，請先匯出備份。'
     );
   }
 
@@ -299,7 +319,10 @@ export function parseAndValidateImportedRecords(rawText: string): UserRecordsSto
 
   const validatedRecords = createNullProtoRecords();
   for (const [id, entry] of entries) {
-    if (!id.trim() || id.length > 160) {
+    if (DANGEROUS_PROTO_KEYS.has(id.trim())) {
+      throw new Error(`匯入失敗：偵測到禁止使用的系統保留鍵名「${id.trim()}」（原型污染防護）。`);
+    }
+    if (!isSafeRecordKey(id)) {
       throw new Error('匯入失敗：發現空白或過長的題目 ID 索引。');
     }
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {

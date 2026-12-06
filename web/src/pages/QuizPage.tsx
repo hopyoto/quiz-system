@@ -221,6 +221,11 @@ export default function QuizPage({
     return { correct, wrong, unanswered, total, score };
   }, [session, selections]);
 
+  const answeredTotal = useMemo(
+    () => questions.filter((q) => (selections[q.id] ?? []).length > 0).length,
+    [questions, selections]
+  );
+
   if (!session || session.questions.length === 0) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6">
@@ -499,9 +504,6 @@ export default function QuizPage({
   const rec = getQuestionRecord(records, currentQuestion.id);
   const isFav = rec?.isFavorite ?? false;
   const progressPct = Math.round(((currentIndex + 1) / questions.length) * 100);
-  const answeredTotal = questions.filter(
-    (q) => (selections[q.id] ?? []).length > 0
-  ).length;
   const masteryDecision = masteryDecisions[currentQuestion.id];
 
   return (
@@ -540,7 +542,7 @@ export default function QuizPage({
                   key={q.id}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`h-7 min-w-7 rounded-md px-2 text-xs font-bold transition ${
+                  className={`h-8 min-w-8 rounded-md px-2 text-xs font-bold transition ${
                     isCurrent
                       ? 'bg-indigo-600 text-white'
                       : hasAns
@@ -579,7 +581,7 @@ export default function QuizPage({
           <button
             type="button"
             onClick={() => onToggleFavorite(currentQuestion.id)}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+            className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
               isFav
                 ? 'border-rose-300 bg-rose-50 text-rose-700'
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
@@ -591,7 +593,7 @@ export default function QuizPage({
 
         <SafeMarkdown
           content={currentQuestion.question}
-          className="mb-5 text-base font-semibold text-slate-900 sm:text-lg"
+          className="mb-5 select-text text-[15px] font-semibold leading-relaxed text-slate-900 sm:text-lg"
         />
 
         {/* 選項列表 */}
@@ -628,7 +630,7 @@ export default function QuizPage({
                 type="button"
                 disabled={showInstantFeedback}
                 onClick={() => handleToggleOption(currentQuestion, opt.key)}
-                className={`flex w-full items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${cardStyle}`}
+                className={`flex min-h-[52px] w-full items-start justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-sm leading-relaxed transition ${cardStyle}`}
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -741,19 +743,19 @@ export default function QuizPage({
             type="button"
             disabled={currentIndex === 0}
             onClick={handlePrev}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             上一題
           </button>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-2.5 sm:flex-initial">
             {session.feedbackMode === 'instant' ? (
               !showInstantFeedback ? (
                 <button
                   type="button"
                   disabled={selected.length === 0}
                   onClick={handleSubmitInstant}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                  className="min-h-[44px] flex-1 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:flex-initial"
                 >
                   確認答案
                 </button>
@@ -761,7 +763,7 @@ export default function QuizPage({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white hover:bg-indigo-700"
+                  className="min-h-[44px] flex-1 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 sm:flex-initial"
                 >
                   {currentIndex < questions.length - 1 ? '下一題' : '查看本次練習總結'}
                 </button>
@@ -772,7 +774,7 @@ export default function QuizPage({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+                    className="min-h-[44px] flex-1 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 sm:flex-initial"
                   >
                     下一題
                   </button>
@@ -780,7 +782,7 @@ export default function QuizPage({
                 <button
                   type="button"
                   onClick={handleSubmitExam}
-                  className="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700"
+                  className="min-h-[44px] flex-1 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 sm:flex-initial"
                 >
                   交卷並計分（已答 {answeredTotal}/{questions.length}）
                 </button>
