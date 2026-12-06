@@ -5,10 +5,13 @@ import SafeMarkdown from '../components/SafeMarkdown';
 import type { Question } from '../types/question';
 import type { QuestionUserRecord, QuizSession } from '../types/records';
 import { isAnswerCorrect } from '../utils/quizEngine';
+import { getQuestionRecord } from '../utils/storage';
 
 interface QuizPageProps {
   session: QuizSession | null;
   records: Record<string, QuestionUserRecord>;
+  shortcutsDisabled?: boolean;
+  storageError?: string | null;
   onRecordAnswer: (questionId: string, correct: boolean) => void;
   onSetNeedsReview: (questionId: string, needsReview: boolean) => void;
   onToggleFavorite: (questionId: string) => void;
@@ -23,6 +26,8 @@ const SOURCE_TYPE_LABEL: Record<Question['sourceType'], string> = {
 export default function QuizPage({
   session,
   records,
+  shortcutsDisabled = false,
+  storageError = null,
   onRecordAnswer,
   onSetNeedsReview,
   onToggleFavorite,
@@ -108,16 +113,23 @@ export default function QuizPage({
 
   // Keyboard shortcuts for desktop efficiency
   useEffect(() => {
-    if (!session || !currentQuestion || examSubmitted || instantCompleted) return;
+    if (!session || !currentQuestion || examSubmitted || instantCompleted || shortcutsDisabled) {
+      return;
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) {
+        return;
+      }
+
       const target = e.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
-          target.isContentEditable)
+          target.isContentEditable ||
+          Boolean(target.closest('[role="dialog"]')))
       ) {
         return;
       }
@@ -131,17 +143,17 @@ export default function QuizPage({
       }
 
       if (/^[A-Z]$/.test(keyUpper)) {
-        if (keyUpper === 'F') {
-          e.preventDefault();
-          onToggleFavorite(currentQuestion.id);
-          return;
-        }
         const matched = currentQuestion.options.find(
           (opt) => opt.key.toUpperCase() === keyUpper
         );
         if (matched) {
           e.preventDefault();
           handleToggleOption(currentQuestion, matched.key);
+          return;
+        }
+        if (keyUpper === 'F' || keyUpper === 'S') {
+          e.preventDefault();
+          onToggleFavorite(currentQuestion.id);
           return;
         }
       }
@@ -155,6 +167,9 @@ export default function QuizPage({
         e.preventDefault();
         handlePrev();
       } else if (e.key === 'Enter') {
+        if (target?.closest('button, a, summary, [role="button"]')) {
+          return;
+        }
         e.preventDefault();
         if (session.feedbackMode === 'instant') {
           if (!submittedInstant[currentQuestion.id]) {
@@ -175,6 +190,7 @@ export default function QuizPage({
     currentQuestion,
     examSubmitted,
     instantCompleted,
+    shortcutsDisabled,
     currentIndex,
     questions.length,
     submittedInstant,
@@ -331,7 +347,7 @@ export default function QuizPage({
             const origIndex = session.questions.findIndex((item) => item.id === q.id);
             const picked = selections[q.id] ?? [];
             const correct = picked.length > 0 && isAnswerCorrect(q, picked);
-            const rec = records[q.id];
+            const rec = getQuestionRecord(records, q.id);
             const isFav = rec?.isFavorite ?? false;
             const decision = masteryDecisions[q.id];
 
@@ -463,6 +479,7 @@ export default function QuizPage({
                 <NoteEditor
                   questionId={q.id}
                   note={rec?.personalNote ?? ''}
+                  storageError={storageError}
                   onSaveNote={onSaveNote}
                 />
               </article>
@@ -479,7 +496,7 @@ export default function QuizPage({
     session.feedbackMode === 'instant' && Boolean(submittedInstant[currentQuestion.id]);
   const instantIsCorrect =
     showInstantFeedback && isAnswerCorrect(currentQuestion, selected);
-  const rec = records[currentQuestion.id];
+  const rec = getQuestionRecord(records, currentQuestion.id);
   const isFav = rec?.isFavorite ?? false;
   const progressPct = Math.round(((currentIndex + 1) / questions.length) * 100);
   const answeredTotal = questions.filter(
@@ -714,6 +731,7 @@ export default function QuizPage({
         <NoteEditor
           questionId={currentQuestion.id}
           note={rec?.personalNote ?? ''}
+          storageError={storageError}
           onSaveNote={onSaveNote}
         />
 
@@ -772,7 +790,7 @@ export default function QuizPage({
         </div>
 
         <p className="mt-4 hidden text-center text-[11px] text-slate-400 sm:block">
-          鍵盤快捷鍵：1–4 或 A–D 選取選項 · Enter 確認／下一題 · ← / → 切換題目 · F 收藏最愛
+          鍵盤快捷鍵：1–4 或 A–D 選取選項 · Enter 確認／下一題 · ← / → 切換題目 · F / S 收藏最愛
         </p>
       </article>
     </main>

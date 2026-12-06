@@ -5,6 +5,7 @@ import type {
   QuestionUserRecord,
   SourceFilter,
 } from '../types/records';
+import { getQuestionRecord } from './storage';
 
 export interface FilterCriteria {
   mode: PracticeMode;
@@ -49,7 +50,7 @@ export function filterQuestions(
   criteria: FilterCriteria
 ): Question[] {
   return questions.filter((q) => {
-    const rec = records[q.id];
+    const rec = getQuestionRecord(records, q.id);
     if (criteria.mode === 'wrong_review' && !rec?.needsReview) {
       return false;
     }
@@ -79,7 +80,7 @@ export function buildQuizQuestionList(
     const answered: Question[] = [];
 
     for (const q of filteredQuestions) {
-      const rec = records[q.id];
+      const rec = getQuestionRecord(records, q.id);
       const totalAttempts = (rec?.correctCount ?? 0) + (rec?.wrongCount ?? 0);
       if (totalAttempts === 0) {
         unanswered.push(q);
@@ -122,7 +123,7 @@ export function computeDashboardStats(
     if (q.sourceType === 'ai_generated') aiCount += 1;
     else if (q.sourceType === 'past_exam') pastExamCount += 1;
 
-    const rec = records[q.id];
+    const rec = getQuestionRecord(records, q.id);
     if (rec) {
       if (rec.correctCount + rec.wrongCount > 0) answeredCount += 1;
       if (rec.needsReview) needsReviewCount += 1;

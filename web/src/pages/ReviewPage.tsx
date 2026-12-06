@@ -3,10 +3,12 @@ import NoteEditor from '../components/NoteEditor';
 import SafeMarkdown from '../components/SafeMarkdown';
 import type { Question } from '../types/question';
 import type { FeedbackMode, PracticeMode, QuestionUserRecord } from '../types/records';
+import { getQuestionRecord } from '../utils/storage';
 
 interface ReviewPageProps {
   questions: Question[];
   records: Record<string, QuestionUserRecord>;
+  storageError?: string | null;
   onToggleFavorite: (questionId: string) => void;
   onSetNeedsReview: (questionId: string, needsReview: boolean) => void;
   onSaveNote: (questionId: string, nextNote: string) => void;
@@ -28,6 +30,7 @@ const SOURCE_TYPE_LABEL: Record<Question['sourceType'], string> = {
 export default function ReviewPage({
   questions,
   records,
+  storageError = null,
   onToggleFavorite,
   onSetNeedsReview,
   onSaveNote,
@@ -47,7 +50,7 @@ export default function ReviewPage({
 
     for (const q of questions) {
       q.tags.forEach((t) => tagSet.add(t));
-      const rec = records[q.id];
+      const rec = getQuestionRecord(records, q.id);
       if (!rec) continue;
       if (rec.needsReview) needsReview += 1;
       if (rec.wrongCount > 0) historicalWrong += 1;
@@ -65,7 +68,7 @@ export default function ReviewPage({
   const filteredQuestions = useMemo(() => {
     const kw = searchQuery.trim().toLowerCase();
     return questions.filter((q) => {
-      const rec = records[q.id];
+      const rec = getQuestionRecord(records, q.id);
       if (activeTab === 'needs_review' && !rec?.needsReview) return false;
       if (activeTab === 'historical_wrong' && !(rec && rec.wrongCount > 0)) return false;
       if (activeTab === 'favorites' && !rec?.isFavorite) return false;
@@ -98,7 +101,7 @@ export default function ReviewPage({
   };
 
   const isCardExpanded = (id: string) =>
-    id in perCardExpanded ? perCardExpanded[id] : expandAll;
+    Object.prototype.hasOwnProperty.call(perCardExpanded, id) ? perCardExpanded[id] : expandAll;
 
   const handlePracticeFiltered = () => {
     if (filteredQuestions.length === 0) return;
@@ -215,7 +218,7 @@ export default function ReviewPage({
       ) : (
         <section className="space-y-4">
           {filteredQuestions.map((q, idx) => {
-            const rec = records[q.id];
+            const rec = getQuestionRecord(records, q.id);
             const expanded = isCardExpanded(q.id);
             const isFav = rec?.isFavorite ?? false;
             const needsReview = rec?.needsReview ?? false;
@@ -328,6 +331,7 @@ export default function ReviewPage({
                 <NoteEditor
                   questionId={q.id}
                   note={rec?.personalNote ?? ''}
+                  storageError={storageError}
                   onSaveNote={onSaveNote}
                 />
               </article>

@@ -1,5 +1,6 @@
 (() => {
-  const MAX_DIRECT_CHARS = 35000;
+  const DEFAULT_MAX_DIRECT_CHARS = 15000;
+  let maxDirectChars = DEFAULT_MAX_DIRECT_CHARS;
 
   const state = {
     activeTab: 'generate',
@@ -7,6 +8,8 @@
     reviewMeta: null,
     bankQuestions: [],
     availableTags: [],
+    availableModels: [],
+    modelsError: '',
     totalCount: 0,
     editingBankId: null,
   };
@@ -72,7 +75,12 @@
   }
 
   async function apiFetch(url, options = {}) {
-    const res = await fetch(url, options);
+    const headers = new Headers(options.headers || {});
+    headers.set('X-Local-Admin', '1');
+    const res = await fetch(url, {
+      ...options,
+      headers,
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.error || `HTTP ${res.status}`);
@@ -92,9 +100,15 @@
       const data = await apiFetch(`/api/health${refresh ? '?refresh=1' : ''}`);
       const agy = data.agy || {};
 
+      if (Number.isFinite(Number(data.maxDirectChars)) && Number(data.maxDirectChars) > 0) {
+        maxDirectChars = Number(data.maxDirectChars);
+        document.getElementById('gen-text').dispatchEvent(new Event('input'));
+        document.getElementById('exam-text').dispatchEvent(new Event('input'));
+      }
+
       if (agy.available) {
         pill.className = 'pill pill-ok';
-        pill.title = `路徑：${agy.path}`;
+        pill.title = agy.version ? `Antigravity CLI 版本：${agy.version}` : '本機 agy 已就緒';
         textEl.textContent = `agy 就緒 (${agy.version || 'OK'})`;
         banner.classList.add('hidden');
         banner.innerHTML = '';
@@ -114,6 +128,98 @@
       banner.textContent = err.message;
       banner.classList.remove('hidden');
     }
+  }
+
+  function updateModelHint(prefix) {
+    const select = document.getElementById(`${prefix}-model-select`);
+    const customInput = document.getElementById(`${prefix}-model-custom`);
+    const hintEl = document.getElementById(`${prefix}-model-hint`);
+    if (!select || !customInput || !hintEl) return;
+
+    const val = select.value;
+    if (val === '__custom__') {
+      customInput.classList.remove('hidden');
+      hintEl.textContent = state.modelsError
+        ? `自訂模式（自動偵測失敗：${state.modelsError}）`
+        : '請輸入完整的本機 agy 模型 ID（可透過終端機 agy models 查詢）。';
+      return;
+    }
+
+    customInput.classList.add('hidden');
+    if (!val) {
+      if (state.availableModels.length > 0) {
+        hintEl.textContent = `未指定時使用 agy 預設模型（已偵測 ${state.availableModels.length} 個可用模型；若遇逾時建議改選 -low 或 -medium）。`;
+      } else if (state.modelsError) {
+        hintEl.textContent = `使用 agy 預設模型（模型偵測未取得清單：${state.modelsError}）。`;
+      } else {
+        hintEl.textContent = '未指定時使用本機 agy 預設模型。';
+      }
+      return;
+    }
+
+    const found = state.availableModels.find((m) => m.id === val);
+    hintEl.textContent = found?.hint || `已選擇模型：${val}`;
+  }
+
+  function populateModelSelectors() {
+    ['gen', 'exam'].forEach((prefix) => {
+      const select = document.getElementById(`${prefix}-model-select`);
+      if (!select) return;
+
+      const prevValue = select.value;
+      select.innerHTML = '';
+
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = '使用 agy 預設模型（不傳入 --model）';
+      select.appendChild(defaultOpt);
+
+      state.availableModels.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent =
+          m.label && m.label !== m.id ? `${m.label} (${m.id})` : m.id;
+        select.appendChild(opt);
+      });
+
+      const customOpt = document.createElement('option');
+      customOpt.value = '__custom__';
+      customOpt.textContent = '自訂模型 ID（手動輸入）';
+      select.appendChild(customOpt);
+
+      if (
+        prevValue === '__custom__' ||
+        state.availableModels.some((m) => m.id === prevValue)
+      ) {
+        select.value = prevValue;
+      } else {
+        select.value = '';
+      }
+
+      updateModelHint(prefix);
+    });
+  }
+
+  function getSelectedModelValue(prefix) {
+    const select = document.getElementById(`${prefix}-model-select`);
+    const customInput = document.getElementById(`${prefix}-model-custom`);
+    if (!select) return '';
+    if (select.value === '__custom__') {
+      return customInput ? customInput.value.trim() : '';
+    }
+    return select.value.trim();
+  }
+
+  async function loadModels(refresh = false) {
+    try {
+      const data = await apiFetch(`/api/models${refresh ? '?refresh=1' : ''}`);
+      state.availableModels = Array.isArray(data.models) ? data.models : [];
+      state.modelsError = data.error || '';
+    } catch (err) {
+      state.availableModels = [];
+      state.modelsError = err.message || '無法取得可用模型清單';
+    }
+    populateModelSelectors();
   }
 
   async function loadBankQuestions() {
@@ -404,6 +510,13 @@
         `來源字數：${(m.charCount || 0).toLocaleString()} 字元`,
         `處理段數：${m.chunksProcessed || 1} 段`,
       ];
+      if (m.batchesProcessed) {
+        parts.push(
+          m.plannedBatches && m.partialResult
+            ? `處理批次：${m.batchesProcessed} / ${m.plannedBatches} 批（部分批次保留）`
+            : `處理批次：${m.batchesProcessed} 批`
+        );
+      }
       if (m.effort) parts.push(`effort=${m.effort}`);
       if (m.model) parts.push(`model=${m.model}`);
       const warningsHtml =
@@ -467,7 +580,7 @@
     const update = () => {
       const len = textarea.value.length;
       counter.textContent = `${len.toLocaleString()} 字元`;
-      const over = len > MAX_DIRECT_CHARS;
+      const over = len > maxDirectChars;
       counter.classList.toggle('warn', over);
       warning.classList.toggle('hidden', !over);
     };
@@ -520,6 +633,14 @@
 
     document.getElementById('refresh-health-btn').addEventListener('click', () => {
       loadHealth(true);
+      loadModels(true);
+    });
+
+    ['gen', 'exam'].forEach((prefix) => {
+      const select = document.getElementById(`${prefix}-model-select`);
+      if (select) {
+        select.addEventListener('change', () => updateModelHint(prefix));
+      }
     });
 
     bindCharCounter('gen-text', 'gen-char-counter', 'gen-length-warning');
@@ -530,25 +651,44 @@
       e.preventDefault();
       const form = e.currentTarget;
       const submitBtn = document.getElementById('gen-submit-btn');
+      const cancelBtn = document.getElementById('gen-cancel-btn');
       const progressEl = document.getElementById('gen-progress');
       const errBox = document.getElementById('gen-error-box');
       renderErrorBox(errBox, '');
 
       const formData = new FormData(form);
       formData.set('autoChunk', document.getElementById('gen-auto-chunk').checked ? 'true' : 'false');
+      formData.set('model', getSelectedModelValue('gen'));
+      formData.delete('modelSelect');
 
+      const abortController = new AbortController();
+      const onCancel = () => abortController.abort();
+      cancelBtn.addEventListener('click', onCancel, { once: true });
+      cancelBtn.classList.remove('hidden');
       submitBtn.disabled = true;
+
       const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 出題中...');
       try {
         const res = await apiFetch('/api/ai/generate', {
           method: 'POST',
           body: formData,
+          signal: abortController.signal,
         });
         addCandidatesToReview(res.questions || [], res.meta || null);
-        showToast(`已產出 ${(res.questions || []).length} 題，請於待審核區確認`);
+        showToast(
+          res.meta?.partialResult
+            ? `部分批次完成：已為您保留 ${(res.questions || []).length} 題，請查看待審核區提醒`
+            : `已產出 ${(res.questions || []).length} 題，請於待審核區確認`
+        );
       } catch (err) {
-        renderErrorBox(errBox, 'AI 出題失敗', err.message, err.stderr);
+        if (err.name === 'AbortError' || abortController.signal.aborted) {
+          showToast('已取消 AI 出題，後端已同步終止 agy 子行程');
+        } else {
+          renderErrorBox(errBox, 'AI 出題失敗', err.message, err.stderr);
+        }
       } finally {
+        cancelBtn.removeEventListener('click', onCancel);
+        cancelBtn.classList.add('hidden');
         clearInterval(timer);
         progressEl.classList.add('hidden');
         submitBtn.disabled = false;
@@ -613,6 +753,7 @@
       e.preventDefault();
       const form = e.currentTarget;
       const submitBtn = document.getElementById('exam-submit-btn');
+      const cancelBtn = document.getElementById('exam-cancel-btn');
       const progressEl = document.getElementById('exam-progress');
       const errBox = document.getElementById('exam-error-box');
       renderErrorBox(errBox, '');
@@ -626,19 +767,37 @@
         'autoChunk',
         document.getElementById('exam-auto-chunk').checked ? 'true' : 'false'
       );
+      formData.set('model', getSelectedModelValue('exam'));
+      formData.delete('modelSelect');
 
+      const abortController = new AbortController();
+      const onCancel = () => abortController.abort();
+      cancelBtn.addEventListener('click', onCancel, { once: true });
+      cancelBtn.classList.remove('hidden');
       submitBtn.disabled = true;
+
       const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 解析考古題中...');
       try {
         const res = await apiFetch('/api/ai/parse-past-exam', {
           method: 'POST',
           body: formData,
+          signal: abortController.signal,
         });
         addCandidatesToReview(res.questions || [], res.meta || null);
-        showToast(`已解析 ${(res.questions || []).length} 題考古題，請於待審核區確認`);
+        showToast(
+          res.meta?.partialResult
+            ? `部分段落完成：已為您保留 ${(res.questions || []).length} 題考古題，請查看待審核區提醒`
+            : `已解析 ${(res.questions || []).length} 題考古題，請於待審核區確認`
+        );
       } catch (err) {
-        renderErrorBox(errBox, '考古題 AI 解析失敗', err.message, err.stderr);
+        if (err.name === 'AbortError' || abortController.signal.aborted) {
+          showToast('已取消考古題解析，後端已同步終止 agy 子行程');
+        } else {
+          renderErrorBox(errBox, '考古題 AI 解析失敗', err.message, err.stderr);
+        }
       } finally {
+        cancelBtn.removeEventListener('click', onCancel);
+        cancelBtn.classList.add('hidden');
         clearInterval(timer);
         progressEl.classList.add('hidden');
         submitBtn.disabled = false;
@@ -718,7 +877,7 @@
   async function init() {
     wireEvents();
     renderReviewQueue();
-    await Promise.all([loadHealth(false), loadBankQuestions()]);
+    await Promise.all([loadHealth(false), loadModels(false), loadBankQuestions()]);
   }
 
   init().catch((err) => {

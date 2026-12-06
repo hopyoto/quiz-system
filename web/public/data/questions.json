@@ -1,110 +1,362 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-04T01:00:00+08:00",
+  "updatedAt": "2026-12-06T10:29:30.565Z",
   "questions": [
     {
-      "id": "q-sample-001",
-      "question": "在部署於 GitHub Pages 的純靜態 Vite React 應用程式中，為何絕對不可使用 `VITE_` 開頭的環境變數來存放 AI API Key？",
+      "id": "q-ai-20261206-363a7c",
+      "question": "在胚胎頭頸部發育的組織起源（tissue origin）中，不同來源的間葉細胞與外胚層構造各有其特定分化去向。下列「胚胎起源—衍生構造」的配對何者完全正確？",
       "type": "single",
       "options": [
         {
           "key": "A",
-          "text": "Vite 無法讀取 `VITE_` 開頭的環境變數，會導致建置直接失敗"
+          "text": "軸旁中胚層（paraxial mesoderm）— 形成所有顱顏部隨意肌及前腦尾側之腦膜"
         },
         {
           "key": "B",
-          "text": "Vite 會在建置時將 `VITE_` 變數直接寫入公開的前端 JS 程式碼中，任何人都能透過瀏覽器開發者工具檢視並竊取金鑰"
+          "text": "側板中胚層（lateral plate mesoderm）— 形成完整的咽顱骨骼與牙本質組織"
         },
         {
           "key": "C",
-          "text": "GitHub Pages 會自動刪除所有包含 `VITE_` 字串的靜態檔案"
+          "text": "神經嵴細胞（neural crest cells）— 僅透過膜內骨化形成頭頸部所有喉軟骨"
         },
         {
           "key": "D",
-          "text": "`VITE_` 變數只能在 Node.js 後端伺服器中使用，瀏覽器無法讀取"
+          "text": "外胚層基板（ectodermal placodes）— 單獨分化形成第 3、5、7、9 對腦神經感覺神經節"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "本題測驗頭頸部四大組織起源的分化對應。選項 A 正確：軸旁中胚層（包含體節與體節原）可形成腦顱（經由膜內骨化）、所有顱顏部隨意肌、頭部背側真皮與結締組織，以及前腦（prosencephalon）尾側的腦膜。選項 B 錯誤：完整的咽顱（viscerocranium）與牙本質（dentin）皆源自神經嵴細胞，而非側板中胚層；側板中胚層主要形成喉軟骨（杓狀、甲狀、角狀與環狀軟骨）及結締組織。選項 C 錯誤：神經嵴細胞形成的骨骼同時包含軟骨骨化與膜內骨化兩種方式（如咽顱與部分腦顱），且喉軟骨的組織來源為側板中胚層而非神經嵴。選項 D 錯誤：外胚層基板（又稱咽上基板）必須與神經嵴細胞共同協作（而非單獨分化），才能形成第 5、7、9、10 對腦神經感覺神經節，常見盲點是將第 10 對誤記為第 3 對並忽略神經嵴細胞的參與。",
+      "tags": [
+        "Embryology",
+        "Head and Neck",
+        "Tissue Origin",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.167Z"
+    },
+    {
+      "id": "q-ai-20261206-6f0687",
+      "question": "若某胚胎在發育過程中發生第二咽弓（2nd pharyngeal arch）相關軟骨與肌肉分化的特異性缺陷，最可能同時觀察到下列哪一組構造與神經支配異常？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鎚骨（malleus）、張鼓膜肌（tensor tympani）發育異常，並伴隨三叉神經下頜支支配受損"
+        },
+        {
+          "key": "B",
+          "text": "鐙骨（stapes）、二腹肌後腹（posterior belly of digastric）發育異常，並伴隨顏面神經支配受損"
+        },
+        {
+          "key": "C",
+          "text": "舌骨大角（greater horn of hyoid bone）、莖突咽肌（stylopharyngeus）發育異常，並伴隨舌咽神經支配受損"
+        },
+        {
+          "key": "D",
+          "text": "甲狀軟骨（thyroid cartilage）、環甲肌（cricothyroid）發育異常，並伴隨迷走神經上喉分支支配受損"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "Vite 為了讓前端程式碼取得公開設定，會在打包（build）階段將 `import.meta.env.VITE_*` 的值靜態替換為明文字串並嵌入前端 bundle 中。由於 GitHub Pages 提供的所有資源皆為公開可下載的純靜態檔案，任何敏感金鑰一旦使用 `VITE_` 前綴就會直接外洩。",
+      "explanation": "本題測驗各對咽弓衍生軟骨、骨骼、肌肉與專屬腦神經的整合應用。選項 B 正確：第二咽弓（舌骨弓，含 Reichert 軟骨）可衍生鐙骨、顳骨莖突、莖突舌骨韌帶及舌骨小角與舌骨體上半；肌肉包含鐙骨肌、莖突舌骨肌、二腹肌後腹、耳肌與顏面表情肌，並全數由第二咽弓的專屬神經——顏面神經支配。選項 A 錯誤：鎚骨（及砧骨）、張鼓膜肌、嚼肌與二腹肌前腹皆源自第一咽弓（含 Meckel 軟骨），並由三叉神經下頜支（V3）支配，常與第二咽弓的鐙骨、二腹肌後腹混淆。選項 C 錯誤：舌骨大角（與舌骨體下半）及莖突咽肌源自第三咽弓，由舌咽神經支配。選項 D 錯誤：甲狀軟骨由第四與第六咽弓軟骨融合而成，環甲肌與迷走神經上喉分支則屬於第四咽弓衍生物。",
       "tags": [
-        "資訊安全",
-        "前端架構"
+        "Embryology",
+        "Pharyngeal Arches",
+        "CV block"
       ],
       "sourceType": "ai_generated",
-      "sourceLabel": "第3章講義",
-      "createdAt": "2026-12-04T01:00:00+08:00"
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.167Z"
     },
     {
-      "id": "q-sample-002",
-      "question": "依據 HTTP 語意標準（RFC 9110），下列哪些 HTTP 請求方法在規範定義上屬於「冪等（Idempotent）」方法？（多選）",
-      "type": "multiple",
-      "options": [
-        {
-          "key": "A",
-          "text": "GET"
-        },
-        {
-          "key": "B",
-          "text": "POST"
-        },
-        {
-          "key": "C",
-          "text": "PUT"
-        },
-        {
-          "key": "D",
-          "text": "DELETE"
-        }
-      ],
-      "answer": [
-        "A",
-        "C",
-        "D"
-      ],
-      "explanation": "冪等性（Idempotency）是指對同一資源重複執行多次相同請求時，對伺服器狀態產生的最終效果與執行一次相同。依據 RFC 9110，GET（僅讀取資源，亦屬安全方法）、PUT（以完整內容取代指定資源）與 DELETE（刪除指定資源）皆定義為冪等方法；而 POST 用於建立或觸發非固定狀態變更，重複送出可能產生多筆資料，因此不具冪等性。",
-      "tags": [
-        "網路基礎",
-        "HTTP"
-      ],
-      "sourceType": "ai_generated",
-      "sourceLabel": "第5章講義",
-      "createdAt": "2026-12-04T01:00:00+08:00"
-    },
-    {
-      "id": "q-sample-003",
-      "question": "在已排序且長度為 n 的陣列中執行二分搜尋法（Binary Search），其最壞情況（Worst-case）的時間複雜度為何？",
+      "id": "q-ai-20261206-1089d0",
+      "question": "在胚胎發育過程中，源自第三咽囊（3rd pharyngeal pouch）的副甲狀腺原基在成人體內的位置反而低於源自第四咽囊（4th pharyngeal pouch）者。關於此相對位置顛倒的發育機轉與第四咽囊腹側部（ventral region）之衍生構造，下列敘述何者正確？",
       "type": "single",
       "options": [
         {
           "key": "A",
-          "text": "O(1)"
+          "text": "甲狀腺向下遷移時將上副甲狀腺向上牽引至咽部上方；第四咽囊腹側部則形成腭扁桃體與扁桃窩"
         },
         {
           "key": "B",
-          "text": "O(n)"
+          "text": "下副甲狀腺原基與甲狀舌管相連並隨之下降至頸部下方；第四咽囊腹側部則形成胸腺並在正中線癒合"
         },
         {
           "key": "C",
-          "text": "O(log n)"
+          "text": "頸竇閉合時推動第三咽囊背側部移至氣管前緣；第四咽囊腹側部則形成耳咽管鼓室隱窩並發育為中耳腔"
         },
         {
           "key": "D",
-          "text": "O(n log n)"
+          "text": "胸腺向尾端與內側遷移時將下副甲狀腺一同向下拉動；第四咽囊腹側部則形成後鰓體並衍生甲狀腺濾泡旁細胞"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "本題測驗咽囊衍生物及其器官遷移機轉的理解。選項 D 正確：第三咽囊背側部形成下副甲狀腺、腹側部形成胸腺，當胸腺向尾端與內側遷移時，會將相連的下副甲狀腺一同向下拉動，使其最終停留在甲狀腺背側較下方（位置低於源自第四咽囊背側部的上副甲狀腺）；而第四咽囊腹側部則形成後鰓體（ultimobranchial body），併入甲狀腺後產生濾泡旁細胞（C cells，源自移入第四咽囊之神經嵴細胞）。選項 A 錯誤：腭扁桃體與扁桃窩源自第二咽囊，且甲狀腺是向下遷移，並非將上副甲狀腺向上牽引。選項 B 錯誤：胸腺源自第三咽囊腹側部而非第四咽囊，且下副甲狀腺是被胸腺拉動下降，與甲狀舌管無關。選項 C 錯誤：耳咽管鼓室隱窩與中耳腔源自第一咽囊，而頸竇是由第 2 至 4 咽裂閉鎖形成的外胚層腔室，與下副甲狀腺遷移無關。",
+      "tags": [
+        "Embryology",
+        "Pharyngeal Pouches",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-ea79ff",
+      "question": "一名新生兒在頸部外側出現持續滲液的鰓瘻（branchial fistula），並合併側部頸囊腫（lateral cervical cyst）。依據頭頸部胚胎發育機轉，此類先天異常最主要是由於下列何種發育過程受阻所致？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一咽裂背側部未能向深層間葉組織內陷，導致外耳道與鼓膜上皮未能正常形成"
+        },
+        {
+          "key": "B",
+          "text": "第二咽弓未能向尾端過度增生覆蓋第三與第四咽弓，或頸竇未於第七週末正常閉鎖消失"
+        },
+        {
+          "key": "C",
+          "text": "甲狀腺沿咽腸前方下降至頸部後，連接舌盲孔與甲狀腺的甲狀舌管持續殘留未退化"
+        },
+        {
+          "key": "D",
+          "text": "第一咽囊與第一咽裂之間的組織過度增厚，使鼓室腔與耳咽管未能連通而向體表開口"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "本題測驗咽裂演化與頸部先天囊腫／瘻管的臨床連結。選項 B 正確：正常情況下，第二咽弓間葉組織會劇烈增生並向尾端覆蓋第三與第四咽弓，最終與頸部下方的心外膜脊（epicardial ridge）融合，使第 2、3、4 咽裂與外界隔絕形成暫時性的頸竇（cervical sinus），並於第 7 週末消失；若第二咽弓未能向下覆蓋或頸竇未消失，即會造成鰓瘻與側部頸囊腫。選項 A 錯誤：第一咽裂是唯一參與形成永久構造的咽裂，其背側部形成外耳道並參與形成鼓膜，異常時影響外耳道而非頸側鰓瘻。選項 C 錯誤：甲狀舌管殘留所形成的是位於頸部「正中線」附近的甲狀舌管囊腫或瘻管，與位於頸部「外側」的側部頸囊腫位置與機轉皆不同。選項 D 錯誤：第一咽囊形成中耳腔與耳咽管，正常發育下咽囊並不會與外部咽裂相通，亦非造成頸部外側鰓瘻的主因。",
+      "tags": [
+        "Embryology",
+        "Pharyngeal Clefts",
+        "Clinical Correlates",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-cc966d",
+      "question": "神經嵴細胞對毒物（如酒精、維生素 A 酸）及基因變異相當敏感，受損常引發特定顱顏先天異常。下列關於各種神經嵴相關症候群與其典型特徵的配對，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "22q11.2 缺失症候群（DiGeorge syndrome）— 屬最罕見之體染色體顯性遺傳，主要造成下眼瞼缺損與眼球皮樣囊腫"
+        },
+        {
+          "key": "B",
+          "text": "戈登哈症候群（Goldenhar syndrome）— 主要因胸腺發育不全導致反覆感染，並常合併先天性心臟與主動脈弓缺陷"
+        },
+        {
+          "key": "C",
+          "text": "崔契爾·柯林斯症候群（Treacher Collins syndrome）— 主要影響第三與第四咽弓軟骨，典型表現為半脊椎與脊柱裂"
+        },
+        {
+          "key": "D",
+          "text": "羅賓氏症候群（Robin sequence）— 主要影響第一咽弓衍生構造，典型表現為小頜畸形、裂顎與舌後垂"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "本題測驗頭頸部神經嵴異常相關症候群的鑑別。選項 D 正確：羅賓氏症候群（發生率約 1/8,500）主要波及第一咽弓構造，典型三特徵為小頜畸形（micrognathia）、裂顎（cleft palate）與舌後垂（glossoptosis）。選項 A 錯誤：22q11.2 缺失症候群（包含 DiGeorge 症候群等）是教材所列「最常見」的神經嵴相關缺失症候群（約 1/4,000），典型表現為先天性心臟與主動脈弓缺陷、輕度顏面異常、學習障礙與胸腺發育不全造成的反覆感染；下眼瞼缺損見於 Treacher Collins 症候群，眼球皮樣囊腫則見於 Goldenhar 症候群。選項 B 錯誤：胸腺發育不全與心臟主動脈弓缺陷是 22q11.2 缺失症候群的特徵，而非 Goldenhar 症候群；後者主要表現為上頜骨／顳骨／顴骨扁小、無耳或小耳症、眼球皮樣囊腫以及半脊椎與脊柱裂。選項 C 錯誤：Treacher Collins 症候群（下顎顏面成骨不全，體染色體顯性）表現為上頜、下頜與顴骨弓發育不全、眼瞼裂下斜與下眼瞼缺損、裂顎，以及外耳與中耳聽小骨異常所致的雙側傳導性聽力喪失；半脊椎與脊柱裂屬於 Goldenhar 症候群。",
+      "tags": [
+        "Embryology",
+        "Neural Crest",
+        "Clinical Correlates",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-870435",
+      "question": "在胚胎第 4 至 10 週的臉部與鼻部發育過程中，五個主要顏面隆突（facial prominences）的增生與融合形成精細的顏面結構。下列關於顏面構造與其胚胎來源的配對，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鼻翼（alae of the nose）— 由左右兩側內側鼻隆突（medial nasal prominences）在中線癒合形成"
+        },
+        {
+          "key": "B",
+          "text": "上唇（upper lip）— 僅由左右兩個上頜隆突（maxillary prominences）直接向中線融合形成"
+        },
+        {
+          "key": "C",
+          "text": "鼻淚管（nasolacrimal duct）— 由上頜隆突與外側鼻隆突間之鼻淚溝底部外胚層上皮索分化形成"
+        },
+        {
+          "key": "D",
+          "text": "鼻樑（bridge of the nose）— 由左右兩個上頜隆突向內推移並覆蓋嗅窩（nasal pits）後形成"
         }
       ],
       "answer": [
         "C"
       ],
-      "explanation": "二分搜尋法每次比較後都會將搜尋區間縮小為原本的一半，直到找到目標值或區間為空。對於長度為 n 的已排序陣列，最多需要比較 ⌊log₂(n)⌋ + 1 次，因此最壞情況的時間複雜度為 O(log n)。",
+      "explanation": "本題測驗臉部與鼻部各個隆突的分化對應。選項 C 正確：上頜隆突與外側鼻隆突之間由深溝「鼻淚溝（nasolacrimal groove）」隔開，溝底的外胚層會形成實心上皮索並與表面外胚層分離，進而管腔化形成鼻淚管（上端膨大形成淚囊）。選項 A 錯誤：鼻翼（鼻的兩側）是由外側鼻隆突（lateral nasal prominences）形成，而癒合的內側鼻隆突則是形成鼻脊（crest）與鼻尖（tip）。選項 B 錯誤：上唇是由「兩個內側鼻隆突」與「兩個上頜隆突」共同融合形成（內側鼻隆突並參與形成人中），單靠上頜隆突無法獨立構成完整上唇，常見盲點是與下唇（僅由兩側下頜隆突在中線融合形成）混淆。選項 D 錯誤：鼻樑（bridge）源自額隆突（frontal prominence，屬鼻額隆突的一部分），而上頜隆突擴大後主要形成臉頰（cheeks）與上頜骨（maxillae）。",
       "tags": [
-        "資料結構",
-        "演算法"
+        "Embryology",
+        "Face Formation",
+        "Nose Formation",
+        "CV block"
       ],
-      "sourceType": "past_exam",
-      "sourceLabel": "113年考古題",
-      "createdAt": "2026-12-04T01:00:00+08:00"
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-022c61",
+      "question": "舌頭的發育涉及多個咽弓與體節組織，因此具有複雜的感覺、味覺與運動神經支配。下列關於成人舌頭各部位神經支配與胚胎起源的敘述，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "舌前 2/3 一般感覺由三叉神經下頜支支配，味覺由顏面神經鼓索支支配，多數舌肌源自枕體節並由舌下神經支配"
+        },
+        {
+          "key": "B",
+          "text": "舌前 2/3 一般感覺與味覺皆由第一咽弓的三叉神經下頜支支配，而多數舌肌源自第一咽弓並由顏面神經支配"
+        },
+        {
+          "key": "C",
+          "text": "舌後 1/3 的一般感覺與味覺主要由第二咽弓的顏面神經支配，會厭與舌極後端則源自第三咽弓並由舌咽神經支配"
+        },
+        {
+          "key": "D",
+          "text": "舌前 2/3 與舌後 1/3 以口鼻膜殘跡所形成的 V 形界溝分隔，且舌後 1/3 感覺僅由迷走神經上喉分支負責"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "本題測驗舌部各區胚胎來源與一般感覺、特殊感覺（味覺）、運動神經支配的綜合理解。選項 A 正確：舌前 2/3（舌體）由第一咽弓的兩側舌側腫大過度生長並覆蓋單結節融合而成，其一般感覺由第一咽弓神經——三叉神經下頜支（V3）支配，味覺則由顏面神經鼓索支（chorda tympani）負責；而多數舌肌由枕體節（occipital somites）遷移來的肌母細胞形成，因此由舌下神經（hypoglossal nerve）支配。選項 B 錯誤：舌前 2/3 的味覺由顏面神經鼓索支（而非三叉神經）支配，且多數舌肌源自枕體節而非第一咽弓，支配神經為舌下神經而非顏面神經。選項 C 錯誤：舌後 1/3 雖由第 2、3、4 咽弓（聯桁／下咽窿凸）參與形成，但一般感覺與味覺皆由第三咽弓的舌咽神經支配；會厭與舌極後端則源自第四咽弓後部，由迷走神經上喉分支支配。選項 D 錯誤：分隔舌前 2/3 與舌後 1/3 的 V 形溝為界溝（terminal sulcus），與口鼻膜無關（口鼻膜位於原始鼻腔與口腔間），且舌後 1/3 主要由舌咽神經支配，迷走神經上喉分支僅支配會厭與舌極後端。",
+      "tags": [
+        "Embryology",
+        "Tongue Formation",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-862f16",
+      "question": "在胚胎顎部（palate）發育與唇顎裂（cleft lip and cleft palate）的形成機轉中，以門牙孔（incisive foramen）為重要解剖分界。下列相關敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "上顎骨間片段（intermaxillary segment）由兩側上頜隆突融合形成，構成人中、四顆門齒上頜區與次級顎"
+        },
+        {
+          "key": "B",
+          "text": "腭板（palatine shelves）於第 6 週由內側鼻隆突向下長出，並於第 7 週在舌頭下方水平癒合形成初級顎"
+        },
+        {
+          "key": "C",
+          "text": "前裂畸形（anterior cleft）位於門牙孔前方，主因為單側或雙側上頜隆突與內側鼻隆突未能完全融合"
+        },
+        {
+          "key": "D",
+          "text": "後裂畸形（posterior cleft）包含外側唇裂與懸雍垂裂，主因為兩側下頜隆突與鼻中隔在中線未能接合"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "本題測驗初級顎、次級顎發育流程與前後裂畸形的胚胎病因。選項 C 正確：門牙孔為初級顎與次級顎之間的中線標記，亦為前裂與後裂畸形的分界；前裂畸形（包含外側唇裂、上頜裂及初級顎與次級顎間之裂隙）是由於單側或雙側的上頜隆突與內側鼻隆突發生部分或完全融合失敗所致。選項 A 錯誤：上顎骨間片段是由兩側「內側鼻隆突」在深層融合形成（非上頜隆突），其顎部成分形成的是三角形的「初級顎（primary palate）」，而非次級顎。選項 B 錯誤：腭板是由「上頜隆突」向內長出的板狀突起，於第 6 週斜向下位於舌頭兩側，第 7 週上升至舌頭「上方」呈水平位置並癒合形成「次級顎（secondary palate）」，並非在舌頭下方癒合或形成初級顎。選項 D 錯誤：後裂畸形僅包含次級顎裂與懸雍垂裂（不含外側唇裂，外側唇裂屬前裂），且成因為兩側「腭板（palatine shelves）」未能融合，與下頜隆突無關。",
+      "tags": [
+        "Embryology",
+        "Palate Formation",
+        "Clinical Correlates",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-ff207d",
+      "question": "一名學齡前兒童在頸部正中線接近舌骨體（body of hyoid bone）下方發現一無痛性囊腫，經診斷為甲狀舌管囊腫（thyroglossal cyst）。下列關於甲狀腺發育與相關異常之敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲狀腺原基沿咽腸後方下降並於胚胎第 3 週抵達最終位置，且在出生後才開始具備內分泌功能"
+        },
+        {
+          "key": "B",
+          "text": "甲狀腺源自單結節與聯桁之間的咽底上皮增生，其原始起始點在成人舌部對應於舌盲孔（foramen cecum）"
+        },
+        {
+          "key": "C",
+          "text": "甲狀舌管囊腫多數位於頸部外側，但其中約有 50% 會與第二咽弓未閉鎖形成的外瘻管相連"
+        },
+        {
+          "key": "D",
+          "text": "異位甲狀腺組織（aberrant thyroid tissue）僅見於縱膈腔胸腺周圍，不會殘留於甲狀腺下降路徑上"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "本題測驗甲狀腺胚胎起源、遷移時程與甲狀舌管相關臨床病變。選項 B 正確：甲狀腺起源於咽底上皮在單結節（tuberculum impar）與聯桁（copula）之間的增生部位，即舌盲孔（foramen cecum），隨後經由甲狀舌管相連並向下遷移，若甲狀舌管未完全消失則易在正中線（約 50% 接近或位於舌骨體下方）形成甲狀舌管囊腫。選項 A 錯誤：甲狀腺是沿咽腸「前方（in front of the pharyngeal gut）」下降，於胚胎「第 7 週」抵達最終位置，並在胚胎「第 3 個月底」即開始具備功能，並非第 3 週定位或出生後才具功能。選項 C 錯誤：甲狀舌管囊腫位於頸部「正中線」附近（約 50% 接近或低於舌骨體），若與外界相通稱為甲狀舌管瘻管，與位於頸部外側、因第二咽弓未覆蓋第 3、4 咽弓所致的側部頸囊腫／鰓瘻完全不同。選項 D 錯誤：異位甲狀腺組織正可能出現於甲狀腺沿舌盲孔向下遷移路徑上的任何位置。",
+      "tags": [
+        "Embryology",
+        "Thyroid Gland",
+        "Clinical Correlates",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261206-051b4e",
+      "question": "牙齒的發育仰賴口腔上皮與下方神經嵴來源間葉組織之間的上皮－間葉交互作用（epithelial-mesenchymal interaction）。下列關於牙齒發育各階段分化與恆齒萌發的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "造牙本質細胞（odontoblasts）與成釉細胞（ameloblasts）皆由神經嵴衍生的牙乳突（dental papilla）間葉細胞分化形成"
+        },
+        {
+          "key": "B",
+          "text": "在鐘型期（bell stage）中，琺瑯質先由齒頸部沉積再向齒尖延伸，並由星狀網細胞退化遺留牙覆膜（dental cuticle）"
+        },
+        {
+          "key": "C",
+          "text": "齒根發育時，齒根外側間葉細胞分化為堊質母細胞並分泌特化骨質「齒堊質」，更外側間葉則發育為牙周韌帶"
+        },
+        {
+          "key": "D",
+          "text": "恆齒芽（bud of permanent teeth）在出生後第 6 年才由齒板開始分化，並藉由成骨細胞吸收乳齒齒根以協助換牙"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "本題測驗牙齒組織起源、齒冠與齒根形成及換牙機轉的綜合觀念。選項 C 正確：在齒根形成階段，上皮根鞘誘導齒根內側造牙本質細胞產生牙本質，同時齒根外側的間葉細胞會分化為堊質母細胞（cementoblasts），產生薄層特化骨質即齒堊質（cementum），而齒堊質更外側的間葉組織則發育形成牙周韌帶（periodontal ligament）。選項 A 錯誤：造牙本質細胞確實源自神經嵴衍生的牙乳突間葉細胞，但成釉細胞（ameloblasts）是源自內齒上皮（inner dental epithelium，屬口腔外胚層來源），兩者胚層來源不同，此為最常見的考點盲點。選項 B 錯誤：琺瑯質是先從「齒尖（apex）」開始沉積再往「齒頸（neck）」方向延伸，且在琺瑯質增厚後退入星狀網並退化留下牙覆膜（dental cuticle）的是「成釉細胞」，而非星狀網細胞本身。選項 D 錯誤：恆齒芽早在「胚胎發育第 3 個月」即已形成，只是處於休眠狀態直到出生後約第 6 年才開始生長；且負責吸收上方乳齒齒根的是「破骨細胞（osteoclasts）」，而非成骨細胞。",
+      "tags": [
+        "Embryology",
+        "Tooth Development",
+        "CV block"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-06T10:17:23.168Z"
     }
   ]
 }

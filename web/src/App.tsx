@@ -15,9 +15,13 @@ import type {
 import { loadQuestionBank } from './utils/questionLoader';
 import {
   clearUserRecords,
+  getLastStorageWriteError,
+  getQuestionRecord,
   loadUserRecords,
   mergeUserRecords,
   saveUserRecords,
+  STORAGE_KEY,
+  subscribeStorageWriteStatus,
   updateQuestionRecord,
 } from './utils/storage';
 
@@ -27,8 +31,25 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [userStore, setUserStore] = useState<UserRecordsStore>(() => loadUserRecords());
+  const [storageError, setStorageError] = useState<string | null>(() => getLastStorageWriteError());
   const [activeSession, setActiveSession] = useState<QuizSession | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = subscribeStorageWriteStatus((err) => {
+      setStorageError(err);
+    });
+    const onWindowStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === null) {
+        setUserStore(loadUserRecords());
+      }
+    };
+    window.addEventListener('storage', onWindowStorage);
+    return () => {
+      unsubscribe();
+      window.removeEventListener('storage', onWindowStorage);
+    };
+  }, []);
 
   const fetchBank = useCallback(async () => {
     setLoading(true);
@@ -128,12 +149,17 @@ export default function App() {
   const headerCounts = useMemo(() => {
     let needsReviewCount = 0;
     let favoriteCount = 0;
-    for (const rec of Object.values(userStore.records)) {
+    const targetQuestions = bank?.questions ?? [];
+    for (const q of targetQuestions) {
+      const rec = getQuestionRecord(userStore.records, q.id);
+      if (!rec) continue;
       if (rec.needsReview) needsReviewCount += 1;
       if (rec.isFavorite) favoriteCount += 1;
     }
     return { needsReviewCount, favoriteCount };
-  }, [userStore.records]);
+  }, [bank, userStore.records]);
+
+  const loadWarnings = bank?.loadWarnings ?? [];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -142,6 +168,28 @@ export default function App() {
         favoriteCount={headerCounts.favoriteCount}
         onOpenSettings={() => setSettingsOpen(true)}
       />
+
+      {storageError && (
+        <div
+          role="alert"
+          className="mx-auto mt-4 max-w-5xl px-4 sm:px-6"
+        >
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+            {storageError}
+          </div>
+        </div>
+      )}
+
+      {!loading && loadWarnings.length > 0 && (
+        <div
+          role="status"
+          className="mx-auto mt-4 max-w-5xl px-4 sm:px-6"
+        >
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+            <strong>題庫格式提醒：</strong>已自動略過 {loadWarnings.length} 題異常項目（{loadWarnings.slice(0, 2).join('；')}）。
+          </div>
+        </div>
+      )}
 
       {loading && (
         <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -186,6 +234,8 @@ export default function App() {
               <QuizPage
                 session={activeSession}
                 records={userStore.records}
+                shortcutsDisabled={settingsOpen}
+                storageError={storageError}
                 onRecordAnswer={handleRecordAnswer}
                 onSetNeedsReview={handleSetNeedsReview}
                 onToggleFavorite={handleToggleFavorite}
@@ -199,6 +249,7 @@ export default function App() {
               <ReviewPage
                 questions={bank.questions}
                 records={userStore.records}
+                storageError={storageError}
                 onToggleFavorite={handleToggleFavorite}
                 onSetNeedsReview={handleSetNeedsReview}
                 onSaveNote={handleSaveNote}

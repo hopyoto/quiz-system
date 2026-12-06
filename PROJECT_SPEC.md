@@ -20,21 +20,31 @@
 ## 2. 安全與穩定性規範檢查清單
 
 - [x] **零 API Key 與零 `.env` 依賴**：已移除根目錄 `.env.example` 與所有 `AI_API_KEY` / `dotenv` 依賴，直接偵測並呼叫本機 `agy`（包含 `~/.local/bin/agy` 與 `PATH`）。
-- [x] **排除敏感與原始素材檔案**：根目錄 `.gitignore` 已排除 `.env`、`.env.*`、`local-admin/.env`、`web/.env`、`node_modules/`、`web/dist/` 及 `raw-exams/`（本機原始講義與考古題 PDF）。
-- [x] **禁止 `VITE_` 存放機密 & 路徑安全**：`/web` 不得出現任何 `VITE_` 機密設定；`web/vite.config.ts` 於 `build` 時依序採用 `GITHUB_PAGES_BASE`、`GITHUB_ACTIONS` + `GITHUB_REPOSITORY`（自動對應 `/quiz-system/`），本機則預設 `./`，搭配前端 `BASE_URL` 與 `HashRouter` 確保子路徑與重整零 404。
-- [x] **無頭模式沙盒隔離（`agyClient.js`）**：
-  - 使用 `child_process.spawn`（`shell: false`，禁止 shell 字串拼接）。
-  - `cwd` 強制設為 `os.tmpdir()`，防止 `agy` 掃描或讀取專案目錄。
-  - 參數順序固定（`-p` 置於最後）：
-    `["--sandbox", "--mode=plan", "--disable-slash-commands", (若手動選用 effort: "--effort", effortLevel), "--print-timeout", "4m", "--output-format", "json", "--json-schema", schemaPath, (選填: "--model", model), "-p", promptText]`
-  - 介面預設為「自動（不傳入 `--effort`）」以避免無謂重試；若使用者手動選用 `effort` 且目前模型不支援，`runAgyHeadless` 仍保留自動省略 `--effort` 重試一次的安全回退機制。
+- [x] **排除敏感與原始素材檔案**：根目錄 `.gitignore` 已排除 `.env`、`.env.*`、`.npmrc`、`*.pem`、`*.key`、`*.p12`、`*.pfx`、`node_modules/`、`web/dist/`、`*.tmp`、`.*.tmp`、`raw-exams/` 及所有 `*.pdf`（防止誤推講義、考古題與原子寫入暫存檔）。
+- [x] **禁止 `VITE_` 存放機密 & 路徑安全**：`/web` 不得出現任何 `VITE_` 機密設定；`web/vite.config.ts` 於 `build` 時依序採用 `GITHUB_PAGES_BASE`、`GITHUB_ACTIONS` + `GITHUB_REPOSITORY`（自動對應 `/quiz-system/`），本機則預設 `./`，搭配前端 `BASE_URL` 與 `HashRouter`（`react-router-dom` v7 修補版，`npm audit` 零漏洞）確保子路徑與重整零 404。
+- [x] **本機伺服器跨站、DNS Rebinding 與安全標頭防護（`server.js`）**：
+  - 僅綁定 `127.0.0.1`，並於最前端中介層強制驗證 `Host` 標頭必須為 `localhost:<PORT>` 或 `127.0.0.1:<PORT>`，阻斷 DNS Rebinding 攻擊。
+  - 全域套用嚴格瀏覽器安全標頭（`Content-Security-Policy`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`Cross-Origin-Opener-Policy: same-origin`、`Cross-Origin-Resource-Policy: same-origin`）並隱藏 `X-Powered-By`。
+  - 所有跨站 API 請求（非本機 `Origin` 或非同源 `Sec-Fetch-Site`）一律回傳 `403`；所有狀態變更請求（`POST` / `PUT` / `DELETE`）強制同時驗證同源 `Origin` 與自訂標頭 `X-Local-Admin: 1`（觸發預檢並阻斷跨站 `multipart/form-data` 表單 CSRF）。
+  - `/api/health` 與全域錯誤處理器遮罩本機家目錄路徑且不回傳原始 `stderr` 堆疊，僅於本機終端機記錄除錯摘要。
+- [x] **無頭模式沙盒隔離、反提示詞注入與行程生命週期管理（`agyClient.js`、`textExtractor.js`）**：
+  - 使用 `child_process.spawn`（`shell: false`，禁止 shell 字串拼接；POSIX 環境啟用 `detached: true` 建立獨立行程群組，並以 `setEncoding('utf8')` 串流解碼防止多位元組中文字切塊亂碼）。
+  - 每次呼叫皆透過 `fs.promises.mkdtemp` 於 `os.tmpdir()` 建立專屬空白暫存目錄作為 `cwd`，執行結束後立即移除，防止 `agy` 掃描專案或讀取其他暫存檔。
+  - 參數順序固定（預設 `-p` 置於最後；多人共用 Linux 主機亦支援設定 `AGY_USE_STDIN_PROMPT=1` 改由 `stdin` 傳遞提示詞或搭配 `/proc` `hidepid=2` 避免命令列曝光）：
+    `["--sandbox", "--disable-slash-commands", (若手動選用 effort: "--effort", effortLevel), "--print-timeout", "10m", "--output-format", "json", "--json-schema", schemaPath, (選填且經英數字開頭正規表示式驗證: "--model", model), "-p", promptText]`（已移除無效旗標 `--mode=plan`）。
+  - **控制字元清理、PDF 檔頭驗證與反 Prompt Injection**：所有萃取與貼上文字皆先濾除 `\u0000` 等控制字元；上傳 PDF 強制檢查前 1024 bytes 具備 `%PDF-` 檔頭並設定 `pdfjs-dist` `isEvalSupported: false`。提示詞將前批題幹隔離於 `<PREVIOUS_STEMS>` 純資料區塊，並對教材內容與標籤跳脫結構分隔標籤（`</SOURCE_MATERIAL>` 等）以阻斷標籤逃逸與二次注入。
+  - **逾時、多批部分保留與孤兒行程清理**：單批 `AGY_TIMEOUT_MS` 設為 `630,000` ms（10 分 30 秒，對應 `--print-timeout 10m`），單次請求上限 `MAX_BATCHES_PER_REQUEST = 8` 批、執行前預先檢核每批提示詞 UTF-8 長度、應用層總時限 `86` 分鐘、HTTP Socket 閒置逾時 `90` 分鐘（`headersTimeout`、`keepAliveTimeout` 與 `requestTimeout` 維持 Node.js 安全預設值）。若後續批次失敗而前批已有產出，自動保留已完成題目並附帶警告回傳。支援前端「取消執行」按鈕（`AbortController`）與斷線偵測（`res.on('close')`），取消、逾時或伺服器收到 `SIGINT`/`SIGTERM` 時以 `-pid` 終止整個 `agy` 行程群組。
+  - **可用模型自動偵測**：後端透過 `agy models` 解析本機可用模型清單（失敗時安全回退空陣列不阻斷啟動），提供功能 A 與功能 B 下拉選單、切換提示，並保留預設模型與自訂輸入。
   - 所有 `promptText` 開頭強制加上：`Do not call any tools, read files, or run shell commands. Output only valid JSON matching the schema.`
-  - 超過 `35,000` 字元自動分段或提示分批處理（單段控制在 `28,000` 字元與 `85,000` UTF-8 bytes 以內），避免超過 Linux 單一 CLI 參數長度上限（`E2BIG`）。
-- [x] **嚴格輸出與錯誤解析規則**：
-  - 僅從 `stdout` 最後一行有效 JSON 解析（略過前置警告）。
-  - 驗證 `status === "SUCCESS"` 且 `denied_actions` 不存在或為空（支援物件如 `{"action":"command","display_name":"Bash"}` 與字串格式化顯示）。
-  - **僅讀取 `structured_output` 欄位**，絕不重複解析 `response` 字串。
-- [x] **前端 XSS 防護**：`/web` 透過純 React JSX 元件 `SafeMarkdown.tsx` 渲染題幹、選項與詳解的換行、清單、粗斜體與程式碼區塊，將 `<`、`>` 等字元視為純文字，絕不使用 `dangerouslySetInnerHTML`。
+  - 超過 `15,000` 字元自動分段或提示分批處理（單段控制在 `12,000` 字元與 `85,000` UTF-8 bytes 以內，單次上限 `16` 段、執行上限 `8` 批）。
+- [x] **嚴格輸出、原子化寫入與錯誤解析規則**：
+  - `stdout` 強制設定 `10 MB` 累積上限（超過立即終止行程），支援單行與末尾多行 JSON 解析，驗證 `status === "SUCCESS"`、`denied_actions` 為空且無異常工具呼叫，**僅讀取 `structured_output` 欄位**。
+  - `questionStore.js` 寫入題庫採用 `fs.open` + `fh.sync()`（`fsync`）後再 `rename` 原子替換，失敗時自動清除 `.tmp` 暫存檔；結構化匯入與正規化對 `null` 或非字串欄位具備型別防護。
+- [x] **前端 XSS、多視窗同步與儲存安全防護（`/web`）**：
+  - 透過純 React JSX 元件 `SafeMarkdown.tsx` 渲染題幹、選項與詳解，將 `<`、`>` 等字元視為純文字，絕不使用 `dangerouslySetInnerHTML`。
+  - `questionLoader.ts` 逐題驗證選項唯一性、單選答案數與答案鍵值存在性；若單題異常僅略過該題並顯示提醒，避免整站白屏。
+  - `storage.ts` 使用無原型字典（`Object.create(null)` + `Object.hasOwnProperty`）徹底隔絕 `constructor` / `__proto__` 鍵名衝突；寫入前先讀取合併最新 `localStorage` 並監聽 `window.storage` 事件防止多視窗互相覆蓋，寫入失敗（容量已滿）時即時於畫面與筆記欄提示；備份匯入限制檔案上限 `5 MB`、筆數上限 `20,000` 筆、單題筆記上限 `5,000` 字元。
+  - 頂部導覽列錯題／最愛徽章僅統計現存題庫 ID；刷題鍵盤快捷鍵自動避開 `Ctrl`/`Cmd`/`Alt` 組合鍵、連發事件、對話框開啟狀態與按鈕焦點。
 
 ---
 
@@ -90,8 +100,8 @@ quiz-system/
     │   ├── styles.css
     │   └── app.js
     └── src/
-        ├── config.js                   # 埠號、路徑、字數上限與強制前綴設定
-        ├── agyClient.js                # agy 偵測、無頭沙盒 spawn、--effort 自動回退與 JSON 解析
+        ├── config.js                   # 埠號、路徑、分段字數、單批上限與逾時設定
+        ├── agyClient.js                # agy 與可用模型偵測、無頭沙盒 spawn、--effort 自動回退與 JSON 解析
         ├── textExtractor.js            # PDF / MD / TXT 文字萃取與安全分段模組
         ├── structuredImport.js         # CSV / JSON 範本產生與結構化考古題解析
         ├── questionStore.js            # 題庫 Schema 驗證與原子化 CRUD 寫入模組
@@ -138,7 +148,8 @@ quiz-system/
 
 | 方法與路徑 | 說明 |
 | --- | --- |
-| `GET /api/health` | 檢查伺服器與本機 `agy` 狀態（支援 `?refresh=1` 重新偵測） |
+| `GET /api/health` | 檢查伺服器與本機 `agy` 狀態（支援 `?refresh=1` 重新偵測），並回傳字數分段與單批題數設定 |
+| `GET /api/models` | 執行本機 `agy models` 解析可用模型清單與切換提示（支援 `?refresh=1`，失敗時安全回退空陣列） |
 | `GET /api/questions` | 讀取並篩選題庫（支援 `q` 關鍵字、`tag`、`sourceType`、`type`） |
 | `POST /api/questions/batch` | 批次驗證並附加寫入題目至 `/web/public/data/questions.json` |
 | `PUT /api/questions/:id` | 編輯並更新指定題目 |
@@ -146,7 +157,7 @@ quiz-system/
 | `GET /api/templates/past-exam.csv` | 下載標準考古題 CSV 範本（UTF-8 BOM） |
 | `GET /api/templates/past-exam.json` | 下載標準考古題 JSON 範本 |
 | `POST /api/import/structured` | 結構化 CSV / JSON 上傳解析；支援直接寫入或送入待審核區 |
-| `POST /api/ai/generate` | **功能 A**：上傳 `.pdf`/`.md`/`.txt` 或貼文，由 `agy` 出題送入待審核區 |
+| `POST /api/ai/generate` | **功能 A**：上傳 `.pdf`/`.md`/`.txt` 或貼文，由 `agy` 出題（預設 `single`，超過 5 題自動拆批並防重複）送入待審核區 |
 | `POST /api/ai/parse-past-exam` | **功能 B**：上傳考古題 `.pdf` 或貼文，由 `agy` 純格式解析並支援選填補齊詳解 |
 
 ---
@@ -182,9 +193,9 @@ npm run web:build
 
 - **目標倉庫與公開網址**：`https://github.com/hopyoto/quiz-system.git` → `https://hopyoto.github.io/quiz-system/`
 - **自動化工作流程（`.github/workflows/deploy.yml`）**：
-  - 固定使用 Node.js 22 LTS，搭配 `web/package-lock.json` 啟用 npm cache。
-  - `working-directory: ./web` 執行 `npm ci` 與 `npm run build`（自動注入 `GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/`），驗證 `web/dist/data/questions.json` 後僅上傳 `./web/dist` 至 GitHub Pages。
-  - 已設定 `permissions`: `contents: read`、`pages: write`、`id-token: write`。
+  - 所有第三方 GitHub Actions 皆固定至 40 字元完整 Commit SHA，並設定 `persist-credentials: false`。
+  - 採用最小權限拆分：頂層與 `build` 工作僅具備 `contents: read`；`pages: write` 與 `id-token: write` 僅限 `deploy` 工作使用。
+  - 固定使用 Node.js 22 LTS，於 `./web` 執行 `npm ci` 與 `npm run build`（自動注入 `GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/`），並呼叫 `questionStore.js` 的 `validateQuestionBank` 嚴格驗證 `web/dist/data/questions.json` 格式與唯一性後，僅上傳 `./web/dist` 至 GitHub Pages。
 - **啟用步驟**：
   1. 前往 GitHub Repository 的 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。
   2. 推送程式碼或更新後的 `web/public/data/questions.json` 至 `main` 分支後，`.github/workflows/deploy.yml` 會自動執行 `/web` 建置並部署至 GitHub Pages。

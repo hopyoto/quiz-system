@@ -259,6 +259,17 @@ code {
   font-weight: 500;
 }
 
+.field-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.model-custom-input {
+  margin-top: 0.35rem;
+}
+
 input[type="text"],
 input[type="number"],
 input[type="search"],

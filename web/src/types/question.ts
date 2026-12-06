@@ -24,4 +24,5 @@ export interface QuestionBank {
   schemaVersion: string;
   updatedAt: string;
   questions: Question[];
+  loadWarnings?: string[];
 }

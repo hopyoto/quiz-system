@@ -77,13 +77,16 @@
                 placeholder="請貼上講義重點、課文摘要或筆記內容..."
               ></textarea>
               <p id="gen-length-warning" class="field-warning hidden">
-                輸入文字超過 35,000 字元；建議維持勾選下方「自動分段」，或自行分批處理以避免超過系統參數上限（E2BIG）。
+                輸入文字超過 15,000 字元；建議維持勾選下方「自動分段」，或自行分批處理以避免高密度文本過長拖慢生成。
               </p>
             </div>
 
             <div class="field">
               <label for="gen-count">出題數量（1–30）</label>
               <input id="gen-count" name="count" type="number" min="1" max="30" value="5" required />
+              <p class="field-hint">
+                超過 5 題時後端會自動拆為每批最多 5 題分批呼叫 agy，完成後合併進入待審核區。
+              </p>
             </div>
 
             <div class="field">
@@ -99,9 +102,9 @@
             <div class="field">
               <label for="gen-type">題型設定</label>
               <select id="gen-type" name="questionType">
-                <option value="single">純單選題</option>
+                <option value="single" selected>純單選題（SBA 預設）</option>
                 <option value="multiple">純多選題</option>
-                <option value="mixed" selected>單選 / 多選混合</option>
+                <option value="mixed">單選 / 多選混合</option>
               </select>
             </div>
 
@@ -116,13 +119,20 @@
             </div>
 
             <div class="field">
-              <label for="gen-model">指定模型（--model，選填）</label>
+              <label for="gen-model-select">指定模型（--model，選填）</label>
+              <select id="gen-model-select" name="modelSelect">
+                <option value="">使用 agy 預設模型（不傳入 --model）</option>
+                <option value="__custom__">自訂模型 ID（手動輸入）</option>
+              </select>
               <input
-                id="gen-model"
-                name="model"
+                id="gen-model-custom"
                 type="text"
-                placeholder="留空則使用 agy 預設模型"
+                class="model-custom-input hidden"
+                placeholder="輸入自訂模型 ID（例如 gemini-4-neon-low）"
               />
+              <p id="gen-model-hint" class="field-hint">
+                未指定時使用本機 agy 預設模型；若遇逾時可改選 -low 或 -medium 等較快模型。
+              </p>
             </div>
 
             <div class="field">
@@ -151,6 +161,7 @@
                 id="gen-style"
                 name="styleInstructions"
                 type="text"
+                maxlength="1000"
                 placeholder="例如：偏重實務情境應用、避免直接照抄定義"
               />
             </div>
@@ -158,13 +169,16 @@
             <div class="field col-span-2 checkbox-row">
               <label class="checkbox-label">
                 <input id="gen-auto-chunk" name="autoChunk" type="checkbox" checked />
-                <span>超過 35,000 字元時自動分段處理（避免超過系統 CLI 參數上限）</span>
+                <span>超過 15,000 字元時自動分段處理（每段約 12,000 字元，加速生成並避免逾時）</span>
               </label>
             </div>
 
             <div class="actions col-span-2">
               <button id="gen-submit-btn" type="submit" class="btn btn-primary">
                 開始由 AI 出題並送入待審核區
+              </button>
+              <button id="gen-cancel-btn" type="button" class="btn btn-danger hidden">
+                取消執行
               </button>
               <span id="gen-progress" class="progress-text hidden"></span>
             </div>
@@ -267,7 +281,7 @@
                   placeholder="請貼上包含題目、選項與解答的原始考古題文字..."
                 ></textarea>
                 <p id="exam-length-warning" class="field-warning hidden">
-                  輸入文字超過 35,000 字元；建議維持勾選下方「自動分段」，或分批貼上解析。
+                  輸入文字超過 15,000 字元；建議維持勾選下方「自動分段」，或分批貼上解析。
                 </p>
               </div>
 
@@ -289,13 +303,20 @@
               </div>
 
               <div class="field">
-                <label for="exam-model">指定模型（--model，選填）</label>
+                <label for="exam-model-select">指定模型（--model，選填）</label>
+                <select id="exam-model-select" name="modelSelect">
+                  <option value="">使用 agy 預設模型（不傳入 --model）</option>
+                  <option value="__custom__">自訂模型 ID（手動輸入）</option>
+                </select>
                 <input
-                  id="exam-model"
-                  name="model"
+                  id="exam-model-custom"
                   type="text"
-                  placeholder="留空則使用 agy 預設模型"
+                  class="model-custom-input hidden"
+                  placeholder="輸入自訂模型 ID（例如 gemini-4-neon-low）"
                 />
+                <p id="exam-model-hint" class="field-hint">
+                  未指定時使用本機 agy 預設模型；純格式解析可優先選擇較快的 -low / -medium 模型。
+                </p>
               </div>
 
               <div class="field">
@@ -321,13 +342,16 @@
               <div class="field col-span-2 checkbox-row">
                 <label class="checkbox-label">
                   <input id="exam-auto-chunk" name="autoChunk" type="checkbox" checked />
-                  <span>超過 35,000 字元時自動分段解析</span>
+                  <span>超過 15,000 字元時自動分段解析（每段約 12,000 字元）</span>
                 </label>
               </div>
 
               <div class="actions col-span-2">
                 <button id="exam-submit-btn" type="submit" class="btn btn-primary">
                   開始 AI 解析考古題並送入待審核區
+                </button>
+                <button id="exam-cancel-btn" type="button" class="btn btn-danger hidden">
+                  取消執行
                 </button>
                 <span id="exam-progress" class="progress-text hidden"></span>
               </div>

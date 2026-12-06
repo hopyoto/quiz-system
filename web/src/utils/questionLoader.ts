@@ -29,9 +29,36 @@ function validateQuestionItem(item: unknown, index: number): Question {
   if (!Array.isArray(q.options) || q.options.length < 2 || !q.options.every(isValidOption)) {
     throw new Error(`題目 ${q.id} 的 options 必須為至少 2 個有效選項`);
   }
+
+  const optionKeys = new Set<string>();
+  for (const opt of q.options) {
+    const normalizedKey = opt.key.trim();
+    if (optionKeys.has(normalizedKey)) {
+      throw new Error(`題目 ${q.id} 的選項代號「${normalizedKey}」重複`);
+    }
+    optionKeys.add(normalizedKey);
+  }
+
   if (!Array.isArray(q.answer) || q.answer.length === 0 || !q.answer.every(isNonEmptyString)) {
     throw new Error(`題目 ${q.id} 的 answer 必須為非空字串陣列`);
   }
+
+  const seenAnswers = new Set<string>();
+  for (const rawAns of q.answer) {
+    const ansKey = rawAns.trim();
+    if (!optionKeys.has(ansKey)) {
+      throw new Error(`題目 ${q.id} 的答案「${ansKey}」不存在於 options 中`);
+    }
+    if (seenAnswers.has(ansKey)) {
+      throw new Error(`題目 ${q.id} 的答案「${ansKey}」重複`);
+    }
+    seenAnswers.add(ansKey);
+  }
+
+  if (q.type === 'single' && seenAnswers.size !== 1) {
+    throw new Error(`單選題 ${q.id} 的 answer 長度必須為 1`);
+  }
+
   // Empty string "" is valid when past exams have no explanation yet.
   if (typeof q.explanation !== 'string') {
     throw new Error(`題目 ${q.id} 的 explanation 必須為字串`);
@@ -50,11 +77,11 @@ function validateQuestionItem(item: unknown, index: number): Question {
   }
 
   return {
-    id: q.id,
+    id: q.id.trim(),
     question: q.question,
     type: q.type,
-    options: q.options,
-    answer: q.answer,
+    options: q.options.map((opt) => ({ key: opt.key.trim(), text: opt.text })),
+    answer: Array.from(seenAnswers),
     explanation: q.explanation,
     tags: q.tags.filter((t) => t.trim().length > 0),
     sourceType: q.sourceType,
@@ -65,6 +92,7 @@ function validateQuestionItem(item: unknown, index: number): Question {
 
 /**
  * Load and validate the static question bank JSON from GitHub Pages-safe BASE_URL.
+ * Skips individual malformed entries with warnings rather than taking down the entire site.
  */
 export async function loadQuestionBank(): Promise<QuestionBank> {
   const url = `${import.meta.env.BASE_URL}data/questions.json?v=${Date.now()}`;
@@ -104,11 +132,32 @@ export async function loadQuestionBank(): Promise<QuestionBank> {
     throw new Error('題庫 JSON 缺少 questions 陣列。');
   }
 
-  const questions = bank.questions.map((item, idx) => validateQuestionItem(item, idx));
+  const questions: Question[] = [];
+  const loadWarnings: string[] = [];
+  const seenIds = new Set<string>();
+
+  bank.questions.forEach((item, idx) => {
+    try {
+      const validated = validateQuestionItem(item, idx);
+      if (seenIds.has(validated.id)) {
+        loadWarnings.push(`第 ${idx + 1} 題 ID「${validated.id}」重複，已略過重複項目`);
+        return;
+      }
+      seenIds.add(validated.id);
+      questions.push(validated);
+    } catch (err) {
+      loadWarnings.push(err instanceof Error ? err.message : `第 ${idx + 1} 題格式異常`);
+    }
+  });
+
+  if (bank.questions.length > 0 && questions.length === 0) {
+    throw new Error(`題庫全部 ${bank.questions.length} 題皆未通過格式驗證：${loadWarnings[0] ?? ''}`);
+  }
 
   return {
     schemaVersion: bank.schemaVersion,
     updatedAt: bank.updatedAt,
     questions,
+    loadWarnings,
   };
 }

@@ -7,21 +7,31 @@ import {
 import { createHttpError } from './questionStore.js';
 
 /**
+ * Remove NUL bytes and non-whitespace control characters that break CLI spawning or text parsing.
+ * Preserves \t, \n, and \r.
+ * @param {unknown} input
+ */
+export function stripControlChars(input = '') {
+  return String(input ?? '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+}
+
+/**
  * Restore UTF-8 filenames that multer parsed as Latin-1.
  * @param {string} rawName
  */
 export function decodeUploadFilename(rawName = '') {
   if (!rawName) return '';
+  const safeRaw = stripControlChars(rawName);
   try {
-    const decoded = Buffer.from(rawName, 'latin1').toString('utf8');
+    const decoded = Buffer.from(safeRaw, 'latin1').toString('utf8');
     // Only keep decoded version when original had non-ASCII bytes and decoded is valid UTF-8.
-    if (/[^\x00-\x7f]/.test(rawName) && !decoded.includes('\uFFFD')) {
-      return decoded;
+    if (/[^\x00-\x7f]/.test(safeRaw) && !decoded.includes('\uFFFD')) {
+      return stripControlChars(decoded);
     }
   } catch {
     // Fall back to original filename.
   }
-  return rawName;
+  return safeRaw;
 }
 
 /**
@@ -39,7 +49,7 @@ export async function extractTextFromBuffer({ buffer, originalname = '', mimetyp
   const isText = ext === '.md' || ext === '.txt' || ext === '.markdown';
 
   if (isText) {
-    const raw = buffer.toString('utf8').replace(/^\uFEFF/, '');
+    const raw = stripControlChars(buffer.toString('utf8').replace(/^\uFEFF/, ''));
     return {
       text: raw.trim(),
       format: ext.replace('.', '') || 'txt',
@@ -49,6 +59,12 @@ export async function extractTextFromBuffer({ buffer, originalname = '', mimetyp
   }
 
   if (isPdf) {
+    // L9 Defense: Verify %PDF- magic header within the first 1024 bytes before invoking pdfjs.
+    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 1024));
+    if (headerSlice.indexOf('%PDF-') === -1) {
+      throw createHttpError('無效的 PDF 檔案格式（缺少 %PDF- 檔頭標記）', 400);
+    }
+
     let pdfjsLib;
     try {
       pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.mjs');
@@ -64,6 +80,8 @@ export async function extractTextFromBuffer({ buffer, originalname = '', mimetyp
     const loadingTask = pdfjsLib.getDocument({
       data: new Uint8Array(buffer),
       useSystemFonts: true,
+      isEvalSupported: false,
+      disableFontFace: true,
       verbosity: 0,
     });
 
@@ -96,7 +114,7 @@ export async function extractTextFromBuffer({ buffer, originalname = '', mimetyp
       }
     }
 
-    const combined = pages.join('\n\n').trim();
+    const combined = stripControlChars(pages.join('\n\n')).trim();
     if (!combined) {
       throw createHttpError(
         'PDF 檔案中無法萃取出任何文字（可能為純掃描圖片 PDF，請先進行 OCR 或改貼純文字）。',

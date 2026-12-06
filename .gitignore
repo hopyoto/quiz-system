@@ -5,9 +5,15 @@ local-admin/.env
 local-admin/.env.*
 web/.env
 web/.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
 
 # 本機原始講義與考古題 PDF（避免誤推公開倉庫）
 raw-exams/
+*.pdf
 
 # 相依套件
 node_modules/
@@ -18,6 +24,8 @@ local-admin/node_modules/
 web/dist/
 dist/
 .vite/
+*.tmp
+.*.tmp
 *.tsbuildinfo
 *.local
 *.log

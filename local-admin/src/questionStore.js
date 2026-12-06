@@ -42,9 +42,17 @@ export function generateQuestionId(prefix = 'q') {
  * @param {object} raw
  * @param {object} defaults
  */
-export function normalizeCandidateQuestion(raw = {}, defaults = {}) {
+export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}) {
+  const raw =
+    rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput) ? rawInput : {};
+  const defaults =
+    defaultsInput && typeof defaultsInput === 'object' && !Array.isArray(defaultsInput)
+      ? defaultsInput
+      : {};
+
   const options = Array.isArray(raw.options)
     ? raw.options
+        .filter((opt) => opt && typeof opt === 'object' && !Array.isArray(opt))
         .map((opt) => ({
           key: String(opt?.key ?? '')
             .trim()
@@ -97,14 +105,21 @@ export function normalizeCandidateQuestion(raw = {}, defaults = {}) {
       ? raw.sourceType
       : 'ai_generated';
 
-  const sourceLabel = isNonEmptyString(defaults.sourceLabel)
-    ? defaults.sourceLabel.trim()
-    : isNonEmptyString(raw.sourceLabel)
-      ? raw.sourceLabel.trim()
-      : '未分類來源';
+  const defaultSourceLabel =
+    typeof defaults.sourceLabel === 'string' || typeof defaults.sourceLabel === 'number'
+      ? String(defaults.sourceLabel).trim()
+      : '';
+  const rawSourceLabel =
+    typeof raw.sourceLabel === 'string' || typeof raw.sourceLabel === 'number'
+      ? String(raw.sourceLabel).trim()
+      : '';
 
-  const id = isNonEmptyString(raw.id)
-    ? raw.id.trim()
+  const sourceLabel = defaultSourceLabel || rawSourceLabel || '未分類來源';
+
+  const rawId =
+    typeof raw.id === 'string' || typeof raw.id === 'number' ? String(raw.id).trim() : '';
+  const id = rawId
+    ? rawId
     : generateQuestionId(sourceType === 'past_exam' ? 'q-exam' : 'q-ai');
 
   const createdAt =
@@ -288,8 +303,23 @@ export async function writeQuestionBank(bank, filePath) {
     dir,
     `.${path.basename(filePath)}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`
   );
-  await fs.writeFile(tmpPath, `${JSON.stringify(nextBank, null, 2)}\n`, 'utf8');
-  await fs.rename(tmpPath, filePath);
+  const serialized = `${JSON.stringify(nextBank, null, 2)}\n`;
+
+  // L1 Defense: fsync before atomic rename, and unlink orphaned temp file on any error.
+  try {
+    const fh = await fs.open(tmpPath, 'w', 0o600);
+    try {
+      await fh.writeFile(serialized, 'utf8');
+      await fh.sync();
+    } finally {
+      await fh.close();
+    }
+    await fs.rename(tmpPath, filePath);
+  } catch (err) {
+    await fs.unlink(tmpPath).catch(() => {});
+    throw err;
+  }
+
   return nextBank;
 }
 

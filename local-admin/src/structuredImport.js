@@ -263,9 +263,21 @@ export function parseStructuredPastExam({
 
   rawItems.forEach((raw, idx) => {
     const rowNumber = normalizedFormat === 'csv' ? idx + 2 : idx + 1;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      rowErrors.push({
+        row: rowNumber,
+        questionPreview: '(無效項目)',
+        errors: ['題目必須為物件格式'],
+      });
+      return;
+    }
+    const candidateSourceLabel =
+      typeof raw.sourceLabel === 'string' || typeof raw.sourceLabel === 'number'
+        ? String(raw.sourceLabel).trim()
+        : '';
     const normalized = normalizeCandidateQuestion(raw, {
       sourceType: 'past_exam',
-      sourceLabel: raw?.sourceLabel?.trim() || fallbackSourceLabel,
+      sourceLabel: candidateSourceLabel || fallbackSourceLabel,
       tags: fallbackTags,
     });
     const check = validateQuestion(normalized);

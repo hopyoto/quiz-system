@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import type { UserRecordsStore } from '../types/records';
 import {
   exportUserRecordsJson,
+  getLastStorageWriteError,
+  MAX_IMPORT_FILE_BYTES,
   parseAndValidateImportedRecords,
 } from '../utils/storage';
 
@@ -51,14 +53,27 @@ export default function SettingsModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > MAX_IMPORT_FILE_BYTES) {
+      setImportError('匯入失敗：備份檔案超過 5 MB 安全上限。');
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+      return;
+    }
+
     try {
       const text = await file.text();
       const validated = parseAndValidateImportedRecords(text);
       const count = Object.keys(validated.records).length;
       onImport(validated, importMode);
-      setImportSuccess(
-        `成功以「${importMode === 'merge' ? '合併' : '覆蓋'}」方式匯入 ${count} 筆題目紀錄。`
-      );
+      const writeError = getLastStorageWriteError();
+      if (writeError) {
+        setImportError(writeError);
+      } else {
+        setImportSuccess(
+          `成功以「${importMode === 'merge' ? '合併' : '覆蓋'}」方式匯入 ${count} 筆題目紀錄。`
+        );
+      }
     } catch (err) {
       setImportError(err instanceof Error ? err.message : '匯入檔案失敗');
     } finally {
