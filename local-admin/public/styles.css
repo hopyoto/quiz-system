@@ -640,3 +640,220 @@ textarea:focus {
 .hidden {
   display: none !important;
 }
+
+.scheduler-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .scheduler-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.usage-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: var(--surface-subtle);
+}
+
+.usage-box h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+}
+
+.usage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.usage-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.inline-hours {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.inline-hours input[type="number"] {
+  width: 72px;
+}
+
+.chip-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0.35rem;
+}
+
+.chip-toggle {
+  border: 1px solid #cbd5e1;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-toggle.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  margin: 0.55rem 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+.bulk-tag-bar {
+  border: 1px solid #c7d2fe;
+  background: #f5f7ff;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bulk-select-actions,
+.bulk-tag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bulk-tag-controls select {
+  width: auto;
+}
+
+.bulk-tag-controls input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+}
+
+.review-filter-bar {
+  grid-template-columns: 1.5fr 1fr auto;
+}
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.job-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.83rem;
+}
+
+.chip-vision {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.chip-confirmed {
+  background: var(--success-bg);
+  color: #065f46;
+  border: 1px solid var(--success-border);
+}
+
+.review-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.publish-card {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border-color: #c7d2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+}
+
+.publish-card-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.publish-info {
+  flex: 1 1 380px;
+}
+
+.publish-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.publish-title-row h2 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.publish-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 1 auto;
+}
+
+.publish-controls input[type="text"] {
+  width: 260px;
+  max-width: 100%;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.chip-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.usage-low {
+  color: var(--danger);
+  font-weight: 700;
+}

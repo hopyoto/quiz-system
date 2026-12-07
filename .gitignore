@@ -15,6 +15,9 @@ web/.env.*
 raw-exams/
 *.pdf
 
+# 本機管理後台持久化狀態與上傳教材（嚴禁提交或部署）
+local-admin/.state/
+
 # 相依套件
 node_modules/
 web/node_modules/

@@ -11,7 +11,7 @@
    - **嚴格限制**：絕對不可包含任何 `/local-admin`、`agy`、後端 API 呼叫、敏感金鑰或 `VITE_` 機密環境變數，且嚴禁使用未過濾的 `dangerouslySetInnerHTML`。
 
 2. **本機出題與題庫管理工具（`/local-admin`）**
-   - **技術棧**：Node.js 22 ESM + Express + `multer` 2.x + `pdfjs-dist`（legacy ESM）+ 本機 Antigravity CLI（`agy` 無頭模式）
+   - **技術棧**：Node.js 22 ESM + Express + `multer` 2.x + `pdfjs-dist`（legacy ESM）+ `fflate`（零子相依 ZIP/PPTX 解析）+ 本機 LibreOffice（`soffice`，PPTX 整頁渲染／PPT 轉檔）+ 本機 Ghostscript（PDF／投影片整頁 PNG 渲染）+ 本機 Antigravity CLI（`agy` 無頭多模態視圖與 `read_file` 看圖）
    - **運作方式**：僅於開發者本機電腦執行（在根目錄執行 `npm run admin` 啟動 `http://localhost:3001`，綁定 `127.0.0.1`），**不使用任何 `AI_API_KEY` 或 `.env` 設定**。由 Node.js 負責檔案文字萃取、分段防爆與題庫原子化讀寫，並透過 `child_process.spawn` 以沙盒無頭模式呼叫本機 `agy` 產生或解析結構化題目，最終寫入 `/web/public/data/questions.json`。
    - **嚴格限制**：絕對不會部署至 GitHub Pages。
 
@@ -20,27 +20,36 @@
 ## 2. 安全與穩定性規範檢查清單
 
 - [x] **零 API Key 與零 `.env` 依賴**：已移除根目錄 `.env.example` 與所有 `AI_API_KEY` / `dotenv` 依賴，直接偵測並呼叫本機 `agy`（包含 `~/.local/bin/agy` 與 `PATH`）。
-- [x] **排除敏感與原始素材檔案**：根目錄 `.gitignore` 已排除 `.env`、`.env.*`、`.npmrc`、`*.pem`、`*.key`、`*.p12`、`*.pfx`、`node_modules/`、`web/dist/`、`*.tmp`、`.*.tmp`、`raw-exams/` 及所有 `*.pdf`（防止誤推講義、考古題與原子寫入暫存檔）。
+- [x] **排除敏感與原始素材檔案**：根目錄 `.gitignore` 已排除 `.env`、`.env.*`、`.npmrc`、`*.pem`、`*.key`、`*.p12`、`*.pfx`、`node_modules/`、`web/dist/`、`*.tmp`、`.*.tmp`、`raw-exams/`、`local-admin/.state/`（本機教材庫、排程設定、執行紀錄與待審核佇列）及所有 `*.pdf`（防止誤推講義、考古題與原子寫入暫存檔）。
 - [x] **禁止 `VITE_` 存放機密 & 路徑安全**：`/web` 不得出現任何 `VITE_` 機密設定；`web/vite.config.ts` 於 `build` 時依序採用 `GITHUB_PAGES_BASE`、`GITHUB_ACTIONS` + `GITHUB_REPOSITORY`（自動對應 `/quiz-system/`），本機則預設 `./`，搭配前端 `BASE_URL` 與 `HashRouter`（`react-router-dom` v7 修補版，`npm audit` 零漏洞）確保子路徑與重整零 404。
 - [x] **本機伺服器跨站、DNS Rebinding 與安全標頭防護（`server.js`）**：
   - 僅綁定 `127.0.0.1`，並於最前端中介層強制驗證 `Host` 標頭必須為 `localhost:<PORT>` 或 `127.0.0.1:<PORT>`，阻斷 DNS Rebinding 攻擊。
   - 全域套用嚴格瀏覽器安全標頭（`Content-Security-Policy`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: same-origin`、`Cross-Origin-Opener-Policy: same-origin`、`Cross-Origin-Resource-Policy: same-origin`）並隱藏 `X-Powered-By`，絕不開放 wildcard CORS。
   - 所有跨站 API 請求（非本機 `Origin` / `Referer` 或非同源 `Sec-Fetch-Site`）一律回傳 `403`；所有狀態變更與觸發 AI 的請求（`POST` / `PUT` / `DELETE`）強制驗證本機 `Origin` / `Referer` 並要求自訂標頭 `X-Local-Admin: 1`。
   - `/api/health` 與全域錯誤處理器遮罩本機家目錄路徑且不回傳原始 `stderr` 堆疊，僅於本機終端機記錄除錯摘要。
-- [x] **無頭模式沙盒隔離、反提示詞注入與行程生命週期管理（`agyClient.js`、`textExtractor.js`）**：
+- [x] **無頭模式沙盒隔離、受控多模態看圖、反提示詞注入與行程生命週期管理（`agyClient.js`、`textExtractor.js`、`scheduler.js`）**：
   - 使用 `child_process.spawn`（`shell: false`，禁止 shell 字串拼接；POSIX 環境啟用 `detached: true` 建立獨立行程群組，並以 `setEncoding('utf8')` 串流解碼防止多位元組中文字切塊亂碼）。
-  - 每次呼叫皆透過 `fs.promises.mkdtemp` 於 `os.tmpdir()` 建立專屬空白暫存目錄作為 `cwd`，執行結束後立即移除，並嚴格鎖定 `--json-schema` 絕對路徑防止路徑遍歷。
+  - **受控雙模態沙盒目錄**：每次呼叫皆透過 `fs.promises.mkdtemp` 於 `os.tmpdir()` 建立專屬暫存目錄作為 `cwd`，執行結束後立即移除，並嚴格鎖定 `--json-schema` 絕對路徑防止路徑遍歷。純文字批次維持空白 `cwd` 與禁讀檔案；**看圖批次（Vision Mode）** 僅將該批投影片／PDF 頁面正規化後之圖檔（安全命名 `slide-img-XX.png` 等）複製進該獨立 `cwd`，維持 `--sandbox --disable-slash-commands`，提示詞強制要求只呼叫 `read_file` 檢視該批明確列出的當前目錄圖檔，且 `parseAgyOutput` 嚴格稽核所有 `read_file` 呼叫路徑皆必須位於該獨立 `cwd` 且屬於該批白名單圖片（越界或額外工具立即拒絕），同時支援解析與保留有效的多模態圖片回傳。
+  - **PPTX / PPT / PDF 多模態萃取（`textExtractor.js`）**：使用 `fflate` 解析 `.pptx` XML 並實施嚴格 Zip Bomb 防護（最多 1,500 個 entry、解壓總上限 80 MB、拒絕 `..` 與絕對路徑），依 `ppt/presentation.xml` 投影片實際順序輸出帶頁碼標記 `[Slide N]` 與 `[Speaker Notes]` 之分段；`.pptx` 支援雙看圖模式：
+    - `embedded`（預設，速度快）：透過 `_rels` 萃取 `ppt/media/*` 內嵌圖檔並校驗 PNG/JPEG/WEBP Magic Bytes、過濾 `< 3 KB` 小圖示與在 `>= 3` 頁投影片中重複出現 `> 50%` 頁數的母片 Logo／背景圖；
+    - `full_slide`（整頁投影片渲染，保留箭頭／紅框／表格標註）：先通過 Zip Bomb 驗證後，於獨立暫存目錄（含獨立 `-env:UserInstallation` 設定檔目錄，結束立即清除）呼叫 `soffice --headless --convert-to pdf` 再由 Ghostscript（`gs`）依該批頁碼渲染整頁 PNG；若無 `soffice` 或 `gs` 則自動安全退回 `embedded` 並附上提示。
+    舊版 `.ppt` 自動偵測 `soffice` 轉檔，缺工具時回傳清晰 `HTTP 400` 指引；`.pdf` 依 `[Page N]` 分頁萃取，低文字或含圖頁自動由 `gs` 渲染 PNG（每批上限 6 張圖）。
+  - **`med-school-tutor` 出題規範與難度分級**：內建 `high_block`（預設，模擬台灣醫師國考／USMLE Step 2 CK 高階臨床決策）、`vignette_hard` 與 `standard` 難度；強制嚴格範圍規則（Strict Scope Rule，臨床與機制細節須忠實對應教材或明確標註頁碼之一般醫學共識，嚴禁憑空捏造檢驗數值或投影片未提之次要機制）；支援貼上參考文本或從 `questions.json` 勾選既有 `past_exam` 標籤組裝 `<PAST_EXAM_STYLE_REFERENCE>` 考古題風格指引；強迫產出三段式高密度詳解（最佳答案病理／藥理機制、逐一排除其餘干擾選項之具體錯誤原因、`出處：Slide N` / `Page N` 頁碼引用）。
   - 參數順序固定（預設 `-p` 置於最後；多人共用 Linux 主機亦支援設定 `AGY_USE_STDIN_PROMPT=1` 改由 `stdin` 傳遞提示詞或搭配 `/proc` `hidepid=2` 避免命令列曝光）：
     `["--sandbox", "--disable-slash-commands", (若手動選用 effort: "--effort", effortLevel), "--print-timeout", "10m", "--output-format", "json", "--json-schema", schemaPath, (選填且經 /^[a-z0-9][a-z0-9._:/-]{1,79}$/i 白名單驗證、禁止 .. 與前導 -: "--model", model), "-p", promptText]`（已移除無效旗標 `--mode=plan`）。
-  - **控制字元清理、檔案內容驗證與反 Prompt Injection**：所有萃取與貼上文字皆先濾除 `\u0000` 等控制字元；上傳 PDF 強制檢查前 1024 bytes 具備 `%PDF-` 檔頭（掃描檔給出明確 OCR 提示）並設定 `pdfjs-dist` `isEvalSupported: false`，結構化匯入強制限制 `.csv`/`.json` 副檔名並攔截壓縮／PDF 二進位偽裝檔。提示詞將前批題幹隔離於 `<PREVIOUS_STEMS>` 純資料區塊，並對教材內容與標籤跳脫結構分隔標籤（`</SOURCE_MATERIAL>` 等）以阻斷標籤逃逸與二次注入。
-  - **逾時、多批部分保留與孤兒行程清理**：單批 `AGY_TIMEOUT_MS` 設為 `630,000` ms（10 分 30 秒，對應 `--print-timeout 10m`），單次請求上限 `MAX_BATCHES_PER_REQUEST = 8` 批、執行前預先檢核每批提示詞 UTF-8 長度、應用層總時限 `86` 分鐘、HTTP Socket 閒置逾時 `90` 分鐘（`headersTimeout`、`keepAliveTimeout` 與 `requestTimeout` 維持 Node.js 安全預設值）。若後續批次失敗而前批已有產出，自動保留已完成題目並附帶警告回傳。支援前端「取消執行」按鈕（`AbortController`）與斷線偵測（`req.on('close')` / `res.on('close')`），取消、逾時或伺服器收到 `SIGINT`/`SIGTERM` 時先送 `SIGTERM`、逾時未退補送 `SIGKILL` 終止整個 `agy` 行程群組。
-  - **可用模型自動偵測**：後端透過 `agy models` 解析本機可用模型清單（失敗時安全回退空陣列不阻斷啟動），提供功能 A 與功能 B 下拉選單、切換提示，並保留預設模型與自訂輸入。
-  - 所有 `promptText` 開頭強制加上：`Do not call any tools, read files, or run shell commands. Output only valid JSON matching the schema.`
-  - 超過 `15,000` 字元自動分段或提示分批處理（單段控制在 `12,000` 字元與 `85,000` UTF-8 bytes 以內，單次上限 `16` 段、執行上限 `8` 批）。
-- [x] **嚴格輸出、重複題偵測與原子化寫入規則**：
-  - `stdout` 強制設定 `10 MB` 累積上限（超過立即終止行程），支援單行與末尾多行 JSON 解析，驗證 `status === "SUCCESS"`、`denied_actions` 為空且無異常工具呼叫，**僅讀取 `structured_output` 欄位**。
+  - **控制字元清理、檔案內容驗證與反 Prompt Injection**：所有萃取與貼上文字皆先濾除 `\u0000` 等控制字元；上傳 PDF 強制檢查前 1024 bytes 具備 `%PDF-` 檔頭（掃描檔或純圖片講義支援自動看圖出題）並設定 `pdfjs-dist` `isEvalSupported: false`，`.pptx` 檢查 `PK` ZIP 檔頭與結構；結構化匯入強制限制 `.csv`/`.json` 副檔名並攔截壓縮／PDF 二進位偽裝檔。提示詞將前批題幹隔離於 `<PREVIOUS_STEMS>` 純資料區塊、考古題風格參考隔離於 `<PAST_EXAM_STYLE_REFERENCE>`，並對教材內容與標籤跳脫結構分隔標籤（`</SOURCE_MATERIAL>` 等）以阻斷標籤逃逸與二次注入。
+  - **單一 Worker 鎖、低額度自動避讓排程與斷線中止保護**：後端透過單一互斥鎖排隊執行 `agy` 出題（手動出題與背景定時排程互斥，避免並發打爆額度）；排程器（`scheduler.js`）支援可設定間隔（1/2/4/6/12 小時）、單輪批次（1–2 批）、勿擾時段、**低額度自動避讓門檻 `minQuotaPercent`**（預設 `15%`，範圍 `0`–`80%`，`0` 表示不限制：自動排程觸發前透過 `detectAgyUsage({ refresh: true })` 解析 ANSI／Tab／多空白格式之 `group`、`window`［`5-hour` / `weekly`］、`remainingPercent` 與 `resetAt`，若所選模型群組剩餘額度低於門檻則自動跳過本輪並寫入 `skipped_quota` 紀錄，不計入錯誤退避）與遇額度／逾時錯誤指數退避。單批 `AGY_TIMEOUT_MS` 設為 `630,000` ms（10 分 30 秒，對應 `--print-timeout 10m`），單次請求上限 `MAX_BATCHES_PER_REQUEST = 8` 批、應用層總時限 `86` 分鐘、HTTP Socket 閒置逾時 `90` 分鐘。支援前端與背景排程「取消執行」，取消、逾時或伺服器收到 `SIGINT`/`SIGTERM` 時先送 `SIGTERM`、逾時未退補送 `SIGKILL` 終止整個 `agy` 行程群組。
+  - **可用模型自動偵測**：後端透過 `agy models` 解析本機可用模型清單（失敗時安全回退空陣列不阻斷啟動），提供功能 A、功能 B 與背景排程下拉選單、切換提示，並保留預設模型與自訂輸入。
+  - 純文字模式 `promptText` 開頭強制加上：`Do not call any tools, read files, or run shell commands. Output only valid JSON matching the schema.`；多模態看圖模式開頭強制加上：`Use read_file ONLY to inspect the listed image files in the current working directory. Do not run shell commands, do not edit files, and do not access paths outside the current working directory. Output only valid JSON matching the schema.`
+  - 超過 `15,000` 字元自動結構化分段處理（單段控制在 `12,000` 字元與 `85,000` UTF-8 bytes 以內，單次上手動／排程出題最多每批 `6` 張圖）。
+- [x] **嚴格輸出、持久化待審核／Tag 工作流與原子化寫入規則**：
+  - `stdout` 強制設定 `10 MB` 累積上限（超過立即終止行程），支援單行與末尾多行 JSON 解析，驗證 `status === "SUCCESS"`、`denied_actions` 為空且無異常／越界工具呼叫，**僅讀取 `structured_output` 欄位**。
+  - **持久化待審核佇列與 Tag 確認工作流（`stateStore.js`）**：手動生成（功能 A）、AI 解析（功能 B）、結構化匯入與背景排程產出之候選題一律原子寫入 `local-admin/.state/review-queue.json`（含 `materialId`、`materialTitle`、`pageRange`、`visionUsed`、`imageCount`、`tagConfirmed`），支援單題編修、批次增刪／覆蓋 Tag、標記 Tag 已確認，並可選擇寫入「全部」或「僅 Tag 已確認」題目至 `/web/public/data/questions.json`，重開後端不遺失。
   - **題幹重複與高度相似偵測**：忽略空白與標點進行 NFKC 正規化與字元二元組（2-gram Dice `>= 0.82`）相似度比對，於待審核預覽區即時標記重複／相似卡片，並在寫入題庫前二次攔截確認（`HTTP 409`，需顯式確認 `allowDuplicates` 才允許寫入）。
-  - `questionStore.js` 寫入題庫採用 `fs.open` + `fh.sync()`（`fsync`）後再 `rename` 原子替換，並確保於 `finally` 區塊清理未完成之 `.tmp` 暫存檔。
+  - `questionStore.js` 與 `stateStore.js` 寫入 JSON 與教材檔皆採用寫入佇列串行化、`fs.open` + `fh.sync()`（`fsync`）後再 `rename` 原子替換，並於 `finally` 區塊清理未完成之 `.tmp` 暫存檔。
+- [x] **後台受控「一鍵發布題庫（Git Publish）」安全護欄（`gitPublisher.js`）**：
+  - 全程使用 `execFile('git', args, { shell: false, cwd: REPO_ROOT })` 與 `GIT_TERMINAL_PROMPT=0`，絕不拼接 shell 字串，並由與排程器獨立的發布互斥鎖防止重複連點。
+  - `POST /api/publish/questions` 執行前強制驗證 5 道護欄：(1) 目前分支必須為 `main`（非 detached HEAD 且無合併衝突）；(2) Git 暫存區（`git diff --cached --name-only`）與本地未推送提交不得包含 `web/public/data/questions.json` 以外的任何檔案，防止誤推程式碼；(3) `validateQuestionBank()` 驗證題庫完全合法；(4) 確認題庫確實有未提交或未推送變更（拒絕空提交）；(5) 選填備註濾除控制字元與前導 `-` 並限制 80 字元以內（預設 `chore(bank): update questions.json (N questions)`），所有錯誤皆經 `redactSensitiveText` 與 `redactLocalPaths` 遮罩。
 - [x] **前端 XSS、CSP、大題庫效能與儲存安全防護（`/web`）**：
   - `web/index.html` 內建 `referrer="no-referrer"` 與嚴格 `Content-Security-Policy`（開發模式透過 `vite.config.ts` 自動相容 HMR，正式建置保留 `script-src 'self'`）。
   - 透過純 React JSX 元件 `SafeMarkdown.tsx` 渲染題幹、選項與詳解（零 `dangerouslySetInnerHTML`），Markdown 連結僅允許 `http:` / `https:` 絕對網址（自動攔截 `javascript:`、`data:` 等危險協定並降級為純文字）。
@@ -97,16 +106,27 @@ quiz-system/
 └── local-admin/                        # 【本機管理工具】僅於 localhost:3001 執行
     ├── package.json
     ├── question-schema.json            # agy --json-schema 嚴格輸出結構定義
+    ├── .state/                         # 【本機狀態，已加入 .gitignore】教材庫、排程設定、紀錄與待審核佇列
+    │   ├── uploads/
+    │   ├── materials.json
+    │   ├── jobs.json
+    │   ├── review-queue.json
+    │   └── scheduler.json
+    ├── systemd/
+    │   └── quiz-system-admin.service.example # 使用 %h 之 systemd --user 常駐背景服務範本
     ├── public/
-    │   ├── index.html                  # 本機管理介面（功能 A/B/C + 待審核預覽區）
+    │   ├── index.html                  # 本機管理介面（一鍵題庫發布 + 功能 A/B/C + 排程自動化 + 待審核 Tag 工作流）
     │   ├── styles.css
     │   └── app.js
     └── src/
-        ├── config.js                   # 埠號、路徑、分段字數、單批上限與逾時設定
-        ├── agyClient.js                # agy 與可用模型偵測、無頭沙盒 spawn、--effort 自動回退與 JSON 解析
-        ├── textExtractor.js            # PDF / MD / TXT 文字萃取與安全分段模組
+        ├── config.js                   # 埠號、路徑、.state 路徑、分段字數、看圖、排程與發布限制設定
+        ├── stateStore.js               # .state/ 原子化 JSON 與教材檔儲存管理模組
+        ├── agyClient.js                # agy 與額度／模型偵測、雙模態沙盒 spawn、med-school-tutor 提示詞與輸出稽核
+        ├── textExtractor.js            # PPTX（embedded / full_slide）/ PPT / PDF / MD / TXT 多模態圖文萃取模組
         ├── structuredImport.js         # CSV / JSON 範本產生與結構化考古題解析
         ├── questionStore.js            # 題庫 Schema 驗證與原子化 CRUD 寫入模組
+        ├── scheduler.js                # 單一 Worker 鎖、低額度自動避讓排程器、退避重試與持久化佇列匯入
+        ├── gitPublisher.js             # 受控 Git 狀態檢查與僅限 questions.json 之一鍵提交推送護欄模組
         └── server.js                   # Express 伺服器與 API 路由（127.0.0.1:3001）
 ```
 
@@ -150,17 +170,30 @@ quiz-system/
 
 | 方法與路徑 | 說明 |
 | --- | --- |
-| `GET /api/health` | 檢查伺服器與本機 `agy` 狀態（支援 `?refresh=1` 重新偵測），並回傳字數分段與單批題數設定 |
+| `GET /api/health` | 檢查伺服器、本機 `agy`、`gs`/`soffice` 工具與排程器狀態（支援 `?refresh=1` 重新偵測） |
 | `GET /api/models` | 執行本機 `agy models` 解析可用模型清單與切換提示（支援 `?refresh=1`，失敗時安全回退空陣列） |
+| `GET /api/usage` | 解析本機 `agy usage` 各模型群組之 `group`、`window`（`5-hour` / `weekly`）、`remainingPercent` 與 `resetAt`（無敏感金鑰） |
 | `GET /api/questions` | 讀取並篩選題庫（支援 `q` 關鍵字、`tag`、`sourceType`、`type`） |
 | `POST /api/questions/batch` | 批次驗證並附加寫入題目至 `/web/public/data/questions.json` |
 | `PUT /api/questions/:id` | 編輯並更新指定題目 |
 | `DELETE /api/questions/:id` | 刪除指定題目 |
 | `GET /api/templates/past-exam.csv` | 下載標準考古題 CSV 範本（UTF-8 BOM） |
 | `GET /api/templates/past-exam.json` | 下載標準考古題 JSON 範本 |
-| `POST /api/import/structured` | 結構化 CSV / JSON 上傳解析；支援直接寫入或送入待審核區 |
-| `POST /api/ai/generate` | **功能 A**：上傳 `.pdf`/`.md`/`.txt` 或貼文，由 `agy` 出題（預設 `single`，超過 5 題自動拆批並防重複）送入待審核區 |
-| `POST /api/ai/parse-past-exam` | **功能 B**：上傳考古題 `.pdf` 或貼文，由 `agy` 純格式解析並支援選填補齊詳解 |
+| `POST /api/import/structured` | 結構化 CSV / JSON 上傳解析；支援直接寫入或持久化寫入待審核區 |
+| `POST /api/ai/generate` | **功能 A**：上傳 `.pptx`（支援 `embedded` 內嵌圖片或 `full_slide` 整頁渲染）/`.ppt`/`.pdf`/`.md`/`.txt` 或貼文，由 `agy` 出題並寫入待審核佇列 |
+| `POST /api/ai/parse-past-exam` | **功能 B**：上傳考古題 `.pdf` 或貼文，由 `agy` 純格式解析並支援選填補齊詳解與持久化寫入待審核區 |
+| `GET /api/review-queue` | 讀取持久化待審核佇列（含來源教材、頁碼、看圖標記與 `tagConfirmed` 狀態） |
+| `PUT /api/review-queue/:reviewId` | 編修待審核佇列單題內容、Tag 與確認狀態 |
+| `POST /api/review-queue/bulk-tags` | 批次對指定待審核題目新增／取代／移除 Tag 或標記為 Tag 已確認 |
+| `POST /api/review-queue/commit` | 將待審核題目（全部／已確認／指定項目）驗證後寫入 `questions.json` 並從佇列移除 |
+| `DELETE /api/review-queue/:reviewId`、`DELETE /api/review-queue` | 刪除單筆或清空（／僅清除已確認）待審核項目 |
+| `GET /api/materials`、`POST /api/materials` | 管理本機教材庫：上傳 `.pptx`/`.ppt`/`.pdf`/`.md`/`.txt` 自動切段並追蹤每段頁碼與已處理進度 |
+| `PUT /api/materials/:id`、`PATCH /api/materials/:id`、`DELETE /api/materials/:id` | 更新教材啟用狀態／每輪設定／PPTX 看圖模式或刪除教材與本機檔案 |
+| `POST /api/materials/:id/run-next` | 立即執行指定教材的下一未出題段落（受單一 Worker 鎖保護） |
+| `GET /api/scheduler`、`PUT /api/scheduler` | 讀取／更新自動排程設定（間隔、單輪批次、`minQuotaPercent` 低額度避讓門檻、勿擾時段等）與最近執行紀錄 |
+| `POST /api/scheduler/run-now`、`POST /api/scheduler/cancel` | 立即觸發一次背景排程輪詢或中止執行中的背景任務 |
+| `GET /api/publish/status` | 唯讀檢查目前 Git 分支、`questions.json` 是否有未提交／未推送變更、暫存區乾淨度與題庫總題數 |
+| `POST /api/publish/questions` | 受控一鍵提交並推送 `web/public/data/questions.json` 至 `origin/main`（含分支、暫存區、Schema 與空提交防護） |
 
 ---
 
@@ -188,6 +221,23 @@ npm run install:all
 ```bash
 npm run web:build
 ```
+
+### 6.4 Linux / WSL2 `systemd --user` 常駐背景服務與筆電零額外軟體遠端操作
+
+1. **啟用使用者級常駐服務**（使用 `local-admin/systemd/quiz-system-admin.service.example` 內建 `%h` 家目錄變數，免硬編碼帳號）：
+   ```bash
+   mkdir -p ~/.config/systemd/user
+   cp ~/quiz-system/local-admin/systemd/quiz-system-admin.service.example \
+      ~/.config/systemd/user/quiz-system-admin.service
+   systemctl --user daemon-reload
+   systemctl --user enable --now quiz-system-admin.service
+   # 選用：登出 SSH 後仍保持背景定時排程持續運作
+   loginctl enable-linger "$USER"
+   ```
+2. **從筆電安全連線管理後台（維持伺服器僅綁定 `127.0.0.1:3001`，無須開放公網埠或安裝額外軟體）**：
+   - **方式 A（原生 SSH 本機埠轉發）**：於筆電終端機執行 `ssh -L 3001:127.0.0.1:3001 <主機帳號>@<主機位址>`，接著在筆電瀏覽器開啟 `http://localhost:3001`。
+   - **方式 B（VS Code Remote-SSH）**：以 VS Code Remote-SSH 連入主機後，於底部 **Ports（連接埠）** 面板轉發 `3001` 埠，於筆電瀏覽器開啟 `http://localhost:3001`。
+   - 在筆電上完成「待審核與 Tag 確認 → 寫入題庫 → 一鍵推上 GitHub Pages」後，約 1–2 分鐘公開練習站即自動更新。
 
 ---
 

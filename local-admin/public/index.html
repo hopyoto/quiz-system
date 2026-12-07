@@ -12,13 +12,15 @@
         <div>
           <h1>本機出題與題庫管理工具</h1>
           <p class="subtitle">
-            100% 本機執行（<code>localhost:3001</code>）· 不使用 API Key · 直接讀寫
+            100% 本機執行（<code>localhost:3001</code>）· 支援 PPTX/PDF 看圖出題 · 不使用 API Key · 直接讀寫
             <code>web/public/data/questions.json</code>
           </p>
         </div>
 
         <div class="status-cluster">
           <div id="bank-count-pill" class="pill pill-neutral">題庫讀取中...</div>
+          <div id="scheduler-status-pill" class="pill pill-neutral">排程：讀取中</div>
+          <div id="tools-status-pill" class="pill pill-neutral" title="本機多模態轉檔工具狀態">工具檢查中...</div>
           <div id="agy-status-pill" class="pill pill-neutral" title="正在檢查本機 agy 狀態">
             <span class="dot"></span>
             <span id="agy-status-text">檢查 agy 中...</span>
@@ -34,9 +36,45 @@
       <div id="agy-warning-banner" class="alert alert-danger hidden" role="alert"></div>
       <div id="global-toast" class="toast hidden" role="status"></div>
 
+      <!-- 題庫發布狀態與一鍵推上 GitHub Pages -->
+      <section id="publish-card" class="card publish-card" aria-label="題庫發布狀態">
+        <div class="publish-card-inner">
+          <div class="publish-info">
+            <div class="publish-title-row">
+              <h2>題庫發布狀態與一鍵推上 GitHub Pages</h2>
+              <span id="publish-status-badge" class="chip">檢查中...</span>
+            </div>
+            <p id="publish-status-detail" class="help-text">
+              正在檢查本機 Git 分支與 <code>web/public/data/questions.json</code> 變更狀態...
+            </p>
+            <div id="publish-result-banner" class="alert alert-info hidden"></div>
+          </div>
+
+          <div class="publish-controls">
+            <input
+              id="publish-note-input"
+              type="text"
+              maxlength="80"
+              placeholder="選填備註（80 字內，留空自動帶入標準訊息）"
+            />
+            <div class="actions">
+              <button id="publish-refresh-btn" type="button" class="btn btn-secondary btn-sm">
+                重新檢查狀態
+              </button>
+              <button id="publish-submit-btn" type="button" class="btn btn-primary btn-sm" disabled>
+                一鍵推上 GitHub Pages
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <nav class="tabs" aria-label="功能分頁">
         <button type="button" class="tab-btn active" data-tab="generate">
-          功能 A：AI 學習資料出題
+          功能 A：AI 單次出題
+        </button>
+        <button type="button" class="tab-btn" data-tab="scheduler">
+          教材庫與定時排程 <span id="materials-badge" class="badge">0</span>
         </button>
         <button type="button" class="tab-btn" data-tab="import">
           功能 B：匯入考古題
@@ -45,7 +83,7 @@
           功能 C：現有題庫管理
         </button>
         <button type="button" id="tab-review-btn" class="tab-btn tab-review" data-tab="review">
-          待審核預覽區 <span id="review-badge" class="badge">0</span>
+          待審核與 Tag 確認 <span id="review-badge" class="badge">0</span>
         </button>
       </nav>
 
@@ -53,16 +91,16 @@
       <section id="panel-generate" class="tab-panel active">
         <div class="card">
           <div class="card-header">
-            <h2>上傳學習資料並由本機 agy 出題</h2>
+            <h2>上傳教材並由本機 agy 出題（支援 PPTX / PDF 多模態看圖）</h2>
             <p class="help-text">
-              後端於 Node.js 萃取純文字後以無頭沙盒模式呼叫 <code>agy</code> 出題，產出後先進入待審核預覽區供您確認與修改。
+              依循 <code>med-school-tutor</code> 區段高難度標準與 Strict Scope Rule，產出後自動持久化存入「待審核與 Tag 確認」區。
             </p>
           </div>
 
           <form id="generate-form" class="form-grid">
             <div class="field col-span-2">
-              <label for="gen-file">上傳學習資料（支援 .pdf、.md、.txt，最大 20 MB）</label>
-              <input id="gen-file" name="file" type="file" accept=".pdf,.md,.txt,.markdown" />
+              <label for="gen-file">上傳學習資料（支援 .pptx、.ppt、.pdf、.md、.txt，最大 50 MB）</label>
+              <input id="gen-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" />
             </div>
 
             <div class="field col-span-2">
@@ -73,11 +111,11 @@
               <textarea
                 id="gen-text"
                 name="text"
-                rows="7"
+                rows="6"
                 placeholder="請貼上講義重點、課文摘要或筆記內容..."
               ></textarea>
               <p id="gen-length-warning" class="field-warning hidden">
-                輸入文字超過 15,000 字元；建議維持勾選下方「自動分段」，或自行分批處理以避免高密度文本過長拖慢生成。
+                輸入文字超過 15,000 字元；建議維持勾選下方「自動分段」，或改至「教材庫與定時排程」分批覆蓋整份教材。
               </p>
             </div>
 
@@ -85,16 +123,18 @@
               <label for="gen-count">出題數量（1–30）</label>
               <input id="gen-count" name="count" type="number" min="1" max="30" value="5" required />
               <p class="field-hint">
-                超過 5 題時後端會自動拆為每批最多 5 題分批呼叫 agy，完成後合併進入待審核區。
+                超過 5 題時後端會自動拆為每批最多 5 題分批呼叫 agy，並於詳解標註頁碼出處。
               </p>
             </div>
 
             <div class="field">
-              <label for="gen-difficulty">題目難度</label>
+              <label for="gen-difficulty">題目難度（med-school-tutor 標準）</label>
               <select id="gen-difficulty" name="difficulty">
-                <option value="easy">簡單（基礎概念）</option>
-                <option value="medium" selected>中等（理解與應用）</option>
-                <option value="hard">困難（進階分析推論）</option>
+                <option value="high_block" selected>區段高難度（預設：機轉＋鑑別＋數據）</option>
+                <option value="vignette_hard">高階臨床情境（二階整合推論）</option>
+                <option value="standard">區段核心重點（標準難度）</option>
+                <option value="medium">一般中等難度</option>
+                <option value="hard">一般困難難度</option>
                 <option value="mixed">難易混合</option>
               </select>
             </div>
@@ -131,7 +171,7 @@
                 placeholder="輸入自訂模型 ID（例如 gemini-4-neon-low）"
               />
               <p id="gen-model-hint" class="field-hint">
-                未指定時使用本機 agy 預設模型；若遇逾時可改選 -low 或 -medium 等較快模型。
+                未指定時使用本機 agy 預設模型；看圖出題建議選用支援多模態之 Gemini 模型。
               </p>
             </div>
 
@@ -141,7 +181,7 @@
                 id="gen-source-label"
                 name="sourceLabel"
                 type="text"
-                placeholder="例如：第3章講義（留空則依檔名自動帶入）"
+                placeholder="例如：腎臟生理學 Slide（留空則依檔名帶入）"
               />
             </div>
 
@@ -151,7 +191,7 @@
                 id="gen-tags"
                 name="tags"
                 type="text"
-                placeholder="例如：計算機概論, 資訊安全"
+                placeholder="例如：腎臟區段, 生理學"
               />
             </div>
 
@@ -162,8 +202,34 @@
                 name="styleInstructions"
                 type="text"
                 maxlength="1000"
-                placeholder="例如：偏重實務情境應用、避免直接照抄定義"
+                placeholder="例如：強化電解質與酸鹼平衡數據判讀、強調與類似機轉鑑別"
               />
+            </div>
+
+            <div class="field col-span-2">
+              <label>選填考古題風格參考（僅模仿難度、情境比例與誘答項設計，絕不照抄或考題外內容）</label>
+              <div id="gen-past-exam-ref-tags" class="chip-picker"></div>
+              <textarea
+                id="gen-past-exam-ref-text"
+                name="pastExamRefText"
+                rows="3"
+                placeholder="選填：直接貼上數題歷屆考古題作為風格參考，或點選上方題庫考古題標籤自動帶入..."
+              ></textarea>
+            </div>
+
+            <div class="field checkbox-row">
+              <label class="checkbox-label">
+                <input id="gen-enable-vision" name="enableVision" type="checkbox" checked />
+                <span>啟用多模態看圖出題（讀取 .pptx 投影片與 .pdf 圖表頁面，每批最多 6 張圖）</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="gen-pptx-vision-mode">PPTX 看圖方式（上傳 .pptx 時生效）</label>
+              <select id="gen-pptx-vision-mode" name="pptxVisionMode">
+                <option value="embedded" selected>內嵌圖片萃取（預設：速度快，自動過濾重複 Logo）</option>
+                <option value="full_slide" data-requires-soffice="1">整頁投影片渲染（保留箭頭／紅框／表格標註，需 LibreOffice）</option>
+              </select>
             </div>
 
             <div class="field col-span-2 checkbox-row">
@@ -185,6 +251,227 @@
           </form>
 
           <div id="gen-error-box" class="alert alert-danger hidden"></div>
+        </div>
+      </section>
+
+      <!-- 教材庫與定時排程 -->
+      <section id="panel-scheduler" class="tab-panel">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header row-between">
+              <div>
+                <h2>排程設定與配額監控</h2>
+                <p class="help-text">
+                  可定時自動推進未覆蓋的教材批次，穩定利用 <code>agy</code> 五小時／每週配額；所有產出皆持久化保存於待審核區。
+                </p>
+              </div>
+              <button id="refresh-usage-btn" type="button" class="btn btn-secondary btn-sm">
+                重新查詢配額（agy usage）
+              </button>
+            </div>
+
+            <div id="active-job-banner" class="alert alert-info hidden"></div>
+
+            <div class="scheduler-grid">
+              <form id="scheduler-form" class="form-grid">
+                <div class="field col-span-2 checkbox-row">
+                  <label class="checkbox-label">
+                    <input id="sched-enabled" type="checkbox" />
+                    <span>啟用背景定時自動出題排程（單執行緒鎖定，同時最多只跑 1 批任務）</span>
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label for="sched-interval">執行間隔</label>
+                  <select id="sched-interval">
+                    <option value="1">每 1 小時</option>
+                    <option value="2" selected>每 2 小時</option>
+                    <option value="4">每 4 小時</option>
+                    <option value="6">每 6 小時</option>
+                    <option value="12">每 12 小時</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="sched-max-batches">每次觸發最多執行批數</label>
+                  <select id="sched-max-batches">
+                    <option value="1" selected>1 批（推薦，最省配額）</option>
+                    <option value="2">2 批</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="sched-active-material">優先執行教材</label>
+                  <select id="sched-active-material">
+                    <option value="">自動依序挑選待處理教材</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="sched-min-quota">低額度自動避讓門檻（0–80%）</label>
+                  <input id="sched-min-quota" type="number" min="0" max="80" value="15" required />
+                  <p class="field-hint">5 小時或每週配額低於此百分比時自動跳過該輪（0 為不限制）。</p>
+                </div>
+
+                <div class="field">
+                  <label class="checkbox-label">
+                    <input id="sched-quiet-enabled" type="checkbox" />
+                    <span>啟用靜音時段（暫停自動排程）</span>
+                  </label>
+                  <div class="inline-hours">
+                    <input id="sched-quiet-start" type="number" min="0" max="23" value="1" />
+                    <span>時 至</span>
+                    <input id="sched-quiet-end" type="number" min="0" max="23" value="7" />
+                    <span>時</span>
+                  </div>
+                </div>
+
+                <div class="actions col-span-2">
+                  <button type="submit" class="btn btn-primary btn-sm">儲存排程設定</button>
+                  <span id="sched-countdown" class="help-text"></span>
+                </div>
+              </form>
+
+              <div class="usage-box">
+                <h3>本機 agy 配額狀態（agy usage）</h3>
+                <div id="usage-list" class="usage-list">讀取中...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>新增長份教材至排程教材庫</h2>
+              <p class="help-text">
+                上傳整份 <code>.pptx</code>、<code>.pdf</code>、<code>.md</code> 或 <code>.txt</code> 講義，系統會依頁碼與看圖上限自動切分有序批次並追蹤覆蓋進度。
+              </p>
+            </div>
+
+            <form id="material-upload-form" class="form-grid">
+              <div class="field col-span-2">
+                <label for="mat-file">選擇教材檔案（.pptx、.ppt、.pdf、.md、.txt，最大 50 MB）</label>
+                <input id="mat-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" required />
+              </div>
+
+              <div class="field">
+                <label for="mat-title">教材任務名稱</label>
+                <input id="mat-title" name="title" type="text" placeholder="例如：心臟內科 Block 3（留空自動帶入檔名）" />
+              </div>
+
+              <div class="field">
+                <label for="mat-source-label">來源名稱（sourceLabel）</label>
+                <input id="mat-source-label" name="sourceLabel" type="text" placeholder="例如：心臟內科講義 Ch.4" />
+              </div>
+
+              <div class="field">
+                <label for="mat-tags">預設分類標籤（逗號分隔）</label>
+                <input id="mat-tags" name="tags" type="text" placeholder="例如：心臟內科, 臨床醫學" />
+              </div>
+
+              <div class="field">
+                <label for="mat-count">每批產出題數（1–5）</label>
+                <input id="mat-count" name="questionsPerBatch" type="number" min="1" max="5" value="5" required />
+              </div>
+
+              <div class="field">
+                <label for="mat-difficulty">難度標準</label>
+                <select id="mat-difficulty" name="difficulty">
+                  <option value="high_block" selected>區段高難度（med-school-tutor 預設）</option>
+                  <option value="vignette_hard">高階臨床情境（二階整合推論）</option>
+                  <option value="standard">區段核心重點（標準難度）</option>
+                  <option value="hard">困難</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mat-type">題型設定</label>
+                <select id="mat-type" name="questionType">
+                  <option value="single" selected>純單選題（SBA 預設）</option>
+                  <option value="multiple">純多選題</option>
+                  <option value="mixed">單選 / 多選混合</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mat-effort">推理強度（--effort）</label>
+                <select id="mat-effort" name="effort">
+                  <option value="" selected>自動（不傳入 --effort）</option>
+                  <option value="low">low</option>
+                  <option value="medium">medium</option>
+                  <option value="high">high</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mat-model-select">指定模型（--model）</label>
+                <select id="mat-model-select" name="modelSelect">
+                  <option value="">使用 agy 預設模型（不傳入 --model）</option>
+                  <option value="__custom__">自訂模型 ID（手動輸入）</option>
+                </select>
+                <input
+                  id="mat-model-custom"
+                  type="text"
+                  class="model-custom-input hidden"
+                  placeholder="輸入自訂模型 ID"
+                />
+                <p id="mat-model-hint" class="field-hint">未指定時使用本機 agy 預設模型。</p>
+              </div>
+
+              <div class="field col-span-2">
+                <label for="mat-style">額外出題風格指示（選填）</label>
+                <input id="mat-style" name="styleInstructions" type="text" maxlength="1000" placeholder="例如：特別注重圖片數據與首選治療機轉" />
+              </div>
+
+              <div class="field col-span-2">
+                <label>選填考古題風格參考（套用至本教材每一批次）</label>
+                <div id="mat-past-exam-ref-tags" class="chip-picker"></div>
+                <textarea id="mat-past-exam-ref-text" name="pastExamRefText" rows="2" placeholder="選填：貼上考古題範例文字或勾選上方標籤..."></textarea>
+              </div>
+
+              <div class="field checkbox-row">
+                <label class="checkbox-label">
+                  <input id="mat-enable-vision" name="enableVision" type="checkbox" checked />
+                  <span>啟用多模態看圖出題（讀取投影片圖表／PDF 影像頁面）</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="mat-pptx-vision-mode">PPTX 看圖方式</label>
+                <select id="mat-pptx-vision-mode" name="pptxVisionMode">
+                  <option value="embedded" selected>內嵌圖片萃取（預設：速度快，過濾重複 Logo）</option>
+                  <option value="full_slide" data-requires-soffice="1">整頁投影片渲染（保留箭頭／紅框／表格標註，需 LibreOffice）</option>
+                </select>
+              </div>
+
+              <div class="actions col-span-2">
+                <button id="mat-upload-btn" type="submit" class="btn btn-primary">
+                  上傳教材並建立分批覆蓋計畫
+                </button>
+              </div>
+            </form>
+
+            <div id="mat-error-box" class="alert alert-danger hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header row-between">
+              <div>
+                <h2>教材庫與覆蓋進度</h2>
+                <p class="help-text">各教材依頁碼順序逐批推進，所有產出自動帶入前批題幹防重複並送入「待審核與 Tag 確認」。</p>
+              </div>
+              <button id="materials-refresh-btn" type="button" class="btn btn-secondary btn-sm">
+                重新整理進度
+              </button>
+            </div>
+            <div id="materials-list" class="question-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>近期排程與任務執行日誌</h2>
+            </div>
+            <div id="jobs-list" class="jobs-list"></div>
+          </div>
         </div>
       </section>
 
@@ -230,7 +517,7 @@
                   id="struct-tags"
                   name="tags"
                   type="text"
-                  placeholder="例如：考古題, 資料庫"
+                  placeholder="例如：考古題, 生理學"
                 />
               </div>
 
@@ -259,14 +546,14 @@
             <div class="card-header">
               <h2>2. 非結構化考古題 AI 純格式解析匯入</h2>
               <p class="help-text">
-                由 Node.js 萃取 PDF 或純文字後交由 <code>agy</code> 執行純格式解析，嚴禁改寫原題幹與標準答案；解析結果將進入待審核預覽區（<code>sourceType: "past_exam"</code>）。
+                由 Node.js 萃取 PDF 或純文字後交由 <code>agy</code> 執行純格式解析，嚴禁改寫原題幹與標準答案；解析結果將進入待審核區（<code>sourceType: "past_exam"</code>）。
               </p>
             </div>
 
             <form id="past-exam-ai-form" class="form-grid">
               <div class="field col-span-2">
-                <label for="exam-file">上傳考古題檔案（.pdf、.md、.txt）</label>
-                <input id="exam-file" name="file" type="file" accept=".pdf,.md,.txt,.markdown" />
+                <label for="exam-file">上傳考古題檔案（.pdf、.pptx、.md、.txt）</label>
+                <input id="exam-file" name="file" type="file" accept=".pdf,.pptx,.md,.txt,.markdown" />
               </div>
 
               <div class="field col-span-2">
@@ -335,7 +622,7 @@
                   id="exam-tags"
                   name="tags"
                   type="text"
-                  placeholder="例如：考古題, 作業系統"
+                  placeholder="例如：考古題, 解剖學"
                 />
               </div>
 
@@ -400,14 +687,14 @@
         </div>
       </section>
 
-      <!-- 待審核預覽區 -->
+      <!-- 待審核與 Tag 確認區 -->
       <section id="panel-review" class="tab-panel">
         <div class="card">
           <div class="card-header row-between">
             <div>
-              <h2>待審核預覽區</h2>
+              <h2>待審核與 Tag 確認區（持久化保存）</h2>
               <p class="help-text">
-                請確認或逐題修改題幹、選項、答案與詳解；確認無誤後按下「確認寫入題庫」，才會正式儲存至
+                所有手動與排程產出皆持久化保存於本機，重整或重新開啟不遺失。請確認題目內容與分類 Tag 後寫入
                 <code>web/public/data/questions.json</code>。
               </p>
             </div>
@@ -415,10 +702,52 @@
               <button id="review-clear-btn" type="button" class="btn btn-ghost" disabled>
                 清空全部
               </button>
-              <button id="review-commit-btn" type="button" class="btn btn-primary" disabled>
-                確認寫入題庫（0 題）
+              <button id="review-commit-selected-btn" type="button" class="btn btn-secondary" disabled>
+                寫入已勾選（0 題）
+              </button>
+              <button id="review-commit-confirmed-btn" type="button" class="btn btn-primary" disabled>
+                只寫入已確認 Tag（0 題）
               </button>
             </div>
+          </div>
+
+          <div class="filter-bar review-filter-bar">
+            <select id="review-filter-material">
+              <option value="">全部教材來源</option>
+            </select>
+            <select id="review-filter-tag-status">
+              <option value="">全部 Tag 確認狀態</option>
+              <option value="false">僅顯示：待確認 Tag</option>
+              <option value="true">僅顯示：已確認 Tag</option>
+            </select>
+            <button id="review-refresh-btn" type="button" class="btn btn-secondary btn-sm">
+              重新載入待審核佇列
+            </button>
+          </div>
+
+          <div id="review-bulk-bar" class="bulk-tag-bar">
+            <div class="bulk-select-actions">
+              <button id="review-select-all-btn" type="button" class="btn btn-ghost btn-sm">全選目前篩選</button>
+              <button id="review-select-unconfirmed-btn" type="button" class="btn btn-ghost btn-sm">選取待確認 Tag</button>
+              <button id="review-unselect-all-btn" type="button" class="btn btn-ghost btn-sm">取消全選</button>
+              <span id="review-selected-count" class="help-text">已勾選 0 題</span>
+            </div>
+            <div class="bulk-tag-controls">
+              <select id="bulk-tag-mode">
+                <option value="add">新增 Tag</option>
+                <option value="replace">替換全部 Tag</option>
+                <option value="remove">移除 Tag</option>
+              </select>
+              <input id="bulk-tags-input" type="text" placeholder="輸入標籤（逗號分隔，如：心臟內科, 病理）" />
+              <label class="checkbox-label">
+                <input id="bulk-mark-confirmed" type="checkbox" checked />
+                <span>套用後標記「已確認 Tag」</span>
+              </label>
+              <button id="bulk-apply-tags-btn" type="button" class="btn btn-primary btn-sm">
+                套用至已勾選題目
+              </button>
+            </div>
+            <div id="bulk-tag-suggestions" class="chip-picker"></div>
           </div>
 
           <div id="review-meta-banner" class="alert alert-info hidden"></div>

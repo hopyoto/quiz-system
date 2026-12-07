@@ -1,0 +1,37 @@
+# Quiz System Local Admin & Scheduler — systemd user unit example
+# Uses %h (user home directory specifier) with zero hardcoded usernames or secrets.
+#
+# Install & enable (run as your normal Linux / WSL2 user, NOT root):
+#   mkdir -p ~/.config/systemd/user
+#   cp ~/quiz-system/local-admin/systemd/quiz-system-admin.service.example \
+#      ~/.config/systemd/user/quiz-system-admin.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now quiz-system-admin.service
+#
+# Optional (keep background scheduler alive after SSH logout):
+#   loginctl enable-linger "$USER"
+#
+# Remote access from laptop (zero extra software, keeps 127.0.0.1 loopback security):
+#   ssh -L 3001:127.0.0.1:3001 <your-host>
+#   # Or forward port 3001 in VS Code Remote-SSH "Ports" panel, then open http://localhost:3001
+
+[Unit]
+Description=Quiz System Local Admin & Background Scheduler (127.0.0.1:3001)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/quiz-system
+Environment=NODE_ENV=production
+Environment=LOCAL_ADMIN_PORT=3001
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node %h/quiz-system/local-admin/src/server.js
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

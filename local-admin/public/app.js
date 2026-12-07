@@ -7,130 +7,24 @@
     activeTab: 'generate',
     reviewQueue: [],
     reviewMeta: null,
+    selectedReviewIds: new Set(),
     bankQuestions: [],
     allBankStems: [],
     availableTags: [],
+    pastExamTags: [],
     availableModels: [],
     modelsError: '',
     totalCount: 0,
+    materials: [],
+    schedulerOverview: null,
+    usage: null,
+    publishStatus: null,
+    tools: { gs: false, soffice: false },
+    genRefTags: new Set(),
+    matRefTags: new Set(),
   };
 
-  function normalizeStemForDedup(stem) {
-    return String(stem ?? '')
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[\s\p{P}\p{S}]+/gu, '');
-  }
-
-  function computeStemSimilarity(normA, normB) {
-    if (!normA || !normB) return 0;
-    if (normA === normB) return 1;
-    if (normA.length < 4 || normB.length < 4) return 0;
-
-    const mapA = new Map();
-    for (let i = 0; i < normA.length - 1; i += 1) {
-      const bg = normA.slice(i, i + 2);
-      mapA.set(bg, (mapA.get(bg) || 0) + 1);
-    }
-    const mapB = new Map();
-    for (let i = 0; i < normB.length - 1; i += 1) {
-      const bg = normB.slice(i, i + 2);
-      mapB.set(bg, (mapB.get(bg) || 0) + 1);
-    }
-
-    let inter = 0;
-    for (const [bg, countA] of mapA.entries()) {
-      const countB = mapB.get(bg) || 0;
-      if (countB > 0) inter += Math.min(countA, countB);
-    }
-    return (2 * inter) / (normA.length - 1 + (normB.length - 1));
-  }
-
-  function detectReviewDuplicates() {
-    const bankEntries = state.allBankStems
-      .map((item) => ({
-        id: String(item.id || ''),
-        question: String(item.question || ''),
-        norm: normalizeStemForDedup(item.question),
-      }))
-      .filter((item) => item.norm.length >= 4);
-
-    const seenInReview = [];
-    const results = new Map();
-
-    state.reviewQueue.forEach((cand, idx) => {
-      const norm = normalizeStemForDedup(cand.question);
-      if (norm.length >= 4) {
-        let best = null;
-
-        for (const ex of bankEntries) {
-          if (cand.id && ex.id && cand.id === ex.id) continue;
-          if (norm === ex.norm) {
-            best = {
-              source: 'bank',
-              matchedId: ex.id,
-              matchedQuestion: ex.question,
-              similarity: 1,
-              exact: true,
-            };
-            break;
-          }
-          if (norm.length >= 10 && ex.norm.length >= 10) {
-            const sim = computeStemSimilarity(norm, ex.norm);
-            if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
-              best = {
-                source: 'bank',
-                matchedId: ex.id,
-                matchedQuestion: ex.question,
-                similarity: sim,
-                exact: false,
-              };
-            }
-          }
-        }
-
-        if (!best || !best.exact) {
-          for (const prev of seenInReview) {
-            if (!prev.norm) continue;
-            if (norm === prev.norm) {
-              best = {
-                source: 'batch',
-                matchedId: `待審核 #${prev.idx + 1}`,
-                matchedQuestion: prev.question,
-                similarity: 1,
-                exact: true,
-              };
-              break;
-            }
-            if (norm.length >= 10 && prev.norm.length >= 10) {
-              const sim = computeStemSimilarity(norm, prev.norm);
-              if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
-                best = {
-                  source: 'batch',
-                  matchedId: `待審核 #${prev.idx + 1}`,
-                  matchedQuestion: prev.question,
-                  similarity: sim,
-                  exact: false,
-                };
-              }
-            }
-          }
-        }
-
-        if (best) {
-          results.set(idx, best);
-        }
-      }
-
-      seenInReview.push({
-        idx,
-        question: String(cand.question || ''),
-        norm,
-      });
-    });
-
-    return results;
-  }
+  const reviewSaveTimers = new Map();
 
   function escapeHtml(value) {
     return String(value ?? '')
@@ -190,6 +84,11 @@
     document.querySelectorAll('.tab-panel').forEach((panel) => {
       panel.classList.toggle('active', panel.id === `panel-${tabName}`);
     });
+    if (tabName === 'scheduler') {
+      loadSchedulerAndMaterials().catch(() => {});
+    } else if (tabName === 'review') {
+      loadReviewQueue().catch(() => {});
+    }
   }
 
   async function apiFetch(url, options = {}) {
@@ -211,14 +110,135 @@
     return data;
   }
 
+  function normalizeStemForDedup(stem) {
+    return String(stem ?? '')
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\p{P}\p{S}]+/gu, '');
+  }
+
+  function computeStemSimilarity(normA, normB) {
+    if (!normA || !normB) return 0;
+    if (normA === normB) return 1;
+    if (normA.length < 4 || normB.length < 4) return 0;
+
+    const mapA = new Map();
+    for (let i = 0; i < normA.length - 1; i += 1) {
+      const bg = normA.slice(i, i + 2);
+      mapA.set(bg, (mapA.get(bg) || 0) + 1);
+    }
+    const mapB = new Map();
+    for (let i = 0; i < normB.length - 1; i += 1) {
+      const bg = normB.slice(i, i + 2);
+      mapB.set(bg, (mapB.get(bg) || 0) + 1);
+    }
+
+    let inter = 0;
+    for (const [bg, countA] of mapA.entries()) {
+      const countB = mapB.get(bg) || 0;
+      if (countB > 0) inter += Math.min(countA, countB);
+    }
+    return (2 * inter) / (normA.length - 1 + (normB.length - 1));
+  }
+
+  function detectReviewDuplicates(itemsToCheck) {
+    const bankEntries = state.allBankStems
+      .map((item) => ({
+        id: String(item.id || ''),
+        question: String(item.question || ''),
+        norm: normalizeStemForDedup(item.question),
+      }))
+      .filter((item) => item.norm.length >= 4);
+
+    const seenInReview = [];
+    const results = new Map();
+
+    itemsToCheck.forEach((entry, idx) => {
+      const cand = entry.question || {};
+      const norm = normalizeStemForDedup(cand.question);
+      if (norm.length >= 4) {
+        let best = null;
+
+        for (const ex of bankEntries) {
+          if (cand.id && ex.id && cand.id === ex.id) continue;
+          if (norm === ex.norm) {
+            best = {
+              source: 'bank',
+              matchedId: ex.id,
+              matchedQuestion: ex.question,
+              similarity: 1,
+              exact: true,
+            };
+            break;
+          }
+          if (norm.length >= 10 && ex.norm.length >= 10) {
+            const sim = computeStemSimilarity(norm, ex.norm);
+            if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
+              best = {
+                source: 'bank',
+                matchedId: ex.id,
+                matchedQuestion: ex.question,
+                similarity: sim,
+                exact: false,
+              };
+            }
+          }
+        }
+
+        if (!best || !best.exact) {
+          for (const prev of seenInReview) {
+            if (!prev.norm) continue;
+            if (norm === prev.norm) {
+              best = {
+                source: 'batch',
+                matchedId: `待審核 #${prev.idx + 1}`,
+                matchedQuestion: prev.question,
+                similarity: 1,
+                exact: true,
+              };
+              break;
+            }
+            if (norm.length >= 10 && prev.norm.length >= 10) {
+              const sim = computeStemSimilarity(norm, prev.norm);
+              if (sim >= HIGH_SIMILARITY_THRESHOLD && (!best || sim > best.similarity)) {
+                best = {
+                  source: 'batch',
+                  matchedId: `待審核 #${prev.idx + 1}`,
+                  matchedQuestion: prev.question,
+                  similarity: sim,
+                  exact: false,
+                };
+              }
+            }
+          }
+        }
+
+        if (best) {
+          results.set(entry.reviewId, best);
+        }
+      }
+
+      seenInReview.push({
+        idx,
+        question: String(cand.question || ''),
+        norm,
+      });
+    });
+
+    return results;
+  }
+
   async function loadHealth(refresh = false) {
     const pill = document.getElementById('agy-status-pill');
     const textEl = document.getElementById('agy-status-text');
+    const toolsPill = document.getElementById('tools-status-pill');
+    const schedPill = document.getElementById('scheduler-status-pill');
     const banner = document.getElementById('agy-warning-banner');
 
     try {
       const data = await apiFetch(`/api/health${refresh ? '?refresh=1' : ''}`);
       const agy = data.agy || {};
+      const tools = data.tools || {};
 
       if (Number.isFinite(Number(data.maxDirectChars)) && Number(data.maxDirectChars) > 0) {
         maxDirectChars = Number(data.maxDirectChars);
@@ -242,11 +262,108 @@
         `;
         banner.classList.remove('hidden');
       }
+
+      const gsOk = Boolean(tools.gs?.available);
+      const sofficeOk = Boolean(tools.soffice?.available);
+      state.tools = { gs: gsOk, soffice: sofficeOk };
+      toolsPill.className = gsOk ? 'pill pill-ok' : 'pill pill-neutral';
+      toolsPill.textContent = `PDF圖=${gsOk ? 'gs' : '無'} · PPT=${sofficeOk ? 'soffice' : '需轉pptx'}`;
+      toolsPill.title = `Ghostscript: ${tools.gs?.version || '未安裝'} / LibreOffice: ${tools.soffice?.version || '未安裝'}`;
+      syncPptxVisionModeOptions();
+
+      if (data.scheduler?.activeJob) {
+        schedPill.className = 'pill pill-ok';
+        schedPill.textContent = '排程：執行任務中';
+      } else if (data.scheduler?.enabled) {
+        schedPill.className = 'pill pill-ok';
+        schedPill.textContent = '排程：已啟用';
+      } else {
+        schedPill.className = 'pill pill-neutral';
+        schedPill.textContent = '排程：已暫停';
+      }
     } catch (err) {
       pill.className = 'pill pill-error';
       textEl.textContent = '健康檢查失敗';
       banner.textContent = err.message;
       banner.classList.remove('hidden');
+    }
+  }
+
+  function syncPptxVisionModeOptions() {
+    const canFullSlide = Boolean(state.tools.soffice && state.tools.gs);
+    ['gen-pptx-vision-mode', 'mat-pptx-vision-mode'].forEach((id) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const fullOpt = sel.querySelector('option[value="full_slide"]');
+      if (!fullOpt) return;
+      fullOpt.disabled = !canFullSlide;
+      fullOpt.textContent = canFullSlide
+        ? '整頁投影片渲染（保留箭頭／紅框／表格標註，LibreOffice + gs 已就緒）'
+        : '整頁投影片渲染（無法使用：本機未偵測到 soffice 或 gs）';
+      if (!canFullSlide && sel.value === 'full_slide') {
+        sel.value = 'embedded';
+      }
+    });
+  }
+
+  function renderPublishStatus() {
+    const badgeEl = document.getElementById('publish-status-badge');
+    const detailEl = document.getElementById('publish-status-detail');
+    const submitBtn = document.getElementById('publish-submit-btn');
+    const noteInput = document.getElementById('publish-note-input');
+    if (!badgeEl || !detailEl || !submitBtn) return;
+
+    const st = state.publishStatus;
+    if (!st) {
+      badgeEl.className = 'chip';
+      badgeEl.textContent = '檢查中...';
+      submitBtn.disabled = true;
+      return;
+    }
+
+    if (noteInput && st.defaultCommitMessage) {
+      noteInput.placeholder = `選填備註（80 字內，預設：${st.defaultCommitMessage}）`;
+    }
+
+    if (st.blockingReasons && st.blockingReasons.length > 0) {
+      badgeEl.className = 'chip chip-warn';
+      badgeEl.textContent = '發布護欄攔截中';
+      detailEl.textContent = `分支：${st.branch || 'detached HEAD'} · 題庫共 ${st.questionCount} 題 · ${st.blockingReasons.join('；')}`;
+      submitBtn.disabled = true;
+      return;
+    }
+
+    if (st.hasUnpublishedChanges) {
+      badgeEl.className = 'chip chip-warn';
+      badgeEl.textContent = '有未發布題庫變更';
+      const changeParts = [];
+      if (st.hasWorkingChanges) changeParts.push('questions.json 有未提交修改');
+      if (st.hasUnpushedQuestionCommits) changeParts.push(`領先 origin/main ${st.aheadCount} 個題庫提交`);
+      detailEl.textContent = `分支：${st.branch} · 題庫共 ${st.questionCount} 題（${changeParts.join('、')}）· 僅會提交並推送 web/public/data/questions.json`;
+      submitBtn.disabled = Boolean(st.isPublishing);
+    } else {
+      badgeEl.className = 'chip chip-confirmed';
+      badgeEl.textContent = '已與 GitHub 同步';
+      detailEl.textContent = `分支：${st.branch} · 題庫共 ${st.questionCount} 題 · 目前無未發布的題庫變更`;
+      submitBtn.disabled = true;
+    }
+  }
+
+  async function loadPublishStatus() {
+    try {
+      const data = await apiFetch('/api/publish/status');
+      state.publishStatus = data;
+      renderPublishStatus();
+    } catch (err) {
+      const badgeEl = document.getElementById('publish-status-badge');
+      const detailEl = document.getElementById('publish-status-detail');
+      const submitBtn = document.getElementById('publish-submit-btn');
+      if (badgeEl) {
+        badgeEl.className = 'chip chip-exam';
+        badgeEl.textContent = '狀態讀取失敗';
+      }
+      if (detailEl) detailEl.textContent = err.message;
+      if (submitBtn) submitBtn.disabled = true;
     }
   }
 
@@ -282,7 +399,7 @@
   }
 
   function populateModelSelectors() {
-    ['gen', 'exam'].forEach((prefix) => {
+    ['gen', 'exam', 'mat'].forEach((prefix) => {
       const select = document.getElementById(`${prefix}-model-select`);
       if (!select) return;
 
@@ -342,6 +459,104 @@
     populateModelSelectors();
   }
 
+  async function loadUsage(refresh = false) {
+    const listEl = document.getElementById('usage-list');
+    if (!listEl) return;
+    try {
+      const data = await apiFetch(`/api/usage${refresh ? '?refresh=1' : ''}`);
+      state.usage = data;
+      const threshold = Number(state.schedulerOverview?.scheduler?.minQuotaPercent ?? 15);
+      if (Array.isArray(data.entries) && data.entries.length > 0) {
+        listEl.innerHTML = data.entries
+          .map((e) => {
+            const winLabel =
+              e.window === '5-hour'
+                ? '5 小時額度'
+                : e.window === 'weekly'
+                  ? '每週額度'
+                  : e.metric;
+            const pct = Number(e.remainingPercent);
+            const isLow = threshold > 0 && Number.isFinite(pct) && pct < threshold;
+            const pctText = Number.isFinite(pct) ? `${pct}%` : e.remaining;
+            return `<div class="usage-row">
+              <div><strong>${escapeHtml(e.group)}</strong> · ${escapeHtml(winLabel)}</div>
+              <div class="${isLow ? 'usage-low' : ''}"><strong>${escapeHtml(pctText)}</strong> ${e.resetAt ? `<span class="help-text">(${escapeHtml(e.resetAt)})</span>` : ''}</div>
+            </div>`;
+          })
+          .join('');
+      } else if (Array.isArray(data.rawLines) && data.rawLines.length > 0) {
+        listEl.innerHTML = data.rawLines
+          .map((l) => `<div class="usage-row">${escapeHtml(l)}</div>`)
+          .join('');
+      } else {
+        listEl.innerHTML = `<div class="usage-row">${escapeHtml(data.error || '暫無配額資訊')}</div>`;
+      }
+    } catch (err) {
+      listEl.innerHTML = `<div class="usage-row">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderPastExamTagPickers() {
+    const renderInto = (containerId, selectedSet) => {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (state.pastExamTags.length === 0) {
+        container.innerHTML =
+          '<span class="field-hint">（現有題庫尚未匯入帶標籤之考古題，可直接於下方貼上文字）</span>';
+        return;
+      }
+      container.innerHTML = '';
+      state.pastExamTags.forEach((tag) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `chip-toggle${selectedSet.has(tag) ? ' selected' : ''}`;
+        btn.textContent = `考古題：${tag}`;
+        btn.addEventListener('click', () => {
+          if (selectedSet.has(tag)) selectedSet.delete(tag);
+          else selectedSet.add(tag);
+          btn.classList.toggle('selected', selectedSet.has(tag));
+        });
+        container.appendChild(btn);
+      });
+    };
+
+    renderInto('gen-past-exam-ref-tags', state.genRefTags);
+    renderInto('mat-past-exam-ref-tags', state.matRefTags);
+  }
+
+  function renderBulkTagSuggestions() {
+    const container = document.getElementById('bulk-tag-suggestions');
+    if (!container) return;
+    if (state.availableTags.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
+    container.innerHTML = '';
+    const label = document.createElement('span');
+    label.className = 'field-hint';
+    label.textContent = '題庫既有標籤快捷帶入：';
+    container.appendChild(label);
+
+    state.availableTags.slice(0, 24).forEach((tag) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-toggle';
+      btn.textContent = `+ ${tag}`;
+      btn.addEventListener('click', () => {
+        const input = document.getElementById('bulk-tags-input');
+        const current = input.value
+          .split(/[,，|、]/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+        if (!current.includes(tag)) {
+          current.push(tag);
+          input.value = current.join(', ');
+        }
+      });
+      container.appendChild(btn);
+    });
+  }
+
   async function loadBankQuestions() {
     const q = document.getElementById('filter-search').value.trim();
     const sourceType = document.getElementById('filter-source-type').value;
@@ -365,6 +580,7 @@
       }));
     }
     state.availableTags = data.availableTags || [];
+    state.pastExamTags = data.pastExamTags || [];
     state.totalCount = data.totalCount || 0;
 
     document.getElementById('bank-count-pill').textContent = `目前題庫：${state.totalCount} 題`;
@@ -384,6 +600,8 @@
       tagSelect.value = prevTag;
     }
 
+    renderPastExamTagPickers();
+    renderBulkTagSuggestions();
     renderManageList();
   }
 
@@ -512,7 +730,7 @@
 
         <div class="field col-span-2">
           <label>詳解（explanation）</label>
-          <textarea class="ed-explanation" rows="4">${escapeHtml(q.explanation || '')}</textarea>
+          <textarea class="ed-explanation" rows="5">${escapeHtml(q.explanation || '')}</textarea>
         </div>
 
         ${
@@ -637,11 +855,86 @@
     return `⚠️ ${kindLabel} — 對照${targetLabel}：「${snippet}${dup.matchedQuestion.length > 72 ? '…' : ''}」`;
   }
 
+  function getFilteredReviewItems() {
+    const matFilter = document.getElementById('review-filter-material')?.value || '';
+    const tagStatusFilter = document.getElementById('review-filter-tag-status')?.value || '';
+    return state.reviewQueue.filter((item) => {
+      if (matFilter && (item.materialId || item.materialTitle) !== matFilter) return false;
+      if (tagStatusFilter === 'true' && !item.tagConfirmed) return false;
+      if (tagStatusFilter === 'false' && item.tagConfirmed) return false;
+      return true;
+    });
+  }
+
+  function updateReviewSelectionSummary() {
+    const validIds = new Set(state.reviewQueue.map((i) => i.reviewId));
+    for (const id of Array.from(state.selectedReviewIds)) {
+      if (!validIds.has(id)) state.selectedReviewIds.delete(id);
+    }
+    const selectedCount = state.selectedReviewIds.size;
+    const confirmedCount = state.reviewQueue.filter((i) => i.tagConfirmed).length;
+
+    document.getElementById('review-selected-count').textContent = `已勾選 ${selectedCount} 題`;
+    const commitSelBtn = document.getElementById('review-commit-selected-btn');
+    const commitConfBtn = document.getElementById('review-commit-confirmed-btn');
+    const clearBtn = document.getElementById('review-clear-btn');
+
+    commitSelBtn.textContent = `寫入已勾選（${selectedCount} 題）`;
+    commitSelBtn.disabled = selectedCount === 0;
+    commitConfBtn.textContent = `只寫入已確認 Tag（${confirmedCount} 題）`;
+    commitConfBtn.disabled = confirmedCount === 0;
+    clearBtn.disabled = state.reviewQueue.length === 0;
+  }
+
+  function scheduleReviewItemSave(reviewId) {
+    const prev = reviewSaveTimers.get(reviewId);
+    if (prev) clearTimeout(prev);
+    const timer = setTimeout(async () => {
+      reviewSaveTimers.delete(reviewId);
+      const item = state.reviewQueue.find((i) => i.reviewId === reviewId);
+      if (!item) return;
+      try {
+        await apiFetch(`/api/review-queue/${encodeURIComponent(reviewId)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: item.question,
+            tagConfirmed: item.tagConfirmed,
+          }),
+        });
+      } catch {
+        // Silent background save; user can still commit or retry.
+      }
+    }, 450);
+    reviewSaveTimers.set(reviewId, timer);
+  }
+
+  function populateReviewMaterialFilter() {
+    const select = document.getElementById('review-filter-material');
+    if (!select) return;
+    const prev = select.value;
+    const sources = new Map();
+    for (const item of state.reviewQueue) {
+      const key = item.materialId || item.materialTitle || '未分類';
+      const label = item.materialTitle || '未分類';
+      if (!sources.has(key)) sources.set(key, label);
+    }
+    select.innerHTML = '<option value="">全部教材來源</option>';
+    for (const [key, label] of sources.entries()) {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = label;
+      select.appendChild(opt);
+    }
+    if (sources.has(prev)) select.value = prev;
+  }
+
   function refreshReviewDuplicateIndicators() {
-    const dupMap = detectReviewDuplicates();
+    const dupMap = detectReviewDuplicates(state.reviewQueue);
     const cards = document.querySelectorAll('#review-list .editor-card');
-    cards.forEach((card, idx) => {
-      const dup = dupMap.get(idx);
+    cards.forEach((card) => {
+      const reviewId = card.dataset.reviewId;
+      const dup = dupMap.get(reviewId);
       const alertEl = card.querySelector('.dup-warning-banner');
       card.classList.toggle('has-duplicate', Boolean(dup));
       if (alertEl) {
@@ -659,18 +952,17 @@
 
   function renderReviewQueue() {
     const badge = document.getElementById('review-badge');
-    const commitBtn = document.getElementById('review-commit-btn');
-    const clearBtn = document.getElementById('review-clear-btn');
     const metaBanner = document.getElementById('review-meta-banner');
     const list = document.getElementById('review-list');
 
-    const count = state.reviewQueue.length;
-    const dupMap = detectReviewDuplicates();
+    populateReviewMaterialFilter();
 
-    badge.textContent = String(count);
-    commitBtn.textContent = `確認寫入題庫（${count} 題）`;
-    commitBtn.disabled = count === 0;
-    clearBtn.disabled = count === 0;
+    const totalCount = state.reviewQueue.length;
+    const visibleItems = getFilteredReviewItems();
+    const dupMap = detectReviewDuplicates(state.reviewQueue);
+
+    badge.textContent = String(totalCount);
+    updateReviewSelectionSummary();
 
     if (state.reviewMeta || dupMap.size > 0) {
       const m = state.reviewMeta || {};
@@ -680,11 +972,11 @@
       if (m.batchesProcessed) {
         parts.push(
           m.plannedBatches && m.partialResult
-            ? `處理批次：${m.batchesProcessed} / ${m.plannedBatches} 批（部分批次保留）`
+            ? `處理批次：${m.batchesProcessed} / ${m.plannedBatches} 批（部分保留）`
             : `處理批次：${m.batchesProcessed} 批`
         );
       }
-      if (m.effort) parts.push(`effort=${m.effort}`);
+      if (m.visionUsed) parts.push(`已看圖：${m.imagesUsed || 0} 張`);
       if (m.model) parts.push(`model=${m.model}`);
       if (dupMap.size > 0) {
         parts.push(`重複／相似警示：${dupMap.size} 題`);
@@ -695,56 +987,277 @@
         warningsList.length > 0
           ? `<br /><strong>提醒：</strong>${escapeHtml(warningsList.join('；'))}`
           : '';
-      metaBanner.innerHTML = `${escapeHtml(parts.join(' · '))}${warningsHtml}`;
+      metaBanner.innerHTML = `${escapeHtml(parts.join(' · ') || '已持久化保存待審核題目')}${warningsHtml}`;
       metaBanner.classList.remove('hidden');
     } else {
       metaBanner.classList.add('hidden');
       metaBanner.innerHTML = '';
     }
 
-    if (count === 0) {
+    if (visibleItems.length === 0) {
       list.innerHTML =
-        '<div class="empty-state">待審核預覽區目前是空的。請從「功能 A」或「功能 B」產生或解析題目。</div>';
+        totalCount === 0
+          ? '<div class="empty-state">待審核區目前是空的。請從「功能 A」、「教材庫與定時排程」或「功能 B」產生題目。</div>'
+          : '<div class="empty-state">目前篩選條件下沒有待審核題目。</div>';
       return;
     }
 
     list.innerHTML = '';
-    state.reviewQueue.forEach((q, idx) => {
-      const dup = dupMap.get(idx);
+    visibleItems.forEach((entry, idx) => {
+      const q = entry.question;
+      const dup = dupMap.get(entry.reviewId);
+      const isChecked = state.selectedReviewIds.has(entry.reviewId);
       const card = document.createElement('article');
       card.className = `editor-card${dup ? ' has-duplicate' : ''}`;
+      card.dataset.reviewId = entry.reviewId;
+
+      const visionChip = entry.visionUsed
+        ? `<span class="chip chip-vision">已看圖 ${escapeHtml(entry.imageCount || 1)} 張</span>`
+        : '';
+      const sourceChip = entry.materialTitle
+        ? `<span class="chip chip-ai">${escapeHtml(entry.materialTitle)}${entry.pageRange ? ` · ${escapeHtml(entry.pageRange)}` : ''}</span>`
+        : '';
+      const confirmChipClass = entry.tagConfirmed ? 'chip chip-confirmed' : 'chip';
+
       card.innerHTML = `
         <div class="q-card-top">
           <div class="q-tags">
-            <span class="chip chip-primary">待審核 #${idx + 1}</span>
-            <span class="chip">${escapeHtml(q.id)}</span>
+            <label class="review-select-label">
+              <input type="checkbox" class="review-select-cb" ${isChecked ? 'checked' : ''} />
+              <span class="chip chip-primary">待審核 #${idx + 1}</span>
+            </label>
+            ${sourceChip}
+            ${visionChip}
+            <button type="button" class="btn btn-sm ${confirmChipClass} review-toggle-tag-btn">
+              ${entry.tagConfirmed ? '✓ Tag 已確認' : '待確認 Tag'}
+            </button>
           </div>
           <button type="button" class="btn btn-danger btn-sm review-remove-btn">刪除此題</button>
         </div>
         <div class="dup-warning-banner${dup ? '' : ' hidden'}">${dup ? escapeHtml(formatDuplicateNotice(dup)) : ''}</div>
-        <div class="review-editor-body">${buildQuestionEditorHtml(q, `rev-${idx}`, false)}</div>
+        <div class="review-editor-body">${buildQuestionEditorHtml(q, `rev-${entry.reviewId}`, false)}</div>
       `;
+
+      card.querySelector('.review-select-cb').addEventListener('change', (e) => {
+        if (e.target.checked) state.selectedReviewIds.add(entry.reviewId);
+        else state.selectedReviewIds.delete(entry.reviewId);
+        updateReviewSelectionSummary();
+      });
+
+      card.querySelector('.review-toggle-tag-btn').addEventListener('click', async () => {
+        entry.tagConfirmed = !entry.tagConfirmed;
+        try {
+          await apiFetch(`/api/review-queue/${encodeURIComponent(entry.reviewId)}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tagConfirmed: entry.tagConfirmed }),
+          });
+          renderReviewQueue();
+        } catch (err) {
+          entry.tagConfirmed = !entry.tagConfirmed;
+          showToast(`更新確認狀態失敗：${err.message}`);
+        }
+      });
 
       const bodyEl = card.querySelector('.review-editor-body');
       bindEditorInteractions(bodyEl, () => {
-        state.reviewQueue[idx] = readEditorElementValues(bodyEl, state.reviewQueue[idx]);
+        entry.question = readEditorElementValues(bodyEl, entry.question);
         refreshReviewDuplicateIndicators();
+        scheduleReviewItemSave(entry.reviewId);
       });
 
-      card.querySelector('.review-remove-btn').addEventListener('click', () => {
-        state.reviewQueue.splice(idx, 1);
-        renderReviewQueue();
+      card.querySelector('.review-remove-btn').addEventListener('click', async () => {
+        try {
+          await apiFetch(`/api/review-queue/${encodeURIComponent(entry.reviewId)}`, {
+            method: 'DELETE',
+          });
+          state.reviewQueue = state.reviewQueue.filter((i) => i.reviewId !== entry.reviewId);
+          state.selectedReviewIds.delete(entry.reviewId);
+          renderReviewQueue();
+        } catch (err) {
+          showToast(`刪除失敗：${err.message}`);
+        }
       });
 
       list.appendChild(card);
     });
   }
 
-  function addCandidatesToReview(questions, meta = null) {
-    state.reviewQueue = [...state.reviewQueue, ...questions];
-    state.reviewMeta = meta;
+  async function loadReviewQueue() {
+    const data = await apiFetch('/api/review-queue');
+    state.reviewQueue = Array.isArray(data.items) ? data.items : [];
     renderReviewQueue();
-    switchTab('review');
+  }
+
+  function renderSchedulerAndMaterials() {
+    const overview = state.schedulerOverview;
+    const materials = state.materials || [];
+    document.getElementById('materials-badge').textContent = String(materials.length);
+
+    if (overview?.scheduler) {
+      const s = overview.scheduler;
+      document.getElementById('sched-enabled').checked = Boolean(s.enabled);
+      document.getElementById('sched-interval').value = String(s.intervalHours || 2);
+      document.getElementById('sched-max-batches').value = String(s.maxBatchesPerTick || 1);
+      document.getElementById('sched-min-quota').value = String(s.minQuotaPercent ?? 15);
+      document.getElementById('sched-quiet-enabled').checked = Boolean(s.quietHoursEnabled);
+      document.getElementById('sched-quiet-start').value = String(s.quietStartHour ?? 1);
+      document.getElementById('sched-quiet-end').value = String(s.quietEndHour ?? 7);
+
+      const matSelect = document.getElementById('sched-active-material');
+      matSelect.innerHTML = '<option value="">自動依序挑選待處理教材</option>';
+      materials.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = `${m.title} (${m.completedChunks}/${m.totalChunks} 批)`;
+        matSelect.appendChild(opt);
+      });
+      matSelect.value = s.activeMaterialId || '';
+
+      const countdownEl = document.getElementById('sched-countdown');
+      if (!s.enabled) {
+        countdownEl.textContent = '排程目前為暫停狀態';
+      } else if (overview.inQuietHours) {
+        countdownEl.textContent = '目前位於靜音時段，暫停自動執行';
+      } else if (s.backoffUntil && Date.parse(s.backoffUntil) > Date.now()) {
+        const mins = Math.max(1, Math.ceil((Date.parse(s.backoffUntil) - Date.now()) / 60000));
+        countdownEl.textContent = `錯誤退避中（約 ${mins} 分後重試）：${s.lastError || ''}`;
+      } else if (s.lastSkipReason && s.nextTickAt) {
+        const mins = Math.max(0, Math.ceil((Date.parse(s.nextTickAt) - Date.now()) / 60000));
+        countdownEl.textContent = `${s.lastSkipReason}（下次檢查：約 ${mins} 分鐘後）`;
+      } else if (s.nextTickAt) {
+        const mins = Math.max(0, Math.ceil((Date.parse(s.nextTickAt) - Date.now()) / 60000));
+        countdownEl.textContent = `下次預計執行：約 ${mins} 分鐘後 (${new Date(s.nextTickAt).toLocaleTimeString()})`;
+      } else {
+        countdownEl.textContent = '排程已就緒';
+      }
+    }
+
+    const activeBanner = document.getElementById('active-job-banner');
+    if (overview?.activeJob) {
+      const j = overview.activeJob;
+      activeBanner.innerHTML = `
+        <div class="row-between">
+          <div>
+            <strong>正在執行：</strong>${escapeHtml(j.kind)}${j.materialTitle ? ` · ${escapeHtml(j.materialTitle)}` : ''}${j.pageRange ? `（${escapeHtml(j.pageRange)}）` : ''}
+          </div>
+          <button type="button" id="cancel-active-job-btn" class="btn btn-danger btn-sm">取消執行中任務</button>
+        </div>
+      `;
+      activeBanner.classList.remove('hidden');
+      activeBanner.querySelector('#cancel-active-job-btn').addEventListener('click', async () => {
+        try {
+          const res = await apiFetch('/api/scheduler/cancel', { method: 'POST' });
+          showToast(res.message || '已取消執行中任務');
+          await loadSchedulerAndMaterials();
+        } catch (err) {
+          showToast(`取消失敗：${err.message}`);
+        }
+      });
+    } else {
+      activeBanner.classList.add('hidden');
+      activeBanner.innerHTML = '';
+    }
+
+    const matList = document.getElementById('materials-list');
+    if (materials.length === 0) {
+      matList.innerHTML = '<div class="empty-state">目前尚未加入任何教材。請於上方表單上傳 .pptx 或 .pdf 講義。</div>';
+    } else {
+      matList.innerHTML = materials
+        .map((m) => {
+          const pct = m.totalChunks > 0 ? Math.round((m.completedChunks / m.totalChunks) * 100) : 0;
+          const nextChunk = (m.chunks || []).find((c) => c.status === 'pending');
+          const statusLabel =
+            m.status === 'completed' ? '全教材已覆蓋' : m.status === 'paused' ? '已暫停' : '待排程／進行中';
+          const tagChips = (m.tags || []).map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join('');
+          const isRunningThis = overview?.activeJob?.materialId === m.id;
+          return `
+            <article class="q-card" data-mat-id="${escapeHtml(m.id)}">
+              <div class="q-card-top">
+                <div class="q-tags">
+                  <span class="chip chip-primary">${escapeHtml(m.format.toUpperCase())}</span>
+                  <span class="chip ${m.status === 'completed' ? 'chip-confirmed' : ''}">${escapeHtml(statusLabel)}</span>
+                  <span class="chip">已覆蓋 ${escapeHtml(m.completedChunks)} / ${escapeHtml(m.totalChunks)} 批（共產出 ${escapeHtml(m.generatedTotal || 0)} 題）</span>
+                  ${
+                    m.enableVision && m.hasImages
+                      ? `<span class="chip chip-vision">${m.format === 'pptx' && m.pptxVisionMode === 'full_slide' ? '整頁渲染看圖' : '看圖啟用'}（${escapeHtml(m.totalImages || 0)} 張圖）</span>`
+                      : ''
+                  }
+                  ${tagChips}
+                </div>
+                <div class="actions">
+                  ${
+                    nextChunk
+                      ? `<button type="button" class="btn btn-primary btn-sm mat-run-next-btn" data-id="${escapeHtml(m.id)}" ${overview?.activeJob ? 'disabled' : ''}>
+                          ${isRunningThis ? '執行中...' : `立即跑下一批 (${escapeHtml(nextChunk.pageRange)})`}
+                        </button>`
+                      : ''
+                  }
+                  ${
+                    m.status !== 'completed'
+                      ? `<button type="button" class="btn btn-secondary btn-sm mat-toggle-pause-btn" data-id="${escapeHtml(m.id)}" data-status="${escapeHtml(m.status)}">
+                          ${m.status === 'paused' ? '恢復排程' : '暫停'}
+                        </button>`
+                      : ''
+                  }
+                  <button type="button" class="btn btn-danger btn-sm mat-delete-btn" data-id="${escapeHtml(m.id)}">刪除</button>
+                </div>
+              </div>
+              <strong>${escapeHtml(m.title)}</strong>
+              <span class="help-text">（檔名：${escapeHtml(m.originalFilename)} · 難度：${escapeHtml(m.difficulty)}）</span>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    const jobsList = document.getElementById('jobs-list');
+    const jobs = overview?.jobs || [];
+    if (jobs.length === 0) {
+      jobsList.innerHTML = '<div class="empty-state">尚無執行紀錄。</div>';
+    } else {
+      jobsList.innerHTML = jobs
+        .map((j) => {
+          const statusChip =
+            j.status === 'completed'
+              ? '<span class="chip chip-confirmed">成功</span>'
+              : j.status === 'skipped_quota'
+                ? '<span class="chip chip-warn">配額避讓跳過</span>'
+                : j.status === 'cancelled'
+                  ? '<span class="chip">已取消</span>'
+                  : '<span class="chip chip-exam">失敗</span>';
+          const warnLine =
+            Array.isArray(j.warnings) && j.warnings.length > 0 && j.status === 'skipped_quota'
+              ? `<div class="field-warning">${escapeHtml(j.warnings.join('；'))}</div>`
+              : '';
+          return `
+            <div class="job-row">
+              <div>
+                ${statusChip}
+                <strong>${escapeHtml(j.materialTitle)}</strong> · 第 ${escapeHtml(j.chunkIndex)}/${escapeHtml(j.totalChunks)} 批（${escapeHtml(j.pageRange)}）
+                ${j.visionUsed ? `· 看圖 ${escapeHtml(j.imageCount)} 張` : ''}
+                ${warnLine}
+                ${j.error ? `<div class="field-warning">${escapeHtml(j.error)}</div>` : ''}
+              </div>
+              <div class="help-text">
+                產出 ${escapeHtml(j.generatedCount)} 題 · ${escapeHtml(new Date(j.finishedAt || j.startedAt).toLocaleString())}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  async function loadSchedulerAndMaterials() {
+    const [overview, matData] = await Promise.all([
+      apiFetch('/api/scheduler'),
+      apiFetch('/api/materials'),
+    ]);
+    state.schedulerOverview = overview;
+    state.materials = matData.materials || [];
+    renderSchedulerAndMaterials();
   }
 
   function bindCharCounter(textareaId, counterId, warningId) {
@@ -791,7 +1304,7 @@
         });
         modal.classList.add('hidden');
         showToast('已更新題目並寫入 questions.json');
-        await loadBankQuestions();
+        await Promise.all([loadBankQuestions(), loadPublishStatus()]);
       } catch (err) {
         showToast(`更新失敗：${err.message}`);
       }
@@ -808,9 +1321,59 @@
     document.getElementById('refresh-health-btn').addEventListener('click', () => {
       loadHealth(true);
       loadModels(true);
+      loadPublishStatus();
     });
 
-    ['gen', 'exam'].forEach((prefix) => {
+    document.getElementById('publish-refresh-btn').addEventListener('click', () => {
+      document.getElementById('publish-result-banner').classList.add('hidden');
+      loadPublishStatus();
+    });
+
+    document.getElementById('publish-submit-btn').addEventListener('click', async () => {
+      const st = state.publishStatus;
+      if (!st || !st.canPublish) {
+        showToast('目前沒有可發布的題庫變更或受到安全護欄攔截');
+        return;
+      }
+      const noteInput = document.getElementById('publish-note-input');
+      const resultBanner = document.getElementById('publish-result-banner');
+      const submitBtn = document.getElementById('publish-submit-btn');
+      const customNote = noteInput ? noteInput.value.trim() : '';
+      const previewMsg = customNote || st.defaultCommitMessage;
+
+      const confirmed = confirm(
+        `確定要將目前題庫（共 ${st.questionCount} 題）一鍵提交並推送至 GitHub main 分支嗎？\n\n` +
+          `• 僅會納入檔案：web/public/data/questions.json\n` +
+          `• Commit 訊息：${previewMsg}\n` +
+          `• 推送完成後，GitHub Actions 將自動建置並在約 1–2 分鐘後更新公開練習網站。`
+      );
+      if (!confirmed) return;
+
+      submitBtn.disabled = true;
+      resultBanner.classList.add('hidden');
+      try {
+        const res = await apiFetch('/api/publish/questions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ note: customNote }),
+        });
+        if (noteInput) noteInput.value = '';
+        state.publishStatus = res.status || state.publishStatus;
+        renderPublishStatus();
+        resultBanner.textContent = `${res.message}${res.commitSha ? `（Commit: ${res.commitSha}）` : ''}`;
+        resultBanner.classList.remove('hidden');
+        showToast('已推送題庫至 GitHub！約 1–2 分鐘後公開練習站將自動更新');
+      } catch (err) {
+        showToast(`發布失敗：${err.message}`);
+        await loadPublishStatus();
+      }
+    });
+
+    document.getElementById('refresh-usage-btn').addEventListener('click', () => {
+      loadUsage(true);
+    });
+
+    ['gen', 'exam', 'mat'].forEach((prefix) => {
       const select = document.getElementById(`${prefix}-model-select`);
       if (select) {
         select.addEventListener('change', () => updateModelHint(prefix));
@@ -820,7 +1383,7 @@
     bindCharCounter('gen-text', 'gen-char-counter', 'gen-length-warning');
     bindCharCounter('exam-text', 'exam-char-counter', 'exam-length-warning');
 
-    // 功能 A：AI 出題
+    // 功能 A：AI 單次出題
     document.getElementById('generate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.currentTarget;
@@ -832,7 +1395,10 @@
 
       const formData = new FormData(form);
       formData.set('autoChunk', document.getElementById('gen-auto-chunk').checked ? 'true' : 'false');
+      formData.set('enableVision', document.getElementById('gen-enable-vision').checked ? 'true' : 'false');
+      formData.set('pptxVisionMode', document.getElementById('gen-pptx-vision-mode').value || 'embedded');
       formData.set('model', getSelectedModelValue('gen'));
+      formData.set('pastExamRefTags', Array.from(state.genRefTags).join(','));
       formData.delete('modelSelect');
 
       const abortController = new AbortController();
@@ -848,11 +1414,15 @@
           body: formData,
           signal: abortController.signal,
         });
-        addCandidatesToReview(res.questions || [], res.meta || null);
+        state.reviewMeta = res.meta || null;
+        await loadReviewQueue();
+        (res.reviewItems || []).forEach((item) => state.selectedReviewIds.add(item.reviewId));
+        renderReviewQueue();
+        switchTab('review');
         showToast(
           res.meta?.partialResult
             ? `部分批次完成：已為您保留 ${(res.questions || []).length} 題，請查看待審核區提醒`
-            : `已產出 ${(res.questions || []).length} 題，請於待審核區確認`
+            : `已產出 ${(res.questions || []).length} 題（持久保存於待審核區）`
         );
       } catch (err) {
         if (err.name === 'AbortError' || abortController.signal.aborted) {
@@ -866,6 +1436,115 @@
         clearInterval(timer);
         progressEl.classList.add('hidden');
         submitBtn.disabled = false;
+      }
+    });
+
+    // 教材庫與定時排程
+    document.getElementById('scheduler-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          enabled: document.getElementById('sched-enabled').checked,
+          intervalHours: Number(document.getElementById('sched-interval').value),
+          maxBatchesPerTick: Number(document.getElementById('sched-max-batches').value),
+          minQuotaPercent: Number(document.getElementById('sched-min-quota').value),
+          activeMaterialId: document.getElementById('sched-active-material').value,
+          quietHoursEnabled: document.getElementById('sched-quiet-enabled').checked,
+          quietStartHour: Number(document.getElementById('sched-quiet-start').value),
+          quietEndHour: Number(document.getElementById('sched-quiet-end').value),
+        };
+        const overview = await apiFetch('/api/scheduler', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        state.schedulerOverview = overview;
+        renderSchedulerAndMaterials();
+        loadUsage(false);
+        loadHealth(false);
+        showToast('排程設定已儲存');
+      } catch (err) {
+        showToast(`儲存排程失敗：${err.message}`);
+      }
+    });
+
+    document.getElementById('material-upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const btn = document.getElementById('mat-upload-btn');
+      const errBox = document.getElementById('mat-error-box');
+      renderErrorBox(errBox, '');
+
+      const formData = new FormData(form);
+      formData.set('enableVision', document.getElementById('mat-enable-vision').checked ? 'true' : 'false');
+      formData.set('pptxVisionMode', document.getElementById('mat-pptx-vision-mode').value || 'embedded');
+      formData.set('model', getSelectedModelValue('mat'));
+      formData.set('pastExamRefTags', Array.from(state.matRefTags).join(','));
+      formData.delete('modelSelect');
+
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/materials', {
+          method: 'POST',
+          body: formData,
+        });
+        form.reset();
+        document.getElementById('mat-enable-vision').checked = true;
+        showToast(`已新增教材「${res.material.title}」（共 ${res.material.totalChunks} 批）`);
+        await loadSchedulerAndMaterials();
+      } catch (err) {
+        renderErrorBox(errBox, '新增教材失敗', err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('materials-refresh-btn').addEventListener('click', () => {
+      loadSchedulerAndMaterials().catch((err) => showToast(err.message));
+    });
+
+    document.getElementById('materials-list').addEventListener('click', async (e) => {
+      const runBtn = e.target.closest('.mat-run-next-btn');
+      const pauseBtn = e.target.closest('.mat-toggle-pause-btn');
+      const delBtn = e.target.closest('.mat-delete-btn');
+
+      if (runBtn) {
+        const id = runBtn.dataset.id;
+        runBtn.disabled = true;
+        showToast('已啟動單批出題，請稍候...');
+        try {
+          const res = await apiFetch(`/api/materials/${encodeURIComponent(id)}/run-next`, {
+            method: 'POST',
+          });
+          showToast(`完成「${res.job.pageRange}」，新增 ${res.addedReviewItems.length} 題至待審核區`);
+          await Promise.all([loadSchedulerAndMaterials(), loadReviewQueue()]);
+        } catch (err) {
+          showToast(`執行失敗：${err.message}`);
+          await loadSchedulerAndMaterials().catch(() => {});
+        }
+      } else if (pauseBtn) {
+        const id = pauseBtn.dataset.id;
+        const nextStatus = pauseBtn.dataset.status === 'paused' ? 'active' : 'paused';
+        try {
+          await apiFetch(`/api/materials/${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: nextStatus }),
+          });
+          await loadSchedulerAndMaterials();
+        } catch (err) {
+          showToast(`狀態更新失敗：${err.message}`);
+        }
+      } else if (delBtn) {
+        const id = delBtn.dataset.id;
+        if (!confirm('確定要刪除這份教材與其原始上傳檔案嗎？（已產出至待審核區的題目會保留）')) return;
+        try {
+          await apiFetch(`/api/materials/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          showToast('已刪除教材');
+          await loadSchedulerAndMaterials();
+        } catch (err) {
+          showToast(`刪除失敗：${err.message}`);
+        }
       }
     });
 
@@ -910,7 +1589,7 @@
         if (commit) {
           showToast(`已直接寫入 ${res.added} 題考古題至題庫（目前共 ${res.total} 題）`);
           fileInput.value = '';
-          await loadBankQuestions();
+          await Promise.all([loadBankQuestions(), loadPublishStatus()]);
           switchTab('manage');
         } else {
           if (res.rowErrors && res.rowErrors.length > 0) {
@@ -923,8 +1602,12 @@
             );
           }
           if ((res.questions || []).length > 0) {
-            addCandidatesToReview(res.questions, null);
-            showToast(`已解析 ${res.questions.length} 題進入待審核預覽區`);
+            state.reviewMeta = null;
+            await loadReviewQueue();
+            (res.reviewItems || []).forEach((item) => state.selectedReviewIds.add(item.reviewId));
+            renderReviewQueue();
+            switchTab('review');
+            showToast(`已解析 ${res.questions.length} 題進入持久化待審核區`);
           }
         }
       } catch (err) {
@@ -974,11 +1657,15 @@
           body: formData,
           signal: abortController.signal,
         });
-        addCandidatesToReview(res.questions || [], res.meta || null);
+        state.reviewMeta = res.meta || null;
+        await loadReviewQueue();
+        (res.reviewItems || []).forEach((item) => state.selectedReviewIds.add(item.reviewId));
+        renderReviewQueue();
+        switchTab('review');
         showToast(
           res.meta?.partialResult
             ? `部分段落完成：已為您保留 ${(res.questions || []).length} 題考古題，請查看待審核區提醒`
-            : `已解析 ${(res.questions || []).length} 題考古題，請於待審核區確認`
+            : `已解析 ${(res.questions || []).length} 題考古題（持久保存於待審核區）`
         );
       } catch (err) {
         if (err.name === 'AbortError' || abortController.signal.aborted) {
@@ -995,66 +1682,121 @@
       }
     });
 
-    // 待審核預覽區
-    document.getElementById('review-clear-btn').addEventListener('click', () => {
-      if (!confirm('確定要清空待審核預覽區的所有題目嗎？')) return;
-      state.reviewQueue = [];
-      state.reviewMeta = null;
+    // 持久化待審核與 Tag 確認區
+    ['review-filter-material', 'review-filter-tag-status'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => renderReviewQueue());
+    });
+
+    document.getElementById('review-refresh-btn').addEventListener('click', () => {
+      loadReviewQueue().catch((err) => showToast(err.message));
+    });
+
+    document.getElementById('review-select-all-btn').addEventListener('click', () => {
+      getFilteredReviewItems().forEach((i) => state.selectedReviewIds.add(i.reviewId));
       renderReviewQueue();
     });
 
-    document.getElementById('review-commit-btn').addEventListener('click', async () => {
-      if (state.reviewQueue.length === 0) return;
+    document.getElementById('review-select-unconfirmed-btn').addEventListener('click', () => {
+      getFilteredReviewItems()
+        .filter((i) => !i.tagConfirmed)
+        .forEach((i) => state.selectedReviewIds.add(i.reviewId));
+      renderReviewQueue();
+    });
 
-      const localDups = detectReviewDuplicates();
-      let allowDuplicates = false;
-      if (localDups.size > 0) {
-        const ok = confirm(
-          `待審核區中有 ${localDups.size} 題與現有題庫或同批題幹高度相似／完全重複。\n確定仍要全部寫入題庫嗎？`
-        );
-        if (!ok) return;
-        allowDuplicates = true;
+    document.getElementById('review-unselect-all-btn').addEventListener('click', () => {
+      state.selectedReviewIds.clear();
+      renderReviewQueue();
+    });
+
+    document.getElementById('bulk-apply-tags-btn').addEventListener('click', async () => {
+      const reviewIds = Array.from(state.selectedReviewIds);
+      if (reviewIds.length === 0) {
+        showToast('請先勾選欲修改 Tag 的待審核題目');
+        return;
       }
+      const mode = document.getElementById('bulk-tag-mode').value;
+      const tags = document.getElementById('bulk-tags-input').value;
+      const markTagConfirmed = document.getElementById('bulk-mark-confirmed').checked;
 
-      const btn = document.getElementById('review-commit-btn');
+      try {
+        const res = await apiFetch('/api/review-queue/bulk-tags', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reviewIds, mode, tags, markTagConfirmed }),
+        });
+        showToast(`已更新 ${res.updatedCount} 題的分類標籤`);
+        await loadReviewQueue();
+      } catch (err) {
+        showToast(`批量更新 Tag 失敗：${err.message}`);
+      }
+    });
+
+    document.getElementById('review-clear-btn').addEventListener('click', async () => {
+      if (!confirm('確定要清空持久化待審核區的所有題目嗎？')) return;
+      try {
+        await apiFetch('/api/review-queue', { method: 'DELETE' });
+        state.reviewQueue = [];
+        state.reviewMeta = null;
+        state.selectedReviewIds.clear();
+        renderReviewQueue();
+      } catch (err) {
+        showToast(`清空失敗：${err.message}`);
+      }
+    });
+
+    async function commitReviewItems({ onlyTagConfirmed }) {
+      const payload = onlyTagConfirmed
+        ? { onlyTagConfirmed: true }
+        : { reviewIds: Array.from(state.selectedReviewIds) };
+
+      const btn = onlyTagConfirmed
+        ? document.getElementById('review-commit-confirmed-btn')
+        : document.getElementById('review-commit-selected-btn');
       btn.disabled = true;
+
       try {
         let res;
         try {
-          res = await apiFetch('/api/questions/batch', {
+          res = await apiFetch('/api/review-queue/commit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ questions: state.reviewQueue, allowDuplicates }),
+            body: JSON.stringify(payload),
           });
         } catch (firstErr) {
           if (firstErr.status === 409 && Array.isArray(firstErr.duplicates) && firstErr.duplicates.length > 0) {
             const ok = confirm(
-              `後端比對發現 ${firstErr.duplicates.length} 題與題庫高度相似／重複，確定強制寫入嗎？`
+              `偵測到 ${firstErr.duplicates.length} 題與現有題庫或同批題幹高度相似／重複。\n確定仍要強制寫入題庫嗎？`
             );
             if (!ok) {
-              btn.disabled = false;
+              updateReviewSelectionSummary();
               return;
             }
-            res = await apiFetch('/api/questions/batch', {
+            res = await apiFetch('/api/review-queue/commit', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ questions: state.reviewQueue, allowDuplicates: true }),
+              body: JSON.stringify({ ...payload, allowDuplicates: true }),
             });
           } else {
             throw firstErr;
           }
         }
-        state.reviewQueue = [];
+
         state.reviewMeta = null;
-        await loadBankQuestions();
-        renderReviewQueue();
+        await Promise.all([loadBankQuestions(), loadReviewQueue(), loadPublishStatus()]);
         switchTab('manage');
         showToast(`已成功寫入 ${res.added} 題（題庫總計 ${res.total} 題）`);
       } catch (err) {
         showToast(`寫入題庫失敗：${err.message}`);
-        btn.disabled = false;
+        updateReviewSelectionSummary();
       }
-    });
+    }
+
+    document
+      .getElementById('review-commit-selected-btn')
+      .addEventListener('click', () => commitReviewItems({ onlyTagConfirmed: false }));
+    document
+      .getElementById('review-commit-confirmed-btn')
+      .addEventListener('click', () => commitReviewItems({ onlyTagConfirmed: true }));
 
     // 功能 C：篩選與編輯刪除
     ['filter-search', 'filter-source-type', 'filter-type', 'filter-tag'].forEach((id) => {
@@ -1082,7 +1824,7 @@
             method: 'DELETE',
           });
           showToast(`已刪除 ${id}（剩餘 ${res.total} 題）`);
-          await loadBankQuestions();
+          await Promise.all([loadBankQuestions(), loadPublishStatus()]);
         } catch (err) {
           showToast(`刪除失敗：${err.message}`);
         }
@@ -1094,12 +1836,27 @@
         document.getElementById('edit-modal').classList.add('hidden');
       }
     });
+
+    // Gentle 5-second background refresh when scheduler tab is open or a job is active
+    setInterval(() => {
+      if (state.activeTab === 'scheduler' || state.schedulerOverview?.activeJob) {
+        loadSchedulerAndMaterials().catch(() => {});
+        loadHealth(false).catch(() => {});
+      }
+    }, 5000);
   }
 
   async function init() {
     wireEvents();
-    await Promise.all([loadHealth(false), loadModels(false), loadBankQuestions()]);
-    renderReviewQueue();
+    await Promise.all([
+      loadHealth(false),
+      loadModels(false),
+      loadUsage(false),
+      loadBankQuestions(),
+      loadReviewQueue(),
+      loadSchedulerAndMaterials(),
+      loadPublishStatus(),
+    ]);
   }
 
   init().catch((err) => {

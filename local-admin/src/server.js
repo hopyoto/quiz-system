@@ -7,6 +7,7 @@ import {
   buildParsePastExamPrompt,
   detectAgy,
   detectAgyModels,
+  detectAgyUsage,
   redactLocalPaths,
   redactSensitiveText,
   runAgyHeadless,
@@ -25,12 +26,20 @@ import {
   MAX_STYLE_INSTRUCTIONS_CHARS,
   MAX_TAG_LENGTH,
   MAX_TAGS_COUNT,
+  MAX_UPLOAD_FILE_BYTES,
+  MAX_VISION_IMAGES_PER_BATCH,
   PORT,
   QUESTIONS_FILE_PATH,
   SERVER_SOCKET_TIMEOUT_MS,
+  VALID_DIFFICULTIES,
   VALID_EFFORT_LEVELS,
   VALID_MODEL_ID_REGEX,
+  VALID_PPTX_VISION_MODES,
 } from './config.js';
+import {
+  inspectPublishStatus,
+  publishQuestionsBank,
+} from './gitPublisher.js';
 import {
   appendQuestions,
   createHttpError,
@@ -42,13 +51,40 @@ import {
   validateQuestion,
 } from './questionStore.js';
 import {
+  appendItemsToReviewQueue,
+  buildPastExamStyleReference,
+  cancelActiveJob,
+  createMaterialFromUpload,
+  getActiveRunStatus,
+  getSchedulerOverview,
+  removeMaterialById,
+  runMaterialNextBatch,
+  runSchedulerTickIfDue,
+  startSchedulerLoop,
+  stopSchedulerLoop,
+  updateSchedulerConfig,
+  withAgyExecutionLock,
+} from './scheduler.js';
+import {
+  ensureStateDirectories,
+  mutateMaterialsState,
+  mutateReviewQueueState,
+  readMaterialsState,
+  readReviewQueueState,
+  readSchedulerState,
+} from './stateStore.js';
+import {
   getPastExamCsvTemplate,
   getPastExamJsonTemplate,
   parseStructuredPastExam,
 } from './structuredImport.js';
 import {
+  buildStructuredChunks,
   decodeUploadFilename,
+  detectConversionTools,
+  extractDocumentFromBuffer,
   extractTextFromBuffer,
+  renderPdfPagesToPngBuffers,
   splitTextIntoChunks,
   stripControlChars,
 } from './textExtractor.js';
@@ -60,7 +96,7 @@ const PUBLIC_DIR = path.resolve(__dirname, '../public');
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 20 * 1024 * 1024,
+    fileSize: MAX_UPLOAD_FILE_BYTES,
   },
 });
 
@@ -280,13 +316,28 @@ function buildGenerateBatchPlan(chunks, totalCount, maxPerBatch = MAX_QUESTIONS_
     const chunkTarget = countsPerChunk[i];
     if (chunkTarget <= 0) continue;
 
+    const chunkItem =
+      typeof chunks[i] === 'string'
+        ? {
+            chunkIndex: i + 1,
+            pageRange: '',
+            text: chunks[i],
+            images: [],
+            pdfRenderPages: [],
+          }
+        : chunks[i];
+
     const subBatchCount = Math.ceil(chunkTarget / maxPerBatch);
     const subBatchCounts = distributeCountAcrossChunks(chunkTarget, subBatchCount);
-    for (const batchTarget of subBatchCounts) {
+    for (let s = 0; s < subBatchCounts.length; s += 1) {
+      const batchTarget = subBatchCounts[s];
       if (batchTarget <= 0) continue;
       plan.push({
-        chunkIndex: i + 1,
-        sourceText: chunks[i],
+        chunkIndex: chunkItem.chunkIndex || i + 1,
+        pageRange: chunkItem.pageRange || '',
+        sourceText: chunkItem.text,
+        images: s === 0 ? chunkItem.images || [] : [],
+        pdfRenderPages: s === 0 ? chunkItem.pdfRenderPages || [] : [],
         count: batchTarget,
       });
     }
@@ -371,6 +422,7 @@ function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATIO
   };
 
   return {
+    controller,
     signal: controller.signal,
     getAbortReason: () => abortReason,
     cleanup,
@@ -380,7 +432,11 @@ function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATIO
 app.get('/api/health', async (req, res, next) => {
   try {
     const refresh = req.query.refresh === '1' || req.query.refresh === 'true';
-    const agy = await detectAgy({ refresh });
+    const [agy, tools, scheduler] = await Promise.all([
+      detectAgy({ refresh }),
+      detectConversionTools({ refresh }),
+      readSchedulerState(),
+    ]);
     res.json({
       status: 'ok',
       host: HOST,
@@ -391,14 +447,51 @@ app.get('/api/health', async (req, res, next) => {
         error: agy.error ? redactSensitiveText(agy.error) : null,
         checkedAt: agy.checkedAt,
       },
+      tools: {
+        soffice: {
+          available: tools.soffice.available,
+          version: tools.soffice.version,
+        },
+        gs: {
+          available: tools.gs.available,
+          version: tools.gs.version,
+        },
+      },
+      scheduler: {
+        enabled: scheduler.enabled,
+        activeJob: getActiveRunStatus(),
+      },
       questionsFile: 'web/public/data/questions.json',
       maxDirectChars: MAX_DIRECT_CHARS,
       chunkTargetChars: CHUNK_TARGET_CHARS,
       maxQuestionsPerBatch: MAX_QUESTIONS_PER_BATCH,
       maxBatchesPerRequest: MAX_BATCHES_PER_REQUEST,
+      maxUploadMb: Math.round(MAX_UPLOAD_FILE_BYTES / (1024 * 1024)),
     });
   } catch (err) {
     next(err);
+  }
+});
+
+app.get('/api/usage', async (req, res) => {
+  const refresh = req.query.refresh === '1' || req.query.refresh === 'true';
+  try {
+    const usage = await detectAgyUsage({ refresh });
+    res.json({
+      available: usage.available,
+      entries: usage.entries,
+      rawLines: usage.rawLines,
+      error: usage.error ? redactSensitiveText(usage.error) : null,
+      checkedAt: usage.checkedAt,
+    });
+  } catch (err) {
+    res.json({
+      available: false,
+      entries: [],
+      rawLines: [],
+      error: redactSensitiveText(err instanceof Error ? err.message : String(err)),
+      checkedAt: new Date().toISOString(),
+    });
   }
 });
 
@@ -431,10 +524,16 @@ app.get('/api/questions', async (req, res, next) => {
     const type = String(req.query.type ?? '').trim();
 
     const tagSet = new Set();
+    const pastExamTagSet = new Set();
     for (const item of bank.questions) {
       if (Array.isArray(item.tags)) {
         item.tags.forEach((t) => {
-          if (t && t.trim()) tagSet.add(t.trim());
+          if (t && t.trim()) {
+            tagSet.add(t.trim());
+            if (item.sourceType === 'past_exam') {
+              pastExamTagSet.add(t.trim());
+            }
+          }
         });
       }
     }
@@ -465,6 +564,7 @@ app.get('/api/questions', async (req, res, next) => {
       totalCount: bank.questions.length,
       filteredCount: filtered.length,
       availableTags: Array.from(tagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      pastExamTags: Array.from(pastExamTagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
       allQuestionStems: bank.questions.map((item) => ({
         id: item.id,
         question: item.question,
@@ -615,9 +715,20 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
       });
     }
 
+    let reviewItems = [];
+    if (validQuestions.length > 0) {
+      reviewItems = await appendItemsToReviewQueue(validQuestions, {
+        materialTitle: fallbackSourceLabel,
+        pageRange: '結構化匯入',
+        visionUsed: false,
+        imageCount: 0,
+      });
+    }
+
     return res.json({
       committed: false,
       questions: validQuestions,
+      reviewItems,
       duplicates,
       rowErrors,
     });
@@ -628,17 +739,40 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
 
 app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
   try {
-    const { combinedText, sourceFormat, pageCount, filename } =
-      await resolveCombinedSourceText(req);
+    const enableVision = parseBooleanFlag(req.body?.enableVision, true);
+    const pptxVisionMode = VALID_PPTX_VISION_MODES.includes(req.body?.pptxVisionMode)
+      ? req.body.pptxVisionMode
+      : 'embedded';
+    let doc = null;
+    let fileText = '';
+    let sourceFormat = 'text';
+    let pageCount = null;
+    let filename = '';
+
+    if (req.file) {
+      doc = await extractDocumentFromBuffer(req.file, { enableVision, pptxVisionMode });
+      fileText = doc.text;
+      sourceFormat = doc.format;
+      pageCount = doc.pageCount;
+      filename = doc.filename;
+    }
+
+    const pasted =
+      typeof req.body?.text === 'string' ? stripControlChars(req.body.text).trim() : '';
+    if (!fileText && !pasted) {
+      throw createHttpError('請上傳教材檔案（.pptx / .ppt / .pdf / .md / .txt）或貼上文字內容', 400);
+    }
+
+    const combinedText = [fileText, pasted].filter(Boolean).join('\n\n').trim();
 
     const rawCount = Number(req.body?.count ?? 5);
     const count = Number.isFinite(rawCount)
       ? Math.min(30, Math.max(1, Math.round(rawCount)))
       : 5;
 
-    const difficulty = ['easy', 'medium', 'hard', 'mixed'].includes(req.body?.difficulty)
+    const difficulty = VALID_DIFFICULTIES.includes(req.body?.difficulty)
       ? req.body.difficulty
-      : 'medium';
+      : 'high_block';
 
     const questionType = ['single', 'multiple', 'mixed'].includes(req.body?.questionType)
       ? req.body.questionType
@@ -664,24 +798,82 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
         400
       );
     }
+
+    const pastExamRefText =
+      typeof req.body?.pastExamRefText === 'string' ? req.body.pastExamRefText : '';
+    const pastExamRefTags = parseTagsInput(req.body?.pastExamRefTags);
+    const pastExamReferenceText = await buildPastExamStyleReference({
+      pastExamRefText,
+      pastExamRefTags,
+    });
+
     const autoChunk = parseBooleanFlag(req.body?.autoChunk, true);
+    const charCount = combinedText.length;
+    const utf8Bytes = Buffer.byteLength(combinedText, 'utf8');
 
-    const { charCount, utf8Bytes, chunks, wasChunked } = prepareChunks(
-      combinedText,
-      autoChunk
-    );
+    let structuredChunks;
+    if (doc && (doc.format === 'pptx' || doc.format === 'ppt' || doc.format === 'pdf')) {
+      const docForChunks = pasted
+        ? {
+            ...doc,
+            pages: [
+              ...(doc.pages || []),
+              {
+                pageNumber: (doc.pageCount || doc.pages?.length || 0) + 1,
+                marker: 'Notes',
+                text: `--- [補充重點文字] ---\n${pasted}`,
+                rawTextLength: pasted.length,
+                images: [],
+                needsVisionRender: false,
+              },
+            ],
+          }
+        : doc;
+      structuredChunks = buildStructuredChunks(docForChunks);
+      if (structuredChunks.length > 1 && !autoChunk) {
+        throw createHttpError(
+          `教材經分段與看圖上限切分後共 ${structuredChunks.length} 段（超過單次不分段上限），請勾選「自動分段處理」或改由「教材庫與排程」分批覆蓋。`,
+          400
+        );
+      }
+      if (structuredChunks.length > MAX_CHUNKS) {
+        throw createHttpError(
+          `文件分段後共有 ${structuredChunks.length} 段（超過單次出題最多 ${MAX_CHUNKS} 段的上限），建議改至「教材庫與排程」自動分批覆蓋整份講義。`,
+          400
+        );
+      }
+    } else {
+      const prepared = prepareChunks(combinedText, autoChunk);
+      structuredChunks = prepared.chunks.map((c, idx) => ({
+        chunkIndex: idx + 1,
+        pageRange: prepared.chunks.length > 1 ? `Part ${idx + 1}/${prepared.chunks.length}` : '',
+        text: c,
+        images: [],
+        pdfRenderPages: [],
+      }));
+    }
 
-    const batchPlan = buildGenerateBatchPlan(chunks, count, MAX_QUESTIONS_PER_BATCH);
+    const wasChunked = structuredChunks.length > 1;
+    const batchPlan = buildGenerateBatchPlan(structuredChunks, count, MAX_QUESTIONS_PER_BATCH);
     if (batchPlan.length > MAX_BATCHES_PER_REQUEST) {
       throw createHttpError(
-        `單次出題共需執行 ${batchPlan.length} 批 agy 呼叫（超過單次最多 ${MAX_BATCHES_PER_REQUEST} 批的安全上限），請減少單次題數或分章節上傳。`,
+        `單次出題共需執行 ${batchPlan.length} 批 agy 呼叫（超過單次最多 ${MAX_BATCHES_PER_REQUEST} 批的安全上限），請減少單次題數或改至「教材庫與排程」分批覆蓋。`,
         400
       );
     }
 
-    // M4 Defense: Pre-validate prompt byte budget (including worst-case 30 previous stems) before running batch 1.
+    // Pre-validate prompt byte budget (including worst-case 30 previous stems) before locking or running batch 1.
     const worstCaseAvoid = Array.from({ length: 30 }, (_, idx) => `${idx + 1}. ${'預'.repeat(140)}`);
     for (const batch of batchPlan) {
+      const plannedImageNames =
+        batch.images.length > 0
+          ? batch.images.map((img) => img.filename)
+          : enableVision && batch.pdfRenderPages?.length > 0
+            ? batch.pdfRenderPages
+                .slice(0, MAX_VISION_IMAGES_PER_BATCH)
+                .map((p) => `page-${String(p).padStart(3, '0')}.png`)
+            : [];
+
       const estimatedPrompt = buildGeneratePrompt({
         sourceText: batch.sourceText,
         count: batch.count,
@@ -689,8 +881,11 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
         questionType,
         tags,
         styleInstructions,
+        pastExamReferenceText,
+        attachedImageNames: plannedImageNames,
+        pageRangeLabel: batch.pageRange,
         chunkIndex: batch.chunkIndex,
-        totalChunks: chunks.length,
+        totalChunks: structuredChunks.length,
         batchIndex: batch.batchIndex,
         totalBatches: batch.totalBatches,
         avoidQuestions: worstCaseAvoid,
@@ -707,83 +902,130 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
     req.socket?.setKeepAlive?.(true, 30000);
     const abortCtx = createRequestAbortContext(req, res);
     const normalizedQuestions = [];
+    const createdReviewItems = [];
     const previousStems = [];
     const warnings = [];
+    if (doc?.visionFallbackWarning) {
+      warnings.push(doc.visionFallbackWarning);
+    }
     let completedBatches = 0;
     let partialResult = false;
+    let totalImagesUsed = 0;
 
     try {
-      for (const batch of batchPlan) {
-        if (abortCtx.signal.aborted) {
-          break;
-        }
-
-        const promptText = buildGeneratePrompt({
-          sourceText: batch.sourceText,
-          count: batch.count,
-          difficulty,
-          questionType,
-          tags,
-          styleInstructions,
-          chunkIndex: batch.chunkIndex,
-          totalChunks: chunks.length,
-          batchIndex: batch.batchIndex,
-          totalBatches: batch.totalBatches,
-          avoidQuestions: previousStems,
-        });
-
-        let structured;
-        try {
-          structured = await runAgyHeadless({
-            promptText,
-            effort,
-            model,
-            signal: abortCtx.signal,
-          });
-        } catch (batchErr) {
-          if (batchErr?.isAborted || abortCtx.signal.aborted) {
-            throw batchErr;
-          }
-          // M4 Defense: Preserve already-generated valid questions if a subsequent batch fails.
-          if (normalizedQuestions.length > 0) {
-            partialResult = true;
-            warnings.push(
-              `第 ${batch.batchIndex}/${batch.totalBatches} 批執行失敗（${redactLocalPaths(batchErr.message)}），已為您保留前 ${completedBatches} 批成功產出的 ${normalizedQuestions.length} 題。`
-            );
-            break;
-          }
-          throw batchErr;
-        }
-
-        completedBatches += 1;
-
-        if (
-          structured._effortFallbackWarning &&
-          !warnings.includes(structured._effortFallbackWarning)
-        ) {
-          warnings.push(structured._effortFallbackWarning);
-        }
-
-        for (const rawQ of structured.questions) {
-          const normalized = normalizeCandidateQuestion(rawQ, {
-            sourceType: 'ai_generated',
-            sourceLabel,
-            tags,
-          });
-          const check = validateQuestion(normalized);
-          if (check.valid) {
-            normalizedQuestions.push(normalized);
-            const stemSummary = normalized.question.replace(/\s+/g, ' ').trim();
-            if (stemSummary) {
-              previousStems.push(stemSummary.slice(0, 140));
+      await withAgyExecutionLock(
+        {
+          kind: '功能 A 單次出題',
+          materialTitle: sourceLabel,
+          pageRange: batchPlan.map((b) => b.pageRange).filter(Boolean).join(', ').slice(0, 60),
+          abortController: abortCtx.controller,
+        },
+        async (signal) => {
+          for (const batch of batchPlan) {
+            if (signal.aborted) {
+              break;
             }
-          } else {
-            warnings.push(
-              `略過 1 題格式不完整之輸出：${check.errors.join('；')}`
-            );
+
+            let batchImages = Array.isArray(batch.images) ? [...batch.images] : [];
+            if (
+              enableVision &&
+              batchImages.length === 0 &&
+              doc?.pdfBuffer &&
+              Array.isArray(batch.pdfRenderPages) &&
+              batch.pdfRenderPages.length > 0
+            ) {
+              batchImages = await renderPdfPagesToPngBuffers(
+                doc.pdfBuffer,
+                batch.pdfRenderPages,
+                { maxImages: MAX_VISION_IMAGES_PER_BATCH }
+              );
+            }
+            batchImages = batchImages.slice(0, MAX_VISION_IMAGES_PER_BATCH);
+
+            const promptText = buildGeneratePrompt({
+              sourceText: batch.sourceText,
+              count: batch.count,
+              difficulty,
+              questionType,
+              tags,
+              styleInstructions,
+              pastExamReferenceText,
+              attachedImageNames: batchImages.map((img) => img.filename),
+              pageRangeLabel: batch.pageRange,
+              chunkIndex: batch.chunkIndex,
+              totalChunks: structuredChunks.length,
+              batchIndex: batch.batchIndex,
+              totalBatches: batch.totalBatches,
+              avoidQuestions: previousStems,
+            });
+
+            let structured;
+            try {
+              structured = await runAgyHeadless({
+                promptText,
+                effort,
+                model,
+                images: batchImages,
+                signal,
+              });
+            } catch (batchErr) {
+              if (batchErr?.isAborted || signal.aborted) {
+                throw batchErr;
+              }
+              if (normalizedQuestions.length > 0) {
+                partialResult = true;
+                warnings.push(
+                  `第 ${batch.batchIndex}/${batch.totalBatches} 批執行失敗（${redactLocalPaths(batchErr.message)}），已為您保留前 ${completedBatches} 批成功產出的 ${normalizedQuestions.length} 題。`
+                );
+                break;
+              }
+              throw batchErr;
+            }
+
+            completedBatches += 1;
+            totalImagesUsed += batchImages.length;
+
+            if (
+              structured._effortFallbackWarning &&
+              !warnings.includes(structured._effortFallbackWarning)
+            ) {
+              warnings.push(structured._effortFallbackWarning);
+            }
+
+            const batchValid = [];
+            for (const rawQ of structured.questions) {
+              const normalized = normalizeCandidateQuestion(rawQ, {
+                sourceType: 'ai_generated',
+                sourceLabel,
+                tags,
+              });
+              const check = validateQuestion(normalized);
+              if (check.valid) {
+                normalizedQuestions.push(normalized);
+                batchValid.push(normalized);
+                const stemSummary = normalized.question.replace(/\s+/g, ' ').trim();
+                if (stemSummary) {
+                  previousStems.push(stemSummary.slice(0, 140));
+                }
+              } else {
+                warnings.push(
+                  `略過 1 題格式不完整之輸出：${check.errors.join('；')}`
+                );
+              }
+            }
+
+            if (batchValid.length > 0) {
+              const persisted = await appendItemsToReviewQueue(batchValid, {
+                materialTitle: sourceLabel,
+                pageRange: batch.pageRange,
+                visionUsed: batchImages.length > 0,
+                imageCount: batchImages.length,
+              });
+              createdReviewItems.push(...persisted);
+            }
           }
         }
-      }
+      );
     } catch (err) {
       if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
         console.info('[local-admin] 客戶端已中斷或取消出題請求，已終止進行中的 agy 子行程群組。');
@@ -824,18 +1066,23 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
 
     res.json({
       questions: normalizedQuestions,
+      reviewItems: createdReviewItems,
       duplicates,
       meta: {
         sourceFormat,
         pageCount,
         charCount,
         utf8Bytes,
-        chunksProcessed: chunks.length,
+        chunksProcessed: structuredChunks.length,
         batchesProcessed: completedBatches,
         plannedBatches: batchPlan.length,
         partialResult,
         maxQuestionsPerBatch: MAX_QUESTIONS_PER_BATCH,
         wasChunked,
+        visionUsed: totalImagesUsed > 0,
+        imagesUsed: totalImagesUsed,
+        pptxVisionMode: doc?.pptxVisionMode || null,
+        difficulty,
         effort,
         model: model || null,
         warnings,
@@ -900,66 +1147,75 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
     let partialResult = false;
 
     try {
-      for (let i = 0; i < chunks.length; i += 1) {
-        if (abortCtx.signal.aborted) {
-          break;
-        }
+      await withAgyExecutionLock(
+        {
+          kind: '功能 B 考古題解析',
+          materialTitle: sourceLabel,
+          abortController: abortCtx.controller,
+        },
+        async (signal) => {
+          for (let i = 0; i < chunks.length; i += 1) {
+            if (signal.aborted) {
+              break;
+            }
 
-        const promptText = buildParsePastExamPrompt({
-          sourceText: chunks[i],
-          autoExplain,
-          tags,
-          chunkIndex: i + 1,
-          totalChunks: chunks.length,
-        });
+            const promptText = buildParsePastExamPrompt({
+              sourceText: chunks[i],
+              autoExplain,
+              tags,
+              chunkIndex: i + 1,
+              totalChunks: chunks.length,
+            });
 
-        let structured;
-        try {
-          structured = await runAgyHeadless({
-            promptText,
-            effort,
-            model,
-            signal: abortCtx.signal,
-          });
-        } catch (chunkErr) {
-          if (chunkErr?.isAborted || abortCtx.signal.aborted) {
-            throw chunkErr;
+            let structured;
+            try {
+              structured = await runAgyHeadless({
+                promptText,
+                effort,
+                model,
+                signal,
+              });
+            } catch (chunkErr) {
+              if (chunkErr?.isAborted || signal.aborted) {
+                throw chunkErr;
+              }
+              if (normalizedQuestions.length > 0) {
+                partialResult = true;
+                warnings.push(
+                  `第 ${i + 1}/${chunks.length} 段解析失敗（${redactLocalPaths(chunkErr.message)}），已為您保留前 ${completedChunks} 段成功解析的 ${normalizedQuestions.length} 題。`
+                );
+                break;
+              }
+              throw chunkErr;
+            }
+
+            completedChunks += 1;
+
+            if (
+              structured._effortFallbackWarning &&
+              !warnings.includes(structured._effortFallbackWarning)
+            ) {
+              warnings.push(structured._effortFallbackWarning);
+            }
+
+            for (const rawQ of structured.questions) {
+              const normalized = normalizeCandidateQuestion(rawQ, {
+                sourceType: 'past_exam',
+                sourceLabel,
+                tags,
+              });
+              const check = validateQuestion(normalized);
+              if (check.valid) {
+                normalizedQuestions.push(normalized);
+              } else {
+                warnings.push(
+                  `略過 1 題無法對應標準格式之解析結果（${normalized.question.slice(0, 24)}...）：${check.errors.join('；')}`
+                );
+              }
+            }
           }
-          if (normalizedQuestions.length > 0) {
-            partialResult = true;
-            warnings.push(
-              `第 ${i + 1}/${chunks.length} 段解析失敗（${redactLocalPaths(chunkErr.message)}），已為您保留前 ${completedChunks} 段成功解析的 ${normalizedQuestions.length} 題。`
-            );
-            break;
-          }
-          throw chunkErr;
         }
-
-        completedChunks += 1;
-
-        if (
-          structured._effortFallbackWarning &&
-          !warnings.includes(structured._effortFallbackWarning)
-        ) {
-          warnings.push(structured._effortFallbackWarning);
-        }
-
-        for (const rawQ of structured.questions) {
-          const normalized = normalizeCandidateQuestion(rawQ, {
-            sourceType: 'past_exam',
-            sourceLabel,
-            tags,
-          });
-          const check = validateQuestion(normalized);
-          if (check.valid) {
-            normalizedQuestions.push(normalized);
-          } else {
-            warnings.push(
-              `略過 1 題無法對應標準格式之解析結果（${normalized.question.slice(0, 24)}...）：${check.errors.join('；')}`
-            );
-          }
-        }
-      }
+      );
     } catch (err) {
       if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
         console.info('[local-admin] 客戶端已中斷或取消解析請求，已終止進行中的 agy 子行程群組。');
@@ -995,6 +1251,13 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
       );
     }
 
+    const reviewItems = await appendItemsToReviewQueue(normalizedQuestions, {
+      materialTitle: sourceLabel,
+      pageRange: '考古題解析',
+      visionUsed: false,
+      imageCount: 0,
+    });
+
     const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
     const duplicates = findDuplicateQuestions(normalizedQuestions, bank.questions);
     if (duplicates.length > 0) {
@@ -1003,6 +1266,7 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
 
     res.json({
       questions: normalizedQuestions,
+      reviewItems,
       duplicates,
       meta: {
         sourceFormat,
@@ -1024,15 +1288,468 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
   }
 });
 
+// ==================== Persistent Review Queue & Tag Confirmation APIs ====================
+
+app.get('/api/review-queue', async (req, res, next) => {
+  try {
+    const state = await readReviewQueueState();
+    const materialIdFilter = String(req.query.materialId ?? '').trim();
+    const tagConfirmedParam = String(req.query.tagConfirmed ?? '').trim().toLowerCase();
+
+    const filtered = state.items.filter((item) => {
+      if (materialIdFilter && item.materialId !== materialIdFilter) return false;
+      if (tagConfirmedParam === 'true' && !item.tagConfirmed) return false;
+      if (tagConfirmedParam === 'false' && item.tagConfirmed) return false;
+      return true;
+    });
+
+    res.json({
+      totalCount: state.items.length,
+      confirmedCount: state.items.filter((i) => i.tagConfirmed).length,
+      updatedAt: state.updatedAt,
+      items: filtered,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.put('/api/review-queue/:reviewId', async (req, res, next) => {
+  try {
+    const reviewId = String(req.params.reviewId ?? '').trim();
+    const updated = await mutateReviewQueueState((state) => {
+      const idx = state.items.findIndex((i) => i.reviewId === reviewId);
+      if (idx === -1) {
+        throw createHttpError(`找不到待審核項目：${reviewId}`, 404);
+      }
+      const existing = state.items[idx];
+      let nextQuestion = existing.question;
+      if (req.body?.question && typeof req.body.question === 'object') {
+        const merged = normalizeCandidateQuestion(
+          {
+            ...existing.question,
+            ...req.body.question,
+            id: existing.question.id,
+            createdAt: existing.question.createdAt,
+          },
+          {
+            sourceType: existing.question.sourceType,
+            sourceLabel: existing.question.sourceLabel,
+          }
+        );
+        const check = validateQuestion(merged);
+        if (!check.valid) {
+          throw createHttpError(`題目格式驗證失敗：${check.errors.join('；')}`, 400);
+        }
+        nextQuestion = merged;
+      }
+
+      const nextTagConfirmed =
+        typeof req.body?.tagConfirmed === 'boolean'
+          ? req.body.tagConfirmed
+          : existing.tagConfirmed;
+
+      state.items[idx] = {
+        ...existing,
+        question: nextQuestion,
+        tagConfirmed: nextTagConfirmed,
+      };
+      return state.items[idx];
+    });
+
+    res.json({ item: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/review-queue/bulk-tags', async (req, res, next) => {
+  try {
+    const reviewIds = Array.isArray(req.body?.reviewIds)
+      ? req.body.reviewIds.map((id) => String(id ?? '').trim()).filter(Boolean)
+      : [];
+    const mode = ['add', 'replace', 'remove'].includes(req.body?.mode)
+      ? req.body.mode
+      : 'add';
+    const tags = parseTagsInput(req.body?.tags);
+    const markTagConfirmed =
+      typeof req.body?.markTagConfirmed === 'boolean' ? req.body.markTagConfirmed : null;
+
+    if (reviewIds.length === 0) {
+      throw createHttpError('請至少勾選 1 題待審核題目', 400);
+    }
+
+    const idSet = new Set(reviewIds);
+    const tagSet = new Set(tags);
+
+    const updatedItems = await mutateReviewQueueState((state) => {
+      const touched = [];
+      for (const item of state.items) {
+        if (!idSet.has(item.reviewId)) continue;
+        const currentTags = Array.isArray(item.question?.tags) ? item.question.tags : [];
+        let nextTags = currentTags;
+
+        if (mode === 'replace') {
+          nextTags = [...tags];
+        } else if (mode === 'add') {
+          const seen = new Set(currentTags);
+          nextTags = [...currentTags];
+          for (const t of tags) {
+            if (!seen.has(t)) {
+              seen.add(t);
+              nextTags.push(t);
+            }
+          }
+        } else if (mode === 'remove') {
+          nextTags = currentTags.filter((t) => !tagSet.has(t));
+        }
+
+        if (nextTags.length > MAX_TAGS_COUNT) {
+          nextTags = nextTags.slice(0, MAX_TAGS_COUNT);
+        }
+
+        item.question = {
+          ...item.question,
+          tags: nextTags,
+        };
+        if (markTagConfirmed !== null) {
+          item.tagConfirmed = markTagConfirmed;
+        }
+        touched.push(item);
+      }
+      return touched;
+    });
+
+    res.json({
+      updatedCount: updatedItems.length,
+      items: updatedItems,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.delete('/api/review-queue/:reviewId', async (req, res, next) => {
+  try {
+    const reviewId = String(req.params.reviewId ?? '').trim();
+    const remaining = await mutateReviewQueueState((state) => {
+      const idx = state.items.findIndex((i) => i.reviewId === reviewId);
+      if (idx === -1) {
+        throw createHttpError(`找不到待審核項目：${reviewId}`, 404);
+      }
+      state.items.splice(idx, 1);
+      return state.items.length;
+    });
+    res.json({ deletedId: reviewId, remaining });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.delete('/api/review-queue', async (req, res, next) => {
+  try {
+    const materialId = String(req.query.materialId ?? '').trim();
+    const remaining = await mutateReviewQueueState((state) => {
+      if (materialId) {
+        state.items = state.items.filter((i) => i.materialId !== materialId);
+      } else {
+        state.items = [];
+      }
+      return state.items.length;
+    });
+    res.json({ remaining });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/review-queue/commit', async (req, res, next) => {
+  try {
+    const requestedIds = Array.isArray(req.body?.reviewIds)
+      ? req.body.reviewIds.map((id) => String(id ?? '').trim()).filter(Boolean)
+      : [];
+    const onlyTagConfirmed = parseBooleanFlag(req.body?.onlyTagConfirmed, false);
+    const allowDuplicates = parseBooleanFlag(req.body?.allowDuplicates, false);
+
+    const queueState = await readReviewQueueState();
+    const idSet = requestedIds.length > 0 ? new Set(requestedIds) : null;
+
+    const targetItems = queueState.items.filter((item) => {
+      if (idSet && !idSet.has(item.reviewId)) return false;
+      if (onlyTagConfirmed && !item.tagConfirmed) return false;
+      return true;
+    });
+
+    if (targetItems.length === 0) {
+      throw createHttpError(
+        onlyTagConfirmed
+          ? '目前沒有「已確認 Tag」的待審核題目可寫入'
+          : '請至少選擇 1 題待審核題目寫入題庫',
+        400
+      );
+    }
+
+    const candidateQuestions = [];
+    for (let i = 0; i < targetItems.length; i += 1) {
+      const normalized = normalizeCandidateQuestion(targetItems[i].question);
+      const check = validateQuestion(normalized);
+      if (!check.valid) {
+        throw createHttpError(
+          `待審核題目 #${i + 1} 格式驗證失敗：${check.errors.join('；')}`,
+          400
+        );
+      }
+      candidateQuestions.push(normalized);
+    }
+
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(candidateQuestions, bank.questions);
+    if (duplicates.length > 0 && !allowDuplicates) {
+      return res.status(409).json({
+        error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，請確認後再決定是否強制寫入。`,
+        duplicates,
+      });
+    }
+
+    const saved = await appendQuestions(candidateQuestions, QUESTIONS_FILE_PATH);
+    const committedIdSet = new Set(targetItems.map((i) => i.reviewId));
+    const remaining = await mutateReviewQueueState((state) => {
+      state.items = state.items.filter((i) => !committedIdSet.has(i.reviewId));
+      return state.items.length;
+    });
+
+    return res.status(201).json({
+      added: saved.added,
+      total: saved.total,
+      remainingInQueue: remaining,
+      updatedAt: saved.bank.updatedAt,
+      questions: saved.questions,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// ==================== Materials Library & Background Scheduler APIs ====================
+
+app.get('/api/materials', async (_req, res, next) => {
+  try {
+    const state = await readMaterialsState();
+    res.json({
+      updatedAt: state.updatedAt,
+      materials: state.materials,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/materials', upload.single('file'), async (req, res, next) => {
+  try {
+    if (!req.file) {
+      throw createHttpError('請選擇要加入教材庫的檔案（.pptx / .ppt / .pdf / .md / .txt）', 400);
+    }
+
+    const tags = parseTagsInput(req.body?.tags);
+    const pastExamRefTags = parseTagsInput(req.body?.pastExamRefTags);
+    const model = validateOptionalModelId(req.body?.model);
+    const effort = VALID_EFFORT_LEVELS.includes(req.body?.effort) ? req.body.effort : '';
+    const difficulty = VALID_DIFFICULTIES.includes(req.body?.difficulty)
+      ? req.body.difficulty
+      : 'high_block';
+    const questionType = ['single', 'multiple', 'mixed'].includes(req.body?.questionType)
+      ? req.body.questionType
+      : 'single';
+    const enableVision = parseBooleanFlag(req.body?.enableVision, true);
+    const pptxVisionMode = VALID_PPTX_VISION_MODES.includes(req.body?.pptxVisionMode)
+      ? req.body.pptxVisionMode
+      : 'embedded';
+    const questionsPerBatch = Number(req.body?.questionsPerBatch ?? 5);
+
+    const styleInstructions =
+      typeof req.body?.styleInstructions === 'string'
+        ? stripControlChars(req.body.styleInstructions).trim()
+        : '';
+    if (styleInstructions.length > MAX_STYLE_INSTRUCTIONS_CHARS) {
+      throw createHttpError(
+        `額外出題風格指示不可超過 ${MAX_STYLE_INSTRUCTIONS_CHARS} 字元`,
+        400
+      );
+    }
+
+    const material = await createMaterialFromUpload({
+      file: req.file,
+      title: req.body?.title,
+      sourceLabel: req.body?.sourceLabel,
+      tags,
+      difficulty,
+      questionType,
+      questionsPerBatch,
+      enableVision,
+      pptxVisionMode,
+      effort,
+      model,
+      styleInstructions,
+      pastExamRefText: req.body?.pastExamRefText || '',
+      pastExamRefTags,
+    });
+
+    res.status(201).json({ material });
+  } catch (err) {
+    next(err);
+  }
+});
+
+async function handleMaterialPatch(req, res, next) {
+  try {
+    const materialId = String(req.params.id ?? '').trim();
+    const updated = await mutateMaterialsState((state) => {
+      const m = state.materials.find((item) => item.id === materialId);
+      if (!m) {
+        throw createHttpError(`找不到教材 ID：${materialId}`, 404);
+      }
+      if (['active', 'paused'].includes(req.body?.status)) {
+        if (m.completedChunks < m.totalChunks) {
+          m.status = req.body.status;
+        }
+      }
+      if (req.body?.tags !== undefined) {
+        m.tags = parseTagsInput(req.body.tags);
+      }
+      if (req.body?.difficulty && VALID_DIFFICULTIES.includes(req.body.difficulty)) {
+        m.difficulty = req.body.difficulty;
+      }
+      if (typeof req.body?.enableVision === 'boolean') {
+        m.enableVision = req.body.enableVision;
+      }
+      if (
+        req.body?.pptxVisionMode !== undefined &&
+        VALID_PPTX_VISION_MODES.includes(req.body.pptxVisionMode)
+      ) {
+        m.pptxVisionMode = req.body.pptxVisionMode;
+      }
+      if (req.body?.questionsPerBatch !== undefined) {
+        const n = Math.round(Number(req.body.questionsPerBatch));
+        if (Number.isFinite(n) && n >= 1 && n <= MAX_QUESTIONS_PER_BATCH) {
+          m.questionsPerBatch = n;
+        }
+      }
+      if (req.body?.model !== undefined) {
+        m.model = validateOptionalModelId(req.body.model);
+      }
+      if (req.body?.effort !== undefined) {
+        m.effort = VALID_EFFORT_LEVELS.includes(req.body.effort) ? req.body.effort : '';
+      }
+      m.updatedAt = new Date().toISOString();
+      return m;
+    });
+
+    res.json({ material: updated });
+  } catch (err) {
+    next(err);
+  }
+}
+
+app.patch('/api/materials/:id', handleMaterialPatch);
+app.put('/api/materials/:id', handleMaterialPatch);
+
+app.delete('/api/materials/:id', async (req, res, next) => {
+  try {
+    const removed = await removeMaterialById(String(req.params.id ?? '').trim());
+    res.json({ deletedId: removed.id });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/materials/:id/run-next', async (req, res, next) => {
+  try {
+    const abortCtx = createRequestAbortContext(req, res);
+    req.socket?.setKeepAlive?.(true, 30000);
+    try {
+      const result = await runMaterialNextBatch(String(req.params.id ?? '').trim(), {
+        trigger: 'manual',
+        externalSignal: abortCtx.signal,
+      });
+      res.json(result);
+    } catch (err) {
+      if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
+        return;
+      }
+      throw err;
+    } finally {
+      abortCtx.cleanup();
+    }
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get('/api/scheduler', async (_req, res, next) => {
+  try {
+    const overview = await getSchedulerOverview();
+    res.json(overview);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.put('/api/scheduler', async (req, res, next) => {
+  try {
+    const updated = await updateSchedulerConfig(req.body || {});
+    const overview = await getSchedulerOverview();
+    res.json({ ...overview, scheduler: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/scheduler/run-now', async (_req, res, next) => {
+  try {
+    const result = await runSchedulerTickIfDue({ force: true });
+    const overview = await getSchedulerOverview();
+    res.json({ result, ...overview });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/scheduler/cancel', (_req, res) => {
+  const result = cancelActiveJob();
+  res.json(result);
+});
+
+// ==================== Controlled One-Click Git Publish APIs ====================
+
+app.get('/api/publish/status', async (_req, res, next) => {
+  try {
+    const status = await inspectPublishStatus();
+    res.json(status);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/publish/questions', async (req, res, next) => {
+  try {
+    const note = typeof req.body?.note === 'string' ? req.body.note : '';
+    const result = await publishQuestionsBank({ note });
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.use((err, _req, res, _next) => {
   if (res.headersSent) {
     return;
   }
 
   if (err instanceof multer.MulterError) {
+    const maxMb = Math.round(MAX_UPLOAD_FILE_BYTES / (1024 * 1024));
     const message =
       err.code === 'LIMIT_FILE_SIZE'
-        ? '上傳檔案超過 20 MB 大小限制'
+        ? `上傳檔案超過 ${maxMb} MB 大小限制`
         : `檔案上傳錯誤：${err.message}`;
     return res.status(400).json({ error: message });
   }
@@ -1046,24 +1763,33 @@ app.use((err, _req, res, _next) => {
     redactLocalPaths(err instanceof Error ? err.message : String(err)).trim() ||
     '伺服器處理失敗';
 
-  // H2 Defense: Never expose raw CLI stderr or local home directory paths to HTTP clients.
+  // Never expose raw CLI stderr or local home directory paths to HTTP clients.
   return res.status(statusCode).json({
     error: safeMessage,
   });
 });
 
 async function startServer() {
-  const agyStatus = await detectAgy({ refresh: true });
+  await ensureStateDirectories();
+  const [agyStatus, toolsStatus] = await Promise.all([
+    detectAgy({ refresh: true }),
+    detectConversionTools({ refresh: true }),
+  ]);
+
   const server = app.listen(PORT, HOST, () => {
     console.log(`[local-admin] 本機管理伺服器已啟動：http://localhost:${PORT} (${HOST}:${PORT})`);
     if (agyStatus.available) {
       console.log(
-        `[local-admin] Antigravity CLI (agy) 就緒：${agyStatus.version} (${agyStatus.path})`
+        `[local-admin] Antigravity CLI (agy) 就緒：${agyStatus.version}`
       );
     } else {
       console.warn(`[local-admin] 警告：${agyStatus.error}`);
     }
+    console.log(
+      `[local-admin] 多模態工具：Ghostscript (gs)=${toolsStatus.gs.available ? toolsStatus.gs.version : '未安裝'} · LibreOffice (soffice)=${toolsStatus.soffice.available ? toolsStatus.soffice.version : '未安裝（僅影響舊版 .ppt 與 PPTX 整頁渲染）'}`
+    );
     console.log(`[local-admin] 題庫檔案路徑：${QUESTIONS_FILE_PATH}`);
+    startSchedulerLoop();
   });
 
   // Keep headersTimeout (60s), keepAliveTimeout (5s), and requestTimeout (5m) at safe Node defaults;
@@ -1071,7 +1797,9 @@ async function startServer() {
   server.setTimeout(SERVER_SOCKET_TIMEOUT_MS);
 
   const shutdown = (sig) => {
-    console.info(`[local-admin] 收到 ${sig}，正在清理執行中的 agy 子行程並關閉伺服器...`);
+    console.info(`[local-admin] 收到 ${sig}，正在停止排程器並清理執行中的 agy 子行程...`);
+    stopSchedulerLoop();
+    cancelActiveJob();
     terminateAllActiveAgyProcesses({ immediate: false });
     server.close(() => {
       process.exit(0);
@@ -1085,6 +1813,7 @@ async function startServer() {
   process.once('SIGINT', () => shutdown('SIGINT'));
   process.once('SIGTERM', () => shutdown('SIGTERM'));
   process.once('exit', () => {
+    stopSchedulerLoop();
     terminateAllActiveAgyProcesses({ immediate: true });
   });
 }
