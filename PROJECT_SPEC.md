@@ -23,9 +23,9 @@
 - [x] **排除敏感與原始素材檔案**：根目錄 `.gitignore` 已排除 `.env`、`.env.*`、`.npmrc`、`*.pem`、`*.key`、`*.p12`、`*.pfx`、`node_modules/`、`web/dist/`、`*.tmp`、`.*.tmp`、`raw-exams/`、`local-admin/.state/`（本機教材庫、排程設定、執行紀錄與待審核佇列）及所有 `*.pdf`（防止誤推講義、考古題與原子寫入暫存檔）。
 - [x] **禁止 `VITE_` 存放機密 & 路徑安全**：`/web` 不得出現任何 `VITE_` 機密設定；`web/vite.config.ts` 於 `build` 時依序採用 `GITHUB_PAGES_BASE`、`GITHUB_ACTIONS` + `GITHUB_REPOSITORY`（自動對應 `/quiz-system/`），本機則預設 `./`，搭配前端 `BASE_URL` 與 `HashRouter`（`react-router-dom` v7 修補版，`npm audit` 零漏洞）確保子路徑與重整零 404。
 - [x] **本機伺服器跨站、DNS Rebinding 與安全標頭防護（`server.js`）**：
-  - 僅綁定 `127.0.0.1`，並於最前端中介層強制驗證 `Host` 標頭必須為 `localhost:<PORT>` 或 `127.0.0.1:<PORT>`，阻斷 DNS Rebinding 攻擊。
+  - 僅綁定 `127.0.0.1`，並於最前端中介層強制驗證 `Host` 標頭必須為 `localhost:<PORT>` 或 `127.0.0.1:<PORT>`（或由選填 `LOCAL_ADMIN_EXTRA_ORIGINS` 顯式白名單解析之 `.host`），阻斷 DNS Rebinding 攻擊。
   - 全域套用嚴格瀏覽器安全標頭（`Content-Security-Policy`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: same-origin`、`Cross-Origin-Opener-Policy: same-origin`、`Cross-Origin-Resource-Policy: same-origin`）並隱藏 `X-Powered-By`，絕不開放 wildcard CORS。
-  - 所有跨站 API 請求（非本機 `Origin` / `Referer` 或非同源 `Sec-Fetch-Site`）一律回傳 `403`；所有狀態變更與觸發 AI 的請求（`POST` / `PUT` / `DELETE`）強制驗證本機 `Origin` / `Referer` 並要求自訂標頭 `X-Local-Admin: 1`。
+  - 所有跨站 API 請求（非允許清單之 `Origin` / `Referer` 或非同源 `Sec-Fetch-Site`）一律回傳 `403`；所有狀態變更與觸發 AI 的請求（`POST` / `PUT` / `DELETE`）強制驗證允許清單內之 `Origin` / `Referer` 並要求自訂標頭 `X-Local-Admin: 1`（支援以逗號分隔之 `LOCAL_ADMIN_EXTRA_ORIGINS` 新增精確 `http:` / `https:` Origin，拒絕路徑／查詢參數／Hash 與 `*` 萬用字元）。
   - `/api/health` 與全域錯誤處理器遮罩本機家目錄路徑且不回傳原始 `stderr` 堆疊，僅於本機終端機記錄除錯摘要。
 - [x] **無頭模式沙盒隔離、受控多模態看圖、反提示詞注入與行程生命週期管理（`agyClient.js`、`textExtractor.js`、`scheduler.js`）**：
   - 使用 `child_process.spawn`（`shell: false`，禁止 shell 字串拼接；POSIX 環境啟用 `detached: true` 建立獨立行程群組，並以 `setEncoding('utf8')` 串流解碼防止多位元組中文字切塊亂碼）。
@@ -237,6 +237,7 @@ npm run web:build
 2. **從筆電安全連線管理後台（維持伺服器僅綁定 `127.0.0.1:3001`，無須開放公網埠或安裝額外軟體）**：
    - **方式 A（原生 SSH 本機埠轉發）**：於筆電終端機執行 `ssh -L 3001:127.0.0.1:3001 <主機帳號>@<主機位址>`，接著在筆電瀏覽器開啟 `http://localhost:3001`。
    - **方式 B（VS Code Remote-SSH）**：以 VS Code Remote-SSH 連入主機後，於底部 **Ports（連接埠）** 面板轉發 `3001` 埠，於筆電瀏覽器開啟 `http://localhost:3001`。
+   - **方式 C（Private VS Code Remote Tunnel）**：若透過 **Private（私人）** 權限的 VS Code Remote Tunnel 轉發 `3001` 埠（例如 `https://<id>-3001.<region>.devtunnels.ms`），可於啟動環境或 `systemd --user` 服務檔設定 `LOCAL_ADMIN_EXTRA_ORIGINS=https://<id>-3001.<region>.devtunnels.ms`（支援逗號分隔多筆精確 `http:` / `https:` Origin，禁止路徑／查詢參數／Hash 與 `*` 萬用字元），在不放寬 CSRF／DNS Rebinding 防護與零 wildcard CORS 前提下安全操作後台。
    - 在筆電上完成「待審核與 Tag 確認 → 寫入題庫 → 一鍵推上 GitHub Pages」後，約 1–2 分鐘公開練習站即自動更新。
 
 ---

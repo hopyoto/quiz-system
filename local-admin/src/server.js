@@ -15,6 +15,7 @@ import {
 } from './agyClient.js';
 import {
   CHUNK_TARGET_CHARS,
+  EXTRA_ALLOWED_ORIGINS,
   HOST,
   MAX_BATCHES_PER_REQUEST,
   MAX_CHUNKS,
@@ -100,15 +101,17 @@ const upload = multer({
   },
 });
 
-const ALLOWED_HOSTS = new Set(
-  PORT === 80
+const ALLOWED_HOSTS = new Set([
+  ...(PORT === 80
     ? [`localhost:${PORT}`, `127.0.0.1:${PORT}`, 'localhost', '127.0.0.1']
-    : [`localhost:${PORT}`, `127.0.0.1:${PORT}`]
-);
+    : [`localhost:${PORT}`, `127.0.0.1:${PORT}`]),
+  ...EXTRA_ALLOWED_ORIGINS.map((origin) => new URL(origin).host.toLowerCase()),
+]);
 
 const ALLOWED_ORIGINS = new Set([
   `http://localhost:${PORT}`,
   `http://127.0.0.1:${PORT}`,
+  ...EXTRA_ALLOWED_ORIGINS,
 ]);
 
 function extractRefererOrigin(rawReferer) {
@@ -1778,6 +1781,11 @@ async function startServer() {
 
   const server = app.listen(PORT, HOST, () => {
     console.log(`[local-admin] 本機管理伺服器已啟動：http://localhost:${PORT} (${HOST}:${PORT})`);
+    if (EXTRA_ALLOWED_ORIGINS.length > 0) {
+      console.log(
+        `[local-admin] 額外允許的受信任 Origin（LOCAL_ADMIN_EXTRA_ORIGINS）：${EXTRA_ALLOWED_ORIGINS.join(', ')}`
+      );
+    }
     if (agyStatus.available) {
       console.log(
         `[local-admin] Antigravity CLI (agy) 就緒：${agyStatus.version}`

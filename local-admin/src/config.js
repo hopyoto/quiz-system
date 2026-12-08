@@ -7,6 +7,66 @@ const __dirname = path.dirname(__filename);
 export const HOST = '127.0.0.1';
 export const PORT = Number(process.env.LOCAL_ADMIN_PORT) || 3001;
 
+function parseExtraAllowedOrigins(rawValue) {
+  if (typeof rawValue !== 'string' || !rawValue.trim()) {
+    return [];
+  }
+
+  const origins = new Set();
+  for (const part of rawValue.split(',')) {
+    const entry = part.trim();
+    if (!entry) continue;
+
+    if (entry.includes('*')) {
+      console.warn(
+        `[local-admin] 忽略無效的 LOCAL_ADMIN_EXTRA_ORIGINS 項目（禁止萬用字元 *）：${entry}`
+      );
+      continue;
+    }
+
+    let parsed;
+    try {
+      parsed = new URL(entry);
+    } catch {
+      console.warn(
+        `[local-admin] 忽略無效的 LOCAL_ADMIN_EXTRA_ORIGINS 項目（URL 格式無效）：${entry}`
+      );
+      continue;
+    }
+
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      console.warn(
+        `[local-admin] 忽略無效的 LOCAL_ADMIN_EXTRA_ORIGINS 項目（僅允許 http: 或 https:）：${entry}`
+      );
+      continue;
+    }
+
+    if (
+      !parsed.host ||
+      parsed.host.includes('*') ||
+      parsed.username ||
+      parsed.password ||
+      parsed.pathname !== '/' ||
+      parsed.search ||
+      parsed.hash ||
+      parsed.origin !== entry.toLowerCase()
+    ) {
+      console.warn(
+        `[local-admin] 忽略無效的 LOCAL_ADMIN_EXTRA_ORIGINS 項目（必須為精確 Origin，不可含路徑、查詢參數或 Hash）：${entry}`
+      );
+      continue;
+    }
+
+    origins.add(parsed.origin);
+  }
+
+  return Array.from(origins);
+}
+
+export const EXTRA_ALLOWED_ORIGINS = parseExtraAllowedOrigins(
+  process.env.LOCAL_ADMIN_EXTRA_ORIGINS
+);
+
 export const REPO_ROOT_PATH = path.resolve(__dirname, '../..');
 export const QUESTIONS_REL_GIT_PATH = 'web/public/data/questions.json';
 
