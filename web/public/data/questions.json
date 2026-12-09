@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-06T15:03:44.454Z",
+  "updatedAt": "2026-12-09T08:58:43.521Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -351,6 +351,176 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Head and Neck 2026",
       "createdAt": "2026-12-06T10:17:23.168Z"
+    },
+    {
+      "id": "q-ai-20261209-8663dd",
+      "question": "在頭頸部正中矢狀切面影像判讀與經口內視鏡檢查中，需依據頸椎高度（C1–C6）與軟組織界標定位口腔（oral cavity）及咽部（pharynx）各分區。下列關於各構造空間關係之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "內視鏡經由唇部圍成的口裂（oral fissure）進入後，會先抵達牙齒內側的口腔體（oral cavity proper），越過齒列後方始進入口前庭（oral vestibule）。"
+        },
+        {
+          "key": "B",
+          "text": "耳咽管開口（opening of pharyngotympanic tube）與咽扁桃體（pharyngeal tonsil）位於第一頸椎（C1）以上的鼻咽，向前經後鼻孔連通鼻腔。"
+        },
+        {
+          "key": "C",
+          "text": "顎扁桃體（palatine tonsil）與舌扁桃體（lingual tonsil）位於第四至第六頸椎（C4–C6）高度間的喉咽（laryngopharynx），處於會厭軟骨正後方。"
+        },
+        {
+          "key": "D",
+          "text": "喉咽（laryngopharynx）於第四頸椎（C4）高度的環狀軟骨（cricoid cartilage）下緣向後延續為食道，喉部則於同高度處向前延續為氣管。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據頭頸部正中矢狀切面圖（Page 1），第一頸椎（C1）前弓高度對應軟顎與懸雍垂（uvula），即鼻咽（nasopharynx）與口咽（oropharynx）的交界處。位於 C1 高度以上的鼻咽側壁具有耳咽管開口（opening of pharyngotympanic tube），後上壁具有咽扁桃體（pharyngeal tonsil），其前方則經由後鼻孔（posterior nasal aperture）與鼻腔（nasal cavity）相通，故選項 B 完全正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：口腔以牙齒（teeth）區分為外前側的口前庭（oral vestibule）與內後側的口腔體（oral cavity proper）。內視鏡由唇部圍成的口裂（oral fissure）進入時，會先經過唇頰與牙齒之間的口前庭，越過牙齒後才進入口腔體，再經軟顎下方的口咽峽（oropharyngeal isthmus）進入口咽（Page 2）。\n- 選項 C 錯誤：矢狀切面圖顯示顎扁桃體（palatine tonsil）與舌扁桃體（lingual tonsil）位於軟顎（C1）至會厭軟骨／舌骨（C4）高度之間的口咽（oropharynx）；第四至第六頸椎（C4–C6）高度則為位於喉部（larynx）後方的喉咽（laryngopharynx）（Page 1）。\n- 選項 D 錯誤：環狀軟骨（cricoid cartilage）下緣位於第六頸椎（C6）高度而非 C4。在 C6 高度處，後方的喉咽向下延續為食道（esophagus），前方的喉部則向下延續為氣管（trachea）；C4 高度對應的是會厭軟骨與口咽至喉咽的過渡區（Page 1）。\n\n【教材出處頁碼】\n出處：Page 1, 2",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T08:54:20.505Z"
+    },
+    {
+      "id": "q-ai-20261209-e195d3",
+      "question": "口腔顎面外科醫師於硬顎（hard palate）及顱底下面觀影像（inferior view of skull base）評估手術路徑與神經韌帶標記時，下列關於骨性孔洞及附著構造之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鼻腭神經（nasopalatine nerve）沿鼻中隔向前下方走行，穿過位於顎骨水平板（horizontal plate of palatine bone）前緣中線的門齒窩進入硬顎。"
+        },
+        {
+          "key": "B",
+          "text": "大顎孔（greater palatine foramen）開口於上頷骨顎突（palatine process of maxilla）後外側，小顎孔則開口於蝶骨翼突內側板。"
+        },
+        {
+          "key": "C",
+          "text": "蝶骨棘（spine of sphenoid）位於棘孔（foramen spinosum）後外側且鄰近耳咽管軟骨部，為被動懸吊下頷骨之蝶下頷韌帶的顱底附著點。"
+        },
+        {
+          "key": "D",
+          "text": "顏面神經（CN VII）自內聽道進入顳骨後，經由蝶骨大翼與顳骨岩部交界處的破裂孔（foramen lacerum）穿出顱底以支配口腔側壁肌肉。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n由顱底下面觀解剖圖（Page 3）與下頷韌帶構造（Page 4）可知，蝶骨棘（spine of sphenoid）位於蝶骨大翼的棘孔（foramen spinosum）後外側，內側緊鄰耳咽管軟骨部（cartilaginous part of pharyngotympanic tube）。蝶下頷韌帶（sphenomandibular ligament）由蝶骨棘向下延伸附著於下頷骨內側面的下頷小舌（lingula），是主要被動懸吊下頷骨並作為下頷活動支點的韌帶，故選項 C 正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：鼻腭神經（nasopalatine nerve）雖沿鼻中隔向前下方穿經門齒管（incisive canal）開口於門齒窩（incisive fossa），但門齒窩位於上頷骨顎突（palatine process of maxilla）前緣中線（兩側中門齒後方、上頷間縫前端），並非位於顎骨水平板（Page 3）。\n- 選項 B 錯誤：硬顎後部的骨性孔洞均位於顎骨（palatine bone）而非上頷骨或蝶骨；其中大顎孔（greater palatine foramen）位於顎骨水平板（horizontal plate of palatine bone）後外側，小顎孔（lesser palatine foramen）則位於其後方的顎骨錐突（pyramidal process of palatine bone）（Page 3）。\n- 選項 D 錯誤：顱底圖顯示破裂孔（foramen lacerum）於活體中由軟骨封閉（closed by cartilage）；顏面神經（CN VII）自內聽道（internal acoustic meatus）進入顳骨後，是由位於顳骨莖突（styloid process）與乳突（mastoid process）之間的莖乳孔（stylomastoid foramen）穿出顱底（Page 3, 6）。\n\n【教材出處頁碼】\n出處：Page 3, 4, 6",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T08:54:20.505Z"
+    },
+    {
+      "id": "q-ai-20261209-2c1683",
+      "question": "針對下頷骨（mandible）內側面與舌骨周邊韌帶的生物力學功能及局部神經血管解剖關係進行評估時，下列敘述何者最符合解剖構造與生理機轉？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "下頷孔（mandibular foramen）鄰近下頷小舌（lingula），穿經該孔的下齒槽神經源自三叉神經下頷支（CN V3），且支配下頦舌骨肌的神經亦源自此下齒槽分支。"
+        },
+        {
+          "key": "B",
+          "text": "蝶下頷韌帶（sphenomandibular ligament）由顳骨莖突延伸附著於下頷角（angle of mandible），主要生物力學功能為限制下頷骨過度往前延伸。"
+        },
+        {
+          "key": "C",
+          "text": "莖突舌骨韌帶（stylohyoid ligament）由顳骨莖突向下附著於舌骨體部（body of hyoid bone），與起自上頦棘的頦舌骨肌共同牽引舌骨向前上方移動。"
+        },
+        {
+          "key": "D",
+          "text": "下頦舌骨線（mylohyoid line）為翼下頷縫（pterygomandibular raphe）之附著處，將下頷骨內側面區分為上方的頷下窩與下方的舌下窩。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據下頷骨內側面解剖圖（Page 4）與口腔底肌肉表（Page 5 Table 8.20），下頷孔（mandibular foramen）位於蝶下頷韌帶附著點——下頷小舌（lingula）旁，其內有源自上頷動脈（maxillary artery）的下齒槽動脈，以及源自三叉神經下頷支（CN V3）的下齒槽神經（inferior alveolar nerve）穿入；此外，支配口腔底肌群下頦舌骨肌（mylohyoid muscle）的下頦舌骨肌神經（nerve to mylohyoid），亦發自三叉神經下頷支的下齒槽分支（inferior alveolar branch of mandibular nerve [V3]），故選項 A 正確。\n\n【逐項誤選項排除】\n- 選項 B 錯誤：連接顳骨莖突（styloid process of temporal bone）與下頷角（angle of mandible）並負責限制下頷骨往前延伸的構造為「莖突下頷韌帶（stylomandibular ligament）」；蝶下頷韌帶則是連接蝶骨棘與下頷小舌，作為被動懸吊下頷骨與活動時的支點（Page 4）。\n- 選項 C 錯誤：側面解剖圖明確標示莖突舌骨韌帶（stylohyoid ligament）由顳骨莖突延伸附著於「舌骨小角（lesser horn of hyoid bone）」而非舌骨體部；此外，附著於舌骨體部的頦舌骨肌（geniohyoid）是起自下頷骨的「下頦棘（inferior mental spines）」而非上頦棘（Page 4, 5）。\n- 選項 D 錯誤：下頦舌骨線（mylohyoid line）為下頦舌骨肌（mylohyoid muscle）的起點（翼下頷縫附著點則位於第三大臼齒後方的下頷骨處）；且下頦舌骨線是將下頷骨內側面區分為「上方」的舌下窩（sublingual fossa）與「下方」的頷下窩（submandibular fossa），選項將上下位置顛倒（Page 4, 5）。\n\n【教材出處頁碼】\n出處：Page 4, 5",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T08:54:20.505Z"
+    },
+    {
+      "id": "q-ai-20261209-86c406",
+      "question": "一名病患因單側三叉神經下頷支（mandibular nerve, CN V3）病灶導致該神經傳導功能喪失，但顏面神經（CN VII）與第一頸神經（C1）功能完好。評估此病患患側口腔側壁與口腔底肌群之解剖與生理表現，下列推論何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "頰肌（buccinator）因失去運動神經支配而無法收縮牽動口輪匝肌（orbicularis oris），但口腔側壁頰部的一般感覺維持正常。"
+        },
+        {
+          "key": "B",
+          "text": "附著於翼下頷縫（pterygomandibular raphe）後緣的頰肌收縮功能正常，但附著於翼下頷縫前緣的上咽縮肌將失去感覺支配。"
+        },
+        {
+          "key": "C",
+          "text": "當舌骨固定時，起自上頦棘（superior mental spines）並終止於正中纖維縫的頦舌骨肌（geniohyoid）無法執行下壓下頷骨之動作。"
+        },
+        {
+          "key": "D",
+          "text": "附著於下頦舌骨線與正中纖維縫的下頦舌骨肌（mylohyoid）收縮受損，但位於其上方的頦舌骨肌仍可藉由第一頸神經支配而上提並向前牽引舌骨。"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n根據口腔肌肉組成與 Table 8.20（Page 5），下頦舌骨肌（mylohyoid）起自下頷骨的下頦舌骨線（mylohyoid line），終止於正中纖維縫（median fibrous raphe）及鄰近舌骨，其運動與感覺支配來自三叉神經下頷支（CN V3），故 CN V3 受損會導致患側下頦舌骨肌收縮受損。相對地，由口腔底上方俯視圖（Page 5 圖 B）可見，頦舌骨肌（geniohyoid）位於下頦舌骨肌上方（起自下頷骨下頦棘、終止於舌骨體部），其運動與感覺均由第一頸神經（C1）支配；當 C1 功能完好時，頦舌骨肌仍可正常收縮以上提並向前牽引舌骨（elevates and pulls hyoid bone forward），並在舌骨固定時協助下壓下頷骨，故選項 D 正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：頰肌（buccinator）的運動神經支配來自顏面神經（CN VII），感覺神經支配則來自三叉神經下頷支（CN V3）。因此單純 CN V3 受損而 CN VII 完好時，頰肌仍可正常收縮牽動口輪匝肌，反而是頰部感覺功能受損（Page 5）。\n- 選項 B 錯誤：翼下頷縫（pterygomandibular raphe）的肌肉附著關係為「前側為頰肌（buccinator）、後側為上咽縮肌（superior pharyngeal constrictor）」，選項將兩者的前後相對位置顛倒（Page 5）。\n- 選項 C 錯誤：頦舌骨肌（geniohyoid）是由完好的 C1 支配，故舌骨固定時仍可下壓下頷骨；此外，根據 Table 8.20，頦舌骨肌是起自下頷骨的「下頦棘（inferior mental spines）」並終止於「舌骨體部（body of hyoid bone）」，而非起自上頦棘或終止於正中纖維縫（Page 5）。\n\n【教材出處頁碼】\n出處：Page 5",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T08:54:20.505Z"
+    },
+    {
+      "id": "q-ai-20261209-cae284",
+      "question": "進行三大唾液腺（major salivary glands）與口腔底手術探查時，需辨識腺體、導管與鄰近肌肉及神經的立體配置與自主神經支配。下列關於唾液腺解剖與神經支配之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "腮腺（parotid gland）位於胸鎖乳突肌前方，其副交感分泌神經源自穿出莖乳孔並走行於嚼肌（masseter）外側的顏面神經（CN VII）。"
+        },
+        {
+          "key": "B",
+          "text": "頷下腺（submandibular gland）分為淺部與深部由外側包夾下頦舌骨肌，其華頓氏管與舌神經走行於下頦舌骨肌上方且位於舌下腺內側。"
+        },
+        {
+          "key": "C",
+          "text": "斯氏管（parotid duct of Stensen）由腮腺發出後自嚼肌後方繞經翼下頷縫內側穿入口腔，華頓氏管則開口於口腔後外側齒列旁。"
+        },
+        {
+          "key": "D",
+          "text": "舌下腺（sublingual gland）位於下頦舌骨肌下方的舌下窩內，藉單一主導管開口於舌繫帶旁，並接受上頸神經節之副交感神經支配。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n由唾液腺與口腔底解剖圖文（Page 4 圖 A、Page 6 圖 A）可知，頷下腺（submandibular gland）分為位於下頦舌骨肌下方的淺部（superficial part）與位於其上方的深部（deep part），從外側包夾下頦舌骨肌（mylohyoid muscle）後緣。由深部發出的華頓氏管（submandibular duct of Wharton）與舌神經（lingual nerve，於走行中由外側繞經華頓氏管下方轉往內側）均位於下頦舌骨肌上方，且兩者皆走在舌下腺（sublingual gland）的內側（即舌下腺位於下頦舌骨肌上方、華頓氏管與舌神經的外側），最終華頓氏管從中前方舌繫帶旁進入口腔，故選項 B 完全正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：腮腺雖位於胸鎖乳突肌（SCM）前方，且由內到外依序為嚼肌（masseter）、顏面神經（CN VII）與腮腺，但穿出莖乳孔（stylomastoid foramen）經過此區的 CN VII 僅為支配顏面表情肌等運動分支；腮腺的副交感分泌神經支配來自「舌咽神經（CN IX）」，CN VII 的副交感纖維則是支配頷下腺與舌下腺（Page 6）。\n- 選項 C 錯誤：斯氏管（parotid duct of Stensen）由腮腺前緣發出後橫越嚼肌外側表面，並從「嚼肌前方」鑽進口腔（並非繞經嚼肌後方或翼下頷縫內側）；而華頓氏管（submandibular duct）則是從口腔「中前方舌繫帶旁」進入（Page 6）。\n- 選項 D 錯誤：下頦舌骨肌將下頷內側區分為上方的舌下窩與下方的頷下窩，因此舌下腺位於下頦舌骨肌「上方」的舌下窩內；此外，舌下腺是以「許多小管（small ducts of sublingual gland）」開口於口腔前下側而非單一主導管，且上頸神經節（superior cervical ganglion）提供的是「交感神經」支配，舌下腺的副交感神經支配來自 CN VII（Page 6）。\n\n【教材出處頁碼】\n出處：Page 4, 6",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T08:54:20.505Z"
     }
   ]
 }
