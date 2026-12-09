@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-09T09:03:35.429Z",
+  "updatedAt": "2026-12-09T15:11:55.750Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -550,8 +550,7 @@
       "explanation": "【最佳正解解析】\n正確答案為 (A)。依據教材 Page 7–8 之軟顎解剖圖與 Table 8.22（Muscles of the soft palate），軟顎五大肌群中，唯獨顎帆張肌（tensor veli palatini）由三叉神經下頷支（mandibular nerve, CN V3，經由支配翼內肌之分支）支配，其餘四條肌肉皆由迷走神經（CN X）咽支併入副神經顱根（cranial part of CN XI）所形成之咽神經叢（pharyngeal plexus）支配。顎帆張肌起自蝶骨舟狀窩（scaphoid fossa of sphenoid bone）、蝶骨棘（spine of sphenoid）以及耳咽管纖維部（fibrous part of pharyngotympanic tube），由 Page 8 右上解剖圖可見其肌腱向下繞過翼突鈎（pterygoid hamulus）後向內展開形成構成軟顎前部的顎腱膜（palatine aponeurosis），收縮時可繃緊軟顎並打開耳咽管（pharyngotympanic tube）。因此當病灶選擇性侵犯迷走神經咽支（含副神經顱根纖維）而 CN V3 完好時，病患於吞嚥或打呵欠時仍能正常開啟耳咽管以平衡中耳壓力。\n\n【逐項誤選項排除】\n- (B) 錯誤：顎帆提肌（levator veli palatini）確為唯一能將軟顎提昇至中立位置之上（elevate the soft palate above the neutral position）以分隔鼻咽與口咽的肌肉，其麻痺會導致吞嚥時液體逆流至鼻腔；然而由 Page 8 右上圖與表格可知，顎帆提肌起自顳骨岩部頸動脈管開口前方（petrous part of temporal bone anterior to opening for carotid canal），並直接「從耳咽管旁邊往前下方走」，並未繞過翼突鈎，且是止於顎腱膜的「上表面（superior surface）」而非下表面（蝶骨棘與繞過翼突鈎為顎帆張肌之特徵，顎腱膜下表面則為顎舌肌之起點）。\n- (C) 錯誤：關閉口咽峽（oropharyngeal isthmus）需靠咽顎肌（palatopharyngeus）與顎舌肌（palatoglossus）共同降下軟顎（Page 7）；其中咽顎肌起自顎腱膜「上表面（superior surface）」並止於咽壁，收縮時可降低軟顎、將顎咽弓移向中線並提升咽喉部，但其神經支配同樣來自 CN X（+CN XI 顱根）之咽神經叢而非 CN V3，故此病患關閉口咽峽之功能亦會受損。\n- (D) 錯誤：懸雍垂肌（musculus uvulae）確起自硬顎後鼻棘（posterior nasal spine of hard palate）並止於懸雍垂結締組織，收縮時可上提並後縮懸雍垂、使軟顎中央區增厚變短；但由 Page 8 右下註解可知，副神經脊髓根（spinal part of CN XI）係支配胸鎖乳突肌（SCM）與斜方肌（trapezius），而支配軟顎肌群（含懸雍垂肌）的是併入迷走神經之副神經「顱根（cranial part）」，故懸雍垂肌在此病灶中同樣會受影響。\n\n【教材出處頁碼】\n出處：Page 7, 8",
       "tags": [
         "mouth tongue larynx pharynx [侯珮珊]",
-        "Anatomy 3rd",
-        "軟顎肌群與神經支配"
+        "Anatomy 3rd"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
@@ -585,8 +584,7 @@
       "explanation": "【最佳正解解析】\n正確答案為 (B)。依據教材 Page 7 與 Page 9 右下顎部神經血管分布圖，硬顎黏膜的感覺神經支配具有明確的前後分區：穿出顎大孔（greater palatine foramen）向前走行的顎大神經（greater palatine nerve）負責支配「硬顎中後部分的黏膜」；而「硬顎最前部分的黏膜」（即門齒窩 incisive fossa 上方之門齒乳頭 incisive papilla 及前段顎襞區周邊）則是由自鼻腔（nasal cavity）經門齒管（incisive canal）下行至門齒窩的鼻顎神經（nasopalatine nerve）支配。因此，若局部麻醉藥僅精準阻斷右側顎大孔穿出之顎大神經，當手術切口向前延伸至門齒乳頭與門齒窩周邊的硬顎最前段黏膜時，病患仍會保有痛覺，必須額外阻斷鼻顎神經。\n\n【逐項誤選項排除】\n- (A) 錯誤：由 Page 9 右下圖左右對照及文字說明可見，顎大動脈（greater palatine artery）與顎大神經雖皆自顎大孔穿出並向前走行，但兩者前界不同——「顎大動脈」會一路向前走到門齒窩（incisive fossa），而「顎大神經」僅分布於硬顎中後段黏膜，並未涵蓋門齒乳頭周邊之硬顎最前段黏膜。\n- (C) 錯誤：穿出顎小孔（lesser palatine foramen）的顎小動脈與顎小神經（lesser palatine artery and nerve）出孔後係「往後走」進入軟顎（soft palate）而非向前走行，故損傷該神經血管束影響的是軟顎而非硬顎前段的顎襞（palatine rugae）區域。\n- (D) 錯誤：由 Page 9 左側矢狀切面解剖圖與左下整理框可知，顎腺（palatine glands，屬小唾液腺）確密集分布於硬顎中後段與軟顎黏膜深層，且其交感神經與各大唾液腺同樣來自 T1–2／頸上神經節（superior cervical ganglion）；但其副交感分泌運動神經係來自顏面神經（CN VII，與舌下腺、頷下腺相同），而非支配腮腺（parotid gland）的舌咽神經（CN IX）。\n\n【教材出處頁碼】\n出處：Page 7, 9",
       "tags": [
         "mouth tongue larynx pharynx [侯珮珊]",
-        "Anatomy 3rd",
-        "顎部神經血管與顎腺"
+        "Anatomy 3rd"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
@@ -620,8 +618,7 @@
       "explanation": "【最佳正解解析】\n正確答案為 (C)。依據教材 Page 10 右下舌腹（ventral surface of tongue）與口腔底解剖圖及「(med-lat) ANV」標示，在正中線的舌繫帶（frenulum of tongue，內側）與外側鋸齒狀的繖襞（fimbriated fold，外側）之間切開舌腹黏膜時，深層縱走的三個神經血管構造「由內側向外側（medial to lateral）」依序為：舌深動脈（deep lingual artery，A）→ 舌神經（lingual nerve，N）→ 舌深靜脈（deep lingual vein，V，於對側未切開之完整黏膜下亦可見其呈藍色位於最外側近繖襞處）。題幹明確指定手術分離方向為「由近繖襞之外側向近舌繫帶之內側（lateral to medial）」，故依序遇到的構造即反轉為 V → N → A：最先遇到最外側的舌深靜脈，其次為居中的舌神經，最後才是緊鄰中線側的舌深動脈。\n\n【逐項誤選項排除】\n- (A) 錯誤：遵循「舌頭在前、咽在後」之空間關係（Page 10 右上張口視診圖與中右立體圖），顎扁桃體（palatine tonsil）位於前後兩道弓柱之間，其中位於「前方」近舌根處的是內含顎舌肌（palatoglossus）的顎舌弓（palatoglossal arch），位於「後方」近咽後壁處的才是內含咽顎肌（palatopharyngeus）的顎咽弓（palatopharyngeal arch），選項將前後弓柱及其內含肌肉對調。\n- (B) 錯誤：由 Page 10 右下圖與文字標註可知，位於舌繫帶基部兩側「一邊各一個」的突起為舌下阜（sublingual caruncle），其上為頷下腺管（submandibular duct of Wharton）的單一開口；而位於後外側覆蓋舌下腺（sublingual gland）上方的黏膜皺摺為舌下襞（sublingual fold），其上具有多條舌下腺管的「很多小開口」，選項將兩者的開口特徵顛倒。\n- (D) 錯誤：混淆了內外側排列順序；「A → N → V」係由內側（舌繫帶側）向外側（繖襞側）的順序，因此若由外側（繖襞側）向內側分離，最先遇到的應是舌深靜脈而非舌深動脈，且藍色舌深靜脈係位於最外側近繖襞處而非緊貼正中舌繫帶。\n\n【教材出處頁碼】\n出處：Page 10",
       "tags": [
         "mouth tongue larynx pharynx [侯珮珊]",
-        "Anatomy 3rd",
-        "口咽峽與舌腹解剖"
+        "Anatomy 3rd"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
@@ -655,8 +652,7 @@
       "explanation": "【最佳正解解析】\n正確答案為 (D)。依據教材 Page 11 上方舌部冠狀切面圖（(C) Coronal section）與 Page 12 Table 8.21（Muscles of the tongue），四群舌內肌（intrinsic muscles）皆由舌下神經（CN XII）支配並具有特定分層與形變功能：其中舌下縱肌（inferior longitudinal muscle）在冠狀切面上明確夾於內側的頦舌肌（genioglossus）與外側的舌骨舌肌（hyoglossus）腹外側之間（表格亦註明 \"between genioglossus and hyoglossus muscles\"）。該肌起自舌根（部分纖維起自舌骨）並向前止於舌尖（apex of tongue），收縮時會縮短舌體，並使原本上捲的舌尖解捲且向下移（shortens tongue; uncurls apex and turns it downward／舌尖下移，不捲舌）。\n\n【逐項誤選項排除】\n- (A) 錯誤：緊貼舌背黏膜正下方（just deep to surface of tongue）的舌上縱肌（superior longitudinal muscle），其肌纖維係由舌後部黏膜下結締組織與舌中隔「向前及斜向」止於舌緣黏膜，收縮時會縮短舌體並使舌尖與舌側緣上提捲曲（舌尖上提、捲舌）；由舌背黏膜下層垂直穿向舌腹區並使舌體壓扁變寬（flattens and widens tongue／舌頭變寬扁）的則是舌垂直肌（vertical muscle）。\n- (B) 錯誤：舌橫肌（transverse muscle）確起自舌中隔（median septum of the tongue）並橫向止於舌側緣黏膜下結締組織，但當橫向肌纖維收縮時，會將兩側舌緣向中線拉近，因此作用是使「舌頭變窄並拉長（narrows and elongates tongue）」，而非使舌體變寬扁或捲舌。\n- (C) 錯誤：舌垂直肌收縮會使舌體「變寬扁（flattens and widens tongue）」，舌橫肌收縮才會使舌體「變窄且拉長」；此外，由 Table 8.21 可知，位於舌中隔兩側的頦舌肌（genioglossus）收縮時除負責吐舌（protrudes tongue）外，還會「壓低舌中央部（depresses center of tongue）」以形成凹槽，而非使舌中央部向上隆起。\n\n【教材出處頁碼】\n出處：Page 11, 12",
       "tags": [
         "mouth tongue larynx pharynx [侯珮珊]",
-        "Anatomy 3rd",
-        "舌內肌與冠狀切面"
+        "Anatomy 3rd"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
@@ -690,12 +686,911 @@
       "explanation": "【最佳正解解析】\n正確答案為 (B)。依據教材 Page 11 解剖圖與 Page 12 Table 8.21，舌部所有舌內肌與絕大多數舌外肌（包含頦舌肌 genioglossus、舌骨舌肌 hyoglossus、莖突舌肌 styloglossus）皆由舌下神經（CN XII）支配，唯獨顎舌肌（palatoglossus）例外由迷走神經（CN X）支配。其中，莖突舌肌起自顳骨莖突前外側表面（anterolateral surface of styloid process）並止於舌側表面，負責上提與後縮舌頭（elevates and retracts tongue／舌後縮）；舌骨舌肌起自舌骨大角及鄰近舌骨體部（greater horn and adjacent part of body of hyoid bone）並止於舌側表面，負責降舌（depresses tongue）。因此當患側舌下神經（CN XII）受損麻痺時，同側莖突舌肌與舌骨舌肌皆失去運動神經支配，導致提舌後縮與降舌功能受損。\n\n【逐項誤選項排除】\n- (A) 錯誤：附著於舌側緣（lateral margin of tongue）的舌外肌「顎舌肌（palatoglossus）」起自顎腱膜下表面，是由迷走神經（CN X，經咽支入咽神經叢）支配而非舌下神經支配；既然病患 CN X 完好，其藉由顎舌肌降下軟顎、將顎舌弓拉向中線並上提舌後部（縮短舌與顎距離）的功能仍可保留。\n- (C) 錯誤：起自下頷骨上頦棘（superior mental spines）並止於舌骨體與舌全長的頦舌肌確因 CN XII 麻痺而影響吐舌與壓低舌中央功能；但位於口腔外的二腹肌（digastric muscle），其前腹（止於下頷骨）由三叉神經下頷支（CN V3，與下頷舌骨肌同）支配，後腹（起自顳骨乳突 mastoid process）則由顏面神經（CN VII）支配，皆不歸舌下神經管轄。因病患 CN V3 與 CN VII 完好，於咬合固定下頷骨吞嚥時，患側二腹肌仍可正常將舌骨往上提以協助吞嚥與發聲。\n- (D) 錯誤：由 Page 11 下方說明可知，二腹肌前、後腹間的中間肌腱透過纖維環（fibrous loop）繫於舌骨，具有雙向生物力學功能：當「固定下頷骨」時，收縮可使舌骨往上以協助吞嚥與發聲；而當「固定舌骨」時，收縮則是「下壓下頷骨，協助張口」，而非將下頷骨向上提以閉口。\n\n【教材出處頁碼】\n出處：Page 11, 12",
       "tags": [
         "mouth tongue larynx pharynx [侯珮珊]",
-        "Anatomy 3rd",
-        "舌外肌與二腹肌生物力學"
+        "Anatomy 3rd"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
       "createdAt": "2026-12-09T09:03:04.392Z"
+    },
+    {
+      "id": "q-ai-20261209-c54f0d",
+      "question": "耳鼻喉科醫師以內視鏡由舌尖向舌根依序檢視舌背黏膜形態與測試區域感覺反射：於界溝（terminal sulcus）前方可見排成 V 字形、頂部平坦且周圍環繞溝槽的大型舌乳頭，界溝 V 字頂端正中有一處盲端凹陷，而界溝後方則呈現結節狀淋巴組織表面，最深處鄰近會厭（epiglottis）。結合舌背乳頭微細構造與舌部雙側感覺／味覺分區圖譜，下列關於上述各區域解剖特性與神經支配之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "排成 V 字形的 10–12 個輪廓乳頭（vallate papillae）因解剖位置處於界溝前方之口腔部，故其一般體感覺由三叉神經舌神經（CN V3）支配，僅味覺由舌咽神經（CN IX）傳遞"
+        },
+        {
+          "key": "B",
+          "text": "覆蓋舌前三分之二的絲狀乳頭（filiform papillae）與蕈狀乳頭（fungiform papillae）皆具角質化複層扁平上皮與味蕾構造，共同經由鼓索神經（chorda tympani）傳導味覺並協助固定食物"
+        },
+        {
+          "key": "C",
+          "text": "位於界溝前方的輪廓乳頭雖地處舌背前段交界，其一般體感覺與特殊味覺均由舌咽神經（CN IX）支配；而舌根最鄰近會厭處之黏膜則由迷走神經喉內支（internal laryngeal nerve）負責並參與咳嗽反射"
+        },
+        {
+          "key": "D",
+          "text": "界溝 V 字頂端之舌盲孔（foramen cecum）與甲狀腺胚胎發育相關，且位於舌扁桃腺（lingual tonsil）後方交界處；覆蓋口咽部舌背之舌扁桃腺黏膜主要由迷走神經喉內支支配一般感覺與味覺"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n本題核心在於整合舌背解剖分界（Page 13 形態放大圖）與舌部感覺／味覺神經支配分區（Page 14 雙側對照圖）的「解剖位置與神經支配不完全重疊」現象。由舌背圖可見，10–12 個頂部平坦且周圍環繞溝槽的輪廓乳頭（vallate papillae）排列成 V 字形，其解剖位置明確處於界溝（terminal sulcus）正前方（anterior to the terminal sulcus）且具有味蕾；然而對照 Page 14 舌背左右分區圖（左半 Taste、右半 Somatic sensation）與教材重點，舌咽神經（CN IX）的支配範圍向前跨越界溝並完整涵蓋輪廓乳頭，同時負責舌後 1/3（口咽部）及輪廓乳頭的一般體感覺與特殊味覺。此外，舌根最靠近會厭（epiglottis）區域（Page 14 圖中舌根最末端橘色區塊）的一般感覺與味覺則由迷走神經之喉內支（internal laryngeal nerve of CN X）支配，臨床上與觸發保護性咳嗽反射（cough reflex）密切相關，故 (C) 完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：混淆了「界溝解剖分界」與「神經支配分界」。雖然輪廓乳頭位於界溝前方的舌前 2/3 交界處，但其一般感覺並非由三叉神經舌神經（CN V3）支配，而是連同味覺一併由舌咽神經（CN IX）支配。\n- (B) 錯誤：混淆了絲狀乳頭與蕈狀乳頭的組織學與功能特性。覆蓋舌前 2/3 的絲狀乳頭（filiform papillae，Page 13 中間放大圓圖呈細長圓錐絲狀）表層為角質化複層扁平上皮（keratinized stratified squamous epithelium），負責提供粗糙表面以協助咀嚼時移動與固定食物，但「沒有味蕾（no taste buds）」，不負責傳導味覺；蕈狀乳頭（fungiform papillae，上方放大圓圖呈蕈菇狀）才具有味蕾並經鼓索神經（chorda tympani of CN VII）傳遞味覺。\n- (D) 錯誤：空間定位與主要支配神經皆有誤。界溝與其 V 字頂端的舌盲孔（foramen cecum，與甲狀腺胚胎發育有關）是用以區分前方口腔部（舌前 2/3）與後方口咽部（舌後 1/3）的界標，因此覆蓋舌後 1/3 口咽表面的淋巴組織——舌扁桃腺（lingual tonsil）是位於界溝與舌盲孔的「後方」而非前方；且舌扁桃腺所在的舌後 1/3 主體區域主要由舌咽神經（CN IX）支配，迷走神經喉內支僅支配最靠近會厭的舌根末端。\n\n【教材出處頁碼】\n出處：Page 13, 14",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:15:03.457Z"
+    },
+    {
+      "id": "q-ai-20261209-3f6c2b",
+      "question": "頭頸外科醫師進行上頸部與顎下區深層探查時，以舌骨大角上方之舌骨舌肌（hyoglossus）作為核心解剖界標，並對照下頷骨內側面與咽縮肌群（pharyngeal constrictors）的立體關係以辨識支配舌部的神經與血管。依據舌部周邊神經血管解剖路徑與舌肌運動支配圖譜，下列敘述何者最符合真實空間配置？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "舌咽神經（CN IX）穿出頸靜脈孔後沿上咽縮肌（superior constrictor）外側下行，接著與舌背靜脈（dorsal lingual vein）伴行於舌骨舌肌偏上方外側，進而支配舌後三分之一黏膜"
+        },
+        {
+          "key": "B",
+          "text": "舌咽神經（CN IX）伴隨莖突咽肌（stylopharyngeus）穿過上咽縮肌與中咽縮肌之間隙，並與舌動脈（lingual artery）一同進入舌骨舌肌內側深面；舌神經與舌下神經則分別行經舌骨舌肌外側之偏上方與偏下方"
+        },
+        {
+          "key": "C",
+          "text": "舌下神經（CN XII）穿行於內頸動脈與外頸動脈之間隙後，轉入舌骨舌肌內側深面往前延伸，負責支配舌內肌群以及包含顎舌肌（palatoglossus）在內的四組舌外肌運動功能"
+        },
+        {
+          "key": "D",
+          "text": "三叉神經之舌神經（lingual nerve）穿出卵圓孔後先走在下頦舌骨肌（mylohyoid）下方，於跨過下頷下腺導管（submandibular duct）之後才接收來自中耳的鼓索神經（chorda tympani）纖維"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n在頭頸部解剖手術中，舌骨舌肌（hyoglossus）是區分舌部神經與血管深淺層次的關鍵界標（Page 15 右上側面解剖圖）。舌咽神經（CN IX）自頸靜脈孔（jugular foramen）出顱後，伴隨莖突咽肌（stylopharyngeus）穿過上咽縮肌（superior pharyngeal constrictor）與中咽縮肌（middle pharyngeal constrictor）之間的間隙，隨後與發自外頸動脈的舌動脈（lingual artery，圖中可見由舌骨舌肌後緣穿入深層）一同走在舌骨舌肌的「內側（深面）」。相對地，三叉神經下頷支之舌神經（lingual nerve）與舌下神經（CN XII）皆行經舌骨舌肌的「外側（淺面）」：舌神經位於舌骨舌肌偏上方外側（其下方懸掛下頷下神經節），而舌下神經則伴隨舌背靜脈（dorsal lingual vein）走在舌骨舌肌偏下方外側，故 (B) 完全符合解剖圖譜配置。\n\n【逐項誤選項排除】\n- (A) 錯誤：混淆了舌咽神經（CN IX）與舌神經、舌下神經的路徑。走在「上咽縮肌外側」及「舌骨舌肌偏上方外側」的是舌神經（lingual nerve）；與舌背靜脈伴行於「舌骨舌肌偏下方外側」的是舌下神經（CN XII）；舌咽神經則是穿過上、中咽縮肌之間並進入舌骨舌肌「內側」。\n- (C) 錯誤：包含三處關鍵解剖盲點。第一，舌下神經（CN XII）是走在內頸動脈與外頸動脈的「外側」（非兩動脈之間）；第二，舌下神經行經舌骨舌肌偏下方「外側」（非內側深面）；第三，依據 Page 14 舌肌運動支配圖，舌下神經支配舌內肌群（intrinsic muscle）及頦舌肌（genioglossus）、舌骨舌肌（hyoglossus）、莖突舌肌（styloglossus），但顎舌肌（palatoglossus）是由迷走神經（CN X）支配。\n- (D) 錯誤：顛倒了鼓索神經匯入位置及舌神經與下頦舌骨肌的上下關係。如 Page 15 右下內側面解剖圖所示，鼓索神經（chorda tympani）早在顳下窩（infratemporal fossa，翼板旁、上咽縮肌上方高處）即已併入舌神經；隨後舌神經沿上咽縮肌、莖突舌肌與舌骨舌肌外側往前延伸，並走在下頦舌骨肌（mylohyoid）的「上方」與下頷下腺導管（submandibular duct）交叉。\n\n【教材出處頁碼】\n出處：Page 14, 15",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:15:03.457Z"
+    },
+    {
+      "id": "q-ai-20261209-f2c8da",
+      "question": "一名病患於顳骨與中耳局部手術後，出現患側舌前三分之二味覺喪失，且患側下頷下腺（submandibular gland）與舌下腺（sublingual gland）唾液分泌顯著減少；然而神經學檢查顯示，患側舌前三分之二觸覺與痛溫覺正常、輪廓乳頭（vallate papillae）味覺正常、顏面表情肌收縮對稱無力弱，且淚腺與顎腺分泌亦未受影響。依據鼓索神經（chorda tympani）解剖路徑與纖維追蹤圖譜（Superior View），病灶最精準的解剖位置為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "病灶位於中耳腔（鄰近鼓膜與槌骨處）或顳骨岩部與鼓部之間的岩鼓裂（petrotympanic fissure），截斷已離開顏面神經本支、但尚未於顳下窩併入舌神經（lingual nerve）之鼓索神經"
+        },
+        {
+          "key": "B",
+          "text": "病灶位於顳下窩（infratemporal fossa）內翼肌與下頷骨支之間、鼓索神經已併入舌神經主幹之後但尚未抵達下頷下神經節（submandibular ganglion）之前的神經區段"
+        },
+        {
+          "key": "C",
+          "text": "病灶侷限於懸掛在舌骨舌肌外側、舌神經下方之下頷下神經節（submandibular ganglion）節體與突觸區，未波及上方舌神經主幹與卵圓孔（foramen ovale）出口"
+        },
+        {
+          "key": "D",
+          "text": "病灶位於內聽道（internal acoustic meatus）或膝狀神經節（geniculate ganglion）近端之顏面神經主幹，但未侵犯三叉神經節與穿出卵圓孔之下頷神經（CN V3）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 16 顳骨剖面圖與右下角纖維追蹤示意圖（Superior View），顏面神經（CN VII）於膝狀神經節（geniculate ganglion，已先在顱內分出支配淚腺與顎腺的岩大神經）遠端、本支尚未穿出莖乳孔（stylomastoid foramen）控制顏面表情肌之前，於顏面神經管分出鼓索神經（chorda tympani）。鼓索神經穿經中耳腔（貼近鼓膜 tympanic membrane 內側與槌骨 malleus），再由顳骨岩部（petrous part）與鼓部（tympanic part）之間的岩鼓裂（petrotympanic fissure）穿出顱底進入顳下窩（infratemporal fossa），最終併入由卵圓孔（foramen ovale）穿出的三叉神經下頷支舌神經（lingual nerve of CN V3）。鼓索神經本身僅攜帶兩類纖維：舌前 2/3 味覺纖維（圖中紫紅線）與下頷下腺／舌下腺節前副交感纖維（圖中綠線）。因此，當病灶精準位於中耳腔或岩鼓裂時，僅鼓索神經受損，表現為患側舌前 2/3 味覺喪失及下頷下腺、舌下腺分泌減少；而顏面神經本支（顏面表情肌）、岩大神經（淚腺與顎腺）、CN V3 近端舌神經（舌前 2/3 一般觸痛溫覺）及 CN IX（輪廓乳頭味覺）均完好無損，故 (A) 正確。\n\n【逐項誤選項排除】\n- (B) 錯誤：在顳下窩內「鼓索神經已併入舌神經之後」的主幹區段（下頷下神經節近端），神經束內同時包含 CN V3 的一般體感覺纖維以及鼓索神經的味覺與副交感纖維；此處受損必然同時導致患側舌前 2/3 一般觸覺與痛溫覺喪失，與題幹「觸覺與痛溫覺正常」不符。\n- (C) 錯誤：觀察 Page 16 右下角 Superior View 纖維追蹤圖可見，僅綠色的節前副交感纖維（parasympathetic fibers）會離開舌神經進入下頷下神經節（submandibular ganglion）換節以支配舌下腺與下頷下腺；紫紅色的味覺纖維（taste fibers）則留在舌神經主幹內直達舌頭，並未進入下頷下神經節換節。故單純下頷下神經節病灶不會造成舌前 2/3 味覺喪失。\n- (D) 錯誤：若病灶位於內聽道（internal acoustic meatus）或膝狀神經節近端之顏面神經主幹，除了鼓索神經功能受損外，亦會一併截斷往莖乳孔的顏面神經本支（導致同側顏面表情肌癱瘓）以及顱內分出的岩大神經（導致同側淚腺與顎腺副交感分泌受損，見 Page 17），與臨床表現不符。\n\n【教材出處頁碼】\n出處：Page 14, 15, 16, 17",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:15:03.457Z"
+    },
+    {
+      "id": "q-ai-20261209-2d7a17",
+      "question": "臨床神經科比較兩名顱底局部神經病變患者之外分泌功能變化：甲患者之病灶選擇性截斷右側尚未進入翼管（pterygoid canal）前的顱內岩大神經（greater petrosal nerve）；乙患者之病灶則選擇性截斷右側離開鼓室神經叢（tympanic plexus）後、尚未進入耳神經節（otic ganglion）前的岩小神經（lesser petrosal nerve）。依據頭頸部外分泌腺副交感神經分區與三叉神經「借道」路徑圖譜，下列推論何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲患者右側淚腺分泌受損，但位於口腔頂部之顎腺（palatine glands）與下頷下腺分泌均保留正常，因口腔內部腺體皆歸類於口裂（oral fissure）水平以下並由鼓索神經支配"
+        },
+        {
+          "key": "B",
+          "text": "甲患者在翼管近端被截斷之岩大神經內同時包含顏面神經節前副交感纖維與頸內動脈叢節後交感纖維，故右側淚腺、鼻腔與顎部腺體將同時喪失交感與副交感神經調控"
+        },
+        {
+          "key": "C",
+          "text": "乙患者右側腮腺（parotid gland）喪失副交感分泌驅動，且因舌咽神經支配輪廓乳頭與舌後三分之一味覺的纖維須穿經耳神經節並借道舌神經，故同時伴隨舌後段味覺喪失"
+        },
+        {
+          "key": "D",
+          "text": "甲患者右側口裂以上之淚腺（節後纖維經 CN V2 顴神經交通支轉入 CN V1）與顎腺喪失副交感支配；乙患者則喪失節後纖維借道耳顳神經之右側腮腺副交感支配"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 17 與 Page 18 頭頸部外分泌腺副交感神經支配圖譜，除腮腺（parotid gland）由舌咽神經（CN IX）支配外，其餘腺體由顏面神經（CN VII）依「口裂水平（level of oral fissure，嘴巴以上 vs 嘴巴以下）」劃分兩大路徑：\n1. 口裂水平以上（嘴巴以上）：由 CN VII 於顱內分出岩大神經（greater petrosal nerve），進入翼顎神經節（pterygopalatine ganglion）換節後，節後副交感纖維一方面經顎神經（palatine nerve）支配顎腺（palatine glands／glands on palate）及鼻腔、副鼻竇腺體，另一方面先借道上頷神經（CN V2）之顴神經（zygomatic nerve → zygomaticotemporal nerve），再經交通支（communicating branch）轉入眼神經（CN V1）之淚腺神經（lacrimal nerve）支配淚腺；故甲患者截斷岩大神經會使右側淚腺與顎腺等口裂以上腺體失去副交感支配（下頷下腺與舌下腺由鼓索神經支配而保留正常）。\n2. 腮腺路徑：由 CN IX（經下神經節分出鼓室神經 tympanic nerve 形成鼓室神經叢 tympanic plexus，見 Page 18）發出岩小神經（lesser petrosal nerve）進入耳神經節（otic ganglion）換節，節後副交感纖維再「借道」下頷神經（CN V3）之耳顳神經（auriculotemporal nerve）支配腮腺；故乙患者截斷岩小神經會選擇性喪失右側腮腺副交感支配，(D) 完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：誤判了顎腺的分區歸屬。如 Page 17 圖示左側紅色標示框所示，「口裂水平以上（above level of oral fissure）」涵蓋硬軟顎上的顎腺（glands on palate）、鼻腔腺體與淚腺，均由 CN VII 之岩大神經→翼顎神經節→顎神經支配；口裂水平以下（下頷下腺、舌下腺、舌腺等）才由鼓索神經支配。\n- (B) 錯誤：混淆了「岩大神經」與「翼管神經」的纖維組成。如 Page 18 圖示，尚未進入翼管前的岩大神經（greater petrosal nerve）僅含 CN VII 的節前副交感纖維（藍色實線）；來自頸內動脈叢的節後交感纖維（紅色虛線）是走岩深神經（deep petrosal nerve），兩者匯合成翼管神經（nerve of pterygoid canal）後才同行。故單純在翼管近端截斷岩大神經不會阻斷岩深神經的交感纖維。\n- (C) 錯誤：混淆了 CN IX 主幹感覺路徑與岩小神經副交感分支，且誤植借道神經。岩小神經僅攜帶前往耳神經節的節前副交感纖維（節後借道耳顳神經而非舌神經）；負責輪廓乳頭與舌後 1/3 味覺及一般感覺的纖維則隨 CN IX 本支穿出頸靜脈孔、經舌骨舌肌內側直達舌後段（見 Page 15, 18），並不穿經岩小神經或耳神經節。\n\n【教材出處頁碼】\n出處：Page 15, 17, 18",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:15:03.457Z"
+    },
+    {
+      "id": "q-ai-20261209-c65ae8",
+      "question": "神經生理團隊依據頭頸部自主神經迴路圖譜，評估交感神經自胸髓（T1–T2）發出後通往各唾液腺、淚腺與顎部黏膜腺體之神經元換節位置、岩神經（petrosal nerves）纖維屬性及血管攀附路徑。若比較「頸上神經節（superior cervical ganglion）病灶」與「翼管神經（nerve of pterygoid canal）病灶」對同側頭頸部自主神經傳導的影響，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "源自 T1–T2 之節前交感纖維直接穿過頸上神經節與頸內動脈叢形成純交感屬性之岩深神經（deep petrosal nerve），最終進入翼顎神經節（pterygopalatine ganglion）與節後神經元完成突觸換節"
+        },
+        {
+          "key": "B",
+          "text": "頭頸部交感纖維於頸上神經節換節後皆為節後纖維；源自頸內動脈叢之岩深神經併入翼管神經穿過翼顎神經節（不換節）前往淚腺與顎腺，而下頷下腺與舌下腺之節後交感纖維則沿外頸及顏面動脈攀附前往，不受翼管病灶影響"
+        },
+        {
+          "key": "C",
+          "text": "翼管神經由舌咽神經之岩小神經（lesser petrosal nerve）與純交感屬性之岩深神經匯合而成，因此翼管神經病灶將同時阻斷通往腮腺、鼻腔與顎部黏膜腺體之節前副交感纖維及節後交感纖維"
+        },
+        {
+          "key": "D",
+          "text": "由於岩深神經為顱底唯一的純交感神經分支，自頸上神經節發出後通往腮腺、下頷下腺與舌下腺之節後交感纖維均會先經由岩深神經穿過翼顎神經節，再借道下頷神經（CN V3）各分支前往目標唾液腺"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 18 頭頸部交感神經迴路圖（實線代表節前、虛線代表節後）與核心口訣（「頸上神經節之後就都是節後纖維！」、「大岩 7 小岩 9 深岩交感」）：源自胸髓 T1–T2 的節前交感纖維（紅色實線）沿交感神經幹上行，全數於頸上神經節（superior cervical ganglion）完成突觸換節，此後進入頭頸部的交感纖維皆為「節後交感纖維（紅色虛線）」，穿經任何顱部副交感神經節時均不再換節。由圖中可見兩條主要攀附血管路徑：\n1. 頸內動脈路徑：由頸內動脈神經（internal carotid nerve）形成頸內動脈叢（internal carotid plexus），分出顱底唯一的純交感神經——岩深神經（deep petrosal nerve，純節後交感），與 CN VII 之岩大神經匯合成翼管神經（nerve of pterygoid canal），直接穿過翼顎神經節（不換節）隨分支支配淚腺及鼻腔、副鼻竇與顎部腺體。\n2. 外頸動脈路徑：節後交感纖維攀附外頸動脈（external carotid artery）並延伸至顏面動脈（facial artery）血管叢，直接進入下頷下腺（submandibular gland），或穿過下頷下神經節（不換節）前往舌下腺（sublingual gland）。因此，頸上神經節病灶會阻斷上述所有同側頭頸部交感支配，而翼管神經病灶則不會影響沿外頸及顏面動脈前往下頷下腺與舌下腺的交感纖維，故 (B) 完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：違反「頸上神經節之後就都是節後纖維」的核心原則。T1–T2 節前交感纖維是在頸上神經節（superior cervical ganglion）換節，因此岩深神經是由「節後」交感纖維（圖中紅色虛線）構成，進入翼顎神經節時僅直接穿過借道，絕不在翼顎神經節內換節（翼顎神經節僅供岩大神經的節前副交感纖維換節）。\n- (C) 錯誤：混淆了三條岩神經的腦神經來源（「大岩 7 小岩 9 深岩交感」）。與岩深神經匯合成翼管神經的是顏面神經（CN VII）的「岩大神經（greater petrosal nerve）」，支配淚腺、鼻腔與顎部腺體；舌咽神經（CN IX）的「岩小神經（lesser petrosal nerve）」則是前往耳神經節支配腮腺，並不參與組成翼管神經。\n- (D) 錯誤：誤解了「大多爬血管過去目標區域，偶爾借道，只有 deep petrosal n. 是純交感」的解剖意義。頭頸部多數區域（包含腮腺、下頷下腺、舌下腺）的節後交感纖維是直接攀附外頸動脈及其分支（如顏面動脈等）抵達目標或就近穿經耳神經節／下頷下神經節借道，並非經由頸內動脈叢的岩深神經繞行翼顎神經節。\n\n【教材出處頁碼】\n出處：Page 18",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:15:03.457Z"
+    },
+    {
+      "id": "q-ai-20261209-801bc2",
+      "question": "頭頸外科醫師於舌部腫瘤切除與頸部血管探查手術前，針對「舌前 1/2 本體」與「舌後 1/2 舌根」評估舌動脈（lingual artery）各分支灌流範圍，以及各舌部靜脈相對於舌骨舌肌（hyoglossus）內、外側的回流路徑。依據舌部動靜脈側面觀解剖圖譜，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "舌動脈自外頸動脈發出後穿經上縮咽肌與中縮咽肌之間並走在舌骨舌肌外側表面，其分支舌背動脈（dorsal lingual artery）主要負責灌流舌前 1/2 本體"
+        },
+        {
+          "key": "B",
+          "text": "引流舌前 1/2 的深舌靜脈與舌下靜脈（sublingual vein）匯合後，於 Moore 圖譜稱伴行舌下神經靜脈，與 CN XII 共同走在舌骨舌肌外側並匯入內頸靜脈"
+        },
+        {
+          "key": "C",
+          "text": "引流舌後 1/2 舌根的舌背靜脈（dorsal lingual vein）與舌下神經（CN XII）共同走行於舌骨舌肌外側表面，故翻開舌骨舌肌前即可於該肌外側面直接結紮此靜脈"
+        },
+        {
+          "key": "D",
+          "text": "舌動脈發出的舌骨上動脈（suprahyoid artery）主要向前延伸供應舌下腺（sublingual gland），而舌下動脈則專責灌流附著於舌骨之肌群與舌根後段黏膜"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據舌部血管解剖圖譜，舌前 1/2 由深舌靜脈（deep lingual vein）引流，並與引流舌下區的舌下靜脈（sublingual vein）於舌骨舌肌（hyoglossus）前緣附近匯合；在 Moore 解剖學圖譜命名中，此匯合幹稱為伴行舌下神經靜脈（vena comitans of hypoglossal nerve；而在 Gray's Anatomy 則將此走行於外側之靜脈稱為 deep lingual vein），與舌下神經（CN XII）共同走行於舌骨舌肌的「外側（淺層）」表面，向後與來自內側的舌背靜脈匯流為舌靜脈（lingual vein）後進入內頸靜脈（internal jugular vein, IJV）。因此（B）完全符合教材圖文對舌前部靜脈回流與課本命名差異的描述。\n\n【逐項誤選項排除】\n- （A）錯誤：舌動脈（lingual artery）自外頸動脈（external carotid artery）發出後，雖穿過上縮咽肌與中縮咽肌（superior/middle pharyngeal constrictor m.）之間，但隨即進入舌骨舌肌的「內側（深層）」而非外側；且舌背動脈（dorsal lingual artery）主要供應舌根（舌頭後 1/2），舌前 1/2 本體則是由深舌動脈（deep lingual artery）負責灌流。\n- （C）錯誤：引流舌頭後 1/2 的舌背靜脈（dorsal lingual vein）是走行於舌骨舌肌的「內側」而非外側，並未與舌下神經（CN XII）伴行於肌表外側，故未翻開舌骨舌肌前無法直接於肌表外側面結紮該靜脈。\n- （D）錯誤：混淆了舌骨上動脈與舌下動脈的灌流標的。舌骨上動脈（suprahyoid artery）負責供應附著於舌骨之肌群（muscles attached to hyoid bone），而舌下動脈（sublingual artery）才是負責灌流舌下腺（sublingual gland）。\n\n【教材出處頁碼】\n出處：Page 19",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:21:27.808Z"
+    },
+    {
+      "id": "q-ai-20261209-89521e",
+      "question": "兒童牙科醫師為兩名兒童進行齒列發育評估與牙體縱切面影像判讀：甲童年齡為 14 個月大，正處於乳齒（deciduous teeth）萌發期；乙童年齡為 9 歲，處於混合齒列期，且因門齒外傷需評估牙冠至牙根尖的組織層次。依據牙齒縱切面構造與乳齒、恆齒萌發時序圖譜，下列判斷何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲童（14 個月大）依正常時序應已萌出乳正中門齒、乳側門齒與乳犬齒，但第一乳臼齒與乳前臼齒通常須至 16–20 個月大時方開始萌發"
+        },
+        {
+          "key": "B",
+          "text": "乙童（9 歲）依恆齒萌發時序，除恆正中門齒與恆側門齒外，恆犬齒與第一前臼齒（first premolar）亦應於 6–7 歲時與第一恆大臼齒同步萌出"
+        },
+        {
+          "key": "C",
+          "text": "乙童（9 歲）正常已萌出第一恆大臼齒及恆正中、側門齒；於牙根（root）縱切面中，牙本質外層由牙骨質（cementum）覆蓋，並藉牙周韌帶固著於齒槽骨"
+        },
+        {
+          "key": "D",
+          "text": "在牙體縱切面圖譜中，琺琅質（enamel）自牙冠向下延伸包覆整個牙根表面，而供應牙髓腔的血管與神經主要於牙頸部（neck）穿過牙齦進入牙本質小管"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據恆齒（permanent teeth，齒列公式 (2I, 1C, 2P, 3M)*4，共 32 顆）萌發時序圖譜，第一恆大臼齒（first molar）於 6–7 歲最先萌發，正中門齒（central incisor）於 7 歲萌發，側門齒（lateral incisor）於 8 歲萌發，故 9 歲之乙童正常已萌出上述恆齒。再對照牙齒縱切面解剖圖譜，牙冠（crown）外層雖覆蓋琺琅質（enamel），但位於齒槽骨窩（bony socket）內的牙根（root），其牙本質（dentin）外表面則改由牙骨質（cementum）覆蓋，並透過牙周韌帶（periodontal ligament）將牙骨質固著於齒槽骨（bone）。因此（C）之萌發時序與組織解剖層次均完全正確。\n\n【逐項誤選項排除】\n- （A）錯誤：包含兩處盲點。第一，乳齒齒列公式為 (2I, 1C, 2M)*4（共 20 顆），乳齒列並無前臼齒（premolars）；第二，依乳齒萌發圖譜，正中門齒（6–8 個月）與側門齒（8–10 個月）萌出後，第一乳臼齒（first molar）於 10–15 個月萌發，早於乳犬齒（canine，16–20 個月），而非乳犬齒先於第一乳臼齒萌出。\n- （B）錯誤：依恆齒萌發圖譜，恆犬齒（canine）與第一前臼齒（first premolar / bicuspid）皆須至約 11 歲方才萌發（第二前臼齒與第二大臼齒為 12–13 歲，第三大臼齒智齒為 17–25 歲），並不會在 6–7 歲與第一恆大臼齒同步萌出，故 9 歲兒童正常尚未萌出恆犬齒與第一前臼齒。\n- （D）錯誤：琺琅質（enamel）僅覆蓋於牙冠（crown）外層，並未向下包覆牙根（牙根外層為 cementum）；此外，進入牙髓腔（pulp cavity）的血管與神經是由齒槽骨經牙根尖端的根尖孔（apical foramen）穿入根管（root canal）上行，而非在牙頸部（neck）穿過牙齦（gingiva）進入牙本質小管（dentinal tubules）。\n\n【教材出處頁碼】\n出處：Page 20",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:21:27.808Z"
+    },
+    {
+      "id": "q-ai-20261209-3d8877",
+      "question": "耳鼻喉科團隊對照喉部（C4–C6）正中矢狀切面、後面觀（posterior view）與環杓關節上面觀解剖圖譜，評估構成喉部支架的 9 塊軟骨、韌帶與內壁黏膜皺襞之空間配置。下列關於各喉軟骨突起、關節連結與皺襞相對位置之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "成對的杓狀軟骨（arytenoid cartilage）坐落於環狀軟骨後方板部（lamina）上緣關節面，其向前延伸的聲帶突為聲韌帶附著處，頂端則承托角狀軟骨"
+        },
+        {
+          "key": "B",
+          "text": "在喉部內壁正中矢狀切面中，真聲帶（vocal fold）位於前庭襞（vestibular fold）之上方，且聲韌帶主要向後外側附著於杓狀軟骨的肌突（muscular process）"
+        },
+        {
+          "key": "C",
+          "text": "構成喉部的 9 塊軟骨包含成對的會厭軟骨與單一的楔狀軟骨（cuneiform cartilage），其中楔狀軟骨直接與環狀軟骨前側弓部（arch）相接以支撐環甲韌帶"
+        },
+        {
+          "key": "D",
+          "text": "喉部前側的脂肪墊（fatty pad）夾於環甲韌帶與環氣管韌帶（cricotracheal ligament）之間，而喉部開口（laryngeal inlet）則向後上方直接通往鼻咽"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據喉部後面觀與環杓軟骨上面觀解剖圖譜，環狀軟骨（cricoid cartilage）由前側狹窄的弓部（arch）與後側寬高的板部（lamina）組成；成對的杓狀軟骨（arytenoid cartilage）坐落於環狀軟骨板部上緣的杓狀關節面（arytenoid articular surface）。杓狀軟骨底部具有兩個重要突起：向前延伸的聲帶突（vocal process）為聲韌帶（vocal ligament）向後附著的端點，向後外側延伸者則為肌突（muscular process）；而在杓狀軟骨頂端（apex）則直接承托成對的角狀軟骨（corniculate cartilage）。故（A）完全正確。\n\n【逐項誤選項排除】\n- （B）錯誤：在喉部正中矢狀切面圖譜中，前庭襞（vestibular fold，即假聲帶 false vocal cord）位於上方，真聲帶（vocal fold / true vocal cord）則位於其下方，兩者上下順序顛倒；且聲韌帶（vocal ligament）是附著於杓狀軟骨向前突出的聲帶突（vocal process），而非向後外側突出的肌突（muscular process）。\n- （C）錯誤：喉部共 9 塊軟骨中，單一不成對軟骨為甲狀軟骨（thyroid）、環狀軟骨（cricoid）與會厭軟骨（epiglottis）共 3 塊，成對軟骨則為杓狀軟骨（arytenoid *2）、角狀軟骨（corniculate *2）與楔狀軟骨（cuneiform *2）共 3 對（6 塊）；此外，楔狀軟骨位於角狀軟骨前上方的後外側黏膜襞內，並未與環狀軟骨前側弓部相接。\n- （D）錯誤：矢狀切面顯示喉部前方的脂肪墊（fatty pad）位於甲狀舌骨膜（thyrohyoid membrane）後方、舌骨會厭韌帶（hyo-epiglottic ligament）下方與會厭軟骨前方之間，而非環甲韌帶與環氣管韌帶之間；且喉部開口（laryngeal inlet）是向後通往喉咽（laryngopharynx），而非鼻咽（nasopharynx）。\n\n【教材出處頁碼】\n出處：Page 22",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:21:27.808Z"
+    },
+    {
+      "id": "q-ai-20261209-43ea0f",
+      "question": "頭頸外科醫師進行上喉部神經血管探查與喉外在肌剝離手術時，依序檢視甲狀軟骨板外側斜線（oblique line）、甲狀舌骨膜（thyrohyoid membrane）以及甲狀軟骨與環狀軟骨的表面界標。依據甲狀軟骨與環狀軟骨各視角解剖圖譜，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲狀軟骨上角（superior horn）內側面具有與環狀軟骨相接的關節面，而向下延伸的下角（inferior horn）則藉外側甲狀韌帶跨過甲狀舌骨膜連於舌骨"
+        },
+        {
+          "key": "B",
+          "text": "甲狀軟骨板外側連接上、下甲狀結節的斜線（oblique line），主要作為上縮咽肌、中縮咽肌以及莖突舌肌（styloglossus）等咽舌肌群的共同附著處"
+        },
+        {
+          "key": "C",
+          "text": "環狀軟骨呈現「前側為寬大板部（lamina）、後側為狹窄弓部（arch）」的環形結構，其前側板部上緣具成對關節面承托杓狀軟骨，後側中央則有垂直隆起嵴"
+        },
+        {
+          "key": "D",
+          "text": "甲狀舌骨膜往上連接舌骨並有喉內神經（internal laryngeal nerve）與喉上動、靜脈穿過；甲狀軟骨下角則以其內側面關節面與環狀軟骨外側形成關節"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n依據甲狀軟骨與環狀軟骨解剖圖譜，甲狀舌骨膜（thyrohyoid membrane）由甲狀軟骨上緣往上連接至舌骨（hyoid bone），兩側穿過此膜進入喉部的神經血管為喉內神經（internal laryngeal nerve）與喉上動、靜脈（superior laryngeal a./v.）。此外，甲狀軟骨後緣向下延伸的下角（inferior horn），其「內側面」具有環狀軟骨關節面（facet for cricoid, medial surface of horn），與環狀軟骨外側的關節面（facet for articulation with inferior horn of thyroid cartilage）相接形成關節。故（D）完全正確。\n\n【逐項誤選項排除】\n- （A）錯誤：將上角與下角的連結構造對調。甲狀軟骨上角（superior horn）是藉由外側甲狀韌帶（lateral thyroid ligaments）向上連於舌骨；下角（inferior horn）才具有內側面關節面與下方的環狀軟骨形成關節。\n- （B）錯誤：甲狀軟骨板（lamina）外側連接上、下甲狀結節的斜線（oblique line），是供三條喉部外在肌／下咽肌附著，分別為胸骨甲狀肌（sternothyroid）、甲狀舌骨肌（thyrohyoid）與下縮咽肌（inferior pharyngeal constrictor muscles），而非上縮咽肌、中縮咽肌或莖突舌肌。\n- （C）錯誤：將環狀軟骨（cricoid cartilage）的前後形態顛倒。環狀軟骨為完整圈型且呈現「前小後大」：前側為狹窄的弓部（arch），後側才為寬大的板部（lamina）；承托杓狀軟骨的成對關節面位於後側板部上緣，而垂直隆起嵴（ridge）與兩側凹陷（depressions）亦位於板部的後面觀表面。\n\n【教材出處頁碼】\n出處：Page 23",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:21:27.808Z"
+    },
+    {
+      "id": "q-ai-20261209-8c2318",
+      "question": "耳鼻喉科醫師以經口喉鏡俯視觀察一名疑似魚刺卡喉病患的喉咽部（依前、後方位判讀黏膜凹陷），並同步評估其吞嚥時會厭軟骨（epiglottis）與周邊韌帶防止食團誤入氣管的生物力學機轉。依據會厭軟骨韌帶配置與喉咽部俯視圖譜，下列判斷何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "會厭軟骨前上方藉甲狀會厭韌帶（thyroepiglottic ligament）連於舌骨體以固定吞嚥支點，前下方則藉舌骨會厭韌帶連於甲狀軟骨板內側面"
+        },
+        {
+          "key": "B",
+          "text": "在喉鏡俯視圖中，梨狀窩（piriform fossa）位於舌扁桃體與會厭軟骨前表面之間，而會厭谿（vallecula）則位於杓狀會厭襞外側並緊鄰後方食道入口"
+        },
+        {
+          "key": "C",
+          "text": "杓狀會厭襞連結會厭與杓狀軟骨以區隔中央氣道與食道通路，其外側為梨狀窩；吞嚥時前上方舌骨會厭韌帶固定會厭位置，隨喉部上移使會厭被動往後下方蓋住喉部開口"
+        },
+        {
+          "key": "D",
+          "text": "吞嚥食團通過咽部時，喉部整體向下移動以擴大舌根後方共鳴腔，並由杓狀肌直接收縮牽引會厭結節（epiglottic tubercle）主動向前上方翻轉以封閉喉部開口"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據會厭軟骨（epiglottis）韌帶配置與喉鏡俯視圖（圖 C），位於會厭後側的杓狀會厭襞／韌帶（aryepiglottic fold / ligament）連結會厭軟骨與杓狀軟骨（arytenoid cartilage），形成中央喉部氣道開口（通往氣管）與後外側咽食道通路（通往食道）的分界，其兩側外側凹陷即為梨狀窩（piriform fossa，臨床異物易卡留處）。在吞嚥機轉上，會厭前上方的舌骨會厭韌帶（hyoepiglottic ligament）連於舌骨體以固定會厭位置，當吞嚥時喉部整體往上移動，會厭軟骨即「被動」往後下方折疊蓋住喉部開口，使食團順利導入食道。故（C）完全正確。\n\n【逐項誤選項排除】\n- （A）錯誤：將前上與前下兩條韌帶的位置及附著點對調。會厭軟骨「前下方」是藉甲狀會厭韌帶（thyroepiglottic ligament）連接於甲狀軟骨板內側面（圖 A）；「前上方」則是藉舌骨會厭韌帶（hyoepiglottic ligament）連接於舌骨體（body of hyoid bone）以於吞嚥時固定會厭位置。\n- （B）錯誤：在喉咽俯視圖（圖 C）與正中矢狀切面中，將兩個重要黏膜凹陷位置對調。位於前方舌扁桃體（lingual tonsils，舌根）與會厭軟骨前表面之間的凹陷為會厭谿（vallecula）；位於杓狀會厭襞／韌帶（aryepiglottic ligament）兩側外側、鄰近後方食道入口的凹陷才是梨狀窩（piriform fossa）。\n- （D）錯誤：吞嚥時喉部是「往上移動」而非向下移動（會厭位於舌頭後下方使口腔空間往後變大製造共鳴腔，為其解剖位置特性而非吞嚥下移），且會厭關閉喉部開口的過程是隨喉部上提與食團通過而「被動往後下方」蓋住開口，並非向「前上方」主動翻轉。\n\n【教材出處頁碼】\n出處：Page 24",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:21:27.808Z"
+    },
+    {
+      "id": "q-ai-20261209-9352f6",
+      "question": "一位胚胎學研究人員依據 Carnegie stage（CS）系統與人類胚胎心臟形態發育時程，檢視發育第 5 週至第 8 週（CS 13–23）的胚胎心臟切片。根據教材中各階段心臟結構出現與閉合的對應關係，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第二孔（foramen secundum）與半月瓣尖（semilunar cusps）於 CS 13 出現，時間早於房室墊（atrioventricular cushions）在 CS 14 的形成"
+        },
+        {
+          "key": "B",
+          "text": "房室墊融合（fusion of atrioventricular cushions）發生於 CS 15，時間早於第二中膈（septum secundum）與卵圓孔（foramen ovale）在 CS 18 的出現"
+        },
+        {
+          "key": "C",
+          "text": "第一中膈（septum primum）與第一孔（foramen primum）於 CS 13（約第 28–32 天）出現，且第一孔閉合於 CS 16 開始並見於 CS 17–18"
+        },
+        {
+          "key": "D",
+          "text": "腱索（chordae tendineae）於 CS 18 開始出現並見於 CS 19–20，時間早於第二心室間孔閉合（closure of secondary interventricular foramen）在 CS 22–23 的出現"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據人類胚胎 Carnegie stage（CS）分期圖表（Slide 3）與心臟形態發育時程表（Slide 4），CS 13 對應胚胎發育第 28–32 天（第 5 週初期），此時心臟中膈發育（septation）啟動，第一中膈（septum primum）與第一孔（foramen primum）均已出現（present），而房室束（atrioventricular bundle）亦於此階段開始出現（beginning to appear）。隨著心房隔持續發育，第一孔的閉合（closure of primum foramen）於 CS 16（第 37–42 天）開始出現，並明確呈現於 CS 17–18（第 42–48 天），故 (C) 為最正確選項。\n\n【逐項誤選項排除】\n- (A) 錯誤：根據心臟形態發育時程表，房室墊（atrioventricular cushions）出現於 CS 14–15；而第二孔（foramen secundum）與半月瓣尖（semilunar cusps）係於 CS 15 才開始出現（beginning to appear），並呈現於 CS 16–17，其發育晚於房室墊，並非於 CS 13 出現。\n- (B) 錯誤：房室墊融合（fusion of atrioventricular cushions）發生於 CS 19（第 48–51 天），而非 CS 15；第二中膈（septum secundum）與卵圓孔（foramen ovale）則於 CS 18–21 出現，因此房室墊融合並非早於第二中膈與卵圓孔的出現。\n- (D) 錯誤：此選項將兩項構造的發育時序對調。第二心室間孔閉合（closure of secondary interventricular foramen）於 CS 18 開始出現並見於 CS 19–20；而腱索（chordae tendineae）則為表列中最晚出現的結構，呈現於胚胎期尾聲的 CS 22–23（第 54–60 天）。\n\n【教材出處頁碼】\n出處：Slide 3, 4",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:21:51.744Z"
+    },
+    {
+      "id": "q-ai-20261209-76fa9a",
+      "question": "一位胚胎學學生正在研讀人類胚胎第 3 週心血管系統早期建立與血管生成（vasculogenesis）的發育流程圖，比較卵黃囊（yolk sac）與胚胎體內（embryo）的血管發育路徑，以及後續淋巴系統的起源。根據教材與發育流程圖所示之細胞分化與管腔重塑關係，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "胚胎體內的主動脈與主靜脈（aortae and cardinal veins）是由卵黃囊血島（blood islands）先融合為血管叢，再向胚胎體內延伸分化而成。"
+        },
+        {
+          "key": "B",
+          "text": "原始淋巴管（primitive lymphatic vessels）是由重塑後血管網（remodeled vasculature）中的靜脈出芽產生淋巴內皮細胞，進而分化成熟而來。"
+        },
+        {
+          "key": "C",
+          "text": "在血島（blood island）發育為原始血管的過程中，位於中央的細胞會扁平化成為內皮細胞，而外圍細胞則游離至管腔內形成原始血球。"
+        },
+        {
+          "key": "D",
+          "text": "血管胚細胞（angioblasts）在胚胎第 3 週末血液循環啟動後，才開始於卵黃囊壁與絨毛膜絨毛（chorionic villus）中聚集成血島與血管。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n根據 Slide 12 之血管與淋巴發育流程圖，無論源自卵黃囊血島（blood islands）或胚胎體內聚集之血管胚細胞（aggregated angioblasts），最終皆會匯整形成重塑後血管網（remodeled vasculature）。此重塑血管網除了進一步分化為成熟的動脈與靜脈（differentiated arteries and veins）外，亦會由靜脈壁出芽產生淋巴內皮細胞（lymphatic endothelial cells sprouting from veins），繼而形成原始淋巴管（primitive lymphatic vessels），最終發育為成熟淋巴管（mature lymphatics），故選項 B 為正確敘述。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：根據 Slide 12 流程圖，卵黃囊（yolk sac）的中胚層前驅細胞（mesodermal progenitor）係經由血島分化為血管叢（vascular plexus）；而胚胎體內（embryo）的中胚層前驅細胞則直接分化為聚集之血管胚細胞（aggregated angioblasts），進而直接形成主動脈與主靜脈（formation of aortae and cardinal veins）並同時參與血管叢建立，並非由卵黃囊血島先形成血管叢後再延伸分化為胚胎主動脈與主靜脈。\n- 選項 C 錯誤：根據 Slide 13 血島與原始血管形成示意圖，間充質細胞（mesenchyme cells）聚集形成血島後，係由「外圍」細胞扁平化分化為血管內皮細胞（endothelial cells）以圍成原始血管管腔（lumen of primitive blood vessel），而「中央」細胞則游離於管腔內形成原始血球（primitive blood cells），本選項將中央與外圍細胞之分化命運顛倒。\n- 選項 D 錯誤：心血管系統為人體最早具功能的系統，原始心管與血島於胚胎第 3 週初（約第 18 天）即已開始形成，此時卵黃囊壁、體蒂（connecting stalk）、絨毛膜（chorion）與絨毛膜絨毛（villus）內皆已出現血島與早期血管，這些血管胚細胞（源自臟層與絨毛膜中胚層，以及卵黃囊與臍帶間充質）須先完成早期血管網建立，方能於第 3 週末啟動血液循環以滿足快速生長胚胎之營養需求，而非待循環啟動後才開始聚集形成血島。\n\n【教材出處頁碼】\n出處：Slide 12, 13",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:24:13.028Z"
+    },
+    {
+      "id": "q-ai-20261209-688c69",
+      "question": "一位醫學生在複習胚胎第 4 至第 5 週心臟內部隔間形成（septation of the heart）時，對照教材中第 5 週初期正中切面圖與第 5 週腹側剖面圖（ventral view of heart; cut），追蹤心內膜墊、心房中隔及相關靜脈入口的空間配置與發育順序。根據教材圖文內容，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "背側與腹側兩條房室管（atrioventricular canals）是由原始心臟左側與右側壁的心內膜墊（endocardial cushions）相向突出並融合所分隔形成。"
+        },
+        {
+          "key": "B",
+          "text": "原孔（ostium primum）位於第一中隔（septum primum）與已融合心內膜墊之間並隨其生長閉合，而第二中隔（septum secundum）發育於第一中隔右側。"
+        },
+        {
+          "key": "C",
+          "text": "當原孔逐漸縮小時，卵圓孔（foramen ovale）會在第一中隔（septum primum）上方出現，而第二孔（foramen secundum）則形成於第二中隔中央。"
+        },
+        {
+          "key": "D",
+          "text": "第 5 週腹側剖面圖顯示靜脈竇瓣膜（valve of the sinus venosus）位於左心房側，四條肺靜脈入口則匯入右心房，且心房分隔於第 4 週初即已完成。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n本題核心考查心臟內部隔間形成（septation of the heart）之時程與空間構造。於第 4 週尾，鐮刀狀的第一中隔（septum primum）由共同心房頂部朝已融合的心內膜墊（endocardial cushions）向下生長，兩者之間的空隙稱為原孔（ostium primum / foramen primum），隨後因心內膜墊繼續生長而閉合（見第 5 週腹側剖面圖）。隨著右心房發育並納入部分靜脈竇，第二中隔（septum secundum）會於第一中隔的右側發育生長，最終與卵圓孔（foramen ovale）共同完成心房分隔，故選項 B 正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：根據第 5 週初期正中切面圖（Medial cross-section）與講義說明，心內膜墊是由房室管的「背側壁與腹側壁（dorsal & ventral walls）」相向突出並融合，藉此將原始房室管分隔為「左側與右側（left and right）」兩條房室管，選項將來源壁面與分隔方向顛倒。\n- 選項 C 錯誤：第一中隔（septum primum）依出現順序具有兩個缺孔，分別為第一孔（foramen primum）與位於第一中隔上方的第二孔（foramen secundum，在原孔縮小時出現）；而卵圓孔（foramen ovale）則是位於第二中隔（septum secundum）中央的孔洞。選項將第二孔與卵圓孔的所屬中隔顛倒。\n- 選項 D 錯誤：依據第 5 週心臟腹側剖面圖（Ventral view of heart; cut），靜脈竇開口與靜脈竇瓣膜（valve of the sinus venosus）位於解剖上的右心房（RA）側（圖中左側），而四條肺靜脈入口（entrance of the four pulmonary veins）則位於左心房（LA）側（圖中右側，鄰近第二孔）；此外，心房隔間始於第 4 週尾並完成於第 5 週初，而非第 4 週初即已完成。\n\n【教材出處頁碼】\n出處：Slide 17, 18, 19, 20",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:25:04.820Z"
+    },
+    {
+      "id": "q-ai-20261209-0647ce",
+      "question": "在人類胚胎心血管系統的發育過程中，心臟自早期原基形成至完成腔室分隔與瓣膜相關構造皆遵循嚴謹的時序。依據人類心臟發育歷程與卡內基分期（Carnegie stages）形態發育對照表，下列關於胚胎心臟各階段發育特徵與先後順序的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心臟最早起源於脊索前板區域的臟層中胚層（splanchnic mesoderm），隨胚胎摺疊向背側與上方移位至解剖位置，並於第 3 週彎曲形成 S 形心管。"
+        },
+        {
+          "key": "B",
+          "text": "於卡內基分期（Carnegie stage）第 13 期時，原始隔（septum primum）與第二孔（foramen secundum）同時出現，且原始孔於第 15 期即完成閉合。"
+        },
+        {
+          "key": "C",
+          "text": "於卡內基分期（Carnegie stage）第 15 期時，第二孔（foramen secundum）與半月瓣尖開始出現，而第二隔與卵圓孔出現於第 18 至 21 期，皆早於第 22 至 23 期的腱索。"
+        },
+        {
+          "key": "D",
+          "text": "房室心內膜墊（atrioventricular cushions）於卡內基分期第 14 期即完成融合，且於第 5 週便因心房壓力差促使卵圓孔閉合，進而形成卵圓窩（fossa ovalis）。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n本題考查人類胚胎心臟發育的關鍵形態演變與卡內基分期（Carnegie stages）時序。依據心臟形態發育對照表（Slide 4 圖表）與人類卡內基分期天數對照（Slide 3 圖表）：\n1. 第二孔（foramen secundum）與半月瓣尖（semilunar cusps）皆於卡內基分期第 15 期（約第 35–38 天）開始出現（beginning to appear），並於第 16 至 17 期明確存在（present）。\n2. 第二隔與卵圓孔（septum secundum and foramen ovale）則於卡內基分期第 18 至 21 期（約第 44–54 天）存在，負責在胎兒期維持心房層級的分流通道。\n3. 腱索（chordae tendineae）屬於較晚期的瓣膜附屬構造發育，於卡內基分期第 22 至 23 期（約第 54–60 天）才出現。因此選項 C 的發育時序完全正確。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：心臟確實最初形成於脊索前板區域的臟層中胚層（splanchnic mesoderm，即心源性區域 cardiogenic region），但隨胚胎生長與摺疊，心臟是向「腹側及下方（ventrally and downward）」移位至解剖位置，而非背側與上方；此外，第 3 週為成對心管融合並開始收縮（第 22–23 天開始跳動），心管持續延長並彎曲形成 S 形則是發生於「第 4 週」。\n- 選項 B 錯誤：依據卡內基分期對照表，第 13 期出現的是原始隔（septum primum）與原始孔（foramen primum），而第二孔（foramen secundum）直到第 15 期才開始出現；此外，原始孔閉合（closure primum foramen）是於第 16 期才開始出現，並於第 17 至 18 期進行，並非在第 15 期即完成閉合。\n- 選項 D 錯誤：房室心內膜墊（atrioventricular cushions）雖於第 14 至 15 期出現，但其「融合（fusion atrioventricular cushions）」發生於第 19 期，而非第 14 期；此外，胚胎第 5 週心房分隔開始時心房中隔仍保持開放（形成卵圓孔），直到「第 37–38 週出生時」才因壓力差促使卵圓孔閉合並留下卵圓窩（fossa ovalis）。\n\n【教材出處頁碼】\n出處：Slide 3, 4",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:55:02.394Z"
+    },
+    {
+      "id": "q-ai-20261209-863ec8",
+      "question": "在心臟發育的中階課程架構中，胚胎心臟的形態發生可依循特定順序區分為數個核心階段，並以「一合、二扭、三分、四運轉」概括其演進脈絡。關於此發育序列中各階段的主要形態變化與生理功能意義，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心管迴旋（Looping of the Heart Tube）接續於原始心管形成之後，藉由心管的彎曲與旋轉為後續心臟結構奠定基礎。"
+        },
+        {
+          "key": "B",
+          "text": "心房與心室隔形成（Atrial and Ventricular Septation）接續於心管迴旋之後，主要功能為確保心臟內血液單向流動並防止逆流。"
+        },
+        {
+          "key": "C",
+          "text": "流出道發育（Development of the Outflow Tract）安排於心臟瓣膜發育之後，主要負責建立心臟將血液泵出至大動脈的通道。"
+        },
+        {
+          "key": "D",
+          "text": "心臟瓣膜發育（Development of Heart Valves）安排於流出道發育之後，主要透過分隔不同腔室以確保各腔室間血液流動的獨立性。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據教材心臟發育中階課程所規範的七大主題順序，依序為：(1) 原始心管（Primordial Heart Tube）、(2) 心管迴旋（Looping of the Heart Tube）、(3) 心房與心室隔形成（Atrial and Ventricular Septation）、(4) 流出道發育（Development of the Outflow Tract）、(5) 心臟瓣膜發育（Development of Heart Valves）、(6) 血管發育概覽（Overview of Vascular Development）與 (7) 心臟發育異常（Abnormalities of Cardiac Development），並以「一合、二扭、三分、四運轉」概括其演進脈絡。其中，原始心管為心臟發育的初始起點，緊接其後的「心管迴旋」透過心管的彎曲與旋轉，為後續腔室與心臟結構的發育奠定基礎，故選項 (A) 之順序與功能敘述皆完全正確。\n\n【逐項誤選項排除】\n- (B) 錯誤：心房與心室隔形成確實接續於心管迴旋之後，但其核心功能是將心臟分隔成不同的心房與心室，以「確保血液流動的獨立性」；至於「確保血液單向流動並防止逆流」則是心臟瓣膜發育的功能，此選項混淆兩者之生理意義。\n- (C) 錯誤：流出道發育的功能確實為建立心臟將血液泵出至大動脈的通道，但在規範順序中，流出道發育（第 4 主題）應位於心臟瓣膜發育（第 5 主題）之前，而非之後。\n- (D) 錯誤：心臟瓣膜發育在順序上確實接續於流出道發育之後，但其核心功能為「確保血液單向流動，防止逆流」；「透過分隔腔室以確保各腔室間血液流動的獨立性」則屬於心房與心室隔形成的功能。\n\n【教材出處頁碼】\n出處：Slide 8",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:55:42.004Z"
+    },
+    {
+      "id": "q-ai-20261209-01bd27",
+      "question": "在人類胚胎心臟生成（cardiogenesis）的早期發育歷程中，細胞誘導、心管癒合與第 3 至第 7 週的形態演變遵循嚴謹的胚層互動與時間序列。依據心血管胚胎學發育時程圖與心臟生成機制，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "在誘導階段中，由中胚層細胞透過訊息調控誘導內胚層細胞進行區域性基因開關，先於腹側中線形成單一原始心臟管，再於第 3 至第 4 週交界分化為兩側心內膜心管。"
+        },
+        {
+          "key": "B",
+          "text": "在誘導階段中，由內胚層細胞透過訊息調控與區域性基因開關誘導特定中胚層形成兩側心內膜心管，隨後於第 3 至第 4 週交界藉摺疊移至腹側中線癒合並開始搏動。"
+        },
+        {
+          "key": "C",
+          "text": "原始心臟管於第 4 週完成癒合後，須先經過第 5 週的心房與心室分隔（septation）以確立腔室輪廓，心臟管才會於第 6 週開始搏動並接續進行扭轉（looping）。"
+        },
+        {
+          "key": "D",
+          "text": "主動脈與肺動脈係由心臟管的後端管狀部分發育形成，且兩大動脈幹的分隔與心臟瓣膜發育主要於第 4 週心臟扭轉前即已完成，以維持扭轉期的單向血流。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據心臟生成（cardiogenesis）之誘導與癒合機制及第 3 至第 7 週胚胎心臟發育時程圖，在誘導（induction）階段，內胚層（endoderm）細胞藉由一連串的訊息調控，透過基因的開啟與關閉產生「區域性」影響，使特定區域的中胚層（mesoderm，側板間質衍生細胞）開始形成心臟原基，並先形成左右兩側的心內膜心管（endocardial heart tubes）。隨後於第 3 週至第 4 週交界處，胚胎摺疊將兩側心管帶至腹側中線並進行癒合（fusion），形成單一的原始心臟管（primitive heart tube），緊接著於第 4 週初開始搏動（heart tube begins to beat），故選項 B 正確。\n\n【逐項誤選項排除】\n- A 錯誤：誘導方向與心管形成順序皆顛倒。心臟誘導是由「內胚層」細胞調控並誘導「中胚層」細胞形成心臟，而非中胚層誘導內胚層；且發育順序為先形成兩側心內膜心管，再經摺疊癒合為單一原始心臟管，並非先形成單一原始心臟管再分化為兩側心內膜心管。\n- C 錯誤：發育時序錯置。心臟生成的標準順序為「Induction → Fusion → Looping → Septum formation」。依據第 3 至第 7 週發育時程圖，原始心臟管在癒合後於第 4 週初即開始搏動，隨後於第 4 至第 5 週之間進行心臟扭轉（heart looping），之後才於第 5 週進入心房與心室分隔期（septation），並非先完成分隔才於第 6 週開始搏動與扭轉。\n- D 錯誤：解剖起源與發育時間皆有誤。主動脈與肺動脈是從心臟管的「前端」部分發育而來，而非後端管狀部分；此外，依據第 3 至第 7 週發育時程圖，主動脈幹與肺動脈幹的分隔（aortic and pulmonary trunks divide）以及心臟瓣膜發育（valves developed）主要完成於第 7 週前後（位於心臟扭轉與第 5 週分隔之後），而非第 4 週扭轉前。\n\n【教材出處頁碼】\n出處：Slide 9, 10",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:56:25.082Z"
+    },
+    {
+      "id": "q-ai-20261209-6978a7",
+      "question": "在人類胚胎發育第 3 週時，心血管系統成為體內最早開始運作的系統，以滿足快速生長胚胎的營養需求。依據卵黃囊與胚胎體內血管發育流程圖及血島分化示意圖，下列關於早期血管生成（vasculogenesis）與淋巴血管分化的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "在胚胎體內（embryo）發育路徑中，中胚層前驅細胞會先形成血島，再匯聚發展出原始主動脈與主靜脈，而不經由聚集的血管胚細胞（aggregated angioblasts）。"
+        },
+        {
+          "key": "B",
+          "text": "由血管叢與原始大血管進一步重塑而成的血管網（remodeled vasculature），除可分化為動脈與靜脈外，亦可由靜脈芽生出淋巴內皮細胞以形成成熟淋巴管。"
+        },
+        {
+          "key": "C",
+          "text": "在血島（blood island）分化為原始血管管腔的過程中，中央的細胞群會扁平化形成血管內皮細胞，而外圍細胞則游離分化為管腔內的原始血球。"
+        },
+        {
+          "key": "D",
+          "text": "原始心管與血管構造於胚胎第 3 週末才開始由中胚層分化形成，並於第 4 週末完成血管叢重塑後，始啟動成為人體最早具備功能的循環系統。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據心血管系統發育流程圖（Slide 12 圖示），來自卵黃囊血島（blood islands）與胚胎體內聚集之血管胚細胞（aggregated angioblasts）所形成的血管叢（vascular plexus），以及直接形成的原始主動脈與主靜脈（aortae and cardinal veins），會進一步整合成重塑血管網（remodeled vasculature）。此重塑後的血管網一方面向下分化為成熟的動脈與靜脈（differentiated arteries and veins），另一方面亦會從靜脈端芽生出淋巴內皮細胞（lymphatic endothelial cells sprouting from veins），依序發展為原始淋巴管（primitive lymphatic vessels）與成熟淋巴管（mature lymphatics），故 (B) 正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：依據 Slide 12 之卵黃囊與胚胎體內發育路徑對照圖，中胚層前驅細胞（mesodermal progenitor）形成血島（blood islands）再構成血管叢屬於「卵黃囊（yolk sac）」路徑；而在「胚胎體內（embryo）」路徑中，中胚層前驅細胞係先形成聚集的血管胚細胞（aggregated angioblasts），再由此分別形成血管叢及原始主動脈與主靜脈。\n- (C) 錯誤：依據 Slide 13 之血島分化示意圖，間充質細胞（mesenchyme cells）聚集形成血島後，係由位於「外圍」的細胞扁平化分化為血管內皮細胞（endothelial cell）以構成原始血管壁，而位於「中央」的細胞群則分化為管腔內的原始血球（primitive blood cell），選項將內外層的分化命運顛倒。\n- (D) 錯誤：依據 Slide 12 與 Slide 13 教材內容，原始心管源自中胚層，係於胚胎「第 3 週初（3rd week first）」即開始形成，並於「第 3 週末（end of the 3rd week）」開始建立血液循環並發揮功能（成為體內最早具備功能的系統），以滿足快速生長胚胎的營養需求，而非延遲至第 3 週末才開始分化、第 4 週末才啟動循環。\n\n【教材出處頁碼】\n出處：Slide 12, 13",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:57:15.934Z"
+    },
+    {
+      "id": "q-ai-20261209-92c364",
+      "question": "在人類胚胎發育第 4 週至第 5 週的心臟內部隔間形成（septation of the heart）過程中，房室管分隔與心房中隔的發育仰賴心內膜墊與兩層中隔的依序生長與融合。依據第 5 週心臟正中切面與腹側切面發育示意圖，下列關於房室管與心房分隔機制的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心內膜墊（endocardial cushions）係由心臟左側壁與右側壁向中央突出並融合形成，藉此將單一房室管分隔為左右兩條房室管，且此切面中流出道位於心室的背側。"
+        },
+        {
+          "key": "B",
+          "text": "第一中隔（septum primum）自共同心房頂部呈新月形向心內膜墊方向生長，其與心內膜墊之間的孔道為原發孔（ostium primum），並隨心內膜墊生長與融合而關閉。"
+        },
+        {
+          "key": "C",
+          "text": "第二中隔（septum secundum）係發育於第一中隔（septum primum）的左側（左心房側），鄰近四條肺靜脈入口，並與心房分隔最後一步的卵圓孔發育直接相關。"
+        },
+        {
+          "key": "D",
+          "text": "隨著原發孔逐漸縮小，第二孔（foramen secundum）會於第二中隔（septum secundum）中央形成，同時靜脈竇瓣膜（valve of the sinus venosus）亦出現於左心房內。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n在人類胚胎第 4 週至第 5 週初的心臟隔間形成（septation of the heart）過程中，心房分隔由「兩膈（原膈 septum primum、次膈 septum secundum）與兩孔（原孔 foramen/ostium primum、次孔 foramen/ostium secundum）」構成，最後一步則形成卵圓孔（foramen ovale）。其中，心房第一中隔（septum primum，又稱新月形原中膈）於第 4 週結束時自共同心房頂部呈新月形脊狀突起，朝向中央已融合的心內膜墊（endocardial cushions）方向生長；於第 5 週腹側切面示意圖中可見，第一中隔下緣與心內膜墊之間殘留的孔道即為原發孔（ostium primum / foramen primum），此孔道隨後會隨著心內膜墊的生長及第一中隔與其融合而關閉，同時第一中隔上部／中央會出現第二孔（foramen secundum）以維持左右心房交通。故 (B) 為正確答案。\n\n【逐項誤選項排除】\n- (A) 錯誤：根據第 5 週早期心臟正中切面圖（Medial cross-section）與文字敘述，心內膜墊（endocardial cushions）係由心臟「背側壁與腹側壁（dorsal and ventral walls）」的細胞向彼此突出並融合形成，而非左側壁與右側壁；此外，由該正中切面圖的方位標示可見，流出道（outflow tract）位於腹側（ventral），心房（atrium）則位於背側（dorsal），並非流出道位於背側。\n- (C) 錯誤：根據第 5 週心臟腹側切面圖（Septation of the Heart III），第二中隔（septum secundum）係發育於第一中隔（septum primum）的「右側（右心房側）」，鄰近靜脈竇瓣膜（valve of the sinus venosus），而非左側（左心房側）；四條肺靜脈入口（entrance of the four pulmonary veins）則是位於左心房側。\n- (D) 錯誤：心房第一中隔（septum primum）依出現順序具有兩個缺孔，分別為第一孔（foramen primum）與第二孔（foramen secundum）；第二孔是形成於「第一中隔」上部／中央，而非第二中隔（第二中隔中央的孔洞為卵圓孔 foramen ovale）。此外，第 5 週腹側切面圖明確標示靜脈竇開口（opening of sinus venosus）與靜脈竇瓣膜（valve of the sinus venosus）均位於右心房（RA），而非左心房（LA）。\n\n【教材出處頁碼】\n出處：Slide 17, 18, 19, 20",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:58:03.359Z"
+    },
+    {
+      "id": "q-ai-20261209-31d79a",
+      "question": "在人類胚胎發育第 5 週的心臟流出道（outflow tract）發育與分隔過程中，心臟神經脊（cardiac neural crest）的遷移與心球動脈幹（conotruncus）內部的分隔機制，是主動脈與肺動脈正確分離的關鍵。依據流出道切面與心臟神經脊遷移示意圖，下列關於心臟流出道發育與分隔機制的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心臟神經脊細胞於第 5 週自神經管下方開始遷移，主要沿著第 1、第 2 與第 5 對主動脈弓動脈進入心球動脈幹，參與流出道中隔的形成"
+        },
+        {
+          "key": "B",
+          "text": "心球脊（bulbar ridges）與動脈幹脊（truncal ridges）在流出道內呈連續螺旋狀排列，隨心臟神經脊細胞遷入並互相癒合後，形成主動脈肺動脈中隔以分隔大血管"
+        },
+        {
+          "key": "C",
+          "text": "心球動脈幹由動脈幹端至心球端的連續橫切面中，雙側脊狀隆起皆維持相同的水平方位癒合，以直線隔板將單一流出道平分為並行血管"
+        },
+        {
+          "key": "D",
+          "text": "在胚胎第 26 天已具初步區域分塊的單一心管中，流出道血流先由將來的右心室進入動脈幹（truncus arteriosus），再經心球（conus cordis）流向主動脈囊"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n在人類胚胎發育第 5 週的心臟流出道（outflow tract，包含心球 bulbus cordis／conus cordis 與動脈幹 truncus arteriosus，合稱心球動脈幹 conotruncus）分隔過程中，管壁內會發育出連續的心球脊（bulbar ridges）與動脈幹脊（truncal ridges），並於流出道內呈「螺旋式上升」的排列。隨著心臟神經脊細胞（cardiac neural crest cells）遷入心球動脈幹，這些雙側隆起的脊狀構造會彼此靠近並癒合，最終形成螺旋狀的主動脈肺動脈中隔（aorticopulmonary septum），將原本單一的流出道正確分隔為主動脈（aorta）與肺動脈幹（pulmonary trunk）兩條獨立大血管；若此遷移或分隔過程出錯，臨床上便可能導致大血管轉位或永存動脈幹等先天性心臟病。\n\n【逐項誤選項排除】\n- (A) 錯誤：依據第 5 週心臟神經脊遷移示意圖，神經管下方的心臟神經脊細胞係沿著第 3、第 4 與第 6 對主動脈弓動脈（aortic arch arteries 3, 4, 6）向下遷移進入心球動脈幹，而非第 1、第 2 與第 5 對主動脈弓動脈。\n- (C) 錯誤：依據心球動脈幹連續橫切面圖（由上而下分為切面 1、2、3），分隔前切面 1（動脈幹脊）與切面 3（心球脊）的隆起呈左右水平對向，但中段切面 2 的隆起則旋轉 90 度呈上下垂直對向；因此癒合後形成的是螺旋狀的主動脈肺動脈中隔，而非維持相同水平方位的直線狀隔板。\n- (D) 錯誤：依據胚胎第 26 天單一心管的血流方向序列，血液由將來的左心室流向將來的右心室後，應先進入較近端的心球（conus cordis），再流向較遠端的動脈幹（truncus arteriosus），最後才匯入主動脈囊（aortic sac）；該選項將心球與動脈幹的先後順序顛倒。\n\n【教材出處頁碼】\n出處：Slide 22, 23, 24",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:58:55.753Z"
+    },
+    {
+      "id": "q-ai-20261209-e6c03e",
+      "question": "在人類胚胎發育第 4 至第 5 週期間，咽弓（pharyngeal arches）內依序形成 6 對主動脈弓（aortic arches），並與胎兒期特有的血管分流構造（vascular shunts）共同維持子宮內循環；出生後隨著肺呼吸啟動與胎盤循環終止，相關血管則發生閉鎖重塑。依據主動脈弓發育示意圖與胎兒循環路徑圖，下列關於主動脈弓演化及胎兒期分流血管發育與出生後變化的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 4 對主動脈弓的右側弓演化為主動脈弓的一部分，左側弓則發育為左鎖骨下動脈近端，而第 3 對主動脈弓主要退化僅留存為上頜動脈。"
+        },
+        {
+          "key": "B",
+          "text": "第 6 對主動脈弓雙側近端演化為肺動脈，其左側遠端持續存在成為連接肺動脈幹與主動脈的動脈導管，出生後約 2 至 3 個月完成閉鎖形成動脈韌帶。"
+        },
+        {
+          "key": "C",
+          "text": "胎盤充氧血經左臍靜脈進入胎兒後，藉由靜脈導管繞過肝臟匯入上腔靜脈，出生後左臍靜脈閉鎖形成靜脈韌帶，靜脈導管則閉鎖形成肝圓韌帶。"
+        },
+        {
+          "key": "D",
+          "text": "6 對主動脈弓於第 5 週末同時完整存在於咽弓內，其中第 1 對腹側部發育為舌骨及鐙骨動脈，第 5 對則發育為內頸動脈的初始部分。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n本題核心考查第 4 至第 5 週咽弓內 6 對主動脈弓（aortic arches）的發育演化，以及胎兒循環分流構造於出生後的閉鎖重塑。依據主動脈弓發育示意圖（Slide 30）與胎兒循環圖（Slide 31），第 6 對主動脈弓雙側的近端部分皆演化為肺動脈（pulmonary arteries）；其遠端部分則呈現左右不對稱發育——右側遠端退化，左側遠端持續存在成為動脈導管（ductus arteriosus）。在胎兒期因肺臟尚未具呼吸功能，動脈導管可將右心室泵入肺動脈幹的血液分流至主動脈弓／降主動脈（避開肺循環）；出生後隨著肺呼吸啟動，動脈導管於約 2 至 3 個月內完成閉鎖，轉變為動脈韌帶（ligamentum arteriosum），故選項 (B) 正確。\n\n【逐項誤選項排除】\n- 選項 (A) 錯誤：第 4 對主動脈弓為左右不對稱發育，左側弓形成主動脈弓（arch of aorta）的一部分，右側弓則演化為右鎖骨下動脈的近端部分（選項將左右側演化結果顛倒）；此外，第 3 對主動脈弓形成內頸動脈（internal carotid artery）的初始部分，而非退化為上頜動脈（上頜動脈源自第 1 對主動脈弓的腹側小部分）。\n- 選項 (C) 錯誤：由胎兒循環示意圖（Slide 31）可見，來自胎盤的充氧血經左臍靜脈進入胎兒後，透過靜脈導管（ductus venosus）繞過肝竇直接匯入下腔靜脈（inferior vena cava），而非上腔靜脈；此外，出生後左臍靜脈閉鎖形成肝圓韌帶（ligamentum teres hepatis），靜脈導管則閉鎖形成靜脈韌帶（ligamentum venosum），選項將兩者的出生後退化構造相互混淆。\n- 選項 (D) 錯誤：6 對主動脈弓並非同時完整並存，當第 6 對主動脈弓形成時，前兩對（第 1、2 對）已大致消失；且主動脈弓示意圖中可見第 5 對極為纖細，學理上第 5 對主動脈弓僅為退化性遺跡（50%）或根本不發育（50%），並不形成內頸動脈（由第 3 對形成）。另舌骨及鐙骨動脈（hyoid & stapedial arteries）源自第 2 對主動脈弓的背側部分，而非第 1 對腹側部分（形成上頜動脈）。\n\n【教材出處頁碼】\n出處：Slide 28, 29, 30, 31, 32",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T14:59:45.784Z"
+    },
+    {
+      "id": "q-ai-20261209-e4581e",
+      "question": "在人類胚胎原始心管（primordial heart tube）發育過程中，心臟管壁由內而外分化為多層特定構造，各層具有明確的胚層起源與空間排列。依據原始心管橫切面組織圖與示意圖所示之壁層相對位置及心臟各層發育機制，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心肌層（myocardium）源自圍繞心包腔的體壁中胚層，且於心管迴圈（heart looping）期間由額外心肌細胞補充至心臟流入道"
+        },
+        {
+          "key": "B",
+          "text": "心外膜（epicardium）由源自靜脈竇（sinus venosus）的間皮細胞（mesothelial cells）向顱側擴展並覆蓋於心肌層表面所形成"
+        },
+        {
+          "key": "C",
+          "text": "心臟膠質（cardiac jelly）在原始心管橫切面中位於心肌層與心包膜之間，為負責分隔心肌與心包腔的凝膠狀結締組織"
+        },
+        {
+          "key": "D",
+          "text": "心內膜（endocardium）源自圍繞心包腔的臟壁中胚層並包覆於心臟膠質外側，進而分化形成原始心管的內皮構造"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據原始心管橫切面組織切片與示意圖及心臟壁層發育教材，心外膜（epicardium）並非由原本的臟壁中胚層就地分化而成，而是由源自靜脈竇（sinus venosus）的間皮細胞（mesothelial cells）向顱側（cranially）遷移擴展，最終覆蓋於心肌層表面所形成，故選項 B 為最正確敘述。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：心肌層（myocardium）係源自圍繞心包腔的臟壁中胚層（splanchnic mesoderm），而非體壁中胚層；此外，在心管迴圈（heart looping）期間，額外的心肌細胞是補充至心臟的流出道（outflow tract），而非流入道。\n- 選項 C 錯誤：由原始心管橫切面組織圖與示意圖由內而外的層次排列（Endocardium → Cardiac Jelly → Myocardium → Pericardium）可知，心臟膠質（cardiac jelly）位於心肌層與心管內皮（心內膜）之間，屬於分隔心肌層與心管內皮的凝膠狀結締組織，並非位於心肌層與心包膜之間。\n- 選項 D 錯誤：心內膜（endocardium）係由原始心管內的內皮細胞（endothelium of the heart tube）發育形成，而非源自臟壁中胚層；且依橫切面示意圖所示，心內膜位於心臟膠質的內側（構成心管最內層腔面），而非包覆於心臟膠質外側。\n\n【教材出處頁碼】\n出處：Slide 39",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of Cardiovascular System 李學德"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-09T15:00:28.679Z"
+    },
+    {
+      "id": "q-ai-20261209-711751",
+      "question": "在人類頭頸部胚胎發育過程中，頭骨與喉部軟骨由不同來源的間葉細胞（mesenchymal cells）分化而成。依據頭頸部組織起源（tissue origin）圖譜，下列哪一組結構與其主要胚胎來源的配對完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "顳骨岩部（petrous part of temporal bone）與舌骨（hyoid bone）——軸旁中胚層（paraxial mesoderm）"
+        },
+        {
+          "key": "B",
+          "text": "頂骨（parietal bone）與蝶骨（sphenoid bone）——軸旁中胚層（paraxial mesoderm）"
+        },
+        {
+          "key": "C",
+          "text": "顳骨鱗部（squamous part of temporal bone）與額骨（frontal bone）——神經嵴細胞（neural crest cells）"
+        },
+        {
+          "key": "D",
+          "text": "環狀軟骨（cricoid cartilage）與下顎骨（mandible）——側板中胚層（lateral plate mesoderm）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n根據頭頸部發育組織起源圖譜（藍色標示部分），源自前腦、中腦與後腦神經外胚層的神經嵴細胞（neural crest cells）會遷徙至咽弓與顏面區域，形成整個咽顱（viscerocranium）以及部分腦顱（neurocranium）。在頭骨起源示意圖中，額骨（frontal bone）與顳骨鱗部（squamous part of temporal bone，圖中標示為 Sq. temp.）皆以藍色標示，證實兩者均起源於神經嵴細胞，故 (C) 配對完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：圖譜中顳骨岩部（petrous part of temporal bone，圖中標示為 Pet. temp.）為紅色，確屬軸旁中胚層（paraxial mesoderm）；但舌骨（hyoids）為藍色，屬於神經嵴細胞（neural crest cells）來源，而非軸旁中胚層。\n- (B) 錯誤：頂骨（parietal bone）在圖中為紅色，屬於軸旁中胚層（paraxial mesoderm）所形成的腦顱；但蝶骨（sphenoid bone，圖中標示為 Sphen）在圖中為藍色，屬於神經嵴細胞來源。\n- (D) 錯誤：環狀軟骨（cricoid cartilage）屬於喉部軟骨（laryngeal cartilages，含杓狀、甲狀、角狀及環狀軟骨），在圖中為黃色，確屬側板中胚層（lateral plate mesoderm）；但下顎骨（mandible）屬於咽顱結構，在圖中為藍色，源自神經嵴細胞。\n\n出處：Page 3, 4, 5",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of head and neck 王先逸"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-09T15:04:42.976Z"
+    },
+    {
+      "id": "q-ai-20261209-cf3b46",
+      "question": "在人類胚胎第一咽弓（1st pharyngeal arch）的顏面與骨骼發育過程中，其背側部（dorsal portion）與腹側部（ventral portion）分別形成不同的突起與骨性結構。依據教材內容與咽弓骨骼衍生物彩色圖譜，下列關於第一咽弓骨骼發育機轉與衍生物的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一咽弓腹側部的下頜突（mandibular process）內含米克爾軟骨（Meckel's cartilage），該軟骨大部分會消失，而背側兩小部分存留並形成鎚骨（malleus）與砧骨（incus）"
+        },
+        {
+          "key": "B",
+          "text": "第一咽弓背側部的上頜突（maxillary process）位於原口（stomodeum）尾側，其神經脊間葉細胞經膜內骨化（membranous ossification）形成前上頜骨、上頜骨、顴骨與部分顳骨"
+        },
+        {
+          "key": "C",
+          "text": "第一咽弓腹側部的下頜突（mandibular process）由中胚層（mesoderm）間葉細胞經膜內骨化（membranous ossification）形成下頜骨（mandible），並形成鐙骨（stapes）與莖突（styloid process）"
+        },
+        {
+          "key": "D",
+          "text": "第一咽弓背側部的上頜突（maxillary process）內含米克爾軟骨（Meckel's cartilage），該軟骨存留的背側兩小部分形成鎚骨（malleus）與鐙骨（stapes），其餘部分則逐漸消失"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n第一咽弓（1st pharyngeal arch）分為背側部的上頜突（maxillary process）與腹側部的下頜突（mandibular process）。其中，腹側部的下頜突內含有米克爾軟骨（Meckel's cartilage）；在後續發育過程中，米克爾軟骨的大部分會逐漸消失，僅其背側端的兩個小部分持續存留，並分化形成中耳聽小骨中的鎚骨（malleus）與砧骨（incus）。在 Page 12 的咽弓骨骼衍生物彩色圖譜中，亦以相同的橘紅色標示第一咽弓的軟骨與骨骼衍生物，並以紅線特別標註 Meckel's cartilage、Malleus 與 Incus，因此選項 A 正確。\n\n【逐項誤選項排除】\n- 選項 B 錯誤：上頜突的神經脊間葉細胞確實經由膜內骨化（membranous ossification）形成前上頜骨（premaxillary）、上頜骨（maxillary）、顴骨（zygomatic bone）及部分顳骨（temporal bone），但依據 42 天胚胎顏面五個間葉突起的位置關係，成對的上頜突（maxillary prominences）位於原口（stomodeum）的「外側（lateral）」，位於原口「尾側（caudal）」的是下頜突（mandibular prominences），而位於頭側（cranial）者為額鼻突（frontonasal prominence）。\n- 選項 C 錯誤：第一咽弓下頜突形成下頜骨（mandible）的膜內骨化細胞來源是遷移進入咽弓的「神經脊間葉細胞（neural crest mesenchyme）」，而非中胚層（mesoderm）；中胚層主要分化為頭頸部的肌肉組織（musculature of the face and neck）。此外，依 Page 12–13 的彩色示意圖，鐙骨（stapes）與莖突（styloid process）均以藍色標示，屬於第二咽弓（hyoid arch）的衍生物，而非第一咽弓。\n- 選項 D 錯誤：米克爾軟骨（Meckel's cartilage）位於第一咽弓「腹側部」的下頜突，而非背側部的上頜突；且其存留的背側兩小部分形成的是鎚骨（malleus）與「砧骨（incus）」，鐙骨（stapes）則為圖譜中藍色標示的第二咽弓衍生物。\n\n【教材出處頁碼】\n出處：Page 9, 11–13",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of head and neck 王先逸"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-09T15:05:31.232Z"
+    },
+    {
+      "id": "q-ai-20261209-061709",
+      "question": "在人類頭頸部胚胎發育的咽弓（pharyngeal arches）衍生物分佈圖譜中，許多解剖位置相鄰或名稱相近的骨骼與肌肉（例如舌骨的不同部位、二腹肌前後腹、莖突相關肌肉及喉部肌肉）實際上起源於不同的咽弓，並各自受對應腦神經支配。依據教材內容與咽弓軟骨、肌肉及神經彩色圖譜，下列關於各咽弓衍生物與其支配神經的配對敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一咽弓分化出咀嚼肌、二腹肌後腹（posterior belly of the digastric）與張鼓膜肌，其肌肉運動支配源自三叉神經上頜支（V2）與下頜支（V3）"
+        },
+        {
+          "key": "B",
+          "text": "第二咽弓軟骨（Reichert's cartilage）形成鐙骨、顳骨莖突及舌骨小角與舌骨體上半，其衍生的莖突舌骨肌、鐙骨肌與頰肌（buccinator）等表情肌由顏面神經支配"
+        },
+        {
+          "key": "C",
+          "text": "第三咽弓軟骨形成舌骨小角（lesser horn）與舌骨體上半，其衍生的莖突舌骨肌（stylohyoid）與莖突咽肌（stylopharyngeus）由舌咽神經支配"
+        },
+        {
+          "key": "D",
+          "text": "第四與第六咽弓軟骨融合形成喉部軟骨，其中環甲肌與提腭肌（levator palatine）由迷走神經之喉返神經支配，而喉內在肌則由喉上神經支配"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n選項 B 正確。第二咽弓又稱為舌骨弓（hyoid arch），其軟骨為 Reichert's cartilage。依據咽弓軟骨衍生物彩色圖譜（Page 16 綠色標示），第二咽弓軟骨分化形成鐙骨（stapes）、顳骨莖突（styloid process of the temporal bone）、莖突舌骨韌帶（stylohyoid ligament），以及舌骨小角（lesser horn）與舌骨體上半（upper part of the body of hyoid bone）。在肌肉與神經方面（Page 17 粉紅色肌肉圖譜），第二咽弓衍生出鐙骨肌（stapedius）、莖突舌骨肌（stylohyoid）、二腹肌後腹（posterior belly of the digastric）、耳肌（auricular）以及顏面表情肌（圖譜標示包含頰肌 buccinator、眼輪匝肌 orbicularis oculi、額肌 frontalis、口輪匝肌 orbicularis oris 與頸闊肌 platysma 等），上述肌肉均由第二咽弓神經——顏面神經（facial nerve, CN VII）支配。\n\n【逐項誤選項排除】\n- 選項 A 錯誤：包含兩處常見混淆點。第一，二腹肌（digastric muscle）具有雙重咽弓起源，第一咽弓形成的是「二腹肌前腹（anterior belly）」與下頜舌骨肌（mylohyoid）、咀嚼肌、張鼓膜肌（tensor tympani）及張顎肌（tensor palatine）（Page 14 黃色標示），而「二腹肌後腹」源自第二咽弓（Page 17 粉紅色標示）。第二，第一咽弓肌肉的運動神經僅由三叉神經下頜支（V3）支配；三叉神經上頜支（V2）與下頜支（V3）共同負責的是第一咽弓所形成之顏面真皮與皮膚的感覺支配（Page 15 顏面感覺圖譜）。\n- 選項 C 錯誤：混淆了第二與第三咽弓在舌骨及莖突相關肌肉的界線。依據軟骨衍生物圖譜（Page 16, 18），第三咽弓軟骨（棕色標示）形成的是「舌骨大角（greater horn）與舌骨體下半」，而非舌骨小角與舌骨體上半（屬第二咽弓）。此外，第三咽弓僅衍生出莖突咽肌（stylopharyngeus，肌肉圖譜中為淺藍色標示），由舌咽神經（glossopharyngeal nerve, CN IX）支配；莖突舌骨肌（stylohyoid）則源自第二咽弓並受顏面神經支配。\n- 選項 D 錯誤：將第四與第六咽弓的迷走神經分支支配對象顛倒。第四與第六咽弓軟骨確實融合形成喉部的甲狀軟骨、環狀軟骨、杓狀軟骨、角狀軟骨與楔形軟骨；但第四咽弓肌肉包含環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx），係由第四咽弓神經——迷走神經的喉上神經分支（superior laryngeal branch of the vagus）支配；而喉內在肌（intrinsic muscles of the larynx）則由第六咽弓神經——迷走神經的喉返神經分支（recurrent laryngeal branch of the vagus）支配（Page 19）。\n\n【教材出處頁碼】\n出處：Page 14, 15, 16, 17, 18, 19",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of head and neck 王先逸"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-09T15:06:28.640Z"
+    },
+    {
+      "id": "q-ai-20261209-d78f28",
+      "question": "在人類胚胎頭頸部發育過程中，各對咽囊（pharyngeal pouches）會分別形成中耳、扁桃體與頸部重要內分泌腺體。依據教材內容與咽囊衍生物遷移路徑圖譜（包含第三、四咽囊背側與腹側翼的分化及相對遷移關係），下列關於咽囊發育機轉與衍生物去向的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第三咽囊的背側翼上皮於第 5 週分化為下副甲狀腺，並隨著由同側第三咽囊腹側翼形成的胸腺向尾側及內側遷移而被往下牽引，最終停駐於甲狀腺的背側表面。"
+        },
+        {
+          "key": "B",
+          "text": "第一咽囊向外延伸形成耳咽管鼓室隱窩（tubotympanic recess），其近端膨大形成原始鼓室腔與鼓膜，遠端則維持狹窄而發育為耳咽管（auditory tube）。"
+        },
+        {
+          "key": "C",
+          "text": "第四咽囊的腹側部形成上副甲狀腺並附著於甲狀腺背側，而其背側部則發育為後鰓體（ultimobranchial body），併入甲狀腺後由咽囊上皮直接分化為濾泡旁細胞。"
+        },
+        {
+          "key": "D",
+          "text": "第二咽囊上皮增生並向周圍間葉長出芽體，於第 3 至 5 個月先由淋巴組織侵入形成腭扁桃體原基，隨後原咽囊腔室在成人期會退化閉鎖並轉化為頸竇（cervical sinus）。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n選項 A 正確。第三與第四咽囊皆具有背側翼（dorsal wing）與腹側翼（ventral wing）。依據 Page 23 與 Page 24 內容及咽囊遷移圖譜，於胚胎第 5 週時，第三咽囊背側部上皮分化為下副甲狀腺（inferior parathyroid gland），腹側部則形成胸腺（thymus）。隨後兩者的原基與咽壁失去連結並開始遷移：由圖譜箭頭可見，胸腺朝尾側（caudal）與內側（medial）方向下降並與對側胸腺於中線融合，在此過程中將第三咽囊來源的下副甲狀腺一併向下牽引，使其位置低於第四咽囊來源的上副甲狀腺，最終副甲狀腺組織停駐於甲狀腺（thyroid gland）的背側表面。\n\n【逐項誤選項排除】\n- 選項 B 錯誤：混淆了第一咽囊憩室（耳咽管鼓室隱窩，tubotympanic recess）的近端與遠端衍生物。依 Page 21 圖文，憩室的「遠端（distal part）」與第一咽裂（未來外耳聽道）接觸並發育為原始鼓室腔（primitive tympanic cavity，即中耳腔）與鼓膜（tympanic membrane）；「近端（proximal part）」則維持狹窄，形成耳咽管（auditory tube / Eustachian tube）。\n- 選項 C 錯誤：同時混淆了第四咽囊的背腹側分化位置與濾泡旁細胞（C cells）的細胞起源。依 Page 25 圖文，第四咽囊的「背側部（dorsal region）」形成上副甲狀腺並附著於遷移中的甲狀腺背側；「腹側部（ventral region）」才形成後鰓體（ultimobranchial body）並併入甲狀腺。此外，後鰓體中的濾泡旁細胞（parafollicular / C cells）係源自從咽弓遷移至第四咽囊的神經脊細胞（neural crest cells），並非由咽囊上皮直接分化。\n- 選項 D 錯誤：混淆了腭扁桃體原基的形成順序與第二咽囊在成人期的殘留結構。依 Page 22 圖文，第二咽囊上皮芽體侵入周圍間葉後，是先由中胚層組織（mesodermal tissue）侵入形成腭扁桃體原基，之後才於第 3 至 5 個月受淋巴組織（lymphatic tissue）浸潤；且在成人期，部分第二咽囊會保留為扁桃窩（tonsillar fossa），而非退化轉化為頸竇（cervical sinus）。\n\n【教材出處頁碼】\n出處：Page 21, 22, 23, 24, 25",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of head and neck 王先逸"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-09T15:07:12.279Z"
+    },
+    {
+      "id": "q-ai-20261209-36438f",
+      "question": "一位男童因頸部側面出現無痛性腫塊就診，理學檢查發現該囊腫位於胸鎖乳突肌（sternocleidomastoid muscle）前緣，臨床診斷為側部頸囊腫（lateral cervical cyst），醫師並進一步評估是否合併鰓瘻（branchial fistula）。依據頭頸部胚胎發育教材與咽裂（pharyngeal clefts）及頸部先天異常解剖示意圖，下列關於咽裂正常發育與此類異常成因及位置的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "胚胎第五週時具有四對咽裂，其中第一與第二咽裂皆會發育為永久解剖結構；第一咽裂腹側部穿透下方間葉組織形成外耳道（external auditory meatus），其底部上皮則進一步參與構成中耳鼓室（tympanic cavity）與耳咽管。"
+        },
+        {
+          "key": "B",
+          "text": "頸竇（cervical sinus）是由第一咽弓向尾側增生並與心外膜脊（epicardial ridge）癒合所封閉的空腔，內部襯裡為內胚層上皮（endodermal epithelium），正常於第五週末消失；若未退化則主要於耳廓前方形成耳前瘻管。"
+        },
+        {
+          "key": "C",
+          "text": "正常發育時第二咽弓間葉組織增生並向下覆蓋第三、四咽弓，與頸部下方心外膜脊（epicardial ridge）癒合形成外胚層襯裡的頸竇（cervical sinus）並於第七週末消失；若覆蓋受阻可致鰓瘻，其內鰓瘻可由側部頸囊腫通往腭扁桃體（palatine tonsil）附近。"
+        },
+        {
+          "key": "D",
+          "text": "側部頸囊腫與外鰓瘻（external branchial fistula）的典型分布位置位於胸鎖乳突肌後緣至耳廓前方區域，成因是第三咽弓未能覆蓋第四咽弓；若囊腫向內穿通形成內鰓瘻，其開口主要通往第一咽囊衍生的咽鼓管隱窩（tubotympanic recess）。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (C)。根據咽裂（pharyngeal clefts）發育機轉，第二咽弓（2nd pharyngeal arch）的間葉組織會主動增生（active proliferation），使其向尾側覆蓋第三與第四咽弓，並與頸部下方的心外膜脊（epicardial ridge）癒合；此過程使第二、三、四咽裂與外界失去接觸，形成一個由外胚層上皮（ectodermal epithelium）襯裡的空腔，稱為頸竇（cervical sinus），正常情況下會在胚胎第七週末消失（Page 28）。臨床上，若第二咽弓未能向尾側生長覆蓋第三與第四咽弓，便會導致鰓瘻（branchial fistulas）或側部頸囊腫（lateral cervical cyst），其好發區域如示意圖所示位於胸鎖乳突肌（sternocleidomastoid muscle）前緣；且從 Page 29 圖 C 可清楚見到，內鰓瘻（internal branchial fistula）係由側部頸囊腫向內延伸，開口於腭扁桃體（palatine tonsil）附近。\n\n【逐項誤選項排除】\n- (A) 錯誤：胚胎在第五週雖具有四對咽裂，但僅有第一咽裂（only one of them）會參與形成最終解剖結構，第二咽裂並不會形成永久結構；此外，形成外耳道（external auditory meatus）的是第一咽裂的背側部（dorsal part）而非腹側部，且外耳道底部的上皮是參與形成鼓膜（eardrum），至於中耳鼓室（tympanic cavity）與耳咽管（auditory/Eustachian tube）則是第一咽囊（1st pharyngeal pouch）的衍生物（混淆了咽裂與咽囊來源）。\n- (B) 錯誤：向尾側增生並與心外膜脊癒合的是第二咽弓（非第一咽弓）；頸竇由外胚層上皮襯裡（非內胚層上皮），且於第七週末消失（第五週是四對咽裂存在的時期）；另外，頸竇未退化所形成的是胸鎖乳突肌前緣的側部頸囊腫或鰓瘻，與 Page 29 圖 B 中位於耳廓前方的耳前瘻管（preauricular fistulas）分布位置不同。\n- (D) 錯誤：依據 Page 29 圖 B 所示，側部頸囊腫與鰓瘻的典型分布區域位於胸鎖乳突肌「前緣」（而非後緣），且其成因是第二咽弓未能覆蓋第三與第四咽弓；再者，依據 Page 29 圖 C，內鰓瘻的內側開口係通往腭扁桃體（palatine tonsil）處，而非上方第一咽囊衍生的咽鼓管隱窩（tubotympanic recess）。\n\n【教材出處頁碼】\n出處：Page 26, 27, 28, 29",
+      "tags": [
+        "Embryology",
+        "CV Block",
+        "Development of head and neck 王先逸"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-09T15:08:08.499Z"
     }
   ]
 }
