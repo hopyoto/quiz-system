@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-09T08:58:43.521Z",
+  "updatedAt": "2026-12-09T09:03:35.429Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -521,6 +521,181 @@
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
       "createdAt": "2026-12-09T08:54:20.505Z"
+    },
+    {
+      "id": "q-ai-20261209-c8a64d",
+      "question": "一名病患於吞嚥液體時頻繁發生鼻腔逆流（無法有效分隔鼻咽與口咽），但吞嚥與打呵欠時中耳壓力仍可正常平衡（耳咽管開啟功能正常），且聳肩與轉頭肌力亦無異常。神經電生理檢查顯示病灶選擇性侵犯迷走神經咽支（含併入之副神經顱根纖維），而三叉神經下頷支（CN V3）與副神經脊髓根均完好。依據軟顎肌群之解剖構造、附著關係與作用機轉，下列推論何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "耳咽管開啟功能得以保留，係因起自蝶骨舟狀窩與耳咽管纖維部之顎帆張肌，其肌腱繞過翼突鈎形成顎腱膜並由三叉神經下頷支支配"
+        },
+        {
+          "key": "B",
+          "text": "鼻腔逆流源於將軟顎提昇至中立位置之上的顎帆提肌麻痺，該肌起自蝶骨棘並繞過翼突鈎後附著於顎腱膜下表面以拉動軟顎上提"
+        },
+        {
+          "key": "C",
+          "text": "關閉口咽峽之功能仍可維持正常，係因負責降下軟顎並提升咽部之咽顎肌起自顎腱膜下表面，且由三叉神經下頷支發出分支支配"
+        },
+        {
+          "key": "D",
+          "text": "起自硬顎後鼻棘並止於懸雍垂結締組織之懸雍垂肌，因接受副神經脊髓根支配而未受波及，仍可正常收縮使軟顎中央區域增厚變短"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (A)。依據教材 Page 7–8 之軟顎解剖圖與 Table 8.22（Muscles of the soft palate），軟顎五大肌群中，唯獨顎帆張肌（tensor veli palatini）由三叉神經下頷支（mandibular nerve, CN V3，經由支配翼內肌之分支）支配，其餘四條肌肉皆由迷走神經（CN X）咽支併入副神經顱根（cranial part of CN XI）所形成之咽神經叢（pharyngeal plexus）支配。顎帆張肌起自蝶骨舟狀窩（scaphoid fossa of sphenoid bone）、蝶骨棘（spine of sphenoid）以及耳咽管纖維部（fibrous part of pharyngotympanic tube），由 Page 8 右上解剖圖可見其肌腱向下繞過翼突鈎（pterygoid hamulus）後向內展開形成構成軟顎前部的顎腱膜（palatine aponeurosis），收縮時可繃緊軟顎並打開耳咽管（pharyngotympanic tube）。因此當病灶選擇性侵犯迷走神經咽支（含副神經顱根纖維）而 CN V3 完好時，病患於吞嚥或打呵欠時仍能正常開啟耳咽管以平衡中耳壓力。\n\n【逐項誤選項排除】\n- (B) 錯誤：顎帆提肌（levator veli palatini）確為唯一能將軟顎提昇至中立位置之上（elevate the soft palate above the neutral position）以分隔鼻咽與口咽的肌肉，其麻痺會導致吞嚥時液體逆流至鼻腔；然而由 Page 8 右上圖與表格可知，顎帆提肌起自顳骨岩部頸動脈管開口前方（petrous part of temporal bone anterior to opening for carotid canal），並直接「從耳咽管旁邊往前下方走」，並未繞過翼突鈎，且是止於顎腱膜的「上表面（superior surface）」而非下表面（蝶骨棘與繞過翼突鈎為顎帆張肌之特徵，顎腱膜下表面則為顎舌肌之起點）。\n- (C) 錯誤：關閉口咽峽（oropharyngeal isthmus）需靠咽顎肌（palatopharyngeus）與顎舌肌（palatoglossus）共同降下軟顎（Page 7）；其中咽顎肌起自顎腱膜「上表面（superior surface）」並止於咽壁，收縮時可降低軟顎、將顎咽弓移向中線並提升咽喉部，但其神經支配同樣來自 CN X（+CN XI 顱根）之咽神經叢而非 CN V3，故此病患關閉口咽峽之功能亦會受損。\n- (D) 錯誤：懸雍垂肌（musculus uvulae）確起自硬顎後鼻棘（posterior nasal spine of hard palate）並止於懸雍垂結締組織，收縮時可上提並後縮懸雍垂、使軟顎中央區增厚變短；但由 Page 8 右下註解可知，副神經脊髓根（spinal part of CN XI）係支配胸鎖乳突肌（SCM）與斜方肌（trapezius），而支配軟顎肌群（含懸雍垂肌）的是併入迷走神經之副神經「顱根（cranial part）」，故懸雍垂肌在此病灶中同樣會受影響。\n\n【教材出處頁碼】\n出處：Page 7, 8",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd",
+        "軟顎肌群與神經支配"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:03:04.392Z"
+    },
+    {
+      "id": "q-ai-20261209-ad80fc",
+      "question": "口腔外科醫師擬切除一處位於右側硬顎中後段黏膜深層的小唾液腺（顎腺，palatine glands）良性病灶，並評估切口若向前或向後延伸時的局部麻醉範圍與神經血管分布。若麻醉效力精準侷限於穿出右側顎大孔（greater palatine foramen）之神經纖維，依據顎部解剖圖譜、腺體自主神經支配與血管走向，下列推論何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "該處阻斷可麻痺同側自顎骨水平板延伸至門齒乳頭處之硬顎黏膜，因顎大神經與顎大動脈自顎大孔穿出後皆一路向前進入門齒窩"
+        },
+        {
+          "key": "B",
+          "text": "若切口向前延伸至硬顎最前段近門齒乳頭與門齒窩處之黏膜，病患仍會感到疼痛，因該區係由自鼻腔經門齒管穿出門齒窩之鼻顎神經支配"
+        },
+        {
+          "key": "C",
+          "text": "若手術過程中傷及穿出顎小孔之神經血管束，將造成硬顎前段顎襞區域缺血與感覺喪失，因顎小動脈與顎小神經出孔後係向前方走行"
+        },
+        {
+          "key": "D",
+          "text": "腫瘤所源自之顎腺密集分布於硬顎中後段與軟顎黏膜深層，其分泌運動與腮腺相同，均由舌咽神經副交感纖維與頸上神經節交感纖維調控"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (B)。依據教材 Page 7 與 Page 9 右下顎部神經血管分布圖，硬顎黏膜的感覺神經支配具有明確的前後分區：穿出顎大孔（greater palatine foramen）向前走行的顎大神經（greater palatine nerve）負責支配「硬顎中後部分的黏膜」；而「硬顎最前部分的黏膜」（即門齒窩 incisive fossa 上方之門齒乳頭 incisive papilla 及前段顎襞區周邊）則是由自鼻腔（nasal cavity）經門齒管（incisive canal）下行至門齒窩的鼻顎神經（nasopalatine nerve）支配。因此，若局部麻醉藥僅精準阻斷右側顎大孔穿出之顎大神經，當手術切口向前延伸至門齒乳頭與門齒窩周邊的硬顎最前段黏膜時，病患仍會保有痛覺，必須額外阻斷鼻顎神經。\n\n【逐項誤選項排除】\n- (A) 錯誤：由 Page 9 右下圖左右對照及文字說明可見，顎大動脈（greater palatine artery）與顎大神經雖皆自顎大孔穿出並向前走行，但兩者前界不同——「顎大動脈」會一路向前走到門齒窩（incisive fossa），而「顎大神經」僅分布於硬顎中後段黏膜，並未涵蓋門齒乳頭周邊之硬顎最前段黏膜。\n- (C) 錯誤：穿出顎小孔（lesser palatine foramen）的顎小動脈與顎小神經（lesser palatine artery and nerve）出孔後係「往後走」進入軟顎（soft palate）而非向前走行，故損傷該神經血管束影響的是軟顎而非硬顎前段的顎襞（palatine rugae）區域。\n- (D) 錯誤：由 Page 9 左側矢狀切面解剖圖與左下整理框可知，顎腺（palatine glands，屬小唾液腺）確密集分布於硬顎中後段與軟顎黏膜深層，且其交感神經與各大唾液腺同樣來自 T1–2／頸上神經節（superior cervical ganglion）；但其副交感分泌運動神經係來自顏面神經（CN VII，與舌下腺、頷下腺相同），而非支配腮腺（parotid gland）的舌咽神經（CN IX）。\n\n【教材出處頁碼】\n出處：Page 7, 9",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd",
+        "顎部神經血管與顎腺"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:03:04.392Z"
+    },
+    {
+      "id": "q-ai-20261209-d56a17",
+      "question": "耳鼻喉科醫師對病患進行經口視診與舌腹黏膜下探查手術：先請病患張口檢視口咽峽前後弓柱與顎扁桃體之相對位置，再請病患將舌尖上捲以暴露舌腹與口腔底黏膜。若醫師於單側繖襞（fimbriated fold）與舌繫帶（frenulum of tongue）之間切開舌腹黏膜，並由外側向內側（lateral to medial）依序分離深層縱走之神經血管束，結合經口視診標記，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "張口視診口咽側壁時，顎扁桃體位於前後兩道黏膜弓之間，其中前方近舌根處為內含咽顎肌之顎咽弓，後方近咽後壁處為內含顎舌肌之顎舌弓"
+        },
+        {
+          "key": "B",
+          "text": "視診口腔底黏膜時，可見舌繫帶基部兩側各有一處舌下阜供多條舌下腺管直接開口，而其後外側之舌下襞則具有單一頷下腺管之開口結構"
+        },
+        {
+          "key": "C",
+          "text": "於舌腹切口由近繖襞之外側向近舌繫帶之內側分離時，依序遇到之縱走構造為舌深靜脈、居中的舌神經以及最靠近中線之舌深動脈"
+        },
+        {
+          "key": "D",
+          "text": "於舌腹切口由近繖襞之外側向近舌繫帶之內側分離時，最先於繖襞內側緣遇到舌深動脈，其次為舌神經，而藍色舌深靜脈則緊貼舌繫帶走行"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (C)。依據教材 Page 10 右下舌腹（ventral surface of tongue）與口腔底解剖圖及「(med-lat) ANV」標示，在正中線的舌繫帶（frenulum of tongue，內側）與外側鋸齒狀的繖襞（fimbriated fold，外側）之間切開舌腹黏膜時，深層縱走的三個神經血管構造「由內側向外側（medial to lateral）」依序為：舌深動脈（deep lingual artery，A）→ 舌神經（lingual nerve，N）→ 舌深靜脈（deep lingual vein，V，於對側未切開之完整黏膜下亦可見其呈藍色位於最外側近繖襞處）。題幹明確指定手術分離方向為「由近繖襞之外側向近舌繫帶之內側（lateral to medial）」，故依序遇到的構造即反轉為 V → N → A：最先遇到最外側的舌深靜脈，其次為居中的舌神經，最後才是緊鄰中線側的舌深動脈。\n\n【逐項誤選項排除】\n- (A) 錯誤：遵循「舌頭在前、咽在後」之空間關係（Page 10 右上張口視診圖與中右立體圖），顎扁桃體（palatine tonsil）位於前後兩道弓柱之間，其中位於「前方」近舌根處的是內含顎舌肌（palatoglossus）的顎舌弓（palatoglossal arch），位於「後方」近咽後壁處的才是內含咽顎肌（palatopharyngeus）的顎咽弓（palatopharyngeal arch），選項將前後弓柱及其內含肌肉對調。\n- (B) 錯誤：由 Page 10 右下圖與文字標註可知，位於舌繫帶基部兩側「一邊各一個」的突起為舌下阜（sublingual caruncle），其上為頷下腺管（submandibular duct of Wharton）的單一開口；而位於後外側覆蓋舌下腺（sublingual gland）上方的黏膜皺摺為舌下襞（sublingual fold），其上具有多條舌下腺管的「很多小開口」，選項將兩者的開口特徵顛倒。\n- (D) 錯誤：混淆了內外側排列順序；「A → N → V」係由內側（舌繫帶側）向外側（繖襞側）的順序，因此若由外側（繖襞側）向內側分離，最先遇到的應是舌深靜脈而非舌深動脈，且藍色舌深靜脈係位於最外側近繖襞處而非緊貼正中舌繫帶。\n\n【教材出處頁碼】\n出處：Page 10",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd",
+        "口咽峽與舌腹解剖"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:03:04.392Z"
+    },
+    {
+      "id": "q-ai-20261209-dc9993",
+      "question": "語言治療與頭頸影像團隊利用舌部冠狀切面（coronal section）影像評估構音時舌體形狀變化的肌肉協同機轉。影像中於舌中隔（median septum）兩側可見呈扇形分布之頦舌肌（genioglossus），其外側則有自舌骨大角上行之舌骨舌肌（hyoglossus）。針對冠狀切面上各舌內肌（intrinsic muscles）之空間分布與收縮時的形變效應，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "緊貼舌背黏膜深層分布之舌上縱肌，其肌纖維由舌背黏膜下層垂直穿向舌腹區域，收縮時主要使舌體上下壓扁並向兩側擴張變寬"
+        },
+        {
+          "key": "B",
+          "text": "起自舌中隔並橫向止於舌側緣黏膜下結締組織之舌橫肌，收縮時會將舌側緣向外側推開使舌體變寬扁，並同時帶動舌尖向上捲曲"
+        },
+        {
+          "key": "C",
+          "text": "舌垂直肌與舌橫肌於舌體核心交織分布，其中舌垂直肌收縮會使舌體變窄且拉長，而位於舌中隔兩側之頦舌肌收縮則使舌中央部隆起"
+        },
+        {
+          "key": "D",
+          "text": "位於內側頦舌肌與外側舌骨舌肌之間的腹外側縱走肌束為舌下縱肌，起自舌根並止於舌尖，收縮時可縮短舌體並使舌尖解捲且向下移"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (D)。依據教材 Page 11 上方舌部冠狀切面圖（(C) Coronal section）與 Page 12 Table 8.21（Muscles of the tongue），四群舌內肌（intrinsic muscles）皆由舌下神經（CN XII）支配並具有特定分層與形變功能：其中舌下縱肌（inferior longitudinal muscle）在冠狀切面上明確夾於內側的頦舌肌（genioglossus）與外側的舌骨舌肌（hyoglossus）腹外側之間（表格亦註明 \"between genioglossus and hyoglossus muscles\"）。該肌起自舌根（部分纖維起自舌骨）並向前止於舌尖（apex of tongue），收縮時會縮短舌體，並使原本上捲的舌尖解捲且向下移（shortens tongue; uncurls apex and turns it downward／舌尖下移，不捲舌）。\n\n【逐項誤選項排除】\n- (A) 錯誤：緊貼舌背黏膜正下方（just deep to surface of tongue）的舌上縱肌（superior longitudinal muscle），其肌纖維係由舌後部黏膜下結締組織與舌中隔「向前及斜向」止於舌緣黏膜，收縮時會縮短舌體並使舌尖與舌側緣上提捲曲（舌尖上提、捲舌）；由舌背黏膜下層垂直穿向舌腹區並使舌體壓扁變寬（flattens and widens tongue／舌頭變寬扁）的則是舌垂直肌（vertical muscle）。\n- (B) 錯誤：舌橫肌（transverse muscle）確起自舌中隔（median septum of the tongue）並橫向止於舌側緣黏膜下結締組織，但當橫向肌纖維收縮時，會將兩側舌緣向中線拉近，因此作用是使「舌頭變窄並拉長（narrows and elongates tongue）」，而非使舌體變寬扁或捲舌。\n- (C) 錯誤：舌垂直肌收縮會使舌體「變寬扁（flattens and widens tongue）」，舌橫肌收縮才會使舌體「變窄且拉長」；此外，由 Table 8.21 可知，位於舌中隔兩側的頦舌肌（genioglossus）收縮時除負責吐舌（protrudes tongue）外，還會「壓低舌中央部（depresses center of tongue）」以形成凹槽，而非使舌中央部向上隆起。\n\n【教材出處頁碼】\n出處：Page 11, 12",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd",
+        "舌內肌與冠狀切面"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:03:04.392Z"
+    },
+    {
+      "id": "q-ai-20261209-cb3be0",
+      "question": "一名病患於上頸部手術後出現單側舌下神經（CN XII）傳導功能喪失，但三叉神經下頷支（CN V3）、顏面神經（CN VII）及迷走神經（CN X）均完好無損。臨床團隊針對此病患患側舌外肌（extrinsic muscles of tongue）之運動表現及口腔外二腹肌（digastric muscle）於張口與吞嚥時之生物力學機轉進行評估，下列推論何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "患側附著於舌側緣之舌外肌群皆失去運動神經支配，導致病患無法藉由顎舌肌收縮將顎舌弓拉向中線並上提舌後部以縮短舌顎距離"
+        },
+        {
+          "key": "B",
+          "text": "起自顳骨莖突前外側表面之莖突舌肌與起自舌骨大角及體部之舌骨舌肌皆失去神經支配，使患側提舌後縮與降舌之舌外肌功能受損"
+        },
+        {
+          "key": "C",
+          "text": "起自下頷骨上頦棘之頦舌肌麻痺會影響吐舌與壓低舌中央，且因二腹肌後腹亦由舌下神經支配，故固定下頷骨吞嚥時患側舌骨上提受阻"
+        },
+        {
+          "key": "D",
+          "text": "二腹肌前腹與後腹雖分受三叉神經下頷支與顏面神經支配而功能保留，但該肌透過纖維環繫於舌骨，於舌骨固定時係將下頷骨向上提閉口"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n正確答案為 (B)。依據教材 Page 11 解剖圖與 Page 12 Table 8.21，舌部所有舌內肌與絕大多數舌外肌（包含頦舌肌 genioglossus、舌骨舌肌 hyoglossus、莖突舌肌 styloglossus）皆由舌下神經（CN XII）支配，唯獨顎舌肌（palatoglossus）例外由迷走神經（CN X）支配。其中，莖突舌肌起自顳骨莖突前外側表面（anterolateral surface of styloid process）並止於舌側表面，負責上提與後縮舌頭（elevates and retracts tongue／舌後縮）；舌骨舌肌起自舌骨大角及鄰近舌骨體部（greater horn and adjacent part of body of hyoid bone）並止於舌側表面，負責降舌（depresses tongue）。因此當患側舌下神經（CN XII）受損麻痺時，同側莖突舌肌與舌骨舌肌皆失去運動神經支配，導致提舌後縮與降舌功能受損。\n\n【逐項誤選項排除】\n- (A) 錯誤：附著於舌側緣（lateral margin of tongue）的舌外肌「顎舌肌（palatoglossus）」起自顎腱膜下表面，是由迷走神經（CN X，經咽支入咽神經叢）支配而非舌下神經支配；既然病患 CN X 完好，其藉由顎舌肌降下軟顎、將顎舌弓拉向中線並上提舌後部（縮短舌與顎距離）的功能仍可保留。\n- (C) 錯誤：起自下頷骨上頦棘（superior mental spines）並止於舌骨體與舌全長的頦舌肌確因 CN XII 麻痺而影響吐舌與壓低舌中央功能；但位於口腔外的二腹肌（digastric muscle），其前腹（止於下頷骨）由三叉神經下頷支（CN V3，與下頷舌骨肌同）支配，後腹（起自顳骨乳突 mastoid process）則由顏面神經（CN VII）支配，皆不歸舌下神經管轄。因病患 CN V3 與 CN VII 完好，於咬合固定下頷骨吞嚥時，患側二腹肌仍可正常將舌骨往上提以協助吞嚥與發聲。\n- (D) 錯誤：由 Page 11 下方說明可知，二腹肌前、後腹間的中間肌腱透過纖維環（fibrous loop）繫於舌骨，具有雙向生物力學功能：當「固定下頷骨」時，收縮可使舌骨往上以協助吞嚥與發聲；而當「固定舌骨」時，收縮則是「下壓下頷骨，協助張口」，而非將下頷骨向上提以閉口。\n\n【教材出處頁碼】\n出處：Page 11, 12",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd",
+        "舌外肌與二腹肌生物力學"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-09T09:03:04.392Z"
     }
   ]
 }
