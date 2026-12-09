@@ -50,6 +50,11 @@ import {
   publishQuestionsBank,
 } from './gitPublisher.js';
 import {
+  listInboxFiles,
+  removeInboxFileIfSafe,
+  resolveSafeInboxFile,
+} from './inboxManager.js';
+import {
   appendQuestions,
   createHttpError,
   deleteQuestion,
@@ -99,6 +104,7 @@ import {
   splitTextIntoChunks,
   stripControlChars,
   terminateAllActiveExtractorProcesses,
+  validateUploadedFileOnDisk,
 } from './textExtractor.js';
 import {
   abortChunkedUpload,
@@ -1636,6 +1642,105 @@ app.post('/api/review-queue/commit', async (req, res, next) => {
     });
   } catch (err) {
     return next(err);
+  }
+});
+
+// ==================== Local Inbox Import APIs (.state/inbox/, zero HTTP transfer) ====================
+
+app.get('/api/inbox', async (_req, res, next) => {
+  try {
+    const files = await listInboxFiles({ maxFileBytes: MAX_UPLOAD_FILE_BYTES });
+    res.json({
+      files,
+      maxUploadBytes: MAX_UPLOAD_FILE_BYTES,
+      maxUploadMb: MAX_UPLOAD_FILE_MB,
+      inboxHint: {
+        wslPath: '~/quiz-system/local-admin/.state/inbox/',
+        windowsPathTemplate:
+          '\\\\wsl.localhost\\<WSL發行版名稱>\\home\\<使用者名稱>\\quiz-system\\local-admin\\.state\\inbox\\',
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/inbox/import', async (req, res, next) => {
+  try {
+    const rawFilename = req.body?.filename;
+    const keepOriginal = parseBooleanFlag(req.body?.keepOriginal, true);
+
+    const inboxFile = await resolveSafeInboxFile(rawFilename);
+
+    // Run exact unified upload validation pipeline (size <= max, extension, magic bytes, streaming PPTX Zip Bomb defense)
+    await validateUploadedFileOnDisk({
+      filePath: inboxFile.filePath,
+      originalname: inboxFile.filename,
+      purpose: 'document',
+      maxFileBytes: MAX_UPLOAD_FILE_BYTES,
+    });
+
+    const tags = parseTagsInput(req.body?.tags);
+    const pastExamRefTags = parseTagsInput(req.body?.pastExamRefTags);
+    const model = validateOptionalModelId(req.body?.model);
+    const effort = VALID_EFFORT_LEVELS.includes(req.body?.effort) ? req.body.effort : '';
+    const difficulty = VALID_DIFFICULTIES.includes(req.body?.difficulty)
+      ? req.body.difficulty
+      : 'high_block';
+    const questionType = ['single', 'multiple', 'mixed'].includes(req.body?.questionType)
+      ? req.body.questionType
+      : 'single';
+    const enableVision = parseBooleanFlag(req.body?.enableVision, true);
+    const pptxVisionMode = VALID_PPTX_VISION_MODES.includes(req.body?.pptxVisionMode)
+      ? req.body.pptxVisionMode
+      : 'embedded';
+    const questionsPerBatch = Number(req.body?.questionsPerBatch ?? 5);
+
+    const styleInstructions =
+      typeof req.body?.styleInstructions === 'string'
+        ? stripControlChars(req.body.styleInstructions).trim()
+        : '';
+    if (styleInstructions.length > MAX_STYLE_INSTRUCTIONS_CHARS) {
+      throw createHttpError(
+        `額外出題風格指示不可超過 ${MAX_STYLE_INSTRUCTIONS_CHARS} 字元`,
+        400
+      );
+    }
+
+    const material = await createMaterialFromUpload({
+      file: {
+        path: inboxFile.filePath,
+        originalname: inboxFile.filename,
+        size: inboxFile.size,
+      },
+      title: req.body?.title,
+      sourceLabel: req.body?.sourceLabel,
+      tags,
+      difficulty,
+      questionType,
+      questionsPerBatch,
+      enableVision,
+      pptxVisionMode,
+      effort,
+      model,
+      styleInstructions,
+      pastExamRefText: req.body?.pastExamRefText || '',
+      pastExamRefTags,
+    });
+
+    let removedFromInbox = false;
+    if (!keepOriginal) {
+      await removeInboxFileIfSafe(inboxFile.filename);
+      removedFromInbox = true;
+    }
+
+    res.status(201).json({
+      material,
+      importedFromInbox: inboxFile.filename,
+      removedFromInbox,
+    });
+  } catch (err) {
+    next(err);
   }
 });
 

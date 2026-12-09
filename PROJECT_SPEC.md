@@ -27,18 +27,19 @@
   - 全域套用嚴格瀏覽器安全標頭（`Content-Security-Policy`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: same-origin`、`Cross-Origin-Opener-Policy: same-origin`、`Cross-Origin-Resource-Policy: same-origin`）並隱藏 `X-Powered-By`，絕不開放 wildcard CORS。
   - 所有跨站 API 請求（非允許清單之 `Origin` / `Referer` 或非同源 `Sec-Fetch-Site`）一律回傳 `403`；所有狀態變更與觸發 AI 的請求（`POST` / `PUT` / `DELETE`）強制驗證允許清單內之 `Origin` / `Referer` 並要求自訂標頭 `X-Local-Admin: 1`（支援以逗號分隔之 `LOCAL_ADMIN_EXTRA_ORIGINS` 新增精確 `http:` / `https:` Origin，拒絕路徑／查詢參數／Hash 與 `*` 萬用字元）。
   - `/api/health` 與全域錯誤處理器遮罩本機家目錄路徑且不回傳原始 `stderr` 堆疊，僅於本機終端機記錄除錯摘要。
-  - **250 MB 磁碟串流暫存與 5 MB 自動分塊上傳（`uploadManager.js`、`server.js`、`app.js`，相容 VS Code Dev Tunnels 16 MB 上限）**：
-    - 單檔總大小上限集中設定為 `MAX_UPLOAD_FILE_BYTES`（預設 `250 MB`，可透過環境變數 `LOCAL_ADMIN_MAX_UPLOAD_MB` 或 `LOCAL_ADMIN_MAX_UPLOAD_BYTES` 覆寫；分塊上限 `LOCAL_ADMIN_MAX_CHUNK_BYTES`、預設分塊 `LOCAL_ADMIN_DEFAULT_CHUNK_BYTES`、切換門檻 `LOCAL_ADMIN_CHUNK_SWITCH_BYTES` 與 `.pptx` 解壓防護門檻亦支援環境變數覆寫以利低記憶體測試），並經由 `/api/health` 動態同步至前端介面與錯誤訊息（不再硬編碼 50 MB）。
-    - 單次上傳改用 `multer.diskStorage` 串流寫入 `local-admin/.state/tmp-uploads/`（零 `memoryStorage` 常駐 RAM），並於請求完成、錯誤或客戶端中斷（`aborted` / `close`）時在 `finally` 確保刪除暫存檔。
-    - 前端（直接出題、教材庫上傳與考古題解析表單）偵測檔案 `> 8 MB` 時自動切換為每塊 `5 MB` 二進位分塊上傳（`POST /api/uploads/init` → `POST|PUT /api/uploads/:uploadId/chunk` → `POST /api/uploads/:uploadId/complete`；取消或失敗立即呼叫 `POST /api/uploads/:uploadId/abort`），即時顯示繁體中文進度（如 `上傳中 45%（9 / 20 塊）`），並於收到 `HTTP 413` 時清楚區分「單檔超過 250 MB 上限」與「解壓／內容超過安全限制」。
-    - 分塊端點全數受 `Host` / `Origin` / `Referer` / `Sec-Fetch-Site` / `LOCAL_ADMIN_EXTRA_ORIGINS` 與 `X-Local-Admin: 1` 保護；強制校驗 `uploadId` 格式（32 字元 hex / UUID，禁止路徑穿越）、嚴格驗證依序 `chunkIndex`、單塊 `<= 8 MB` 與實際累計寫入位元組（絕不信任前端宣告大小，超過 `250 MB` 立即中止、刪除暫存並回傳 `HTTP 413`），重組完成於 `complete` 執行與單次上傳完全一致之副檔名白名單、Magic Bytes 與 `.pptx` Zip Bomb 驗證；服務啟動時與每次 `init` 自動清除超過 `1` 小時的孤兒暫存目錄。
+  - **1 GB（1024 MB）純磁碟串流上傳、5 MB 自動分塊與本機收件匣匯入（`uploadManager.js`、`inboxManager.js`、`stateStore.js`、`server.js`、`app.js`，相容 VS Code Dev Tunnels 16 MB 上限）**：
+    - 單檔總大小上限集中設定為 `MAX_UPLOAD_FILE_BYTES`（預設 `1024 MB`／`1 GB`，可透過環境變數 `LOCAL_ADMIN_MAX_UPLOAD_MB` 或 `LOCAL_ADMIN_MAX_UPLOAD_BYTES` 覆寫；分塊上限 `LOCAL_ADMIN_MAX_CHUNK_BYTES`、預設分塊 `LOCAL_ADMIN_DEFAULT_CHUNK_BYTES`、切換門檻 `LOCAL_ADMIN_CHUNK_SWITCH_BYTES` 與 `.pptx` 解壓防護門檻亦支援環境變數覆寫以利低記憶體測試），並經由 `/api/health` 動態同步至前端介面與錯誤訊息。
+    - 單次上傳、分塊重組（`local-admin/.state/tmp-uploads/`）與教材庫落盤（`saveUploadedMaterialFile` 採用 `fs.createReadStream` → `fs.createWriteStream` 串流管線＋`fsync`＋原子 `rename`）全程純磁碟串流，**絕不將整份大檔 `readFile` 載入 Node RAM**，並於請求完成、錯誤或客戶端中斷時在 `finally` 確保刪除暫存檔。
+    - 前端（直接出題、教材庫上傳與考古題解析表單）偵測檔案 `> 8 MB` 時自動切換為每塊 `5 MB` 二進位分塊上傳（`POST /api/uploads/init` → `POST|PUT /api/uploads/:uploadId/chunk` → `POST /api/uploads/:uploadId/complete`；取消或失敗立即呼叫 `POST /api/uploads/:uploadId/abort`），即時顯示繁體中文進度（如 `上傳中 45%（9 / 20 塊）`），並於收到 `HTTP 413` 時清楚區分「單檔超過上限」與「解壓／內容超過安全限制」。
+    - **本機收件匣匯入（`local-admin/.state/inbox/`，超大檔免走 HTTP 上傳）**：提供 `GET /api/inbox` 與 `POST /api/inbox/import`，全數受 `Host` / `Origin` / `Referer` / `Sec-Fetch-Site` / `LOCAL_ADMIN_EXTRA_ORIGINS` 與 `X-Local-Admin: 1` 保護；僅列舉第一層合法副檔名一般檔案（禁止掃描子目錄與符號連結 symlink），匯入時嚴格驗證 `path.basename`、禁止 `..`/`/`/`\`/symlink 與校驗 `fs.realpath` 落在 `.state/inbox/` 內，套用與上傳完全一致之大小、Magic Bytes 與 `.pptx` Zip Bomb 驗證流程後串流寫入教材庫（可選匯入後保留或移除原檔），並於前端顯示 WSL 與 Windows 檔案總管放置路徑提示。
+    - 分塊端點全數受 `Host` / `Origin` / `Referer` / `Sec-Fetch-Site` / `LOCAL_ADMIN_EXTRA_ORIGINS` 與 `X-Local-Admin: 1` 保護；強制校驗 `uploadId` 格式（32 字元 hex / UUID，禁止路徑穿越）、嚴格驗證依序 `chunkIndex`、單塊 `<= 8 MB` 與實際累計寫入位元組（絕不信任前端宣告大小，超過上限立即中止、刪除暫存並回傳 `HTTP 413`），重組完成於 `complete` 執行與單次上傳完全一致之副檔名白名單、Magic Bytes 與串流 `.pptx` Zip Bomb 驗證；服務啟動時與每次 `init` 自動清除超過 `1` 小時的孤兒暫存目錄。
 - [x] **無頭模式沙盒隔離、受控多模態看圖、反提示詞注入與行程生命週期管理（`agyClient.js`、`textExtractor.js`、`scheduler.js`）**：
   - 使用 `child_process.spawn`（`shell: false`，禁止 shell 字串拼接；POSIX 環境啟用 `detached: true` 建立獨立行程群組，並以 `setEncoding('utf8')` 串流解碼防止多位元組中文字切塊亂碼）。
   - **受控雙模態沙盒目錄**：每次呼叫皆透過 `fs.promises.mkdtemp` 於 `os.tmpdir()` 建立專屬暫存目錄作為 `cwd`，執行結束後立即移除，並嚴格鎖定 `--json-schema` 絕對路徑防止路徑遍歷。純文字批次維持空白 `cwd` 與禁讀檔案；**看圖批次（Vision Mode）** 僅將該批投影片／PDF 頁面正規化後之圖檔（安全命名 `slide-img-XX.png` 等）複製進該獨立 `cwd`，維持 `--sandbox --disable-slash-commands`，提示詞強制要求只呼叫 `read_file` 檢視該批明確列出的當前目錄圖檔，且 `parseAgyOutput` 嚴格稽核所有 `read_file` 呼叫路徑皆必須位於該獨立 `cwd` 且屬於該批白名單圖片（越界或額外工具立即拒絕），同時支援解析與保留有效的多模態圖片回傳。
-  - **PPTX / PPT / PDF 多模態萃取（`textExtractor.js`）**：使用 `fflate` 零拷貝視圖解析 `.pptx` XML 並實施多層 Zip Bomb 防護（最多 `1,500` 個 entry、拒絕 `..`／絕對路徑／null bytes、單一 XML 結構檔上限 `15 MB`、單項 `>= 5 MB` 或累計解壓 `> 20 MB` 時強制檢查膨脹壓縮比 `<= 80x`、有效投影片與圖片解壓總上限放寬至 `500 MB`），依 `ppt/presentation.xml` 投影片實際順序輸出帶頁碼標記 `[Slide N]` 與 `[Speaker Notes]` 之分段；`.pptx` 支援雙看圖模式：
-    - `embedded`（預設，速度快）：`fflate` `filter` 於解壓前直接略過 `.mp4`、`.mov`、`.avi`、`.wmv`、`.wav`、`.mp3`、`.m4a` 等大型影音媒體檔（零記憶體解壓成本），僅解壓投影片 XML、notes、`_rels` 與圖片，再透過 `_rels` 萃取 `ppt/media/*` 內嵌圖檔並校驗 PNG/JPEG/WEBP Magic Bytes、過濾 `< 3 KB` 小圖示與在 `>= 3` 頁投影片中重複出現 `> 50%` 頁數的母片 Logo／背景圖；
-    - `full_slide`（整頁投影片渲染，保留箭頭／紅框／表格標註）：先通過 ZIP 結構與高壓縮比 Zip Bomb 驗證（不解壓媒體進記憶體）後，於獨立暫存目錄（含獨立 `-env:UserInstallation` 設定檔目錄與獨立行程群組 `180` 秒逾時／中斷清理，結束立即移除）呼叫 `soffice --headless --convert-to pdf` 直接讀取磁碟暫存檔，再由 Ghostscript（`gs`）依該批頁碼渲染整頁 PNG；若無 `soffice` 或 `gs` 則自動安全退回 `embedded` 並附上提示。
-    舊版 `.ppt` 自動偵測 `soffice` 轉檔，缺工具時回傳清晰 `HTTP 400` 指引；`.pdf` 依 `[Page N]` 分頁萃取，低文字或含圖頁自動由 `gs` 渲染 PNG（每批上限 6 張圖）。
+  - **PPTX / PPT / PDF 多模態串流萃取與 Token 零增長防護（`textExtractor.js`、`agyClient.js`）**：磁碟 `.pptx` 優先使用系統原生 `zipinfo` + `unzip`（`spawn(..., { shell: false })` 與行程群組追蹤）進行**純磁碟串流選擇性解壓**（不將 1 GB 簡報整檔 `readFile` 載入 Node `Buffer`，避免 WSL2 OOM），先檢視 ZIP 目錄並實施多層 Zip Bomb 防護（最多 `1,500` 個 entry、拒絕 `..`／絕對路徑／null bytes／ZIP 內符號連結／加密項目、單一 XML 結構檔上限 `15 MB`、單項 `>= 5 MB` 或累計 `> 20 MB` 強制檢查膨脹壓縮比 `<= 80x`、有效投影片與圖片解壓總上限 `500 MB`），**完全跳過** `.mp4`、`.mov`、`.avi`、`.wmv`、`.mkv`、`.m4a`、`.mp3`、`.wav`、`.ogg` 等影音檔（不計入文字／圖片解壓上限亦不載入記憶體），依 `ppt/presentation.xml` 投影片實際順序輸出 `[Slide N]` 與 `[Speaker Notes]`；`.pptx` 支援雙看圖模式：
+    - `embedded`（預設，速度快）：僅從磁碟選擇性抽出投影片 XML、notes、`_rels` 與合法圖片，再校驗 PNG/JPEG/WEBP Magic Bytes、過濾 `< 3 KB` 小圖示、略過超過單圖 `4 MB`（`MAX_VISION_IMAGE_BYTES`）之超大圖檔，以及過濾在 `>= 3` 頁投影片中重複出現 `> 50%` 頁數的母片 Logo／背景圖；
+    - `full_slide`（整頁投影片渲染，保留箭頭／紅框／表格標註）：先通過串流 ZIP 結構與高壓縮比 Zip Bomb 驗證；若含大型影音檔則先以 `unzip -x` + `zip -0` 於獨立暫存目錄建立無影音輕量暫存 `.pptx`（不搬移影音位元組，若無法剝離則記錄清楚提示並回退原始磁碟檔）再交給隔離 `-env:UserInstallation` 之 `soffice --headless --convert-to pdf`（`180` 秒逾時與結束立即清理），接著由 Ghostscript（`gs`）以預設 `120` DPI（`GS_RENDER_DPI`，單圖超過 `4 MB` 自動降階至 `96`/`72` DPI）依該批頁碼渲染整頁 PNG；若無 `soffice` 或 `gs` 則自動安全退回 `embedded` 並附上提示。
+    舊版 `.ppt` 自動偵測 `soffice` 轉檔，缺工具時回傳清晰 `HTTP 400` 指引；`.pdf` 採零拷貝視圖與磁碟路徑直接交給 `gs` 渲染（每批維持上限 `6` 張圖，單批文字維持 `12,000`–`15,000` 字、`< 85,000` UTF-8 bytes，`agyClient.js` 同步強制單圖 `<= 4 MB` 與最多 `6` 張圖，確保不增加 `agy` token 消耗）。
   - **`med-school-tutor` 出題規範與難度分級**：內建 `high_block`（預設，模擬台灣醫師國考／USMLE Step 2 CK 高階臨床決策）、`vignette_hard` 與 `standard` 難度；強制嚴格範圍規則（Strict Scope Rule，臨床與機制細節須忠實對應教材或明確標註頁碼之一般醫學共識，嚴禁憑空捏造檢驗數值或投影片未提之次要機制）；支援貼上參考文本或從 `questions.json` 勾選既有 `past_exam` 標籤組裝 `<PAST_EXAM_STYLE_REFERENCE>` 考古題風格指引；強迫產出三段式高密度詳解（最佳答案病理／藥理機制、逐一排除其餘干擾選項之具體錯誤原因、`出處：Slide N` / `Page N` 頁碼引用）。
   - 參數順序固定（預設 `-p` 置於最後；多人共用 Linux 主機亦支援設定 `AGY_USE_STDIN_PROMPT=1` 改由 `stdin` 傳遞提示詞或搭配 `/proc` `hidepid=2` 避免命令列曝光）：
     `["--sandbox", "--disable-slash-commands", (若手動選用 effort: "--effort", effortLevel), "--print-timeout", "10m", "--output-format", "json", "--json-schema", schemaPath, (選填且經 /^[a-z0-9][a-z0-9._:/-]{1,79}$/i 白名單驗證、禁止 .. 與前導 -: "--model", model), "-p", promptText]`（已移除無效旗標 `--mode=plan`）。
@@ -121,6 +122,7 @@ quiz-system/
     ├── .state/                         # 【本機狀態，已加入 .gitignore】教材庫、排程設定、紀錄與待審核佇列
     │   ├── uploads/
     │   ├── tmp-uploads/                # 單次與分塊上傳磁碟串流暫存區（完成／中斷即刪，啟動與 init 清除 >1h 孤兒）
+    │   ├── inbox/                      # 本機大檔收件匣（免走 HTTP 上傳；僅掃描第一層合法一般檔案，禁子目錄與 symlink）
     │   ├── materials.json
     │   ├── jobs.json
     │   ├── review-queue.json
@@ -133,11 +135,12 @@ quiz-system/
     │   └── app.js
     ├── test/
     │   ├── backgroundJobLifecycle.test.js # 低記憶體背景任務測試（202 Accepted 立即斷線不誤殺、明確取消終止行程群組與清理 mkdtemp、關閉中斷與三階段逾時／錯誤分類）
-    │   └── chunkedUploadAndPptx.test.js   # 低記憶體安全自動化測試（環境變數縮小門檻至 2MB/512KB 驗證分塊重組、413、Zip Bomb、影音略過與安全標頭）
+    │   └── chunkedUploadAndPptx.test.js   # 低記憶體安全自動化測試（2MB/512KB 驗證 1GB 串流上限、.state/inbox 安全匯入、串流 PPTX 影音略過、Zip Bomb 與 Token 上限不變）
     └── src/
-        ├── config.js                   # 埠號、路徑、.state 路徑、250MB 上傳／分塊上限、PPTX 解壓防護、看圖與排程設定
-        ├── stateStore.js               # .state/ 原子化 JSON 與磁碟串流教材檔儲存管理模組
+        ├── config.js                   # 埠號、路徑、.state 路徑、1GB 上傳／分塊上限、PPTX 串流解壓防護、看圖與排程設定
+        ├── stateStore.js               # .state/ 原子化 JSON 與純磁碟串流教材檔儲存管理模組
         ├── uploadManager.js            # 磁碟暫存 multer 與安全分塊上傳（init / chunk / complete / abort / 孤兒清理）模組
+        ├── inboxManager.js             # .state/inbox/ 本機收件匣第一層安全列表與防路徑穿越／防 symlink 驗證模組
         ├── agyClient.js                # agy 與額度／模型偵測、雙模態沙盒 spawn、med-school-tutor 提示詞與輸出稽核
         ├── textExtractor.js            # PPTX（embedded / full_slide）/ PPT / PDF / MD / TXT 多模態圖文萃取模組
         ├── structuredImport.js         # CSV / JSON 範本產生與結構化考古題解析
@@ -196,10 +199,12 @@ quiz-system/
 | `DELETE /api/questions/:id` | 刪除指定題目 |
 | `GET /api/templates/past-exam.csv` | 下載標準考古題 CSV 範本（UTF-8 BOM） |
 | `GET /api/templates/past-exam.json` | 下載標準考古題 JSON 範本 |
-| `POST /api/uploads/init` | 初始化大檔分塊上傳工作階段（校驗副檔名白名單、分塊上限 `<= 8 MB`、總上限 `<= 250 MB`，並自動清除 `> 1` 小時孤兒暫存） |
-| `POST /api/uploads/:uploadId/chunk`、`PUT /api/uploads/:uploadId/chunk` | 以 `application/octet-stream` 依序串流寫入單一分塊（嚴格檢查 `chunkIndex`、單塊 `<= 8 MB` 與實際累計寫入 `<= 250 MB`） |
-| `POST /api/uploads/:uploadId/complete` | 驗證所有分塊到齊並對重組後磁碟檔執行副檔名、Magic Bytes 與 `.pptx` Zip Bomb 安全驗證 |
+| `POST /api/uploads/init` | 初始化大檔分塊上傳工作階段（校驗副檔名白名單、分塊上限 `<= 8 MB`、總上限預設 `<= 1024 MB`［1 GB］，並自動清除 `> 1` 小時孤兒暫存） |
+| `POST /api/uploads/:uploadId/chunk`、`PUT /api/uploads/:uploadId/chunk` | 以 `application/octet-stream` 依序串流寫入單一分塊（嚴格檢查 `chunkIndex`、單塊 `<= 8 MB` 與實際累計寫入 `<= 1024 MB`） |
+| `POST /api/uploads/:uploadId/complete` | 驗證所有分塊到齊並對重組後磁碟檔執行副檔名、Magic Bytes 與串流 `.pptx` Zip Bomb 安全驗證 |
 | `POST /api/uploads/:uploadId/abort`、`DELETE /api/uploads/:uploadId` | 中止分塊上傳並立即清除 `local-admin/.state/tmp-uploads/<uploadId>/` 暫存目錄 |
+| `GET /api/inbox` | 列出 `local-admin/.state/inbox/` 第一層合法教材一般檔案（檔名、大小、修改時間；忽略子目錄、隱藏檔與 symlink） |
+| `POST /api/inbox/import` | 驗證單一收件匣檔名（禁 `..`/`/`/`\`/symlink 且 `realpath` 須落於 `.state/inbox/` 內）並套用與上傳相同之 Magic Bytes／Zip Bomb 驗證後串流匯入教材庫（可選保留或移除原檔） |
 | `POST /api/import/structured` | 結構化 CSV / JSON 上傳解析；支援直接寫入或持久化寫入待審核區 |
 | `POST /api/ai/generate` | **功能 A**：上傳（含 `uploadId` 分塊重組檔）`.pptx`（支援 `embedded` 內嵌圖片或 `full_slide` 整頁渲染）/`.ppt`/`.pdf`/`.md`/`.txt` 或貼文，由 `agy` 出題並寫入待審核佇列 |
 | `POST /api/ai/parse-past-exam` | **功能 B**：上傳（含 `uploadId` 分塊重組檔）考古題 `.pdf`/`.pptx` 或貼文，由 `agy` 純格式解析並支援選填補齊詳解與持久化寫入待審核區 |
@@ -208,7 +213,7 @@ quiz-system/
 | `POST /api/review-queue/bulk-tags` | 批次對指定待審核題目新增／取代／移除 Tag 或標記為 Tag 已確認 |
 | `POST /api/review-queue/commit` | 將待審核題目（全部／已確認／指定項目）驗證後寫入 `questions.json` 並從佇列移除 |
 | `DELETE /api/review-queue/:reviewId`、`DELETE /api/review-queue` | 刪除單筆或清空（／僅清除已確認）待審核項目 |
-| `GET /api/materials`、`POST /api/materials` | 管理本機教材庫：支援單次或 `uploadId` 分塊上傳 `.pptx`/`.ppt`/`.pdf`/`.md`/`.txt`（最大 `250 MB`）自動切段並追蹤每段頁碼與已處理進度 |
+| `GET /api/materials`、`POST /api/materials` | 管理本機教材庫：支援單次、`uploadId` 分塊上傳或 `.state/inbox/` 匯入 `.pptx`/`.ppt`/`.pdf`/`.md`/`.txt`（預設最大 `1024 MB`／1 GB）自動切段並追蹤每段頁碼與已處理進度 |
 | `PUT /api/materials/:id`、`PATCH /api/materials/:id`、`DELETE /api/materials/:id` | 更新教材啟用狀態／每輪設定／PPTX 看圖模式或刪除教材與本機檔案 |
 | `POST /api/materials/:id/run-next` | 同步佔用單一 Worker 鎖後立即回傳 `202 Accepted`（含 `jobId`），於背景獨立執行指定教材的下一未出題段落（與觸發之 HTTP 連線完全解耦） |
 | `GET /api/scheduler`、`PUT /api/scheduler` | 讀取／更新自動排程設定（間隔、單輪批次、`minQuotaPercent` 低額度避讓門檻、勿擾時段等）與最近執行紀錄（含明確區分之 `completed` / `cancelled` / `interrupted` / `timeout` / `failed` / `skipped_quota` 狀態） |
@@ -258,7 +263,7 @@ npm run web:build
 2. **從筆電安全連線管理後台（維持伺服器僅綁定 `127.0.0.1:3001`，無須開放公網埠或安裝額外軟體）**：
    - **方式 A（原生 SSH 本機埠轉發）**：於筆電終端機執行 `ssh -L 3001:127.0.0.1:3001 <主機帳號>@<主機位址>`，接著在筆電瀏覽器開啟 `http://localhost:3001`。
    - **方式 B（VS Code Remote-SSH）**：以 VS Code Remote-SSH 連入主機後，於底部 **Ports（連接埠）** 面板轉發 `3001` 埠，於筆電瀏覽器開啟 `http://localhost:3001`。
-   - **方式 C（Private VS Code Remote Tunnel）**：若透過 **Private（私人）** 權限的 VS Code Remote Tunnel 轉發 `3001` 埠（例如 `https://<id>-3001.<region>.devtunnels.ms`），可於啟動環境或 `systemd --user` 服務檔設定 `LOCAL_ADMIN_EXTRA_ORIGINS=https://<id>-3001.<region>.devtunnels.ms`（支援逗號分隔多筆精確 `http:` / `https:` Origin，禁止路徑／查詢參數／Hash 與 `*` 萬用字元），在不放寬 CSRF／DNS Rebinding 防護與零 wildcard CORS 前提下安全操作後台；上傳 `> 8 MB` 大型簡報（最高 `250 MB`）時，前端會自動切換為每塊 `5 MB` 分塊上傳以無縫通過 Dev Tunnels `16 MB` 單次請求限制。
+   - **方式 C（Private VS Code Remote Tunnel）**：若透過 **Private（私人）** 權限的 VS Code Remote Tunnel 轉發 `3001` 埠（例如 `https://<id>-3001.<region>.devtunnels.ms`），可於啟動環境或 `systemd --user` 服務檔設定 `LOCAL_ADMIN_EXTRA_ORIGINS=https://<id>-3001.<region>.devtunnels.ms`（支援逗號分隔多筆精確 `http:` / `https:` Origin，禁止路徑／查詢參數／Hash 與 `*` 萬用字元），在不放寬 CSRF／DNS Rebinding 防護與零 wildcard CORS 前提下安全操作後台；上傳 `> 8 MB` 大型簡報（預設最高 `1024 MB`／1 GB）時，前端會自動切換為每塊 `5 MB` 分塊上傳以無縫通過 Dev Tunnels `16 MB` 單次請求限制，或直接放入 `local-admin/.state/inbox/` 進行免 HTTP 本機匯入。
    - 在筆電上完成「待審核與 Tag 確認 → 寫入題庫 → 一鍵推上 GitHub Pages」後，約 1–2 分鐘公開練習站即自動更新。
 
 ---

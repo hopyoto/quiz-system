@@ -83,12 +83,13 @@ export const STATE_DIR_PATH = process.env.LOCAL_ADMIN_STATE_DIR
   : path.resolve(__dirname, '../.state');
 export const STATE_UPLOADS_DIR = path.join(STATE_DIR_PATH, 'uploads');
 export const STATE_TMP_UPLOADS_DIR = path.join(STATE_DIR_PATH, 'tmp-uploads');
+export const STATE_INBOX_DIR = path.join(STATE_DIR_PATH, 'inbox');
 export const MATERIALS_FILE_PATH = path.join(STATE_DIR_PATH, 'materials.json');
 export const JOBS_FILE_PATH = path.join(STATE_DIR_PATH, 'jobs.json');
 export const REVIEW_QUEUE_FILE_PATH = path.join(STATE_DIR_PATH, 'review-queue.json');
 export const SCHEDULER_FILE_PATH = path.join(STATE_DIR_PATH, 'scheduler.json');
 
-export const DEFAULT_MAX_UPLOAD_MB = 250;
+export const DEFAULT_MAX_UPLOAD_MB = 1024; // Default 1 GB (streaming disk-backed upload & inbox import)
 
 export function resolveMaxUploadFileBytes(env = process.env) {
   const rawBytes = env?.LOCAL_ADMIN_MAX_UPLOAD_BYTES;
@@ -97,23 +98,23 @@ export function resolveMaxUploadFileBytes(env = process.env) {
     if (
       Number.isFinite(parsedBytes) &&
       parsedBytes >= 1024 &&
-      parsedBytes <= 2 * 1024 * 1024 * 1024
+      parsedBytes <= 4 * 1024 * 1024 * 1024
     ) {
       return Math.round(parsedBytes);
     }
     console.warn(
-      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_BYTES 設定（須為 1 KB–2 GB 正整數）：${rawBytes}`
+      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_BYTES 設定（須為 1 KB–4 GB 正整數）：${rawBytes}`
     );
   }
 
   const rawMb = env?.LOCAL_ADMIN_MAX_UPLOAD_MB;
   if (typeof rawMb === 'string' && rawMb.trim()) {
     const parsedMb = Number(rawMb.trim());
-    if (Number.isFinite(parsedMb) && parsedMb > 0 && parsedMb <= 2048) {
+    if (Number.isFinite(parsedMb) && parsedMb > 0 && parsedMb <= 4096) {
       return Math.round(parsedMb * 1024 * 1024);
     }
     console.warn(
-      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_MB 設定（須為 >0 且 <=2048 之數值）：${rawMb}`
+      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_MB 設定（須為 >0 且 <=4096 之數值）：${rawMb}`
     );
   }
 
@@ -218,7 +219,22 @@ export const GS_RENDER_TIMEOUT_MS = resolveBoundedIntEnv(
   45000,
   { min: 50, max: 15 * 60 * 1000, name: 'LOCAL_ADMIN_GS_TIMEOUT_MS' }
 ); // 45s per-page Ghostscript PNG render timeout
+export const ZIP_TOOL_TIMEOUT_MS = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_ZIP_TIMEOUT_MS,
+  120000,
+  { min: 500, max: 15 * 60 * 1000, name: 'LOCAL_ADMIN_ZIP_TIMEOUT_MS' }
+); // 120s timeout for streaming zipinfo / unzip / zip media-stripping
+export const GS_RENDER_DPI = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_GS_DPI,
+  120,
+  { min: 72, max: 200, name: 'LOCAL_ADMIN_GS_DPI' }
+); // 120 DPI: crisp medical diagrams/tables without inflating vision token cost
 export const MIN_EMBEDDED_IMAGE_BYTES = 3 * 1024; // Filter decorative icons < 3 KB
+export const MAX_VISION_IMAGE_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_MAX_VISION_IMAGE_BYTES,
+  4 * 1024 * 1024,
+  { min: 64 * 1024, max: 20 * 1024 * 1024, name: 'LOCAL_ADMIN_MAX_VISION_IMAGE_BYTES' }
+); // 4 MB cap per single vision image sent to agy (prevents vision token/RAM spikes)
 export const REPEATED_IMAGE_SLIDE_RATIO = 0.5; // Filter logos/backgrounds appearing on > 50% of slides
 export const MAX_VISION_IMAGES_PER_BATCH = 6;
 export const MAX_PAST_EXAM_REF_CHARS = 8000;

@@ -1,6 +1,6 @@
 (() => {
   const DEFAULT_MAX_DIRECT_CHARS = 15000;
-  const DEFAULT_MAX_UPLOAD_MB = 250;
+  const DEFAULT_MAX_UPLOAD_MB = 1024;
   const DEFAULT_CHUNK_SWITCH_BYTES = 8 * 1024 * 1024;
   const DEFAULT_CHUNK_BYTES = 5 * 1024 * 1024;
   const DEFAULT_MAX_CHUNK_BYTES = 8 * 1024 * 1024;
@@ -24,6 +24,7 @@
     usage: null,
     publishStatus: null,
     tools: { gs: false, soffice: false },
+    inboxFiles: [],
     genRefTags: new Set(),
     matRefTags: new Set(),
     maxUploadMb: DEFAULT_MAX_UPLOAD_MB,
@@ -129,6 +130,72 @@
     document.querySelectorAll('[data-max-upload-mb]').forEach((el) => {
       el.textContent = labelText;
     });
+  }
+
+  function formatHumanFileSize(bytes) {
+    const num = Number(bytes);
+    if (!Number.isFinite(num) || num < 0) return '0 B';
+    if (num >= 1024 * 1024 * 1024) {
+      return `${(num / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+    }
+    if (num >= 1024 * 1024) {
+      return `${(num / (1024 * 1024)).toFixed(1)} MB`;
+    }
+    if (num >= 1024) {
+      return `${(num / 1024).toFixed(1)} KB`;
+    }
+    return `${num} B`;
+  }
+
+  function renderInboxFiles() {
+    const listEl = document.getElementById('inbox-file-list');
+    if (!listEl) return;
+    const files = Array.isArray(state.inboxFiles) ? state.inboxFiles : [];
+    if (files.length === 0) {
+      listEl.innerHTML =
+        '<div class="empty-state inbox-empty">目前收件匣沒有可匯入的教材檔（僅顯示第一層合法 .pptx / .ppt / .pdf / .md / .txt 一般檔案）。</div>';
+      return;
+    }
+
+    listEl.innerHTML = files
+      .map((f) => {
+        const modLabel = f.modifiedAt
+          ? new Date(f.modifiedAt).toLocaleString('zh-TW', { hour12: false })
+          : '';
+        const overBadge = f.exceedsUploadLimit
+          ? `<span class="chip chip-warn">超過目前 ${escapeHtml(String(state.maxUploadMb))} MB 上限</span>`
+          : '';
+        return `
+          <div class="inbox-item">
+            <div class="inbox-item-info">
+              <div class="inbox-item-name">${escapeHtml(f.filename)} ${overBadge}</div>
+              <div class="inbox-item-meta">${escapeHtml(formatHumanFileSize(f.size))} · 修改時間：${escapeHtml(modLabel)}</div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm inbox-import-btn"
+              data-filename="${escapeHtml(f.filename)}"
+              ${f.exceedsUploadLimit ? 'disabled' : ''}
+            >
+              從收件匣匯入
+            </button>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  async function loadInboxFiles() {
+    try {
+      const data = await apiFetch('/api/inbox');
+      state.inboxFiles = Array.isArray(data.files) ? data.files : [];
+      renderInboxFiles();
+    } catch (err) {
+      const errBox = document.getElementById('inbox-error-box');
+      if (errBox) {
+        renderErrorBox(errBox, '讀取本機收件匣失敗', err.message);
+      }
+    }
   }
 
   function formatUploadAwareErrorMessage(err) {
@@ -1763,6 +1830,69 @@
       loadSchedulerAndMaterials().catch((err) => showToast(err.message));
     });
 
+    const inboxRefreshBtn = document.getElementById('inbox-refresh-btn');
+    if (inboxRefreshBtn) {
+      inboxRefreshBtn.addEventListener('click', () => {
+        const errBox = document.getElementById('inbox-error-box');
+        if (errBox) renderErrorBox(errBox, '');
+        loadInboxFiles()
+          .then(() => showToast(`已重新整理收件匣（${state.inboxFiles.length} 個檔案）`))
+          .catch((err) => showToast(err.message));
+      });
+    }
+
+    const inboxListEl = document.getElementById('inbox-file-list');
+    if (inboxListEl) {
+      inboxListEl.addEventListener('click', async (e) => {
+        const importBtn = e.target.closest('.inbox-import-btn');
+        if (!importBtn) return;
+        const filename = importBtn.dataset.filename;
+        if (!filename) return;
+
+        const errBox = document.getElementById('inbox-error-box');
+        renderErrorBox(errBox, '');
+
+        const keepOriginal = Boolean(document.getElementById('inbox-keep-original')?.checked);
+        const origLabel = importBtn.textContent;
+        importBtn.disabled = true;
+        importBtn.textContent = '驗證與匯入中...';
+
+        try {
+          const payload = {
+            filename,
+            keepOriginal,
+            title: document.getElementById('mat-title')?.value?.trim() || '',
+            sourceLabel: document.getElementById('mat-source-label')?.value?.trim() || '',
+            tags: document.getElementById('mat-tags')?.value?.trim() || '',
+            questionsPerBatch: Number(document.getElementById('mat-count')?.value || 5),
+            difficulty: document.getElementById('mat-difficulty')?.value || 'high_block',
+            questionType: document.getElementById('mat-type')?.value || 'single',
+            effort: document.getElementById('mat-effort')?.value || '',
+            model: getSelectedModelValue('mat'),
+            styleInstructions: document.getElementById('mat-style')?.value?.trim() || '',
+            pastExamRefText: document.getElementById('mat-past-exam-ref-text')?.value || '',
+            pastExamRefTags: Array.from(state.matRefTags),
+            enableVision: Boolean(document.getElementById('mat-enable-vision')?.checked),
+            pptxVisionMode: document.getElementById('mat-pptx-vision-mode')?.value || 'embedded',
+          };
+
+          const res = await apiFetch('/api/inbox/import', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          showToast(
+            `已從收件匣匯入「${res.material.title}」（共 ${res.material.totalChunks} 批${res.removedFromInbox ? '，已移除原檔' : ''}）`
+          );
+          await Promise.all([loadSchedulerAndMaterials(), loadInboxFiles()]);
+        } catch (err) {
+          renderErrorBox(errBox, '收件匣匯入失敗', formatUploadAwareErrorMessage(err));
+          importBtn.disabled = false;
+          importBtn.textContent = origLabel;
+        }
+      });
+    }
+
     document.getElementById('materials-list').addEventListener('click', async (e) => {
       const runBtn = e.target.closest('.mat-run-next-btn');
       const pauseBtn = e.target.closest('.mat-toggle-pause-btn');
@@ -2145,6 +2275,7 @@
       loadBankQuestions(),
       loadReviewQueue(),
       loadSchedulerAndMaterials(),
+      loadInboxFiles(),
       loadPublishStatus(),
     ]);
   }

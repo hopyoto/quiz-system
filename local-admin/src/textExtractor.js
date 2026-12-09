@@ -9,6 +9,7 @@ import {
   CHUNK_MAX_UTF8_BYTES,
   CHUNK_TARGET_CHARS,
   formatBytesAsMbLabel,
+  GS_RENDER_DPI,
   GS_RENDER_TIMEOUT_MS,
   MAX_DIRECT_CHARS,
   MAX_PPTX_ARCHIVE_TOTAL_BYTES,
@@ -17,6 +18,7 @@ import {
   MAX_PPTX_SINGLE_XML_BYTES,
   MAX_PPTX_UNCOMPRESSED_BYTES,
   MAX_UPLOAD_FILE_BYTES,
+  MAX_VISION_IMAGE_BYTES,
   MAX_VISION_IMAGES_PER_BATCH,
   MIN_EMBEDDED_IMAGE_BYTES,
   PPTX_ENTRY_RATIO_CHECK_MIN_BYTES,
@@ -24,6 +26,7 @@ import {
   REPEATED_IMAGE_SLIDE_RATIO,
   SOFFICE_CONVERT_TIMEOUT_MS,
   VALID_PPTX_VISION_MODES,
+  ZIP_TOOL_TIMEOUT_MS,
 } from './config.js';
 import { createHttpError } from './questionStore.js';
 
@@ -175,6 +178,9 @@ export async function detectConversionTools({ refresh = false } = {}) {
 
   const sofficePath = findBinaryInPath(['soffice', 'libreoffice']);
   const gsPath = findBinaryInPath(['gs']);
+  const zipinfoPath = findBinaryInPath(['zipinfo']);
+  const unzipPath = findBinaryInPath(['unzip']);
+  const zipPath = findBinaryInPath(['zip']);
 
   const [sofficeVersion, gsVersion] = await Promise.all([
     sofficePath ? probeBinaryVersion(sofficePath, ['--version']) : Promise.resolve(null),
@@ -191,6 +197,18 @@ export async function detectConversionTools({ refresh = false } = {}) {
       available: Boolean(gsPath && gsVersion),
       path: gsPath,
       version: gsVersion,
+    },
+    zipinfo: {
+      available: Boolean(zipinfoPath),
+      path: zipinfoPath,
+    },
+    unzip: {
+      available: Boolean(unzipPath),
+      path: unzipPath,
+    },
+    zip: {
+      available: Boolean(zipPath),
+      path: zipPath,
     },
     checkedAt: new Date().toISOString(),
   };
@@ -372,6 +390,808 @@ function isSkippedPptxAudioVideoMedia(entryName = '') {
   return SKIPPED_PPTX_MEDIA_EXTENSIONS.has(ext);
 }
 
+function isCorePptxXmlOrRels(entryName = '') {
+  return (
+    /^ppt\/presentation\.xml$/i.test(entryName) ||
+    /^ppt\/_rels\/presentation\.xml\.rels$/i.test(entryName) ||
+    /^ppt\/slides\/slide\d+\.xml$/i.test(entryName) ||
+    /^ppt\/slides\/_rels\/slide\d+\.xml\.rels$/i.test(entryName) ||
+    /^ppt\/notesSlides\/notesSlide\d+\.xml$/i.test(entryName)
+  );
+}
+
+function escapeInfoZipEntryArg(entryName = '') {
+  return String(entryName).replace(/([\\*?[\]])/g, '\\$1');
+}
+
+const ZIPINFO_ENTRY_LINE_REGEX =
+  /^([\-dlbcps?]\S{6,9})\s+\d+\.\d+\s+\S+\s+(\d+)\s+(\S+)\s+(\d+)\s+\S+\s+\d{8}\.\d{6}\s+(.+)$/;
+
+function runTrackedToolProcess(
+  binPath,
+  args,
+  {
+    cwd = os.tmpdir(),
+    signal = null,
+    timeoutMs = ZIP_TOOL_TIMEOUT_MS,
+    maxStdoutBytes = 16 * 1024 * 1024,
+    stageLabel = 'ZIP 串流處理',
+  } = {}
+) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(createExtractorAbortError(signal, stageLabel));
+      return;
+    }
+
+    let stdout = '';
+    let stdoutBytes = 0;
+    let stderr = '';
+    let settled = false;
+    let terminationCause = null; // 'abort' | 'timeout' | 'overflow'
+    let forceKillTimer = null;
+    let postKillSettleTimer = null;
+
+    const child = spawn(binPath, args, {
+      cwd,
+      shell: false,
+      detached: process.platform !== 'win32',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    trackExtractorChild(child);
+
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+
+    const cleanupTimers = () => {
+      clearTimeout(timer);
+      if (forceKillTimer) clearTimeout(forceKillTimer);
+      if (postKillSettleTimer) clearTimeout(postKillSettleTimer);
+      if (signal) signal.removeEventListener('abort', onAbort);
+    };
+
+    const buildTimeoutError = () => {
+      const timeoutSec = Math.max(1, Math.round(timeoutMs / 1000));
+      const err = createHttpError(
+        `教材解析逾時：${stageLabel}逾時（超過 ${timeoutSec} 秒）`,
+        504
+      );
+      err.isTimeout = true;
+      err.timeoutStage = 'extract';
+      return err;
+    };
+
+    const stopChildGroupAndAwaitClose = (cause) => {
+      if (settled || terminationCause) return;
+      terminationCause = cause;
+      clearTimeout(timer);
+      forceKillTimer = terminateChildProcessGroup(child, 1500);
+      postKillSettleTimer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanupTimers();
+        if (terminationCause === 'timeout') {
+          reject(buildTimeoutError());
+        } else if (terminationCause === 'overflow') {
+          reject(
+            createHttpError(
+              `PPTX 解壓／內容超過安全限制：${stageLabel}輸出超過安全上限`,
+              413,
+              'CONTENT_SAFETY_LIMIT_EXCEEDED'
+            )
+          );
+        } else {
+          reject(createExtractorAbortError(signal, stageLabel));
+        }
+      }, 2200);
+      postKillSettleTimer.unref?.();
+    };
+
+    const onAbort = () => stopChildGroupAndAwaitClose('abort');
+    if (signal) {
+      signal.addEventListener('abort', onAbort, { once: true });
+    }
+
+    const timer = setTimeout(() => {
+      stopChildGroupAndAwaitClose('timeout');
+    }, timeoutMs);
+
+    child.stdout.on('data', (chunk) => {
+      if (terminationCause) return;
+      stdoutBytes += Buffer.byteLength(chunk, 'utf8');
+      if (stdoutBytes > maxStdoutBytes) {
+        stopChildGroupAndAwaitClose('overflow');
+        return;
+      }
+      stdout += chunk;
+    });
+
+    child.stderr.on('data', (chunk) => {
+      if (stderr.length < 16384) stderr += chunk;
+    });
+
+    child.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      cleanupTimers();
+      if (terminationCause === 'abort' || signal?.aborted) {
+        reject(createExtractorAbortError(signal, stageLabel));
+        return;
+      }
+      reject(createHttpError(`執行 ${stageLabel} 工具失敗：${err.message}`, 500));
+    });
+
+    child.on('close', (code) => {
+      if (settled) return;
+      settled = true;
+      cleanupTimers();
+      if (terminationCause === 'timeout') {
+        reject(buildTimeoutError());
+        return;
+      }
+      if (terminationCause === 'overflow') {
+        reject(
+          createHttpError(
+            `PPTX 解壓／內容超過安全限制：${stageLabel}輸出超過安全上限`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
+          )
+        );
+        return;
+      }
+      if (terminationCause === 'abort' || signal?.aborted) {
+        reject(createExtractorAbortError(signal, stageLabel));
+        return;
+      }
+      resolve({ code: code ?? 1, stdout, stderr });
+    });
+  });
+}
+
+function assemblePptxDocumentFromUnzipped(
+  unzipped,
+  filename,
+  {
+    shouldUnzipEmbeddedMedia = true,
+    fullSlideMode = false,
+    validateOnly = false,
+    skippedMediaCount = 0,
+    skippedMediaBytes = 0,
+    skippedMediaEntries = [],
+    skippedOversizedImagesCount = 0,
+    archiveNonMediaBytes = 0,
+  } = {}
+) {
+  const allSlideMap = new Map();
+  for (const name of Object.keys(unzipped)) {
+    const m = name.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
+    if (m) {
+      allSlideMap.set(name, { name, fileSlideNum: Number(m[1]) });
+    }
+  }
+
+  if (allSlideMap.size === 0) {
+    throw createHttpError('PPTX 中找不到任何投影片（ppt/slides/slide*.xml）', 400);
+  }
+
+  if (validateOnly) {
+    return {
+      text: '',
+      format: 'pptx',
+      pageCount: allSlideMap.size,
+      filename,
+      pages: [],
+      totalImages: 0,
+      hasImages: false,
+      filteredRepeatedImagesCount: 0,
+      skippedMediaCount,
+      skippedMediaBytes,
+      skippedMediaEntries,
+      skippedOversizedImagesCount,
+      archiveNonMediaBytes,
+    };
+  }
+
+  // Respect presentation.xml <p:sldIdLst> display order when present so Slide N matches LibreOffice PDF page N.
+  const orderedSlideFiles = [];
+  const seenSlidePaths = new Set();
+  if (unzipped['ppt/presentation.xml'] && unzipped['ppt/_rels/presentation.xml.rels']) {
+    const presXml = Buffer.from(unzipped['ppt/presentation.xml']).toString('utf8');
+    const presRelsXml = Buffer.from(unzipped['ppt/_rels/presentation.xml.rels']).toString('utf8');
+    const relIdToTarget = new Map();
+    const relTagRegex = /<Relationship\b([^>]*?)\/?>/gi;
+    let rm;
+    while ((rm = relTagRegex.exec(presRelsXml)) !== null) {
+      const attrs = rm[1];
+      const idMatch = attrs.match(/\bId\s*=\s*["']([^"']+)["']/i);
+      const targetMatch = attrs.match(/\bTarget\s*=\s*["']([^"']+)["']/i);
+      if (idMatch && targetMatch) {
+        relIdToTarget.set(idMatch[1], targetMatch[1]);
+      }
+    }
+    const sldIdRegex = /<(?:[a-zA-Z0-9_]+:)?sldId\b[^>]*?\br:id\s*=\s*["']([^"']+)["'][^>]*?\/?>/gi;
+    let sm;
+    while ((sm = sldIdRegex.exec(presXml)) !== null) {
+      const relTarget = relIdToTarget.get(sm[1]);
+      if (!relTarget) continue;
+      const resolved = resolvePptxRelPath('ppt/presentation.xml', relTarget);
+      if (resolved && allSlideMap.has(resolved) && !seenSlidePaths.has(resolved)) {
+        seenSlidePaths.add(resolved);
+        orderedSlideFiles.push(allSlideMap.get(resolved));
+      }
+    }
+  }
+
+  const remainingSlides = Array.from(allSlideMap.values())
+    .filter((item) => !seenSlidePaths.has(item.name))
+    .sort((a, b) => a.fileSlideNum - b.fileSlideNum);
+  orderedSlideFiles.push(...remainingSlides);
+
+  const rawPages = [];
+  const hashSlideMap = new Map(); // sha256 -> Set<slideNum>
+  let oversizedImageCount = skippedOversizedImagesCount;
+
+  for (let idx = 0; idx < orderedSlideFiles.length; idx += 1) {
+    const { name: slidePath, fileSlideNum } = orderedSlideFiles[idx];
+    const displaySlideNum = idx + 1;
+    const slideXml = Buffer.from(unzipped[slidePath]).toString('utf8');
+    const slideText = extractDrawingMlText(slideXml);
+
+    const relsPath = `ppt/slides/_rels/slide${fileSlideNum}.xml.rels`;
+    const relsXml = unzipped[relsPath] ? Buffer.from(unzipped[relsPath]).toString('utf8') : '';
+    const rels = relsXml ? parseRelationshipTargets(relsXml) : [];
+
+    // Locate speaker notes via relationships first, then fallback to notesSlideN.xml.
+    let notesPath = null;
+    for (const rel of rels) {
+      if (rel.type.toLowerCase().includes('notesslide') || /notesSlide\d+\.xml$/i.test(rel.target)) {
+        const resolved = resolvePptxRelPath(slidePath, rel.target);
+        if (resolved && unzipped[resolved]) {
+          notesPath = resolved;
+          break;
+        }
+      }
+    }
+    if (!notesPath) {
+      const fallbackNotes = `ppt/notesSlides/notesSlide${fileSlideNum}.xml`;
+      if (unzipped[fallbackNotes]) {
+        notesPath = fallbackNotes;
+      }
+    }
+
+    const notesText = notesPath
+      ? extractDrawingMlText(Buffer.from(unzipped[notesPath]).toString('utf8'))
+      : '';
+
+    const candidateImages = [];
+    if (shouldUnzipEmbeddedMedia) {
+      const seenMediaOnSlide = new Set();
+      for (const rel of rels) {
+        if (!rel.type.toLowerCase().includes('/image') && !/\/media\//i.test(rel.target)) {
+          continue;
+        }
+        const mediaPath = resolvePptxRelPath(slidePath, rel.target);
+        if (!mediaPath || !unzipped[mediaPath] || seenMediaOnSlide.has(mediaPath)) {
+          continue;
+        }
+        seenMediaOnSlide.add(mediaPath);
+
+        const mediaBuf = Buffer.from(unzipped[mediaPath]);
+        if (mediaBuf.byteLength < MIN_EMBEDDED_IMAGE_BYTES) {
+          continue; // Skip tiny decorative icons < 3 KB
+        }
+        if (mediaBuf.byteLength > MAX_VISION_IMAGE_BYTES) {
+          oversizedImageCount += 1;
+          continue; // Cap per-image byte size to keep vision token usage bounded
+        }
+        const imgFormat = detectAllowedImageFormat(mediaBuf);
+        if (!imgFormat) {
+          continue; // Only allow PNG / JPEG / WEBP
+        }
+
+        const sha256 = crypto.createHash('sha256').update(mediaBuf).digest('hex');
+        if (!hashSlideMap.has(sha256)) {
+          hashSlideMap.set(sha256, new Set());
+        }
+        hashSlideMap.get(sha256).add(displaySlideNum);
+
+        candidateImages.push({
+          sha256,
+          ext: imgFormat.ext,
+          mime: imgFormat.mime,
+          buffer: mediaBuf,
+          byteLength: mediaBuf.byteLength,
+        });
+      }
+    }
+
+    rawPages.push({
+      pageNumber: displaySlideNum,
+      marker: `Slide ${displaySlideNum}`,
+      slideText,
+      notesText,
+      candidateImages,
+    });
+  }
+
+  // Filter out repeated logos/watermarks appearing on > 50% of slides (when deck has >= 3 slides).
+  const repeatedHashes = new Set();
+  if (rawPages.length >= 3) {
+    for (const [hash, slideSet] of hashSlideMap.entries()) {
+      if (slideSet.size / rawPages.length > REPEATED_IMAGE_SLIDE_RATIO) {
+        repeatedHashes.add(hash);
+      }
+    }
+  }
+
+  const pages = [];
+  const textSections = [];
+  let totalImages = 0;
+
+  for (const page of rawPages) {
+    const filteredImages = fullSlideMode
+      ? []
+      : page.candidateImages
+          .filter((img) => !repeatedHashes.has(img.sha256))
+          .map((img, idx) => ({
+            filename: `slide-${String(page.pageNumber).padStart(2, '0')}-img-${idx + 1}.${img.ext}`,
+            mime: img.mime,
+            buffer: img.buffer,
+            byteLength: img.byteLength,
+          }));
+
+    totalImages += fullSlideMode ? 1 : filteredImages.length;
+
+    const lines = [`--- [Slide ${page.pageNumber}] ---`];
+    if (page.slideText) {
+      lines.push(page.slideText);
+    }
+    if (page.notesText) {
+      lines.push(`[Speaker Notes]\n${page.notesText}`);
+    }
+    if (fullSlideMode) {
+      const renderedName = `page-${String(page.pageNumber).padStart(3, '0')}.png`;
+      lines.push(
+        `[Full-Slide Visual Render on Slide ${page.pageNumber}: ${renderedName}（含投影片完整排版、箭頭、框線與表格標註）]`
+      );
+    } else if (filteredImages.length > 0) {
+      lines.push(
+        `[Attached Images on Slide ${page.pageNumber}: ${filteredImages
+          .map((img) => img.filename)
+          .join(', ')}]`
+      );
+    }
+    if (!fullSlideMode && !page.slideText && !page.notesText && filteredImages.length === 0) {
+      continue;
+    }
+
+    const formattedPageText = stripControlChars(lines.join('\n')).trim();
+    textSections.push(formattedPageText);
+    pages.push({
+      pageNumber: page.pageNumber,
+      marker: `Slide ${page.pageNumber}`,
+      text: formattedPageText,
+      rawTextLength: page.slideText.length + page.notesText.length,
+      images: filteredImages,
+      needsVisionRender: Boolean(fullSlideMode),
+    });
+  }
+
+  const combinedText = textSections.join('\n\n').trim();
+  if (!combinedText && totalImages === 0) {
+    throw createHttpError('PPTX 中無法萃取出任何文字或有效圖片內容。', 400);
+  }
+
+  return {
+    text: combinedText,
+    format: 'pptx',
+    pageCount: rawPages.length,
+    filename,
+    pages,
+    totalImages,
+    hasImages: totalImages > 0,
+    filteredRepeatedImagesCount: repeatedHashes.size,
+    skippedMediaCount,
+    skippedMediaBytes,
+    skippedMediaEntries,
+    skippedOversizedImagesCount: oversizedImageCount,
+    archiveNonMediaBytes,
+  };
+}
+
+/**
+ * Inspect and selectively extract a .pptx directly from disk via native `zipinfo` + `unzip`
+ * (shell: false, process-group tracked, zero whole-file fs.readFile Buffer in Node RAM).
+ * Skips audio/video media files completely while enforcing all Zip Bomb & path-traversal rules.
+ * Falls back to `extractPptxFromBuffer` only when native `zipinfo`/`unzip` are unavailable on the host
+ * and the file is small enough to safely inspect in memory.
+ * @param {string} diskPath
+ * @param {string} filename
+ * @param {{ enableVision?: boolean, fullSlideMode?: boolean, validateOnly?: boolean, signal?: AbortSignal | null }} options
+ */
+export async function extractPptxFromDisk(
+  diskPath,
+  filename = 'slides.pptx',
+  { enableVision = true, fullSlideMode = false, validateOnly = false, signal = null } = {}
+) {
+  const resolvedPath = path.resolve(diskPath);
+  const headerSlice = await readFileHeaderSlice(resolvedPath, 4);
+  if (headerSlice.length < 4 || headerSlice[0] !== 0x50 || headerSlice[1] !== 0x4b) {
+    throw createHttpError(
+      '無效的 PPTX 檔案格式（缺少 ZIP/OOXML 檔頭標記）',
+      400,
+      'INVALID_FILE_MAGIC'
+    );
+  }
+
+  const tools = await detectConversionTools();
+  if (!tools.zipinfo?.available || !tools.unzip?.available) {
+    const stat = await fsp.stat(resolvedPath);
+    if (stat.size > 250 * 1024 * 1024) {
+      throw createHttpError(
+        '本機未安裝 unzip / zipinfo 工具，無法對超過 250 MB 的大型 .pptx 執行串流解壓，請先安裝系統套件 unzip。',
+        400
+      );
+    }
+    const fallbackBuf = await fsp.readFile(resolvedPath);
+    return extractPptxFromBuffer(fallbackBuf, filename, {
+      enableVision,
+      fullSlideMode,
+      validateOnly,
+    });
+  }
+
+  const listResult = await runTrackedToolProcess(
+    tools.zipinfo.path,
+    ['-l', '-T', resolvedPath],
+    {
+      signal,
+      timeoutMs: ZIP_TOOL_TIMEOUT_MS,
+      stageLabel: 'PPTX 目錄檢查（zipinfo）',
+    }
+  );
+
+  // Info-ZIP exit codes: 0 = ok, 1 = non-fatal warning (e.g. extra bytes at beginning)
+  if (listResult.code !== 0 && listResult.code !== 1) {
+    throw createHttpError(
+      `PPTX 解壓失敗（檔案可能已損毀或受密碼保護）：${(listResult.stderr || listResult.stdout).trim().slice(0, 180)}`,
+      400,
+      'CORRUPT_ARCHIVE'
+    );
+  }
+
+  const shouldUnzipEmbeddedMedia = Boolean(enableVision && !fullSlideMode && !validateOnly);
+  const checkEmbeddedMediaBudget = Boolean((enableVision && !fullSlideMode) || validateOnly);
+
+  let entryCount = 0;
+  let archiveCompressedBytes = 0;
+  let archiveDeclaredBytes = 0;
+  let extractedCompressedBytes = 0;
+  let extractedDeclaredBytes = 0;
+  let skippedMediaCount = 0;
+  let skippedMediaBytes = 0;
+  let skippedOversizedImagesCount = 0;
+  const skippedMediaEntries = [];
+  const slideEntries = [];
+  const wantedCoreEntries = [];
+  const wantedMediaEntries = [];
+
+  for (const rawLine of listResult.stdout.split(/\r?\n/)) {
+    const match = rawLine.match(ZIPINFO_ENTRY_LINE_REGEX);
+    if (!match) continue;
+
+    const mode = match[1];
+    const uncompressedSize = Number(match[2]);
+    const flags = match[3];
+    const compressedSize = Number(match[4]);
+    const rawName = match[5];
+
+    entryCount += 1;
+    if (entryCount > MAX_PPTX_ENTRIES) {
+      throw createHttpError(
+        `PPTX 解壓／內容超過安全限制：內部項目數超過安全上限（>${MAX_PPTX_ENTRIES} 筆，疑似 Zip Bomb）`,
+        413,
+        'CONTENT_SAFETY_LIMIT_EXCEEDED'
+      );
+    }
+
+    if (mode.startsWith('l') || !isSafeZipEntryPath(rawName)) {
+      throw createHttpError(
+        `PPTX 含有不安全的路徑或符號連結項目：「${stripControlChars(rawName).slice(0, 80)}」`,
+        400,
+        'UNSAFE_ZIP_PATH'
+      );
+    }
+
+    if (/^[BT]/.test(flags)) {
+      throw createHttpError(
+        'PPTX 含有受密碼保護或加密的內部項目，無法解析。',
+        400,
+        'CORRUPT_ARCHIVE'
+      );
+    }
+
+    const entryName = rawName.replace(/\\/g, '/');
+    if (mode.startsWith('d') || entryName.endsWith('/')) {
+      continue;
+    }
+
+    if (/\.(?:xml|rels)$/i.test(entryName) && uncompressedSize > MAX_PPTX_SINGLE_XML_BYTES) {
+      throw createHttpError(
+        `PPTX 解壓／內容超過安全限制：單一 XML 結構檔超過 ${formatBytesAsMbLabel(MAX_PPTX_SINGLE_XML_BYTES)} 安全上限（疑似 XML Zip Bomb）`,
+        413,
+        'CONTENT_SAFETY_LIMIT_EXCEEDED'
+      );
+    }
+
+    if (uncompressedSize >= PPTX_ENTRY_RATIO_CHECK_MIN_BYTES) {
+      const entryRatio = uncompressedSize / Math.max(1, compressedSize);
+      if (entryRatio > MAX_PPTX_COMPRESSION_RATIO) {
+        throw createHttpError(
+          `PPTX 解壓／內容超過安全限制：偵測到異常高壓縮比項目（${Math.round(entryRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+          413,
+          'CONTENT_SAFETY_LIMIT_EXCEEDED'
+        );
+      }
+    }
+
+    archiveCompressedBytes += compressedSize;
+    archiveDeclaredBytes += uncompressedSize;
+    if (archiveDeclaredBytes > PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES) {
+      const archiveRatio = archiveDeclaredBytes / Math.max(1, archiveCompressedBytes);
+      if (archiveRatio > MAX_PPTX_COMPRESSION_RATIO) {
+        throw createHttpError(
+          `PPTX 解壓／內容超過安全限制：壓縮檔整體膨脹倍率過高（${Math.round(archiveRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+          413,
+          'CONTENT_SAFETY_LIMIT_EXCEEDED'
+        );
+      }
+    }
+
+    const isMediaEntry = /^ppt\/media\/[^/]+$/i.test(entryName);
+    if (isMediaEntry && isSkippedPptxAudioVideoMedia(entryName)) {
+      skippedMediaCount += 1;
+      skippedMediaBytes += uncompressedSize;
+      skippedMediaEntries.push(entryName);
+      continue;
+    }
+
+    const isCore = isCorePptxXmlOrRels(entryName);
+    if (/^ppt\/slides\/slide\d+\.xml$/i.test(entryName)) {
+      slideEntries.push(entryName);
+    }
+
+    if (isMediaEntry && uncompressedSize > MAX_VISION_IMAGE_BYTES) {
+      skippedOversizedImagesCount += 1;
+      continue;
+    }
+
+    const countsTowardExtractBudget =
+      isCore ||
+      (checkEmbeddedMediaBudget && isMediaEntry && uncompressedSize >= MIN_EMBEDDED_IMAGE_BYTES);
+
+    if (countsTowardExtractBudget) {
+      extractedCompressedBytes += compressedSize;
+      extractedDeclaredBytes += uncompressedSize;
+      if (extractedDeclaredBytes > MAX_PPTX_UNCOMPRESSED_BYTES) {
+        throw createHttpError(
+          `PPTX 解壓／內容超過安全限制：投影片與圖片解壓容量超過 ${formatBytesAsMbLabel(MAX_PPTX_UNCOMPRESSED_BYTES)} 安全上限，請壓縮圖片或拆檔後再試`,
+          413,
+          'CONTENT_SAFETY_LIMIT_EXCEEDED'
+        );
+      }
+      if (extractedDeclaredBytes > PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES) {
+        const extractedRatio = extractedDeclaredBytes / Math.max(1, extractedCompressedBytes);
+        if (extractedRatio > MAX_PPTX_COMPRESSION_RATIO) {
+          throw createHttpError(
+            `PPTX 解壓／內容超過安全限制：解壓內容壓縮比異常（${Math.round(extractedRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
+          );
+        }
+      }
+    }
+
+    if (isCore) {
+      wantedCoreEntries.push(entryName);
+    } else if (
+      shouldUnzipEmbeddedMedia &&
+      isMediaEntry &&
+      uncompressedSize >= MIN_EMBEDDED_IMAGE_BYTES &&
+      uncompressedSize <= MAX_VISION_IMAGE_BYTES
+    ) {
+      wantedMediaEntries.push(entryName);
+    }
+  }
+
+  const archiveNonMediaBytes = Math.max(0, archiveDeclaredBytes - skippedMediaBytes);
+  if (fullSlideMode && archiveNonMediaBytes > MAX_PPTX_ARCHIVE_TOTAL_BYTES) {
+    throw createHttpError(
+      `PPTX 解壓／內容超過安全限制：整頁渲染模式下簡報非影音內容總解壓容量超過 ${formatBytesAsMbLabel(MAX_PPTX_ARCHIVE_TOTAL_BYTES)} 安全上限`,
+      413,
+      'CONTENT_SAFETY_LIMIT_EXCEEDED'
+    );
+  }
+
+  if (slideEntries.length === 0) {
+    throw createHttpError('PPTX 中找不到任何投影片（ppt/slides/slide*.xml）', 400);
+  }
+
+  const entriesToExtract = validateOnly
+    ? [slideEntries[0]]
+    : [...wantedCoreEntries, ...wantedMediaEntries];
+
+  const workDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'quiz-pptx-stream-'));
+  const unzipped = Object.create(null);
+
+  try {
+    const BATCH_SIZE = 150;
+    for (let i = 0; i < entriesToExtract.length; i += BATCH_SIZE) {
+      const batch = entriesToExtract.slice(i, i + BATCH_SIZE);
+      const escapedArgs = batch.map((name) => escapeInfoZipEntryArg(name));
+      const res = await runTrackedToolProcess(
+        tools.unzip.path,
+        ['-qq', '-o', resolvedPath, ...escapedArgs, '-d', workDir],
+        {
+          cwd: workDir,
+          signal,
+          timeoutMs: ZIP_TOOL_TIMEOUT_MS,
+          stageLabel: 'PPTX 選擇性解壓（unzip）',
+        }
+      );
+      if (res.code !== 0 && res.code !== 1) {
+        throw createHttpError(
+          `PPTX 解壓失敗（檔案可能已損毀或受密碼保護）：${(res.stderr || res.stdout).trim().slice(0, 180)}`,
+          400,
+          'CORRUPT_ARCHIVE'
+        );
+      }
+    }
+
+    const realWorkDir = await fsp.realpath(workDir);
+    let actualUnzippedBytes = 0;
+
+    for (const entryName of entriesToExtract) {
+      const targetPath = path.resolve(workDir, entryName);
+      if (!targetPath.startsWith(`${path.resolve(workDir)}${path.sep}`)) {
+        throw createHttpError(`PPTX 含有不安全的解壓路徑：「${entryName}」`, 400, 'UNSAFE_ZIP_PATH');
+      }
+      let lstat;
+      try {
+        lstat = await fsp.lstat(targetPath);
+      } catch {
+        continue;
+      }
+      if (lstat.isSymbolicLink() || !lstat.isFile()) {
+        throw createHttpError(`PPTX 含有不安全的符號連結或非檔案項目：「${entryName}」`, 400, 'UNSAFE_ZIP_PATH');
+      }
+      const realTarget = await fsp.realpath(targetPath);
+      if (!realTarget.startsWith(`${realWorkDir}${path.sep}`)) {
+        throw createHttpError(`PPTX 解壓目標超出安全暫存目錄：「${entryName}」`, 400, 'UNSAFE_ZIP_PATH');
+      }
+
+      if (/\.(?:xml|rels)$/i.test(entryName) && lstat.size > MAX_PPTX_SINGLE_XML_BYTES) {
+        throw createHttpError(
+          `PPTX 解壓／內容超過安全限制：單一 XML 實際解壓大小超過 ${formatBytesAsMbLabel(MAX_PPTX_SINGLE_XML_BYTES)} 安全上限`,
+          413,
+          'CONTENT_SAFETY_LIMIT_EXCEEDED'
+        );
+      }
+      actualUnzippedBytes += lstat.size;
+      if (actualUnzippedBytes > MAX_PPTX_UNCOMPRESSED_BYTES) {
+        throw createHttpError(
+          `PPTX 解壓／內容超過安全限制：實際解壓大小超過 ${formatBytesAsMbLabel(MAX_PPTX_UNCOMPRESSED_BYTES)} 安全上限`,
+          413,
+          'CONTENT_SAFETY_LIMIT_EXCEEDED'
+        );
+      }
+
+      if (!validateOnly) {
+        unzipped[entryName] = await fsp.readFile(realTarget);
+      }
+    }
+  } finally {
+    await fsp.rm(workDir, { recursive: true, force: true }).catch(() => {});
+  }
+
+  if (validateOnly) {
+    return {
+      text: '',
+      format: 'pptx',
+      pageCount: slideEntries.length,
+      filename,
+      pages: [],
+      totalImages: 0,
+      hasImages: false,
+      filteredRepeatedImagesCount: 0,
+      skippedMediaCount,
+      skippedMediaBytes,
+      skippedMediaEntries,
+      skippedOversizedImagesCount,
+      archiveNonMediaBytes,
+    };
+  }
+
+  return assemblePptxDocumentFromUnzipped(unzipped, filename, {
+    shouldUnzipEmbeddedMedia,
+    fullSlideMode,
+    validateOnly: false,
+    skippedMediaCount,
+    skippedMediaBytes,
+    skippedMediaEntries,
+    skippedOversizedImagesCount,
+    archiveNonMediaBytes,
+  });
+}
+
+/**
+ * Strip embedded audio/video media files from a .pptx on disk into a lightweight temporary .pptx
+ * (using native `unzip -x` + `zip -0 -r`) before passing to LibreOffice headless `full_slide` conversion.
+ * Never loads the original media bytes into Node RAM or writes them to disk.
+ * Caller MUST invoke the returned `cleanup()` in a `finally` block.
+ */
+async function createMediaStrippedPptxForSoffice(
+  diskPath,
+  skippedMediaEntries = [],
+  { signal = null } = {}
+) {
+  const tools = await detectConversionTools();
+  if (!tools.unzip?.available || !tools.zip?.available || skippedMediaEntries.length === 0) {
+    return null;
+  }
+
+  const workDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'quiz-pptx-strip-'));
+  const extractDir = path.join(workDir, 'extracted');
+  const strippedPptxPath = path.join(workDir, 'stripped.pptx');
+  await fsp.mkdir(extractDir, { recursive: true, mode: 0o700 });
+
+  const cleanup = async () => {
+    await fsp.rm(workDir, { recursive: true, force: true }).catch(() => {});
+  };
+
+  try {
+    const excludeArgs = skippedMediaEntries.map((name) => escapeInfoZipEntryArg(name));
+    const unzipRes = await runTrackedToolProcess(
+      tools.unzip.path,
+      ['-qq', '-o', path.resolve(diskPath), '-d', extractDir, '-x', ...excludeArgs],
+      {
+        cwd: workDir,
+        signal,
+        timeoutMs: ZIP_TOOL_TIMEOUT_MS,
+        stageLabel: 'PPTX 剝離影音媒體（unzip）',
+      }
+    );
+    if (unzipRes.code !== 0 && unzipRes.code !== 1) {
+      await cleanup();
+      return null;
+    }
+
+    const zipRes = await runTrackedToolProcess(
+      tools.zip.path,
+      ['-qq', '-0', '-r', strippedPptxPath, '.'],
+      {
+        cwd: extractDir,
+        signal,
+        timeoutMs: ZIP_TOOL_TIMEOUT_MS,
+        stageLabel: 'PPTX 建立無影音暫存檔（zip）',
+      }
+    );
+    if (zipRes.code !== 0) {
+      await cleanup();
+      return null;
+    }
+
+    await fsp.rm(extractDir, { recursive: true, force: true }).catch(() => {});
+    return { strippedPptxPath, cleanup };
+  } catch (err) {
+    await cleanup();
+    if (err?.isAborted || err?.isTimeout) {
+      throw err;
+    }
+    return null;
+  }
+}
+
 /**
  * Extract structured slide text, speaker notes, and deduplicated valid images from a .pptx buffer.
  * Enforces Zip Bomb limits (entry count, path safety, single-XML cap, compression ratio limit,
@@ -544,230 +1364,14 @@ export function extractPptxFromBuffer(
     }
   }
 
-  const allSlideMap = new Map();
-  for (const name of Object.keys(unzipped)) {
-    const m = name.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
-    if (m) {
-      allSlideMap.set(name, { name, fileSlideNum: Number(m[1]) });
-    }
-  }
-
-  if (allSlideMap.size === 0) {
-    throw createHttpError('PPTX 中找不到任何投影片（ppt/slides/slide*.xml）', 400);
-  }
-
-  if (validateOnly) {
-    return {
-      text: '',
-      format: 'pptx',
-      pageCount: allSlideMap.size,
-      filename,
-      pages: [],
-      totalImages: 0,
-      hasImages: false,
-      filteredRepeatedImagesCount: 0,
-      skippedMediaCount,
-      skippedMediaBytes,
-    };
-  }
-
-  // Respect presentation.xml <p:sldIdLst> display order when present so Slide N matches LibreOffice PDF page N.
-  const orderedSlideFiles = [];
-  const seenSlidePaths = new Set();
-  if (unzipped['ppt/presentation.xml'] && unzipped['ppt/_rels/presentation.xml.rels']) {
-    const presXml = Buffer.from(unzipped['ppt/presentation.xml']).toString('utf8');
-    const presRelsXml = Buffer.from(unzipped['ppt/_rels/presentation.xml.rels']).toString('utf8');
-    const relIdToTarget = new Map();
-    const relTagRegex = /<Relationship\b([^>]*?)\/?>/gi;
-    let rm;
-    while ((rm = relTagRegex.exec(presRelsXml)) !== null) {
-      const attrs = rm[1];
-      const idMatch = attrs.match(/\bId\s*=\s*["']([^"']+)["']/i);
-      const targetMatch = attrs.match(/\bTarget\s*=\s*["']([^"']+)["']/i);
-      if (idMatch && targetMatch) {
-        relIdToTarget.set(idMatch[1], targetMatch[1]);
-      }
-    }
-    const sldIdRegex = /<(?:[a-zA-Z0-9_]+:)?sldId\b[^>]*?\br:id\s*=\s*["']([^"']+)["'][^>]*?\/?>/gi;
-    let sm;
-    while ((sm = sldIdRegex.exec(presXml)) !== null) {
-      const relTarget = relIdToTarget.get(sm[1]);
-      if (!relTarget) continue;
-      const resolved = resolvePptxRelPath('ppt/presentation.xml', relTarget);
-      if (resolved && allSlideMap.has(resolved) && !seenSlidePaths.has(resolved)) {
-        seenSlidePaths.add(resolved);
-        orderedSlideFiles.push(allSlideMap.get(resolved));
-      }
-    }
-  }
-
-  const remainingSlides = Array.from(allSlideMap.values())
-    .filter((item) => !seenSlidePaths.has(item.name))
-    .sort((a, b) => a.fileSlideNum - b.fileSlideNum);
-  orderedSlideFiles.push(...remainingSlides);
-
-  const rawPages = [];
-  const hashSlideMap = new Map(); // sha256 -> Set<slideNum>
-
-  for (let idx = 0; idx < orderedSlideFiles.length; idx += 1) {
-    const { name: slidePath, fileSlideNum } = orderedSlideFiles[idx];
-    const displaySlideNum = idx + 1;
-    const slideXml = Buffer.from(unzipped[slidePath]).toString('utf8');
-    const slideText = extractDrawingMlText(slideXml);
-
-    const relsPath = `ppt/slides/_rels/slide${fileSlideNum}.xml.rels`;
-    const relsXml = unzipped[relsPath] ? Buffer.from(unzipped[relsPath]).toString('utf8') : '';
-    const rels = relsXml ? parseRelationshipTargets(relsXml) : [];
-
-    // Locate speaker notes via relationships first, then fallback to notesSlideN.xml.
-    let notesPath = null;
-    for (const rel of rels) {
-      if (rel.type.toLowerCase().includes('notesslide') || /notesSlide\d+\.xml$/i.test(rel.target)) {
-        const resolved = resolvePptxRelPath(slidePath, rel.target);
-        if (resolved && unzipped[resolved]) {
-          notesPath = resolved;
-          break;
-        }
-      }
-    }
-    if (!notesPath) {
-      const fallbackNotes = `ppt/notesSlides/notesSlide${fileSlideNum}.xml`;
-      if (unzipped[fallbackNotes]) {
-        notesPath = fallbackNotes;
-      }
-    }
-
-    const notesText = notesPath
-      ? extractDrawingMlText(Buffer.from(unzipped[notesPath]).toString('utf8'))
-      : '';
-
-    const candidateImages = [];
-    if (shouldUnzipEmbeddedMedia) {
-      const seenMediaOnSlide = new Set();
-      for (const rel of rels) {
-        if (!rel.type.toLowerCase().includes('/image') && !/\/media\//i.test(rel.target)) {
-          continue;
-        }
-        const mediaPath = resolvePptxRelPath(slidePath, rel.target);
-        if (!mediaPath || !unzipped[mediaPath] || seenMediaOnSlide.has(mediaPath)) {
-          continue;
-        }
-        seenMediaOnSlide.add(mediaPath);
-
-        const mediaBuf = Buffer.from(unzipped[mediaPath]);
-        if (mediaBuf.byteLength < MIN_EMBEDDED_IMAGE_BYTES) {
-          continue; // Skip tiny decorative icons < 3 KB
-        }
-        const imgFormat = detectAllowedImageFormat(mediaBuf);
-        if (!imgFormat) {
-          continue; // Only allow PNG / JPEG / WEBP
-        }
-
-        const sha256 = crypto.createHash('sha256').update(mediaBuf).digest('hex');
-        if (!hashSlideMap.has(sha256)) {
-          hashSlideMap.set(sha256, new Set());
-        }
-        hashSlideMap.get(sha256).add(displaySlideNum);
-
-        candidateImages.push({
-          sha256,
-          ext: imgFormat.ext,
-          mime: imgFormat.mime,
-          buffer: mediaBuf,
-          byteLength: mediaBuf.byteLength,
-        });
-      }
-    }
-
-    rawPages.push({
-      pageNumber: displaySlideNum,
-      marker: `Slide ${displaySlideNum}`,
-      slideText,
-      notesText,
-      candidateImages,
-    });
-  }
-
-  // Filter out repeated logos/watermarks appearing on > 50% of slides (when deck has >= 3 slides).
-  const repeatedHashes = new Set();
-  if (rawPages.length >= 3) {
-    for (const [hash, slideSet] of hashSlideMap.entries()) {
-      if (slideSet.size / rawPages.length > REPEATED_IMAGE_SLIDE_RATIO) {
-        repeatedHashes.add(hash);
-      }
-    }
-  }
-
-  const pages = [];
-  const textSections = [];
-  let totalImages = 0;
-
-  for (const page of rawPages) {
-    const filteredImages = fullSlideMode
-      ? []
-      : page.candidateImages
-          .filter((img) => !repeatedHashes.has(img.sha256))
-          .map((img, idx) => ({
-            filename: `slide-${String(page.pageNumber).padStart(2, '0')}-img-${idx + 1}.${img.ext}`,
-            mime: img.mime,
-            buffer: img.buffer,
-            byteLength: img.byteLength,
-          }));
-
-    totalImages += fullSlideMode ? 1 : filteredImages.length;
-
-    const lines = [`--- [Slide ${page.pageNumber}] ---`];
-    if (page.slideText) {
-      lines.push(page.slideText);
-    }
-    if (page.notesText) {
-      lines.push(`[Speaker Notes]\n${page.notesText}`);
-    }
-    if (fullSlideMode) {
-      const renderedName = `page-${String(page.pageNumber).padStart(3, '0')}.png`;
-      lines.push(
-        `[Full-Slide Visual Render on Slide ${page.pageNumber}: ${renderedName}（含投影片完整排版、箭頭、框線與表格標註）]`
-      );
-    } else if (filteredImages.length > 0) {
-      lines.push(
-        `[Attached Images on Slide ${page.pageNumber}: ${filteredImages
-          .map((img) => img.filename)
-          .join(', ')}]`
-      );
-    }
-    if (!fullSlideMode && !page.slideText && !page.notesText && filteredImages.length === 0) {
-      continue;
-    }
-
-    const formattedPageText = stripControlChars(lines.join('\n')).trim();
-    textSections.push(formattedPageText);
-    pages.push({
-      pageNumber: page.pageNumber,
-      marker: `Slide ${page.pageNumber}`,
-      text: formattedPageText,
-      rawTextLength: page.slideText.length + page.notesText.length,
-      images: filteredImages,
-      needsVisionRender: Boolean(fullSlideMode),
-    });
-  }
-
-  const combinedText = textSections.join('\n\n').trim();
-  if (!combinedText && totalImages === 0) {
-    throw createHttpError('PPTX 中無法萃取出任何文字或有效圖片內容。', 400);
-  }
-
-  return {
-    text: combinedText,
-    format: 'pptx',
-    pageCount: rawPages.length,
-    filename,
-    pages,
-    totalImages,
-    hasImages: totalImages > 0,
-    filteredRepeatedImagesCount: repeatedHashes.size,
+  return assemblePptxDocumentFromUnzipped(unzipped, filename, {
+    shouldUnzipEmbeddedMedia,
+    fullSlideMode,
+    validateOnly,
     skippedMediaCount,
     skippedMediaBytes,
-  };
+    archiveNonMediaBytes: Math.max(0, archiveDeclaredBytes - skippedMediaBytes),
+  });
 }
 
 function sendSignalToProcessGroup(child, sig) {
@@ -1009,21 +1613,42 @@ export async function renderPptxFullSlidesToPngBuffers(
   slideNumbers = [],
   { maxImages = MAX_VISION_IMAGES_PER_BATCH, signal = null } = {}
 ) {
-  const bufForValidation =
-    typeof pptxSource === 'string' ? await fsp.readFile(pptxSource) : pptxSource;
-  const parsed = extractPptxFromBuffer(bufForValidation, 'slides.pptx', {
-    enableVision: false,
-    fullSlideMode: true,
-  });
+  const isDisk = typeof pptxSource === 'string' && pptxSource.trim().length > 0;
+  const parsed = isDisk
+    ? await extractPptxFromDisk(pptxSource, 'slides.pptx', {
+        enableVision: false,
+        fullSlideMode: true,
+        signal,
+      })
+    : extractPptxFromBuffer(pptxSource, 'slides.pptx', {
+        enableVision: false,
+        fullSlideMode: true,
+      });
   const targetSlides =
     Array.isArray(slideNumbers) && slideNumbers.length > 0
       ? slideNumbers
       : parsed.pages.map((p) => p.pageNumber);
-  const pdfBuffer = await convertPresentationToPdfBuffer(pptxSource, {
-    ext: '.pptx',
-    signal,
-  });
-  return renderPdfPagesToPngBuffers(pdfBuffer, targetSlides, { maxImages, signal });
+
+  let stripped = null;
+  try {
+    if (isDisk && Array.isArray(parsed.skippedMediaEntries) && parsed.skippedMediaEntries.length > 0) {
+      stripped = await createMediaStrippedPptxForSoffice(pptxSource, parsed.skippedMediaEntries, {
+        signal,
+      });
+    }
+    const pdfBuffer = await convertPresentationToPdfBuffer(
+      stripped ? stripped.strippedPptxPath : pptxSource,
+      {
+        ext: '.pptx',
+        signal,
+      }
+    );
+    return await renderPdfPagesToPngBuffers(pdfBuffer, targetSlides, { maxImages, signal });
+  } finally {
+    if (stripped?.cleanup) {
+      await stripped.cleanup();
+    }
+  }
 }
 
 /**
@@ -1078,15 +1703,8 @@ export async function renderPdfPagesToPngBuffers(
       return [];
     }
 
-    for (const pageNum of uniquePages) {
-      if (signal?.aborted) {
-        throw createExtractorAbortError(signal, '渲染圖片');
-      }
-
-      const filename = `page-${String(pageNum).padStart(3, '0')}.png`;
-      const outPngPath = path.join(workDir, filename);
-
-      await new Promise((resolve, reject) => {
+    const renderPageAtDpi = (pageNum, outPngPath, dpi) =>
+      new Promise((resolve, reject) => {
         if (signal?.aborted) {
           reject(createExtractorAbortError(signal, '渲染圖片'));
           return;
@@ -1105,7 +1723,7 @@ export async function renderPdfPagesToPngBuffers(
             '-dBATCH',
             '-dNOPAUSE',
             '-sDEVICE=png16m',
-            '-r140',
+            `-r${dpi}`,
             `-dFirstPage=${pageNum}`,
             `-dLastPage=${pageNum}`,
             `-sOutputFile=${outPngPath}`,
@@ -1210,8 +1828,33 @@ export async function renderPdfPagesToPngBuffers(
         });
       });
 
-      const pngBuf = await fsp.readFile(outPngPath);
-      if (detectAllowedImageFormat(pngBuf)?.ext === 'png') {
+    for (const pageNum of uniquePages) {
+      if (signal?.aborted) {
+        throw createExtractorAbortError(signal, '渲染圖片');
+      }
+
+      const filename = `page-${String(pageNum).padStart(3, '0')}.png`;
+      const outPngPath = path.join(workDir, filename);
+
+      const candidateDpis = [GS_RENDER_DPI];
+      if (GS_RENDER_DPI > 96) candidateDpis.push(96);
+      if (GS_RENDER_DPI > 72) candidateDpis.push(72);
+
+      let pngBuf = null;
+      for (const dpi of candidateDpis) {
+        await renderPageAtDpi(pageNum, outPngPath, dpi);
+        const buf = await fsp.readFile(outPngPath);
+        pngBuf = buf;
+        if (buf.byteLength <= MAX_VISION_IMAGE_BYTES) {
+          break;
+        }
+      }
+
+      if (
+        pngBuf &&
+        pngBuf.byteLength <= MAX_VISION_IMAGE_BYTES &&
+        detectAllowedImageFormat(pngBuf)?.ext === 'png'
+      ) {
         rendered.push({
           filename,
           mime: 'image/png',
@@ -1228,7 +1871,11 @@ export async function renderPdfPagesToPngBuffers(
   }
 }
 
-async function extractPdfDocument(buffer, decodedName, { enableVision = false } = {}) {
+async function extractPdfDocument(
+  buffer,
+  decodedName,
+  { enableVision = false, retainBuffer = true } = {}
+) {
   // Verify %PDF- magic header within the first 1024 bytes before invoking pdfjs.
   const headerSlice = buffer.subarray(0, Math.min(buffer.length, 1024));
   if (headerSlice.indexOf('%PDF-') === -1) {
@@ -1247,8 +1894,13 @@ async function extractPdfDocument(buffer, decodedName, { enableVision = false } 
     );
   }
 
+  const zeroCopyPdfView = new Uint8Array(
+    buffer.buffer,
+    buffer.byteOffset,
+    buffer.byteLength
+  );
   const loadingTask = pdfjsLib.getDocument({
-    data: new Uint8Array(buffer),
+    data: zeroCopyPdfView,
     useSystemFonts: true,
     isEvalSupported: false,
     disableFontFace: true,
@@ -1346,7 +1998,7 @@ async function extractPdfDocument(buffer, decodedName, { enableVision = false } 
     pages,
     totalImages: hasGs ? visionCandidateCount : 0,
     hasImages: hasGs && visionCandidateCount > 0,
-    pdfBuffer: buffer,
+    pdfBuffer: retainBuffer ? buffer : null,
   };
 }
 
@@ -1532,8 +2184,7 @@ export async function validateUploadedFileOnDisk({
         'INVALID_FILE_MAGIC'
       );
     }
-    const buf = await fsp.readFile(filePath);
-    const pptxMeta = extractPptxFromBuffer(buf, decodedName, {
+    const pptxMeta = await extractPptxFromDisk(filePath, decodedName, {
       enableVision: false,
       fullSlideMode: false,
       validateOnly: true,
@@ -1652,35 +2303,70 @@ export async function extractDocumentFromBuffer(
       const gsOk = Boolean(tools.gs?.available && tools.gs?.path);
 
       if (sofficeOk && gsOk) {
-        // Validate OOXML structure & Zip Bomb limits BEFORE invoking LibreOffice on the disk file
-        let pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
-        const fullSlideDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
-          enableVision: false,
-          fullSlideMode: true,
-        });
-        if (!hasBuffer) {
-          pptxBuf = null; // Release buffer before spawning headless LibreOffice on diskPath
+        // Validate OOXML structure & Zip Bomb limits via disk streaming BEFORE invoking LibreOffice
+        const fullSlideDoc = hasDiskPath
+          ? await extractPptxFromDisk(diskPath, decodedName, {
+              enableVision: false,
+              fullSlideMode: true,
+              signal,
+            })
+          : extractPptxFromBuffer(buffer, decodedName, {
+              enableVision: false,
+              fullSlideMode: true,
+            });
+
+        let stripped = null;
+        let mediaStripWarning = null;
+        try {
+          if (
+            hasDiskPath &&
+            Array.isArray(fullSlideDoc.skippedMediaEntries) &&
+            fullSlideDoc.skippedMediaEntries.length > 0
+          ) {
+            stripped = await createMediaStrippedPptxForSoffice(
+              diskPath,
+              fullSlideDoc.skippedMediaEntries,
+              { signal }
+            );
+            if (!stripped) {
+              mediaStripWarning =
+                '此簡報內含影音檔且本機無法預先剝離影音，已改以原始磁碟檔透過隔離 LibreOffice 轉檔。';
+              console.warn(`[local-admin] ${mediaStripWarning}`);
+            }
+          }
+          const pdfBuffer = await convertPresentationToPdfBuffer(
+            stripped ? stripped.strippedPptxPath : hasDiskPath ? diskPath : buffer,
+            {
+              ext: '.pptx',
+              signal,
+            }
+          );
+          return {
+            ...fullSlideDoc,
+            pptxVisionMode: 'full_slide',
+            requestedPptxVisionMode: 'full_slide',
+            visionFallbackWarning: mediaStripWarning,
+            pdfBuffer,
+          };
+        } finally {
+          if (stripped?.cleanup) {
+            await stripped.cleanup();
+          }
         }
-        const pdfBuffer = await convertPresentationToPdfBuffer(hasDiskPath ? diskPath : buffer, {
-          ext: '.pptx',
-          signal,
-        });
-        return {
-          ...fullSlideDoc,
-          pptxVisionMode: 'full_slide',
-          requestedPptxVisionMode: 'full_slide',
-          visionFallbackWarning: null,
-          pdfBuffer,
-        };
       }
 
       const missingToolLabel = !sofficeOk ? 'LibreOffice（soffice）' : 'Ghostscript（gs）';
       const fallbackWarning = `本機未偵測到 ${missingToolLabel}，無法執行 PPTX 整頁渲染（full_slide），已自動安全退回「內嵌圖片萃取（embedded）」模式。`;
-      const pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
-      const embeddedDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
-        enableVision: true,
-        fullSlideMode: false,
-      });
+      const embeddedDoc = hasDiskPath
+        ? await extractPptxFromDisk(diskPath, decodedName, {
+            enableVision: true,
+            fullSlideMode: false,
+            signal,
+          })
+        : extractPptxFromBuffer(buffer, decodedName, {
+            enableVision: true,
+            fullSlideMode: false,
+          });
       return {
         ...embeddedDoc,
         pptxVisionMode: 'embedded',
@@ -1689,11 +2375,16 @@ export async function extractDocumentFromBuffer(
       };
     }
 
-    const pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
-    const embeddedDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
-      enableVision,
-      fullSlideMode: false,
-    });
+    const embeddedDoc = hasDiskPath
+      ? await extractPptxFromDisk(diskPath, decodedName, {
+          enableVision,
+          fullSlideMode: false,
+          signal,
+        })
+      : extractPptxFromBuffer(buffer, decodedName, {
+          enableVision,
+          fullSlideMode: false,
+        });
     return {
       ...embeddedDoc,
       pptxVisionMode: 'embedded',
@@ -1748,9 +2439,12 @@ export async function extractDocumentFromBuffer(
       }
     }
     const pdfBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
-    const extractedPdf = await extractPdfDocument(pdfBuf, decodedName, { enableVision });
+    const extractedPdf = await extractPdfDocument(pdfBuf, decodedName, {
+      enableVision,
+      retainBuffer: !hasDiskPath,
+    });
     if (hasDiskPath) {
-      // Allow Ghostscript to render directly from diskPath when still valid, while keeping pdfBuffer fallback
+      // Ghostscript renders directly from diskPath so Node does not retain a multi-hundred-MB pdfBuffer
       extractedPdf.pdfPath = diskPath;
     }
     return extractedPdf;

@@ -1,12 +1,15 @@
 import crypto from 'node:crypto';
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import {
   JOBS_FILE_PATH,
   MATERIALS_FILE_PATH,
   REVIEW_QUEUE_FILE_PATH,
   SCHEDULER_FILE_PATH,
   STATE_DIR_PATH,
+  STATE_INBOX_DIR,
   STATE_TMP_UPLOADS_DIR,
   STATE_UPLOADS_DIR,
 } from './config.js';
@@ -128,6 +131,7 @@ export async function ensureStateDirectories() {
   await fs.mkdir(STATE_DIR_PATH, { recursive: true });
   await fs.mkdir(STATE_UPLOADS_DIR, { recursive: true });
   await fs.mkdir(STATE_TMP_UPLOADS_DIR, { recursive: true, mode: 0o700 });
+  await fs.mkdir(STATE_INBOX_DIR, { recursive: true });
 }
 
 export async function readMaterialsState() {
@@ -252,7 +256,8 @@ export function resolveStoredUploadPath(storedFilename) {
 
 /**
  * Atomically persist an uploaded raw material (from a disk path or Buffer) into local-admin/.state/uploads/.
- * Uses file streaming when source is a file path so 250 MB presentations never need to sit in Node RAM.
+ * Uses pure disk streams (createReadStream -> createWriteStream) when source is a file path
+ * so up to 1 GB presentations never need to be loaded into Node RAM.
  * @param {string} materialId
  * @param {string} extWithDot
  * @param {Buffer | string} sourceBufferOrPath
@@ -273,7 +278,10 @@ export async function saveUploadedMaterialFile(materialId, extWithDot, sourceBuf
   let renamed = false;
   try {
     if (typeof sourceBufferOrPath === 'string' && sourceBufferOrPath.trim()) {
-      await fs.copyFile(sourceBufferOrPath, tmpPath);
+      await pipeline(
+        fsSync.createReadStream(sourceBufferOrPath),
+        fsSync.createWriteStream(tmpPath, { flags: 'w', mode: 0o600 })
+      );
       const fh = await fs.open(tmpPath, 'r+');
       try {
         await fh.chmod(0o600);

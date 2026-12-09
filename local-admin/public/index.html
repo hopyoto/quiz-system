@@ -99,7 +99,7 @@
 
           <form id="generate-form" class="form-grid">
             <div class="field col-span-2">
-              <label for="gen-file">上傳學習資料（支援 .pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>250</span> MB，大檔自動分塊上傳）</label>
+              <label for="gen-file">上傳學習資料（支援 .pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>1024</span> MB，大檔自動分塊上傳）</label>
               <input id="gen-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" />
             </div>
 
@@ -349,7 +349,7 @@
 
             <form id="material-upload-form" class="form-grid">
               <div class="field col-span-2">
-                <label for="mat-file">選擇教材檔案（.pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>250</span> MB，大檔自動分塊上傳）</label>
+                <label for="mat-file">選擇教材檔案（.pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>1024</span> MB，大檔自動分塊上傳）</label>
                 <input id="mat-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" required />
               </div>
 
@@ -455,6 +455,32 @@
             </form>
 
             <div id="mat-error-box" class="alert alert-danger hidden"></div>
+
+            <div class="inbox-panel">
+              <div class="row-between inbox-header">
+                <div>
+                  <h3>從本機收件匣匯入（超大檔免走 HTTP 上傳）</h3>
+                  <p class="help-text">
+                    若簡報或講義體積龐大，可直接將檔案複製至本機收件匣目錄，免經瀏覽器分塊上傳，系統會套用上方設定（標籤、難度、看圖模式與模型）並執行完整安全驗證後匯入教材庫。
+                  </p>
+                </div>
+                <button id="inbox-refresh-btn" type="button" class="btn btn-secondary btn-sm">
+                  重新整理收件匣
+                </button>
+              </div>
+              <div class="inbox-path-box">
+                <div><strong>WSL / Linux 路徑：</strong><code>~/quiz-system/local-admin/.state/inbox/</code></div>
+                <div><strong>Windows 檔案總管：</strong><code>\\wsl.localhost\&lt;WSL發行版名稱&gt;\home\&lt;使用者名稱&gt;\quiz-system\local-admin\.state\inbox\</code>（或於 WSL 執行 <code>explorer.exe ~/quiz-system/local-admin/.state/inbox</code>）</div>
+              </div>
+              <div class="inbox-options-row">
+                <label class="checkbox-label">
+                  <input id="inbox-keep-original" type="checkbox" checked />
+                  <span>匯入後保留收件匣原檔（取消勾選則於匯入成功後自動移除原檔）</span>
+                </label>
+              </div>
+              <div id="inbox-error-box" class="alert alert-danger hidden"></div>
+              <div id="inbox-file-list" class="inbox-list"></div>
+            </div>
           </div>
 
           <div class="card">
@@ -556,7 +582,7 @@
 
             <form id="past-exam-ai-form" class="form-grid">
               <div class="field col-span-2">
-                <label for="exam-file">上傳考古題檔案（.pdf、.pptx、.md、.txt，最大 <span data-max-upload-mb>250</span> MB）</label>
+                <label for="exam-file">上傳考古題檔案（.pdf、.pptx、.md、.txt，最大 <span data-max-upload-mb>1024</span> MB）</label>
                 <input id="exam-file" name="file" type="file" accept=".pdf,.pptx,.md,.txt,.markdown" />
               </div>
 

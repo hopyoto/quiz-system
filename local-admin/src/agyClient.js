@@ -13,6 +13,7 @@ import {
   MAX_AGY_STDERR_BYTES,
   MAX_PAST_EXAM_REF_CHARS,
   MAX_PROMPT_UTF8_BYTES,
+  MAX_VISION_IMAGE_BYTES,
   MAX_VISION_IMAGES_PER_BATCH,
   SCHEMA_FILE_PATH,
   VALID_EFFORT_LEVELS,
@@ -871,11 +872,16 @@ async function execAgyOnce({
 
   // Create a fresh 0700 working directory per invocation containing ONLY this batch's safe image files (if any).
   const isolatedWorkDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'quiz-agy-work-'));
-  const allowVisionReadFile = Array.isArray(images) && images.length > 0;
+  const boundedImages = Array.isArray(images)
+    ? images
+        .filter((img) => Buffer.isBuffer(img?.buffer) && img.buffer.byteLength <= MAX_VISION_IMAGE_BYTES)
+        .slice(0, MAX_VISION_IMAGES_PER_BATCH)
+    : [];
+  const allowVisionReadFile = boundedImages.length > 0;
 
   try {
     if (allowVisionReadFile) {
-      for (const img of images) {
+      for (const img of boundedImages) {
         const fname = path.basename(String(img?.filename ?? ''));
         if (!SAFE_VISION_FILENAME_REGEX.test(fname) || !Buffer.isBuffer(img?.buffer)) {
           throw createHttpError(`無效的沙盒圖片檔名或內容：${fname}`, 400);
