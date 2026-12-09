@@ -105,19 +105,26 @@ function spawnIsolatedAgy(command, args, { cwd = os.tmpdir(), stdinText = null }
 export function terminateChildProcessGroup(child, forceAfterMs = 3000) {
   if (!child) return;
 
-  const sendSignal = (sig) => {
-    if (process.platform !== 'win32' && typeof child.pid === 'number' && child.pid > 0) {
+  const pgid =
+    process.platform !== 'win32' && typeof child.pid === 'number' && child.pid > 0
+      ? child.pid
+      : null;
+
+  const sendSignal = (sig, { groupOnly = false } = {}) => {
+    if (pgid) {
       try {
-        process.kill(-child.pid, sig);
+        process.kill(-pgid, sig);
         return;
       } catch (err) {
         if (err && err.code === 'ESRCH') return;
       }
     }
-    try {
-      child.kill(sig);
-    } catch {
-      // Child already exited.
+    if (!groupOnly && child.exitCode === null && child.signalCode === null) {
+      try {
+        child.kill(sig);
+      } catch {
+        // Child already exited.
+      }
     }
   };
 
@@ -125,9 +132,7 @@ export function terminateChildProcessGroup(child, forceAfterMs = 3000) {
 
   if (forceAfterMs > 0) {
     const killTimer = setTimeout(() => {
-      if (child.exitCode === null && child.signalCode === null) {
-        sendSignal('SIGKILL');
-      }
+      sendSignal('SIGKILL', { groupOnly: child.exitCode !== null || child.signalCode !== null });
     }, forceAfterMs);
     killTimer.unref();
   } else {
@@ -146,10 +151,40 @@ export function terminateAllActiveAgyProcesses({ immediate = false } = {}) {
   activeChildProcesses.clear();
 }
 
-function createAbortError(message = '請求已取消，已中止進行中的 agy 子行程。') {
+export const ABORT_REASONS = Object.freeze({
+  MANUAL_CANCEL: 'manual_cancel',
+  SERVER_SHUTDOWN: 'server_shutdown',
+  CLIENT_DISCONNECTED: 'client_disconnected',
+  REQUEST_DEADLINE_EXCEEDED: 'request_deadline_exceeded',
+});
+
+function resolveAbortReasonFromSignal(signal) {
+  const raw = signal?.reason;
+  if (typeof raw === 'string' && raw.trim()) {
+    return raw.trim();
+  }
+  if (raw && typeof raw === 'object' && typeof raw.abortReason === 'string') {
+    return raw.abortReason;
+  }
+  return null;
+}
+
+function createAbortError(reason = null) {
+  const normalizedReason = typeof reason === 'string' && reason.trim() ? reason.trim() : null;
+  let message = '任務收到中止訊號，已終止進行中的 agy 子行程。';
+  if (normalizedReason === ABORT_REASONS.MANUAL_CANCEL) {
+    message = '已手動取消執行';
+  } else if (normalizedReason === ABORT_REASONS.SERVER_SHUTDOWN) {
+    message = '服務重新啟動或關閉，任務已中斷';
+  } else if (normalizedReason === ABORT_REASONS.CLIENT_DISCONNECTED) {
+    message = '客戶端連線已提前中斷，已中止同步請求之 agy 子行程。';
+  } else if (normalizedReason === ABORT_REASONS.REQUEST_DEADLINE_EXCEEDED) {
+    message = '單次多批請求總耗時超過伺服器安全上限，已自動中止執行。';
+  }
   const err = createHttpError(message, 499);
   err.name = 'AbortError';
   err.isAborted = true;
+  err.abortReason = normalizedReason;
   return err;
 }
 
@@ -831,7 +866,7 @@ async function execAgyOnce({
   signal,
 }) {
   if (signal?.aborted) {
-    throw createAbortError();
+    throw createAbortError(resolveAbortReasonFromSignal(signal));
   }
 
   // Create a fresh 0700 working directory per invocation containing ONLY this batch's safe image files (if any).
@@ -855,7 +890,7 @@ async function execAgyOnce({
 
     return await new Promise((resolve, reject) => {
       if (signal?.aborted) {
-        reject(createAbortError());
+        reject(createAbortError(resolveAbortReasonFromSignal(signal)));
         return;
       }
 
@@ -863,9 +898,7 @@ async function execAgyOnce({
       let stdoutBytes = 0;
       let stderr = '';
       let settled = false;
-      let timedOut = false;
-      let aborted = false;
-      let outputOverflow = false;
+      let terminationCause = null; // 'abort' | 'timeout' | 'overflow'
 
       const child = spawnIsolatedAgy(agyPath, args, {
         cwd: isolatedWorkDir,
@@ -874,7 +907,9 @@ async function execAgyOnce({
 
       const onAbort = () => {
         if (settled) return;
-        aborted = true;
+        if (!terminationCause) {
+          terminationCause = 'abort';
+        }
         terminateChildProcessGroup(child, 2000);
       };
 
@@ -883,7 +918,10 @@ async function execAgyOnce({
       }
 
       const killTimer = setTimeout(() => {
-        timedOut = true;
+        if (settled) return;
+        if (!terminationCause) {
+          terminationCause = 'timeout';
+        }
         terminateChildProcessGroup(child, 3000);
       }, AGY_TIMEOUT_MS);
 
@@ -895,10 +933,12 @@ async function execAgyOnce({
       };
 
       child.stdout.on('data', (chunk) => {
-        if (outputOverflow) return;
+        if (terminationCause === 'overflow') return;
         stdoutBytes += Buffer.byteLength(chunk, 'utf8');
         if (stdoutBytes > MAX_AGY_OUTPUT_BYTES) {
-          outputOverflow = true;
+          if (!terminationCause) {
+            terminationCause = 'overflow';
+          }
           terminateChildProcessGroup(child, 1000);
           return;
         }
@@ -916,8 +956,8 @@ async function execAgyOnce({
         if (settled) return;
         settled = true;
         cleanupTimersAndListeners();
-        if (aborted || signal?.aborted) {
-          reject(createAbortError());
+        if (terminationCause === 'abort' || signal?.aborted) {
+          reject(createAbortError(resolveAbortReasonFromSignal(signal)));
           return;
         }
         const message =
@@ -934,12 +974,23 @@ async function execAgyOnce({
         settled = true;
         cleanupTimersAndListeners();
 
-        if (aborted || signal?.aborted) {
-          reject(createAbortError());
+        if (terminationCause === 'timeout') {
+          const timeoutLabel =
+            AGY_TIMEOUT_MS >= 60000
+              ? `超過 ${Math.round(AGY_TIMEOUT_MS / 60000)} 分鐘`
+              : `超過 ${(AGY_TIMEOUT_MS / 1000).toFixed(1)} 秒`;
+          const timeoutErr = createHttpError(
+            `AI 出題逾時：agy 執行逾時（${timeoutLabel}未完成），建議改選較快模型（如 -low / -medium）或縮減單批字數與題數。`,
+            504
+          );
+          timeoutErr.isTimeout = true;
+          timeoutErr.timeoutStage = 'ai_generate';
+          timeoutErr.stderr = stderr.trim();
+          reject(timeoutErr);
           return;
         }
 
-        if (outputOverflow) {
+        if (terminationCause === 'overflow') {
           const overflowErr = createHttpError(
             'agy 標準輸出超過 10 MB 安全上限，已強制終止行程。',
             502
@@ -949,13 +1000,8 @@ async function execAgyOnce({
           return;
         }
 
-        if (timedOut) {
-          const timeoutErr = createHttpError(
-            'agy 執行逾時（超過 10 分鐘未完成），建議改選較快模型（如 -low / -medium）或縮減單批字數與題數。',
-            504
-          );
-          timeoutErr.stderr = stderr.trim();
-          reject(timeoutErr);
+        if (terminationCause === 'abort' || signal?.aborted) {
+          reject(createAbortError(resolveAbortReasonFromSignal(signal)));
           return;
         }
 
@@ -990,7 +1036,7 @@ export async function runAgyHeadless({
   signal,
 }) {
   if (signal?.aborted) {
-    throw createAbortError();
+    throw createAbortError(resolveAbortReasonFromSignal(signal));
   }
 
   const safeImages = Array.isArray(images) ? images : [];

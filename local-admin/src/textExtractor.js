@@ -8,17 +8,53 @@ import { unzipSync } from 'fflate';
 import {
   CHUNK_MAX_UTF8_BYTES,
   CHUNK_TARGET_CHARS,
+  formatBytesAsMbLabel,
+  GS_RENDER_TIMEOUT_MS,
   MAX_DIRECT_CHARS,
+  MAX_PPTX_ARCHIVE_TOTAL_BYTES,
+  MAX_PPTX_COMPRESSION_RATIO,
   MAX_PPTX_ENTRIES,
+  MAX_PPTX_SINGLE_XML_BYTES,
   MAX_PPTX_UNCOMPRESSED_BYTES,
+  MAX_UPLOAD_FILE_BYTES,
   MAX_VISION_IMAGES_PER_BATCH,
   MIN_EMBEDDED_IMAGE_BYTES,
+  PPTX_ENTRY_RATIO_CHECK_MIN_BYTES,
+  PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES,
   REPEATED_IMAGE_SLIDE_RATIO,
+  SOFFICE_CONVERT_TIMEOUT_MS,
   VALID_PPTX_VISION_MODES,
 } from './config.js';
 import { createHttpError } from './questionStore.js';
 
 let cachedToolsStatus = null;
+const activeExtractorProcesses = new Set();
+
+function resolveSignalAbortReason(signal) {
+  const raw = signal?.reason;
+  if (typeof raw === 'string' && raw.trim()) {
+    return raw.trim();
+  }
+  if (raw && typeof raw === 'object' && typeof raw.abortReason === 'string') {
+    return raw.abortReason;
+  }
+  return null;
+}
+
+function createExtractorAbortError(signal, stageLabel = '教材處理') {
+  const reason = resolveSignalAbortReason(signal);
+  let message = `${stageLabel}子行程收到中止訊號並已終止`;
+  if (reason === 'manual_cancel') {
+    message = '已手動取消執行';
+  } else if (reason === 'server_shutdown') {
+    message = '服務重新啟動或關閉，任務已中斷';
+  }
+  const abortErr = createHttpError(message, 499);
+  abortErr.name = 'AbortError';
+  abortErr.isAborted = true;
+  abortErr.abortReason = reason;
+  return abortErr;
+}
 
 /**
  * Remove NUL bytes and non-whitespace control characters that break CLI spawning or text parsing.
@@ -279,9 +315,48 @@ function resolvePptxRelPath(sourceXmlPath, target) {
   return normalized;
 }
 
+export const SKIPPED_PPTX_MEDIA_EXTENSIONS = new Set([
+  '.mp4',
+  '.mov',
+  '.avi',
+  '.wmv',
+  '.mkv',
+  '.webm',
+  '.m4v',
+  '.mpg',
+  '.mpeg',
+  '.3gp',
+  '.flv',
+  '.ogv',
+  '.ts',
+  '.mts',
+  '.vob',
+  '.asf',
+  '.wav',
+  '.mp3',
+  '.m4a',
+  '.aac',
+  '.ogg',
+  '.oga',
+  '.flac',
+  '.wma',
+  '.aif',
+  '.aiff',
+  '.mid',
+  '.midi',
+  '.opus',
+  '.amr',
+]);
+
 function isSafeZipEntryPath(name = '') {
   const str = String(name);
-  if (!str || str.includes('\u0000') || str.startsWith('/') || str.startsWith('\\')) {
+  if (
+    !str ||
+    str.includes('\u0000') ||
+    str.startsWith('/') ||
+    str.startsWith('\\') ||
+    /^[a-zA-Z]:/.test(str)
+  ) {
     return false;
   }
   const normalized = str.replace(/\\/g, '/');
@@ -291,76 +366,181 @@ function isSafeZipEntryPath(name = '') {
   return true;
 }
 
+function isSkippedPptxAudioVideoMedia(entryName = '') {
+  if (!/^ppt\/media\/[^/]+$/i.test(entryName)) return false;
+  const ext = path.posix.extname(entryName).toLowerCase();
+  return SKIPPED_PPTX_MEDIA_EXTENSIONS.has(ext);
+}
+
 /**
  * Extract structured slide text, speaker notes, and deduplicated valid images from a .pptx buffer.
- * Enforces Zip Bomb limits (entry count <= 1500, uncompressed bytes <= 80MB) and path safety.
- * @param {Buffer} buffer
+ * Enforces Zip Bomb limits (entry count, path safety, single-XML cap, compression ratio limit,
+ * and 500 MB extracted payload cap) while skipping large embedded audio/video files in `embedded` mode.
+ * @param {Buffer | Uint8Array} buffer
  * @param {string} filename
- * @param {{ enableVision?: boolean, fullSlideMode?: boolean }} options
+ * @param {{ enableVision?: boolean, fullSlideMode?: boolean, validateOnly?: boolean }} options
  */
 export function extractPptxFromBuffer(
   buffer,
   filename = 'slides.pptx',
-  { enableVision = true, fullSlideMode = false } = {}
+  { enableVision = true, fullSlideMode = false, validateOnly = false } = {}
 ) {
   if (!buffer || buffer.length < 4 || buffer[0] !== 0x50 || buffer[1] !== 0x4b) {
-    throw createHttpError('無效的 PPTX 檔案格式（缺少 ZIP/OOXML 檔頭標記）', 400);
+    throw createHttpError(
+      '無效的 PPTX 檔案格式（缺少 ZIP/OOXML 檔頭標記）',
+      400,
+      'INVALID_FILE_MAGIC'
+    );
   }
 
   let entryCount = 0;
-  let declaredBytes = 0;
+  let archiveCompressedBytes = 0;
+  let archiveDeclaredBytes = 0;
+  let extractedCompressedBytes = 0;
+  let extractedDeclaredBytes = 0;
+  let skippedMediaCount = 0;
+  let skippedMediaBytes = 0;
   let unzipped;
-  const shouldUnzipEmbeddedMedia = Boolean(enableVision && !fullSlideMode);
+  const shouldUnzipEmbeddedMedia = Boolean(enableVision && !fullSlideMode && !validateOnly);
+  const checkEmbeddedMediaBudget = Boolean((enableVision && !fullSlideMode) || validateOnly);
+
+  const zipView =
+    buffer instanceof Uint8Array
+      ? new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength)
+      : new Uint8Array(buffer);
 
   try {
-    unzipped = unzipSync(new Uint8Array(buffer), {
+    unzipped = unzipSync(zipView, {
       filter(file) {
         entryCount += 1;
         if (entryCount > MAX_PPTX_ENTRIES) {
           throw createHttpError(
-            `PPTX 內部項目數超過安全上限（>${MAX_PPTX_ENTRIES} 筆，疑似 Zip Bomb）`,
-            400
+            `PPTX 解壓／內容超過安全限制：內部項目數超過安全上限（>${MAX_PPTX_ENTRIES} 筆，疑似 Zip Bomb）`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
           );
         }
         if (!isSafeZipEntryPath(file.name)) {
-          throw createHttpError(`PPTX 含有不安全的路徑項目：「${file.name}」`, 400);
+          throw createHttpError(
+            `PPTX 含有不安全的路徑項目：「${stripControlChars(file.name).slice(0, 80)}」`,
+            400,
+            'UNSAFE_ZIP_PATH'
+          );
         }
+
         const entryName = file.name.replace(/\\/g, '/');
-        const wanted =
+        const compressedSize =
+          Number.isFinite(file.size) && file.size >= 0 ? file.size : 0;
+        const uncompressedSize =
+          Number.isFinite(file.originalSize) && file.originalSize >= 0 ? file.originalSize : 0;
+
+        if (/\.(?:xml|rels)$/i.test(entryName) && uncompressedSize > MAX_PPTX_SINGLE_XML_BYTES) {
+          throw createHttpError(
+            `PPTX 解壓／內容超過安全限制：單一 XML 結構檔超過 ${formatBytesAsMbLabel(MAX_PPTX_SINGLE_XML_BYTES)} 安全上限（疑似 XML Zip Bomb）`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
+          );
+        }
+
+        if (uncompressedSize >= PPTX_ENTRY_RATIO_CHECK_MIN_BYTES) {
+          const entryRatio = uncompressedSize / Math.max(1, compressedSize);
+          if (entryRatio > MAX_PPTX_COMPRESSION_RATIO) {
+            throw createHttpError(
+              `PPTX 解壓／內容超過安全限制：偵測到異常高壓縮比項目（${Math.round(entryRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+              413,
+              'CONTENT_SAFETY_LIMIT_EXCEEDED'
+            );
+          }
+        }
+
+        archiveCompressedBytes += compressedSize;
+        archiveDeclaredBytes += uncompressedSize;
+        if (archiveDeclaredBytes > PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES) {
+          const archiveRatio = archiveDeclaredBytes / Math.max(1, archiveCompressedBytes);
+          if (archiveRatio > MAX_PPTX_COMPRESSION_RATIO) {
+            throw createHttpError(
+              `PPTX 解壓／內容超過安全限制：壓縮檔整體膨脹倍率過高（${Math.round(archiveRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+              413,
+              'CONTENT_SAFETY_LIMIT_EXCEEDED'
+            );
+          }
+        }
+        if (fullSlideMode && archiveDeclaredBytes > MAX_PPTX_ARCHIVE_TOTAL_BYTES) {
+          throw createHttpError(
+            `PPTX 解壓／內容超過安全限制：整頁渲染模式下簡報總解壓容量超過 ${formatBytesAsMbLabel(MAX_PPTX_ARCHIVE_TOTAL_BYTES)} 安全上限`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
+          );
+        }
+
+        const isMediaEntry = /^ppt\/media\/[^/]+$/i.test(entryName);
+        if (isMediaEntry && isSkippedPptxAudioVideoMedia(entryName)) {
+          skippedMediaCount += 1;
+          skippedMediaBytes += uncompressedSize;
+          return false;
+        }
+
+        const isCoreXmlOrRels =
           /^ppt\/presentation\.xml$/i.test(entryName) ||
           /^ppt\/_rels\/presentation\.xml\.rels$/i.test(entryName) ||
           /^ppt\/slides\/slide\d+\.xml$/i.test(entryName) ||
           /^ppt\/slides\/_rels\/slide\d+\.xml\.rels$/i.test(entryName) ||
-          /^ppt\/notesSlides\/notesSlide\d+\.xml$/i.test(entryName) ||
-          (shouldUnzipEmbeddedMedia && /^ppt\/media\/[^/]+$/i.test(entryName));
+          /^ppt\/notesSlides\/notesSlide\d+\.xml$/i.test(entryName);
 
-        if (!wanted) return false;
+        const countsTowardExtractBudget =
+          isCoreXmlOrRels || (checkEmbeddedMediaBudget && isMediaEntry);
 
-        if (Number.isFinite(file.originalSize) && file.originalSize >= 0) {
-          declaredBytes += file.originalSize;
-          if (declaredBytes > MAX_PPTX_UNCOMPRESSED_BYTES) {
+        if (countsTowardExtractBudget) {
+          extractedCompressedBytes += compressedSize;
+          extractedDeclaredBytes += uncompressedSize;
+          if (extractedDeclaredBytes > MAX_PPTX_UNCOMPRESSED_BYTES) {
             throw createHttpError(
-              `PPTX 解壓容量超過 80 MB 安全上限（疑似 Zip Bomb），請拆檔或壓縮圖片後再試`,
-              400
+              `PPTX 解壓／內容超過安全限制：投影片與圖片解壓容量超過 ${formatBytesAsMbLabel(MAX_PPTX_UNCOMPRESSED_BYTES)} 安全上限，請壓縮圖片或拆檔後再試`,
+              413,
+              'CONTENT_SAFETY_LIMIT_EXCEEDED'
             );
           }
+          if (extractedDeclaredBytes > PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES) {
+            const extractedRatio = extractedDeclaredBytes / Math.max(1, extractedCompressedBytes);
+            if (extractedRatio > MAX_PPTX_COMPRESSION_RATIO) {
+              throw createHttpError(
+                `PPTX 解壓／內容超過安全限制：解壓內容壓縮比異常（${Math.round(extractedRatio)}x > ${MAX_PPTX_COMPRESSION_RATIO}x，疑似 Zip Bomb）`,
+                413,
+                'CONTENT_SAFETY_LIMIT_EXCEEDED'
+              );
+            }
+          }
         }
-        return true;
+
+        const wanted = isCoreXmlOrRels || (shouldUnzipEmbeddedMedia && isMediaEntry);
+        return wanted;
       },
     });
   } catch (err) {
     if (err?.statusCode) throw err;
     throw createHttpError(
       `PPTX 解壓失敗（檔案可能已損毀或受密碼保護）：${err instanceof Error ? err.message : String(err)}`,
-      400
+      400,
+      'CORRUPT_ARCHIVE'
     );
   }
 
   let actualUnzippedBytes = 0;
-  for (const data of Object.values(unzipped)) {
+  for (const [entryKey, data] of Object.entries(unzipped)) {
+    if (/\.(?:xml|rels)$/i.test(entryKey) && data.byteLength > MAX_PPTX_SINGLE_XML_BYTES) {
+      throw createHttpError(
+        `PPTX 解壓／內容超過安全限制：單一 XML 實際解壓大小超過 ${formatBytesAsMbLabel(MAX_PPTX_SINGLE_XML_BYTES)} 安全上限`,
+        413,
+        'CONTENT_SAFETY_LIMIT_EXCEEDED'
+      );
+    }
     actualUnzippedBytes += data.byteLength;
     if (actualUnzippedBytes > MAX_PPTX_UNCOMPRESSED_BYTES) {
-      throw createHttpError('PPTX 實際解壓大小超過 80 MB 安全上限', 400);
+      throw createHttpError(
+        `PPTX 解壓／內容超過安全限制：實際解壓大小超過 ${formatBytesAsMbLabel(MAX_PPTX_UNCOMPRESSED_BYTES)} 安全上限`,
+        413,
+        'CONTENT_SAFETY_LIMIT_EXCEEDED'
+      );
     }
   }
 
@@ -374,6 +554,21 @@ export function extractPptxFromBuffer(
 
   if (allSlideMap.size === 0) {
     throw createHttpError('PPTX 中找不到任何投影片（ppt/slides/slide*.xml）', 400);
+  }
+
+  if (validateOnly) {
+    return {
+      text: '',
+      format: 'pptx',
+      pageCount: allSlideMap.size,
+      filename,
+      pages: [],
+      totalImages: 0,
+      hasImages: false,
+      filteredRepeatedImagesCount: 0,
+      skippedMediaCount,
+      skippedMediaBytes,
+    };
   }
 
   // Respect presentation.xml <p:sldIdLst> display order when present so Slide N matches LibreOffice PDF page N.
@@ -570,16 +765,74 @@ export function extractPptxFromBuffer(
     totalImages,
     hasImages: totalImages > 0,
     filteredRepeatedImagesCount: repeatedHashes.size,
+    skippedMediaCount,
+    skippedMediaBytes,
   };
 }
 
+function sendSignalToProcessGroup(child, sig) {
+  if (!child || !child.pid) return;
+  if (process.platform !== 'win32' && child.pid > 0) {
+    try {
+      process.kill(-child.pid, sig);
+      return;
+    } catch (err) {
+      if (err && err.code === 'ESRCH') return;
+    }
+  }
+  try {
+    child.kill(sig);
+  } catch {
+    // Ignore ESRCH on already exited child.
+  }
+}
+
+function terminateChildProcessGroup(child, forceAfterMs = 1500) {
+  if (!child) return null;
+  sendSignalToProcessGroup(child, 'SIGTERM');
+  if (forceAfterMs > 0) {
+    const killTimer = setTimeout(() => {
+      sendSignalToProcessGroup(child, 'SIGKILL');
+    }, forceAfterMs);
+    killTimer.unref?.();
+    return killTimer;
+  }
+  sendSignalToProcessGroup(child, 'SIGKILL');
+  return null;
+}
+
+function trackExtractorChild(child) {
+  activeExtractorProcesses.add(child);
+  const untrack = () => {
+    activeExtractorProcesses.delete(child);
+  };
+  child.once('error', untrack);
+  child.once('close', untrack);
+}
+
 /**
- * Convert a .ppt or .pptx presentation buffer to PDF via local LibreOffice (soffice)
- * inside an isolated temp working directory (including an isolated UserInstallation profile).
- * @param {Buffer} presBuffer
- * @param {{ ext?: '.ppt' | '.pptx' }} options
+ * Terminate all active soffice / gs child process groups on server shutdown.
+ * @param {{ immediate?: boolean }} options
  */
-async function convertPresentationToPdfBuffer(presBuffer, { ext = '.ppt' } = {}) {
+export function terminateAllActiveExtractorProcesses({ immediate = false } = {}) {
+  for (const child of activeExtractorProcesses) {
+    terminateChildProcessGroup(child, immediate ? 0 : 1000);
+  }
+  activeExtractorProcesses.clear();
+}
+
+/**
+ * Convert a .ppt or .pptx presentation (disk file path or Buffer) to PDF via local LibreOffice (soffice)
+ * inside an isolated temp working directory (including an isolated UserInstallation profile).
+ * When given a disk file path with matching extension, soffice reads the disk file directly without
+ * duplicating 250 MB in Node RAM.
+ * @param {Buffer | string} presSource
+ * @param {{ ext?: '.ppt' | '.pptx', signal?: AbortSignal | null, timeoutMs?: number }} options
+ */
+async function convertPresentationToPdfBuffer(
+  presSource,
+  { ext = '.ppt', signal = null, timeoutMs = SOFFICE_CONVERT_TIMEOUT_MS } = {}
+) {
   const safeExt = ext === '.pptx' ? '.pptx' : '.ppt';
   const tools = await detectConversionTools();
   if (!tools.soffice.available || !tools.soffice.path) {
@@ -592,16 +845,40 @@ async function convertPresentationToPdfBuffer(presBuffer, { ext = '.ppt' } = {})
   }
 
   const workDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'quiz-ppt-conv-'));
-  const inPath = path.join(workDir, `input${safeExt}`);
-  const outPdfPath = path.join(workDir, 'input.pdf');
+  let inPath = path.join(workDir, `input${safeExt}`);
+  let outPdfPath = path.join(workDir, 'input.pdf');
   const profileDir = path.join(workDir, 'lo-profile');
   const profileUrl = `file://${profileDir}`;
 
   try {
-    await fsp.writeFile(inPath, presBuffer, { mode: 0o600 });
+    if (typeof presSource === 'string' && presSource.trim()) {
+      const resolvedSrc = path.resolve(presSource);
+      const srcExt = path.extname(resolvedSrc).toLowerCase();
+      const baseName = path.parse(resolvedSrc).name;
+      if (srcExt === safeExt && /^[a-zA-Z0-9._-]+$/.test(path.basename(resolvedSrc))) {
+        inPath = resolvedSrc;
+        outPdfPath = path.join(workDir, `${baseName}.pdf`);
+      } else {
+        await fsp.copyFile(resolvedSrc, inPath);
+      }
+    } else if (Buffer.isBuffer(presSource)) {
+      await fsp.writeFile(inPath, presSource, { mode: 0o600 });
+    } else {
+      throw createHttpError('無效的簡報轉檔輸入來源', 400);
+    }
+
     await new Promise((resolve, reject) => {
+      if (signal?.aborted) {
+        reject(createExtractorAbortError(signal, '簡報轉檔'));
+        return;
+      }
+
       let stderr = '';
       let settled = false;
+      let terminationCause = null; // 'abort' | 'timeout'
+      let forceKillTimer = null;
+      let postKillSettleTimer = null;
+
       const child = spawn(
         tools.soffice.path,
         [
@@ -617,30 +894,89 @@ async function convertPresentationToPdfBuffer(presBuffer, { ext = '.ppt' } = {})
         {
           cwd: workDir,
           shell: false,
+          detached: process.platform !== 'win32',
           stdio: ['ignore', 'pipe', 'pipe'],
         }
       );
+      trackExtractorChild(child);
+
       child.stderr.setEncoding('utf8');
-      child.stderr.on('data', (c) => (stderr += c));
+      child.stderr.on('data', (c) => {
+        if (stderr.length < 16384) stderr += c;
+      });
+
+      const timeoutSec = Math.max(1, Math.round(timeoutMs / 1000));
+      const buildTimeoutError = () => {
+        const label =
+          timeoutMs >= 1000 ? `超過 ${timeoutSec} 秒` : `超過 ${timeoutMs} 毫秒`;
+        const err = createHttpError(
+          `教材解析／簡報轉檔逾時：使用 soffice 轉換 ${safeExt} 逾時（${label}）`,
+          504
+        );
+        err.isTimeout = true;
+        err.timeoutStage = 'extract';
+        return err;
+      };
+
+      const cleanupTimers = () => {
+        clearTimeout(timer);
+        if (forceKillTimer) clearTimeout(forceKillTimer);
+        if (postKillSettleTimer) clearTimeout(postKillSettleTimer);
+        if (signal) signal.removeEventListener('abort', onAbort);
+      };
+
+      const stopChildGroupAndAwaitClose = (cause) => {
+        if (settled || terminationCause) return;
+        terminationCause = cause;
+        clearTimeout(timer);
+        forceKillTimer = terminateChildProcessGroup(child, 1500);
+        postKillSettleTimer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanupTimers();
+          if (terminationCause === 'timeout') {
+            reject(buildTimeoutError());
+          } else {
+            reject(createExtractorAbortError(signal, '簡報轉檔'));
+          }
+        }, 2200);
+        postKillSettleTimer.unref?.();
+      };
+
+      const onAbort = () => {
+        stopChildGroupAndAwaitClose('abort');
+      };
+      if (signal) {
+        signal.addEventListener('abort', onAbort, { once: true });
+      }
 
       const timer = setTimeout(() => {
-        if (settled) return;
-        settled = true;
-        child.kill('SIGKILL');
-        reject(createHttpError(`使用 soffice 轉換 ${safeExt} 逾時（超過 90 秒）`, 504));
-      }, 90000);
+        stopChildGroupAndAwaitClose('timeout');
+      }, timeoutMs);
 
       child.on('error', (err) => {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        cleanupTimers();
+        if (terminationCause === 'abort' || signal?.aborted) {
+          reject(createExtractorAbortError(signal, '簡報轉檔'));
+          return;
+        }
         reject(createHttpError(`執行 soffice 轉換 ${safeExt} 失敗：${err.message}`, 500));
       });
 
       child.on('close', (code) => {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        cleanupTimers();
+        if (terminationCause === 'timeout') {
+          reject(buildTimeoutError());
+          return;
+        }
+        if (terminationCause === 'abort' || signal?.aborted) {
+          reject(createExtractorAbortError(signal, '簡報轉檔'));
+          return;
+        }
         if (code === 0) {
           resolve();
         } else {
@@ -662,18 +998,20 @@ async function convertPresentationToPdfBuffer(presBuffer, { ext = '.ppt' } = {})
 }
 
 /**
- * Render selected 1-based slides of a .pptx buffer directly to full-slide PNG buffers via LibreOffice + Ghostscript.
- * Enforces Zip Bomb validation first and guarantees complete cleanup of all temp conversion directories.
- * @param {Buffer} pptxBuffer
+ * Render selected 1-based slides of a .pptx (disk file path or Buffer) directly to full-slide PNG buffers
+ * via LibreOffice + Ghostscript. Enforces Zip Bomb validation first and guarantees complete temp cleanup.
+ * @param {Buffer | string} pptxSource
  * @param {number[]} slideNumbers
- * @param {{ maxImages?: number }} options
+ * @param {{ maxImages?: number, signal?: AbortSignal | null }} options
  */
 export async function renderPptxFullSlidesToPngBuffers(
-  pptxBuffer,
+  pptxSource,
   slideNumbers = [],
-  { maxImages = MAX_VISION_IMAGES_PER_BATCH } = {}
+  { maxImages = MAX_VISION_IMAGES_PER_BATCH, signal = null } = {}
 ) {
-  const parsed = extractPptxFromBuffer(pptxBuffer, 'slides.pptx', {
+  const bufForValidation =
+    typeof pptxSource === 'string' ? await fsp.readFile(pptxSource) : pptxSource;
+  const parsed = extractPptxFromBuffer(bufForValidation, 'slides.pptx', {
     enableVision: false,
     fullSlideMode: true,
   });
@@ -681,23 +1019,35 @@ export async function renderPptxFullSlidesToPngBuffers(
     Array.isArray(slideNumbers) && slideNumbers.length > 0
       ? slideNumbers
       : parsed.pages.map((p) => p.pageNumber);
-  const pdfBuffer = await convertPresentationToPdfBuffer(pptxBuffer, { ext: '.pptx' });
-  return renderPdfPagesToPngBuffers(pdfBuffer, targetSlides, { maxImages });
+  const pdfBuffer = await convertPresentationToPdfBuffer(pptxSource, {
+    ext: '.pptx',
+    signal,
+  });
+  return renderPdfPagesToPngBuffers(pdfBuffer, targetSlides, { maxImages, signal });
 }
 
 /**
  * Render selected PDF page numbers (1-based) to PNG buffers using local Ghostscript (gs).
- * Caps output to maxImages to control multimodal token consumption.
- * @param {Buffer} pdfBuffer
+ * Caps output to maxImages to control multimodal token consumption, runs inside its own process group,
+ * and cleans up both the process group (SIGTERM -> SIGKILL) and mkdtemp directory on abort or timeout.
+ * @param {Buffer | string} pdfSource
  * @param {number[]} pageNumbers
- * @param {{ maxImages?: number }} options
+ * @param {{ maxImages?: number, signal?: AbortSignal | null, timeoutMs?: number }} options
  * @returns {Promise<Array<{ filename: string, mime: string, buffer: Buffer, pageNumber: number }>>}
  */
 export async function renderPdfPagesToPngBuffers(
-  pdfBuffer,
+  pdfSource,
   pageNumbers = [],
-  { maxImages = MAX_VISION_IMAGES_PER_BATCH } = {}
+  {
+    maxImages = MAX_VISION_IMAGES_PER_BATCH,
+    signal = null,
+    timeoutMs = GS_RENDER_TIMEOUT_MS,
+  } = {}
 ) {
+  if (signal?.aborted) {
+    throw createExtractorAbortError(signal, '渲染圖片');
+  }
+
   const uniquePages = Array.from(
     new Set(
       (Array.isArray(pageNumbers) ? pageNumbers : [])
@@ -716,19 +1066,38 @@ export async function renderPdfPagesToPngBuffers(
   }
 
   const workDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'quiz-gs-render-'));
-  const inPdfPath = path.join(workDir, 'source.pdf');
+  let inPdfPath = path.join(workDir, 'source.pdf');
   const rendered = [];
 
   try {
-    await fsp.writeFile(inPdfPath, pdfBuffer);
+    if (typeof pdfSource === 'string' && pdfSource.trim()) {
+      inPdfPath = path.resolve(pdfSource);
+    } else if (Buffer.isBuffer(pdfSource)) {
+      await fsp.writeFile(inPdfPath, pdfSource);
+    } else {
+      return [];
+    }
 
     for (const pageNum of uniquePages) {
+      if (signal?.aborted) {
+        throw createExtractorAbortError(signal, '渲染圖片');
+      }
+
       const filename = `page-${String(pageNum).padStart(3, '0')}.png`;
       const outPngPath = path.join(workDir, filename);
 
       await new Promise((resolve, reject) => {
+        if (signal?.aborted) {
+          reject(createExtractorAbortError(signal, '渲染圖片'));
+          return;
+        }
+
         let stderr = '';
         let settled = false;
+        let terminationCause = null; // 'abort' | 'timeout'
+        let forceKillTimer = null;
+        let postKillSettleTimer = null;
+
         const child = spawn(
           tools.gs.path,
           [
@@ -745,30 +1114,89 @@ export async function renderPdfPagesToPngBuffers(
           {
             cwd: workDir,
             shell: false,
+            detached: process.platform !== 'win32',
             stdio: ['ignore', 'ignore', 'pipe'],
           }
         );
+        trackExtractorChild(child);
+
         child.stderr.setEncoding('utf8');
-        child.stderr.on('data', (c) => (stderr += c));
+        child.stderr.on('data', (c) => {
+          if (stderr.length < 16384) stderr += c;
+        });
+
+        const timeoutSec = Math.max(1, Math.round(timeoutMs / 1000));
+        const buildTimeoutError = () => {
+          const label =
+            timeoutMs >= 1000 ? `超過 ${timeoutSec} 秒` : `超過 ${timeoutMs} 毫秒`;
+          const err = createHttpError(
+            `渲染圖片逾時：Ghostscript 渲染第 ${pageNum} 頁逾時（${label}）`,
+            504
+          );
+          err.isTimeout = true;
+          err.timeoutStage = 'render_images';
+          return err;
+        };
+
+        const cleanupTimers = () => {
+          clearTimeout(timer);
+          if (forceKillTimer) clearTimeout(forceKillTimer);
+          if (postKillSettleTimer) clearTimeout(postKillSettleTimer);
+          if (signal) signal.removeEventListener('abort', onAbort);
+        };
+
+        const stopChildGroupAndAwaitClose = (cause) => {
+          if (settled || terminationCause) return;
+          terminationCause = cause;
+          clearTimeout(timer);
+          forceKillTimer = terminateChildProcessGroup(child, 1500);
+          postKillSettleTimer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanupTimers();
+            if (terminationCause === 'timeout') {
+              reject(buildTimeoutError());
+            } else {
+              reject(createExtractorAbortError(signal, '渲染圖片'));
+            }
+          }, 2200);
+          postKillSettleTimer.unref?.();
+        };
+
+        const onAbort = () => {
+          stopChildGroupAndAwaitClose('abort');
+        };
+        if (signal) {
+          signal.addEventListener('abort', onAbort, { once: true });
+        }
 
         const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          child.kill('SIGKILL');
-          reject(createHttpError(`Ghostscript 渲染第 ${pageNum} 頁逾時`, 504));
-        }, 45000);
+          stopChildGroupAndAwaitClose('timeout');
+        }, timeoutMs);
 
         child.on('error', (err) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timer);
+          cleanupTimers();
+          if (terminationCause === 'abort' || signal?.aborted) {
+            reject(createExtractorAbortError(signal, '渲染圖片'));
+            return;
+          }
           reject(createHttpError(`啟動 Ghostscript 失敗：${err.message}`, 500));
         });
 
         child.on('close', (code) => {
           if (settled) return;
           settled = true;
-          clearTimeout(timer);
+          cleanupTimers();
+          if (terminationCause === 'timeout') {
+            reject(buildTimeoutError());
+            return;
+          }
+          if (terminationCause === 'abort' || signal?.aborted) {
+            reject(createExtractorAbortError(signal, '渲染圖片'));
+            return;
+          }
           if (code === 0) {
             resolve();
           } else {
@@ -922,21 +1350,258 @@ async function extractPdfDocument(buffer, decodedName, { enableVision = false } 
   };
 }
 
+export const ALLOWED_DOCUMENT_EXTENSIONS = new Set([
+  '.pptx',
+  '.ppt',
+  '.pdf',
+  '.md',
+  '.txt',
+  '.markdown',
+]);
+
+export const ALLOWED_STRUCTURED_EXTENSIONS = new Set(['.csv', '.json']);
+
+const OLE2_MAGIC = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+
+async function readFileHeaderSlice(filePath, maxBytes = 1024) {
+  const fh = await fsp.open(filePath, 'r');
+  try {
+    const buf = Buffer.alloc(maxBytes);
+    const { bytesRead } = await fh.read(buf, 0, maxBytes, 0);
+    return buf.subarray(0, bytesRead);
+  } finally {
+    await fh.close();
+  }
+}
+
+function validateHeaderMagicForTextFile(headerPrefix, extLabel = '純文字') {
+  if (headerPrefix.indexOf('%PDF-') !== -1 && headerPrefix.indexOf('%PDF-') <= 16) {
+    throw createHttpError(
+      '此檔案內容實際為 PDF 格式，請將副檔名改為 .pdf 後重新上傳。',
+      400,
+      'INVALID_FILE_MAGIC'
+    );
+  }
+  if (
+    headerPrefix.length >= 4 &&
+    headerPrefix[0] === 0x50 &&
+    headerPrefix[1] === 0x4b &&
+    (headerPrefix[2] === 0x03 || headerPrefix[2] === 0x05 || headerPrefix[2] === 0x07)
+  ) {
+    throw createHttpError(
+      `偵測到 ZIP 或 Office 壓縮格式二進位檔頭，非有效的${extLabel}檔案。`,
+      400,
+      'INVALID_FILE_MAGIC'
+    );
+  }
+  if (headerPrefix.length >= 8 && headerPrefix.subarray(0, 8).equals(OLE2_MAGIC)) {
+    throw createHttpError(
+      `偵測到舊版 Office OLE2 二進位檔頭，非有效的${extLabel}檔案。`,
+      400,
+      'INVALID_FILE_MAGIC'
+    );
+  }
+}
+
 /**
- * Unified multimodal document extractor supporting .pptx (`embedded` or `full_slide`),
- * .ppt (via soffice), .pdf (via pdfjs + gs), .md, and .txt.
- * @param {{ buffer: Buffer, originalname?: string, mimetype?: string }} file
- * @param {{ enableVision?: boolean, pptxVisionMode?: 'embedded' | 'full_slide', forceSofficeUnavailable?: boolean }} options
+ * Validate an uploaded disk file using the unified single-shot & chunked validation pipeline:
+ * 1) actual byte size <= maxFileBytes (413 FILE_TOO_LARGE if exceeded)
+ * 2) extension whitelist
+ * 3) magic bytes (ZIP/OOXML, %PDF-, OLE2, PNG/JPEG/WEBP, or plain-text non-binary guard)
+ * 4) .pptx Zip Bomb & structure inspection
+ * @param {{
+ *   filePath: string,
+ *   originalname: string,
+ *   mimetype?: string,
+ *   purpose?: 'document' | 'structured',
+ *   maxFileBytes?: number
+ * }} params
  */
-export async function extractDocumentFromBuffer(
-  { buffer, originalname = '', mimetype = '' },
-  { enableVision = true, pptxVisionMode = 'embedded', forceSofficeUnavailable = false } = {}
-) {
-  if (!buffer || !Buffer.isBuffer(buffer)) {
-    throw createHttpError('未收到有效的檔案內容', 400);
+export async function validateUploadedFileOnDisk({
+  filePath,
+  originalname = '',
+  mimetype = '',
+  purpose = 'document',
+  maxFileBytes = MAX_UPLOAD_FILE_BYTES,
+}) {
+  if (!filePath || typeof filePath !== 'string') {
+    throw createHttpError('未收到有效的上傳暫存檔案路徑', 400);
+  }
+
+  let stat;
+  try {
+    stat = await fsp.stat(filePath);
+  } catch {
+    throw createHttpError('找不到上傳暫存檔案或已被清除', 400);
+  }
+
+  if (!stat.isFile()) {
+    throw createHttpError('上傳目標不是有效的一般檔案', 400);
+  }
+  if (stat.size <= 0) {
+    throw createHttpError('上傳檔案內容不可為空（0 bytes）', 400, 'EMPTY_FILE');
+  }
+  if (stat.size > maxFileBytes) {
+    throw createHttpError(
+      `單檔大小超過 ${formatBytesAsMbLabel(maxFileBytes)} 上限，請壓縮或拆分檔案後再上傳`,
+      413,
+      'FILE_TOO_LARGE'
+    );
   }
 
   const decodedName = decodeUploadFilename(originalname);
+  const ext = path.extname(decodedName).toLowerCase();
+  const allowedSet =
+    purpose === 'structured' ? ALLOWED_STRUCTURED_EXTENSIONS : ALLOWED_DOCUMENT_EXTENSIONS;
+
+  if (!ext || !allowedSet.has(ext)) {
+    const allowedList = Array.from(allowedSet).join('、');
+    throw createHttpError(
+      `不支援的檔案格式「${ext || mimetype || '未知'}」，僅允許上傳 ${allowedList}`,
+      400,
+      'UNSUPPORTED_EXTENSION'
+    );
+  }
+
+  const headerSlice = await readFileHeaderSlice(filePath, 1024);
+
+  if (purpose === 'structured') {
+    validateHeaderMagicForTextFile(headerSlice, ' CSV / JSON ');
+    return {
+      filename: decodedName,
+      ext,
+      size: stat.size,
+    };
+  }
+
+  if (ext === '.md' || ext === '.txt' || ext === '.markdown') {
+    validateHeaderMagicForTextFile(headerSlice, '純文字');
+    return {
+      filename: decodedName,
+      ext,
+      size: stat.size,
+    };
+  }
+
+  if (ext === '.pdf') {
+    if (headerSlice.indexOf('%PDF-') === -1) {
+      throw createHttpError(
+        '無效的 PDF 檔案格式（缺少 %PDF- 檔頭標記）',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+    return {
+      filename: decodedName,
+      ext,
+      size: stat.size,
+    };
+  }
+
+  if (ext === '.ppt') {
+    if (
+      headerSlice.length >= 4 &&
+      headerSlice[0] === 0x50 &&
+      headerSlice[1] === 0x4b
+    ) {
+      throw createHttpError(
+        '此檔案實際為新版 ZIP/OOXML (.pptx) 格式，請將副檔名改為 .pptx 後重新上傳。',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+    if (headerSlice.length < 8 || !headerSlice.subarray(0, 8).equals(OLE2_MAGIC)) {
+      throw createHttpError(
+        '無效的舊版 PPT 檔案格式（缺少 OLE2 簡報檔頭標記）',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+    return {
+      filename: decodedName,
+      ext,
+      size: stat.size,
+    };
+  }
+
+  if (ext === '.pptx') {
+    if (headerSlice.length < 4 || headerSlice[0] !== 0x50 || headerSlice[1] !== 0x4b) {
+      throw createHttpError(
+        '無效的 PPTX 檔案格式（缺少 ZIP/OOXML 檔頭標記）',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+    const buf = await fsp.readFile(filePath);
+    const pptxMeta = extractPptxFromBuffer(buf, decodedName, {
+      enableVision: false,
+      fullSlideMode: false,
+      validateOnly: true,
+    });
+    return {
+      filename: decodedName,
+      ext,
+      size: stat.size,
+      pageCount: pptxMeta.pageCount,
+      skippedMediaCount: pptxMeta.skippedMediaCount,
+    };
+  }
+
+  return {
+    filename: decodedName,
+    ext,
+    size: stat.size,
+  };
+}
+
+/**
+ * Unified multimodal document extractor supporting .pptx (`embedded` or `full_slide`),
+ * .ppt (via soffice), .pdf (via pdfjs + gs), .md, and .txt from either a disk `path` or in-memory `buffer`.
+ * @param {{ path?: string, buffer?: Buffer, originalname?: string, mimetype?: string }} file
+ * @param {{
+ *   enableVision?: boolean,
+ *   pptxVisionMode?: 'embedded' | 'full_slide',
+ *   forceSofficeUnavailable?: boolean,
+ *   signal?: AbortSignal | null
+ * }} options
+ */
+export async function extractDocumentFromBuffer(
+  { path: diskPath = '', buffer = null, originalname = '', mimetype = '' } = {},
+  {
+    enableVision = true,
+    pptxVisionMode = 'embedded',
+    forceSofficeUnavailable = false,
+    signal = null,
+  } = {}
+) {
+  const hasDiskPath = typeof diskPath === 'string' && diskPath.trim().length > 0;
+  const hasBuffer = Buffer.isBuffer(buffer);
+
+  if (!hasDiskPath && !hasBuffer) {
+    throw createHttpError('未收到有效的檔案內容', 400);
+  }
+
+  if (hasDiskPath) {
+    const stat = await fsp.stat(diskPath).catch(() => null);
+    if (!stat || !stat.isFile()) {
+      throw createHttpError('找不到上傳暫存檔案或已被清除', 400);
+    }
+    if (stat.size > MAX_UPLOAD_FILE_BYTES) {
+      throw createHttpError(
+        `單檔大小超過 ${formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES)} 上限`,
+        413,
+        'FILE_TOO_LARGE'
+      );
+    }
+  } else if (buffer.byteLength > MAX_UPLOAD_FILE_BYTES) {
+    throw createHttpError(
+      `單檔大小超過 ${formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES)} 上限`,
+      413,
+      'FILE_TOO_LARGE'
+    );
+  }
+
+  const decodedName = decodeUploadFilename(originalname || (hasDiskPath ? path.basename(diskPath) : ''));
   const ext = path.extname(decodedName).toLowerCase();
   const isPdf = ext === '.pdf' || mimetype === 'application/pdf';
   const isPptx =
@@ -946,24 +1611,13 @@ export async function extractDocumentFromBuffer(
   const isText = ext === '.md' || ext === '.txt' || ext === '.markdown';
 
   if (isText) {
-    const headerPrefix = buffer.subarray(0, Math.min(buffer.length, 8));
-    if (headerPrefix.indexOf('%PDF-') === 0) {
-      throw createHttpError('此檔案內容實際為 PDF 格式，請將副檔名改為 .pdf 後重新上傳。', 400);
-    }
-    if (
-      headerPrefix.length >= 4 &&
-      headerPrefix[0] === 0x50 &&
-      headerPrefix[1] === 0x4b &&
-      headerPrefix[2] === 0x03 &&
-      headerPrefix[3] === 0x04
-    ) {
-      throw createHttpError(
-        '偵測到 ZIP 或 Office (.docx / .pptx) 壓縮格式檔頭，請改上傳 .pptx / .pdf / .md / .txt。',
-        400
-      );
-    }
+    const headerPrefix = hasDiskPath
+      ? await readFileHeaderSlice(diskPath, 16)
+      : buffer.subarray(0, Math.min(buffer.length, 16));
+    validateHeaderMagicForTextFile(headerPrefix, '純文字');
 
-    const raw = stripControlChars(buffer.toString('utf8').replace(/^\uFEFF/, '')).trim();
+    const textBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
+    const raw = stripControlChars(textBuf.toString('utf8').replace(/^\uFEFF/, '')).trim();
     return {
       text: raw,
       format: ext.replace('.', '') || 'txt',
@@ -993,16 +1647,24 @@ export async function extractDocumentFromBuffer(
 
     if (enableVision && requestedMode === 'full_slide') {
       const tools = await detectConversionTools();
-      const sofficeOk = !forceSofficeUnavailable && Boolean(tools.soffice?.available && tools.soffice?.path);
+      const sofficeOk =
+        !forceSofficeUnavailable && Boolean(tools.soffice?.available && tools.soffice?.path);
       const gsOk = Boolean(tools.gs?.available && tools.gs?.path);
 
       if (sofficeOk && gsOk) {
-        // Validate OOXML structure & Zip Bomb limits BEFORE passing buffer to LibreOffice
-        const fullSlideDoc = extractPptxFromBuffer(buffer, decodedName, {
+        // Validate OOXML structure & Zip Bomb limits BEFORE invoking LibreOffice on the disk file
+        let pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
+        const fullSlideDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
           enableVision: false,
           fullSlideMode: true,
         });
-        const pdfBuffer = await convertPresentationToPdfBuffer(buffer, { ext: '.pptx' });
+        if (!hasBuffer) {
+          pptxBuf = null; // Release buffer before spawning headless LibreOffice on diskPath
+        }
+        const pdfBuffer = await convertPresentationToPdfBuffer(hasDiskPath ? diskPath : buffer, {
+          ext: '.pptx',
+          signal,
+        });
         return {
           ...fullSlideDoc,
           pptxVisionMode: 'full_slide',
@@ -1012,11 +1674,10 @@ export async function extractDocumentFromBuffer(
         };
       }
 
-      const missingToolLabel = !sofficeOk
-        ? 'LibreOffice（soffice）'
-        : 'Ghostscript（gs）';
+      const missingToolLabel = !sofficeOk ? 'LibreOffice（soffice）' : 'Ghostscript（gs）';
       const fallbackWarning = `本機未偵測到 ${missingToolLabel}，無法執行 PPTX 整頁渲染（full_slide），已自動安全退回「內嵌圖片萃取（embedded）」模式。`;
-      const embeddedDoc = extractPptxFromBuffer(buffer, decodedName, {
+      const pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
+      const embeddedDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
         enableVision: true,
         fullSlideMode: false,
       });
@@ -1028,7 +1689,8 @@ export async function extractDocumentFromBuffer(
       };
     }
 
-    const embeddedDoc = extractPptxFromBuffer(buffer, decodedName, {
+    const pptxBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
+    const embeddedDoc = extractPptxFromBuffer(pptxBuf, decodedName, {
       enableVision,
       fullSlideMode: false,
     });
@@ -1041,7 +1703,32 @@ export async function extractDocumentFromBuffer(
   }
 
   if (isPpt) {
-    const pdfBuffer = await convertPresentationToPdfBuffer(buffer, { ext: '.ppt' });
+    const headerSlice = hasDiskPath
+      ? await readFileHeaderSlice(diskPath, 16)
+      : buffer.subarray(0, Math.min(buffer.length, 16));
+    if (
+      headerSlice.length >= 4 &&
+      headerSlice[0] === 0x50 &&
+      headerSlice[1] === 0x4b
+    ) {
+      throw createHttpError(
+        '此檔案實際為新版 ZIP/OOXML (.pptx) 格式，請將副檔名改為 .pptx 後重新上傳。',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+    if (headerSlice.length < 8 || !headerSlice.subarray(0, 8).equals(OLE2_MAGIC)) {
+      throw createHttpError(
+        '無效的舊版 PPT 檔案格式（缺少 OLE2 簡報檔頭標記）',
+        400,
+        'INVALID_FILE_MAGIC'
+      );
+    }
+
+    const pdfBuffer = await convertPresentationToPdfBuffer(hasDiskPath ? diskPath : buffer, {
+      ext: '.ppt',
+      signal,
+    });
     const pdfDoc = await extractPdfDocument(pdfBuffer, decodedName, { enableVision });
     return {
       ...pdfDoc,
@@ -1050,21 +1737,40 @@ export async function extractDocumentFromBuffer(
   }
 
   if (isPdf) {
-    return extractPdfDocument(buffer, decodedName, { enableVision });
+    if (hasDiskPath) {
+      const headerSlice = await readFileHeaderSlice(diskPath, 1024);
+      if (headerSlice.indexOf('%PDF-') === -1) {
+        throw createHttpError(
+          '無效的 PDF 檔案格式（缺少 %PDF- 檔頭標記）',
+          400,
+          'INVALID_FILE_MAGIC'
+        );
+      }
+    }
+    const pdfBuf = hasBuffer ? buffer : await fsp.readFile(diskPath);
+    const extractedPdf = await extractPdfDocument(pdfBuf, decodedName, { enableVision });
+    if (hasDiskPath) {
+      // Allow Ghostscript to render directly from diskPath when still valid, while keeping pdfBuffer fallback
+      extractedPdf.pdfPath = diskPath;
+    }
+    return extractedPdf;
   }
 
   throw createHttpError(
     `不支援的檔案格式「${ext || mimetype || '未知'}」，僅支援 .pptx、.ppt（需 soffice）、.pdf、.md、.txt`,
-    400
+    400,
+    'UNSUPPORTED_EXTENSION'
   );
 }
+
+export const extractDocumentFromFile = extractDocumentFromBuffer;
 
 /**
  * Backward-compatible plain text extractor used by past-exam parsing and legacy callers.
  * @param {{ buffer: Buffer, originalname?: string, mimetype?: string }} file
  */
-export async function extractTextFromBuffer(file) {
-  const doc = await extractDocumentFromBuffer(file, { enableVision: false });
+export async function extractTextFromBuffer(file, { signal = null } = {}) {
+  const doc = await extractDocumentFromBuffer(file, { enableVision: false, signal });
   return {
     text: doc.text,
     format: doc.format,

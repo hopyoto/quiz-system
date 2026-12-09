@@ -99,7 +99,7 @@
 
           <form id="generate-form" class="form-grid">
             <div class="field col-span-2">
-              <label for="gen-file">上傳學習資料（支援 .pptx、.ppt、.pdf、.md、.txt，最大 50 MB）</label>
+              <label for="gen-file">上傳學習資料（支援 .pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>250</span> MB，大檔自動分塊上傳）</label>
               <input id="gen-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" />
             </div>
 
@@ -349,7 +349,7 @@
 
             <form id="material-upload-form" class="form-grid">
               <div class="field col-span-2">
-                <label for="mat-file">選擇教材檔案（.pptx、.ppt、.pdf、.md、.txt，最大 50 MB）</label>
+                <label for="mat-file">選擇教材檔案（.pptx、.ppt、.pdf、.md、.txt，最大 <span data-max-upload-mb>250</span> MB，大檔自動分塊上傳）</label>
                 <input id="mat-file" name="file" type="file" accept=".pptx,.ppt,.pdf,.md,.txt,.markdown" required />
               </div>
 
@@ -447,6 +447,10 @@
                 <button id="mat-upload-btn" type="submit" class="btn btn-primary">
                   上傳教材並建立分批覆蓋計畫
                 </button>
+                <button id="mat-cancel-btn" type="button" class="btn btn-danger hidden">
+                  取消上傳
+                </button>
+                <span id="mat-progress" class="progress-text hidden"></span>
               </div>
             </form>
 
@@ -552,7 +556,7 @@
 
             <form id="past-exam-ai-form" class="form-grid">
               <div class="field col-span-2">
-                <label for="exam-file">上傳考古題檔案（.pdf、.pptx、.md、.txt）</label>
+                <label for="exam-file">上傳考古題檔案（.pdf、.pptx、.md、.txt，最大 <span data-max-upload-mb>250</span> MB）</label>
                 <input id="exam-file" name="file" type="file" accept=".pdf,.pptx,.md,.txt,.markdown" />
               </div>
 

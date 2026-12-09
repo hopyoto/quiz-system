@@ -167,13 +167,17 @@ export function findDuplicateQuestions(candidates = [], existingQuestions = []) 
 }
 
 /**
- * Create an Error with an HTTP status code attached.
+ * Create an Error with an HTTP status code and optional structured error code attached.
  * @param {string} message
  * @param {number} statusCode
+ * @param {string} [errorCode]
  */
-export function createHttpError(message, statusCode) {
+export function createHttpError(message, statusCode, errorCode = '') {
   const err = new Error(message);
   err.statusCode = statusCode;
+  if (errorCode) {
+    err.errorCode = errorCode;
+  }
   return err;
 }
 

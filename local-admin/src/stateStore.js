@@ -7,6 +7,7 @@ import {
   REVIEW_QUEUE_FILE_PATH,
   SCHEDULER_FILE_PATH,
   STATE_DIR_PATH,
+  STATE_TMP_UPLOADS_DIR,
   STATE_UPLOADS_DIR,
 } from './config.js';
 import { createHttpError } from './questionStore.js';
@@ -126,6 +127,7 @@ export function createDefaultSchedulerState() {
 export async function ensureStateDirectories() {
   await fs.mkdir(STATE_DIR_PATH, { recursive: true });
   await fs.mkdir(STATE_UPLOADS_DIR, { recursive: true });
+  await fs.mkdir(STATE_TMP_UPLOADS_DIR, { recursive: true, mode: 0o700 });
 }
 
 export async function readMaterialsState() {
@@ -249,12 +251,13 @@ export function resolveStoredUploadPath(storedFilename) {
 }
 
 /**
- * Atomically persist an uploaded raw material buffer into local-admin/.state/uploads/.
+ * Atomically persist an uploaded raw material (from a disk path or Buffer) into local-admin/.state/uploads/.
+ * Uses file streaming when source is a file path so 250 MB presentations never need to sit in Node RAM.
  * @param {string} materialId
  * @param {string} extWithDot
- * @param {Buffer} buffer
+ * @param {Buffer | string} sourceBufferOrPath
  */
-export async function saveUploadedMaterialFile(materialId, extWithDot, buffer) {
+export async function saveUploadedMaterialFile(materialId, extWithDot, sourceBufferOrPath) {
   await ensureStateDirectories();
   const cleanExt = String(extWithDot || '.txt')
     .toLowerCase()
@@ -269,12 +272,25 @@ export async function saveUploadedMaterialFile(materialId, extWithDot, buffer) {
 
   let renamed = false;
   try {
-    const fh = await fs.open(tmpPath, 'w', 0o600);
-    try {
-      await fh.writeFile(buffer);
-      await fh.sync();
-    } finally {
-      await fh.close();
+    if (typeof sourceBufferOrPath === 'string' && sourceBufferOrPath.trim()) {
+      await fs.copyFile(sourceBufferOrPath, tmpPath);
+      const fh = await fs.open(tmpPath, 'r+');
+      try {
+        await fh.chmod(0o600);
+        await fh.sync();
+      } finally {
+        await fh.close();
+      }
+    } else if (Buffer.isBuffer(sourceBufferOrPath)) {
+      const fh = await fs.open(tmpPath, 'w', 0o600);
+      try {
+        await fh.writeFile(sourceBufferOrPath);
+        await fh.sync();
+      } finally {
+        await fh.close();
+      }
+    } else {
+      throw createHttpError('無效的教材檔案來源內容', 400);
     }
     await fs.rename(tmpPath, targetPath);
     renamed = true;

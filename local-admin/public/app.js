@@ -1,5 +1,9 @@
 (() => {
   const DEFAULT_MAX_DIRECT_CHARS = 15000;
+  const DEFAULT_MAX_UPLOAD_MB = 250;
+  const DEFAULT_CHUNK_SWITCH_BYTES = 8 * 1024 * 1024;
+  const DEFAULT_CHUNK_BYTES = 5 * 1024 * 1024;
+  const DEFAULT_MAX_CHUNK_BYTES = 8 * 1024 * 1024;
   const HIGH_SIMILARITY_THRESHOLD = 0.82;
   let maxDirectChars = DEFAULT_MAX_DIRECT_CHARS;
 
@@ -22,6 +26,12 @@
     tools: { gs: false, soffice: false },
     genRefTags: new Set(),
     matRefTags: new Set(),
+    maxUploadMb: DEFAULT_MAX_UPLOAD_MB,
+    maxUploadBytes: DEFAULT_MAX_UPLOAD_MB * 1024 * 1024,
+    maxPptxUncompressedMb: 500,
+    chunkSwitchBytes: DEFAULT_CHUNK_SWITCH_BYTES,
+    recommendedChunkBytes: DEFAULT_CHUNK_BYTES,
+    maxChunkBytes: DEFAULT_MAX_CHUNK_BYTES,
   };
 
   const reviewSaveTimers = new Map();
@@ -102,12 +112,173 @@
     if (!res.ok) {
       const err = new Error(data.error || `HTTP ${res.status}`);
       err.status = res.status;
+      err.code = data.code || '';
+      err.maxUploadMb = data.maxUploadMb || null;
       err.stderr = data.stderr || '';
       err.rowErrors = data.rowErrors || [];
       err.duplicates = data.duplicates || [];
       throw err;
     }
     return data;
+  }
+
+  function syncMaxUploadLimitUi() {
+    const labelText = Number.isInteger(state.maxUploadMb)
+      ? String(state.maxUploadMb)
+      : state.maxUploadMb.toFixed(1);
+    document.querySelectorAll('[data-max-upload-mb]').forEach((el) => {
+      el.textContent = labelText;
+    });
+  }
+
+  function formatUploadAwareErrorMessage(err) {
+    if (!err) return '未知錯誤';
+    const rawMsg = String(err.message || '').trim();
+    if (err.status === 413) {
+      if (
+        err.code === 'CONTENT_SAFETY_LIMIT_EXCEEDED' ||
+        /解壓|Zip Bomb|壓縮比|內部項目數|單一 XML/i.test(rawMsg)
+      ) {
+        return rawMsg.startsWith('【解壓')
+          ? rawMsg
+          : `【解壓／內容超過安全限制】${rawMsg || `簡報解壓內容超過 ${state.maxPptxUncompressedMb} MB 或疑似高壓縮比 Zip Bomb 安全限制。`}`;
+      }
+      if (err.code === 'FILE_TOO_LARGE') {
+        const limitMb = err.maxUploadMb || state.maxUploadMb;
+        return `【單檔超過 ${limitMb} MB 上限】${rawMsg || `上傳檔案總大小超過 ${limitMb} MB 上限，請壓縮或拆分檔案後再試。`}`;
+      }
+      if (err.code === 'CHUNK_TOO_LARGE') {
+        return `【單一分塊超過上限】${rawMsg}`;
+      }
+      if (rawMsg && rawMsg !== 'HTTP 413') {
+        return `【單檔超過 ${state.maxUploadMb} MB 上限】${rawMsg}`;
+      }
+      return `【單檔超過 ${state.maxUploadMb} MB 上限或通道單次請求限制】伺服器或遠端通道（如 VS Code Dev Tunnels 16 MB 限制）拒絕過大請求（HTTP 413）。`;
+    }
+    return rawMsg || '請求失敗';
+  }
+
+  async function abortRemoteChunkUpload(uploadId) {
+    if (!uploadId) return;
+    try {
+      await fetch(`/api/uploads/${encodeURIComponent(uploadId)}/abort`, {
+        method: 'POST',
+        headers: { 'X-Local-Admin': '1' },
+        keepalive: true,
+      });
+    } catch {
+      // Best-effort temp cleanup; server also runs 1-hour orphan garbage collection.
+    }
+  }
+
+  /**
+   * Automatically switches files > 8 MB to 5 MB chunked upload (`init` -> `chunk` -> `complete`)
+   * so large medical `.pptx` decks succeed both locally (up to 250 MB) and over VS Code Dev Tunnels (16 MB cap).
+   */
+  async function prepareFormDataWithChunkedUpload(
+    form,
+    fileInputId,
+    { purpose = 'document', signal = null, progressEl = null } = {}
+  ) {
+    const formData = new FormData(form);
+    const fileInput = document.getElementById(fileInputId);
+    const file = fileInput?.files?.[0] || null;
+
+    if (!file || file.size <= state.chunkSwitchBytes) {
+      return {
+        formData,
+        uploadId: null,
+        cleanupAbort: async () => {},
+      };
+    }
+
+    const chunkSize = Math.min(state.recommendedChunkBytes, state.maxChunkBytes);
+    const totalChunks = Math.max(1, Math.ceil(file.size / chunkSize));
+
+    if (progressEl) {
+      progressEl.classList.remove('hidden');
+      progressEl.textContent = `準備分塊上傳（0 / ${totalChunks} 塊）...`;
+    }
+
+    const initRes = await apiFetch('/api/uploads/init', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        filename: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        totalSize: file.size,
+        totalChunks,
+        chunkSize,
+        purpose,
+      }),
+      signal,
+    });
+
+    const uploadId = initRes.uploadId;
+    let abortedOrCleaned = false;
+    const cleanupAbort = async () => {
+      if (abortedOrCleaned || !uploadId) return;
+      abortedOrCleaned = true;
+      await abortRemoteChunkUpload(uploadId);
+    };
+
+    try {
+      for (let idx = 0; idx < totalChunks; idx += 1) {
+        if (signal?.aborted) {
+          throw new DOMException('Upload aborted by user', 'AbortError');
+        }
+        const beforePct = Math.round((idx / totalChunks) * 100);
+        if (progressEl) {
+          progressEl.textContent = `上傳中 ${beforePct}%（${idx + 1} / ${totalChunks} 塊）`;
+        }
+
+        const start = idx * chunkSize;
+        const end = Math.min(file.size, start + chunkSize);
+        const chunkBlob = file.slice(start, end);
+
+        await apiFetch(
+          `/api/uploads/${encodeURIComponent(uploadId)}/chunk?chunkIndex=${idx}&totalChunks=${totalChunks}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/octet-stream',
+              'X-Chunk-Index': String(idx),
+              'X-Total-Chunks': String(totalChunks),
+            },
+            body: chunkBlob,
+            signal,
+          }
+        );
+
+        const afterPct = Math.round(((idx + 1) / totalChunks) * 100);
+        if (progressEl) {
+          progressEl.textContent = `上傳中 ${afterPct}%（${idx + 1} / ${totalChunks} 塊）`;
+        }
+      }
+
+      if (progressEl) {
+        progressEl.textContent = `上傳中 100%（${totalChunks} / ${totalChunks} 塊）· 正在驗證檔案結構...`;
+      }
+
+      await apiFetch(`/api/uploads/${encodeURIComponent(uploadId)}/complete`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+        signal,
+      });
+
+      formData.delete('file');
+      formData.set('uploadId', uploadId);
+
+      return {
+        formData,
+        uploadId,
+        cleanupAbort,
+      };
+    } catch (err) {
+      await cleanupAbort();
+      throw err;
+    }
   }
 
   function normalizeStemForDedup(stem) {
@@ -244,6 +415,37 @@
         maxDirectChars = Number(data.maxDirectChars);
         document.getElementById('gen-text').dispatchEvent(new Event('input'));
         document.getElementById('exam-text').dispatchEvent(new Event('input'));
+      }
+
+      if (Number.isFinite(Number(data.maxUploadBytes)) && Number(data.maxUploadBytes) > 0) {
+        state.maxUploadBytes = Number(data.maxUploadBytes);
+      }
+      if (Number.isFinite(Number(data.maxUploadMb)) && Number(data.maxUploadMb) > 0) {
+        state.maxUploadMb = Number(data.maxUploadMb);
+        if (!Number.isFinite(Number(data.maxUploadBytes))) {
+          state.maxUploadBytes = Math.round(state.maxUploadMb * 1024 * 1024);
+        }
+        syncMaxUploadLimitUi();
+      }
+      if (
+        Number.isFinite(Number(data.maxPptxUncompressedMb)) &&
+        Number(data.maxPptxUncompressedMb) > 0
+      ) {
+        state.maxPptxUncompressedMb = Number(data.maxPptxUncompressedMb);
+      }
+      if (data.chunkUpload && typeof data.chunkUpload === 'object') {
+        if (Number(data.chunkUpload.maxChunkBytes) > 0) {
+          state.maxChunkBytes = Number(data.chunkUpload.maxChunkBytes);
+        }
+        if (Number(data.chunkUpload.recommendedChunkBytes) > 0) {
+          state.recommendedChunkBytes = Math.min(
+            Number(data.chunkUpload.recommendedChunkBytes),
+            state.maxChunkBytes
+          );
+        }
+        if (Number(data.chunkUpload.switchThresholdBytes) > 0) {
+          state.chunkSwitchBytes = Number(data.chunkUpload.switchThresholdBytes);
+        }
       }
 
       if (agy.available) {
@@ -1226,7 +1428,11 @@
                 ? '<span class="chip chip-warn">配額避讓跳過</span>'
                 : j.status === 'cancelled'
                   ? '<span class="chip">已取消</span>'
-                  : '<span class="chip chip-exam">失敗</span>';
+                  : j.status === 'interrupted'
+                    ? '<span class="chip chip-warn">服務中斷</span>'
+                    : j.status === 'timeout'
+                      ? '<span class="chip chip-warn">執行逾時</span>'
+                      : '<span class="chip chip-exam">失敗</span>';
           const warnLine =
             Array.isArray(j.warnings) && j.warnings.length > 0 && j.status === 'skipped_quota'
               ? `<div class="field-warning">${escapeHtml(j.warnings.join('；'))}</div>`
@@ -1251,6 +1457,7 @@
   }
 
   async function loadSchedulerAndMaterials() {
+    const prevActiveJob = state.schedulerOverview?.activeJob || null;
     const [overview, matData] = await Promise.all([
       apiFetch('/api/scheduler'),
       apiFetch('/api/materials'),
@@ -1258,6 +1465,22 @@
     state.schedulerOverview = overview;
     state.materials = matData.materials || [];
     renderSchedulerAndMaterials();
+
+    if (prevActiveJob && !overview?.activeJob) {
+      await loadReviewQueue().catch(() => {});
+      const finishedJob = prevActiveJob.jobId
+        ? (overview?.jobs || []).find((j) => j.id === prevActiveJob.jobId)
+        : (overview?.jobs || [])[0];
+      if (finishedJob) {
+        if (finishedJob.status === 'completed') {
+          showToast(
+            `背景出題完成：「${finishedJob.materialTitle}（${finishedJob.pageRange}）」新增 ${finishedJob.generatedCount} 題至待審核區`
+          );
+        } else if (finishedJob.status === 'timeout' || finishedJob.status === 'failed' || finishedJob.status === 'interrupted') {
+          showToast(`背景任務未完成：${finishedJob.error || finishedJob.status}`);
+        }
+      }
+    }
   }
 
   function bindCharCounter(textareaId, counterId, warningId) {
@@ -1393,22 +1616,29 @@
       const errBox = document.getElementById('gen-error-box');
       renderErrorBox(errBox, '');
 
-      const formData = new FormData(form);
-      formData.set('autoChunk', document.getElementById('gen-auto-chunk').checked ? 'true' : 'false');
-      formData.set('enableVision', document.getElementById('gen-enable-vision').checked ? 'true' : 'false');
-      formData.set('pptxVisionMode', document.getElementById('gen-pptx-vision-mode').value || 'embedded');
-      formData.set('model', getSelectedModelValue('gen'));
-      formData.set('pastExamRefTags', Array.from(state.genRefTags).join(','));
-      formData.delete('modelSelect');
-
       const abortController = new AbortController();
       const onCancel = () => abortController.abort();
       cancelBtn.addEventListener('click', onCancel, { once: true });
       cancelBtn.classList.remove('hidden');
       submitBtn.disabled = true;
 
-      const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 出題中...');
+      let timer = null;
+      let uploadCtx = null;
       try {
+        uploadCtx = await prepareFormDataWithChunkedUpload(form, 'gen-file', {
+          purpose: 'document',
+          signal: abortController.signal,
+          progressEl,
+        });
+        const { formData } = uploadCtx;
+        formData.set('autoChunk', document.getElementById('gen-auto-chunk').checked ? 'true' : 'false');
+        formData.set('enableVision', document.getElementById('gen-enable-vision').checked ? 'true' : 'false');
+        formData.set('pptxVisionMode', document.getElementById('gen-pptx-vision-mode').value || 'embedded');
+        formData.set('model', getSelectedModelValue('gen'));
+        formData.set('pastExamRefTags', Array.from(state.genRefTags).join(','));
+        formData.delete('modelSelect');
+
+        timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 出題中...');
         const res = await apiFetch('/api/ai/generate', {
           method: 'POST',
           body: formData,
@@ -1425,15 +1655,18 @@
             : `已產出 ${(res.questions || []).length} 題（持久保存於待審核區）`
         );
       } catch (err) {
+        if (uploadCtx?.cleanupAbort) {
+          await uploadCtx.cleanupAbort();
+        }
         if (err.name === 'AbortError' || abortController.signal.aborted) {
-          showToast('已取消 AI 出題，後端已同步終止 agy 子行程');
+          showToast('已取消上傳／AI 出題，後端已同步清理暫存與 agy 子行程');
         } else {
-          renderErrorBox(errBox, 'AI 出題失敗', err.message, err.stderr);
+          renderErrorBox(errBox, 'AI 出題失敗', formatUploadAwareErrorMessage(err), err.stderr);
         }
       } finally {
         cancelBtn.removeEventListener('click', onCancel);
         cancelBtn.classList.add('hidden');
-        clearInterval(timer);
+        if (timer) clearInterval(timer);
         progressEl.classList.add('hidden');
         submitBtn.disabled = false;
       }
@@ -1472,29 +1705,56 @@
       e.preventDefault();
       const form = e.currentTarget;
       const btn = document.getElementById('mat-upload-btn');
+      const cancelBtn = document.getElementById('mat-cancel-btn');
+      const progressEl = document.getElementById('mat-progress');
       const errBox = document.getElementById('mat-error-box');
       renderErrorBox(errBox, '');
 
-      const formData = new FormData(form);
-      formData.set('enableVision', document.getElementById('mat-enable-vision').checked ? 'true' : 'false');
-      formData.set('pptxVisionMode', document.getElementById('mat-pptx-vision-mode').value || 'embedded');
-      formData.set('model', getSelectedModelValue('mat'));
-      formData.set('pastExamRefTags', Array.from(state.matRefTags).join(','));
-      formData.delete('modelSelect');
-
+      const abortController = new AbortController();
+      const onCancel = () => abortController.abort();
+      cancelBtn.addEventListener('click', onCancel, { once: true });
+      cancelBtn.classList.remove('hidden');
       btn.disabled = true;
+
+      let uploadCtx = null;
       try {
+        uploadCtx = await prepareFormDataWithChunkedUpload(form, 'mat-file', {
+          purpose: 'document',
+          signal: abortController.signal,
+          progressEl,
+        });
+        const { formData } = uploadCtx;
+        formData.set('enableVision', document.getElementById('mat-enable-vision').checked ? 'true' : 'false');
+        formData.set('pptxVisionMode', document.getElementById('mat-pptx-vision-mode').value || 'embedded');
+        formData.set('model', getSelectedModelValue('mat'));
+        formData.set('pastExamRefTags', Array.from(state.matRefTags).join(','));
+        formData.delete('modelSelect');
+
+        progressEl.classList.remove('hidden');
+        progressEl.textContent = '正在解析教材並建立分批覆蓋計畫...';
+
         const res = await apiFetch('/api/materials', {
           method: 'POST',
           body: formData,
+          signal: abortController.signal,
         });
         form.reset();
         document.getElementById('mat-enable-vision').checked = true;
         showToast(`已新增教材「${res.material.title}」（共 ${res.material.totalChunks} 批）`);
         await loadSchedulerAndMaterials();
       } catch (err) {
-        renderErrorBox(errBox, '新增教材失敗', err.message);
+        if (uploadCtx?.cleanupAbort) {
+          await uploadCtx.cleanupAbort();
+        }
+        if (err.name === 'AbortError' || abortController.signal.aborted) {
+          showToast('已取消教材上傳並清除伺服器暫存');
+        } else {
+          renderErrorBox(errBox, '新增教材失敗', formatUploadAwareErrorMessage(err));
+        }
       } finally {
+        cancelBtn.removeEventListener('click', onCancel);
+        cancelBtn.classList.add('hidden');
+        progressEl.classList.add('hidden');
         btn.disabled = false;
       }
     });
@@ -1511,13 +1771,22 @@
       if (runBtn) {
         const id = runBtn.dataset.id;
         runBtn.disabled = true;
-        showToast('已啟動單批出題，請稍候...');
         try {
           const res = await apiFetch(`/api/materials/${encodeURIComponent(id)}/run-next`, {
             method: 'POST',
           });
-          showToast(`完成「${res.job.pageRange}」，新增 ${res.addedReviewItems.length} 題至待審核區`);
-          await Promise.all([loadSchedulerAndMaterials(), loadReviewQueue()]);
+          if (res.accepted) {
+            showToast(
+              res.message ||
+                `已於背景啟動單批出題（Job: ${res.jobId || ''}），重整或關閉分頁不會中斷執行`
+            );
+            await loadSchedulerAndMaterials();
+          } else if (res.job) {
+            showToast(
+              `完成「${res.job.pageRange}」，新增 ${(res.addedReviewItems || []).length} 題至待審核區`
+            );
+            await Promise.all([loadSchedulerAndMaterials(), loadReviewQueue()]);
+          }
         } catch (err) {
           showToast(`執行失敗：${err.message}`);
           await loadSchedulerAndMaterials().catch(() => {});
@@ -1611,7 +1880,13 @@
           }
         }
       } catch (err) {
-        renderErrorBox(errBox, '結構化匯入失敗', err.message, '', err.rowErrors);
+        renderErrorBox(
+          errBox,
+          '結構化匯入失敗',
+          formatUploadAwareErrorMessage(err),
+          '',
+          err.rowErrors
+        );
       }
     }
 
@@ -1632,26 +1907,33 @@
       const errBox = document.getElementById('exam-error-box');
       renderErrorBox(errBox, '');
 
-      const formData = new FormData(form);
-      formData.set(
-        'autoExplain',
-        document.getElementById('exam-auto-explain').checked ? 'true' : 'false'
-      );
-      formData.set(
-        'autoChunk',
-        document.getElementById('exam-auto-chunk').checked ? 'true' : 'false'
-      );
-      formData.set('model', getSelectedModelValue('exam'));
-      formData.delete('modelSelect');
-
       const abortController = new AbortController();
       const onCancel = () => abortController.abort();
       cancelBtn.addEventListener('click', onCancel, { once: true });
       cancelBtn.classList.remove('hidden');
       submitBtn.disabled = true;
 
-      const timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 解析考古題中...');
+      let timer = null;
+      let uploadCtx = null;
       try {
+        uploadCtx = await prepareFormDataWithChunkedUpload(form, 'exam-file', {
+          purpose: 'document',
+          signal: abortController.signal,
+          progressEl,
+        });
+        const { formData } = uploadCtx;
+        formData.set(
+          'autoExplain',
+          document.getElementById('exam-auto-explain').checked ? 'true' : 'false'
+        );
+        formData.set(
+          'autoChunk',
+          document.getElementById('exam-auto-chunk').checked ? 'true' : 'false'
+        );
+        formData.set('model', getSelectedModelValue('exam'));
+        formData.delete('modelSelect');
+
+        timer = startElapsedTimer(progressEl, '正在呼叫本機 agy 解析考古題中...');
         const res = await apiFetch('/api/ai/parse-past-exam', {
           method: 'POST',
           body: formData,
@@ -1668,15 +1950,23 @@
             : `已解析 ${(res.questions || []).length} 題考古題（持久保存於待審核區）`
         );
       } catch (err) {
+        if (uploadCtx?.cleanupAbort) {
+          await uploadCtx.cleanupAbort();
+        }
         if (err.name === 'AbortError' || abortController.signal.aborted) {
-          showToast('已取消考古題解析，後端已同步終止 agy 子行程');
+          showToast('已取消上傳／考古題解析，後端已同步清理暫存與 agy 子行程');
         } else {
-          renderErrorBox(errBox, '考古題 AI 解析失敗', err.message, err.stderr);
+          renderErrorBox(
+            errBox,
+            '考古題 AI 解析失敗',
+            formatUploadAwareErrorMessage(err),
+            err.stderr
+          );
         }
       } finally {
         cancelBtn.removeEventListener('click', onCancel);
         cancelBtn.classList.add('hidden');
-        clearInterval(timer);
+        if (timer) clearInterval(timer);
         progressEl.classList.add('hidden');
         submitBtn.disabled = false;
       }

@@ -82,14 +82,142 @@ export const STATE_DIR_PATH = process.env.LOCAL_ADMIN_STATE_DIR
   ? path.resolve(process.env.LOCAL_ADMIN_STATE_DIR)
   : path.resolve(__dirname, '../.state');
 export const STATE_UPLOADS_DIR = path.join(STATE_DIR_PATH, 'uploads');
+export const STATE_TMP_UPLOADS_DIR = path.join(STATE_DIR_PATH, 'tmp-uploads');
 export const MATERIALS_FILE_PATH = path.join(STATE_DIR_PATH, 'materials.json');
 export const JOBS_FILE_PATH = path.join(STATE_DIR_PATH, 'jobs.json');
 export const REVIEW_QUEUE_FILE_PATH = path.join(STATE_DIR_PATH, 'review-queue.json');
 export const SCHEDULER_FILE_PATH = path.join(STATE_DIR_PATH, 'scheduler.json');
 
-export const MAX_UPLOAD_FILE_BYTES = 50 * 1024 * 1024; // 50 MB for image-heavy medical slide decks
-export const MAX_PPTX_ENTRIES = 1500;
-export const MAX_PPTX_UNCOMPRESSED_BYTES = 80 * 1024 * 1024; // 80 MB Zip Bomb defense
+export const DEFAULT_MAX_UPLOAD_MB = 250;
+
+export function resolveMaxUploadFileBytes(env = process.env) {
+  const rawBytes = env?.LOCAL_ADMIN_MAX_UPLOAD_BYTES;
+  if (typeof rawBytes === 'string' && rawBytes.trim()) {
+    const parsedBytes = Number(rawBytes.trim());
+    if (
+      Number.isFinite(parsedBytes) &&
+      parsedBytes >= 1024 &&
+      parsedBytes <= 2 * 1024 * 1024 * 1024
+    ) {
+      return Math.round(parsedBytes);
+    }
+    console.warn(
+      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_BYTES 設定（須為 1 KB–2 GB 正整數）：${rawBytes}`
+    );
+  }
+
+  const rawMb = env?.LOCAL_ADMIN_MAX_UPLOAD_MB;
+  if (typeof rawMb === 'string' && rawMb.trim()) {
+    const parsedMb = Number(rawMb.trim());
+    if (Number.isFinite(parsedMb) && parsedMb > 0 && parsedMb <= 2048) {
+      return Math.round(parsedMb * 1024 * 1024);
+    }
+    console.warn(
+      `[local-admin] 忽略無效的 LOCAL_ADMIN_MAX_UPLOAD_MB 設定（須為 >0 且 <=2048 之數值）：${rawMb}`
+    );
+  }
+
+  return DEFAULT_MAX_UPLOAD_MB * 1024 * 1024;
+}
+
+export function formatBytesAsMbLabel(bytes) {
+  const num = Number(bytes);
+  if (!Number.isFinite(num) || num <= 0) return `${DEFAULT_MAX_UPLOAD_MB} MB`;
+  if (num < 1024 * 1024) {
+    const kb = Math.round((num / 1024) * 10) / 10;
+    return Number.isInteger(kb) ? `${kb} KB` : `${kb.toFixed(1)} KB`;
+  }
+  const mb = num / (1024 * 1024);
+  const rounded = Math.round(mb * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded} MB` : `${rounded.toFixed(1)} MB`;
+}
+
+export function resolveBoundedIntEnv(
+  rawValue,
+  defaultValue,
+  { min = 1, max = Number.MAX_SAFE_INTEGER, name = 'ENV' } = {}
+) {
+  if (typeof rawValue !== 'string' || !rawValue.trim()) {
+    return defaultValue;
+  }
+  const parsed = Number(rawValue.trim());
+  if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+    return Math.round(parsed);
+  }
+  console.warn(`[local-admin] 忽略無效的 ${name} 設定（須介於 ${min}–${max}）：${rawValue}`);
+  return defaultValue;
+}
+
+export const MAX_UPLOAD_FILE_BYTES = resolveMaxUploadFileBytes(); // Default 250 MB (env-overridable)
+export const MAX_UPLOAD_FILE_MB =
+  Math.round((MAX_UPLOAD_FILE_BYTES / (1024 * 1024)) * 100) / 100;
+export const MAX_UPLOAD_SIZE_LABEL = formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES);
+
+// Chunked upload limits (<= 8 MB per chunk by default to stay well below VS Code Dev Tunnels' 16 MB hard cap;
+// env-overridable for low-memory testing without allocating large buffers)
+export const MAX_UPLOAD_CHUNK_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_MAX_CHUNK_BYTES,
+  8 * 1024 * 1024,
+  { min: 16 * 1024, max: 16 * 1024 * 1024, name: 'LOCAL_ADMIN_MAX_CHUNK_BYTES' }
+);
+export const DEFAULT_UPLOAD_CHUNK_BYTES = Math.min(
+  MAX_UPLOAD_CHUNK_BYTES,
+  resolveBoundedIntEnv(
+    process.env.LOCAL_ADMIN_DEFAULT_CHUNK_BYTES,
+    5 * 1024 * 1024,
+    { min: 16 * 1024, max: 16 * 1024 * 1024, name: 'LOCAL_ADMIN_DEFAULT_CHUNK_BYTES' }
+  )
+);
+export const CHUNK_UPLOAD_SWITCH_BYTES = Math.min(
+  MAX_UPLOAD_CHUNK_BYTES,
+  MAX_UPLOAD_FILE_BYTES,
+  resolveBoundedIntEnv(
+    process.env.LOCAL_ADMIN_CHUNK_SWITCH_BYTES,
+    8 * 1024 * 1024,
+    { min: 16 * 1024, max: 16 * 1024 * 1024, name: 'LOCAL_ADMIN_CHUNK_SWITCH_BYTES' }
+  )
+);
+export const MAX_UPLOAD_TOTAL_CHUNKS = 1024;
+export const ORPHAN_TMP_UPLOAD_MAX_AGE_MS = 60 * 60 * 1000; // 1 hour orphan cleanup TTL
+
+// PPTX fflate extraction & Zip Bomb defense limits (defaults preserved; env-overridable for low-memory tests)
+export const MAX_PPTX_ENTRIES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_MAX_PPTX_ENTRIES,
+  1500,
+  { min: 10, max: 10000, name: 'LOCAL_ADMIN_MAX_PPTX_ENTRIES' }
+);
+export const MAX_PPTX_UNCOMPRESSED_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_MAX_PPTX_UNCOMPRESSED_BYTES,
+  500 * 1024 * 1024,
+  { min: 256 * 1024, max: 2 * 1024 * 1024 * 1024, name: 'LOCAL_ADMIN_MAX_PPTX_UNCOMPRESSED_BYTES' }
+); // 500 MB extracted XML + images cap (after skipping A/V media)
+export const MAX_PPTX_ARCHIVE_TOTAL_BYTES = 1024 * 1024 * 1024; // 1 GB total archive uncompressed cap for full_slide LibreOffice
+export const MAX_PPTX_SINGLE_XML_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_MAX_PPTX_SINGLE_XML_BYTES,
+  15 * 1024 * 1024,
+  { min: 64 * 1024, max: 100 * 1024 * 1024, name: 'LOCAL_ADMIN_MAX_PPTX_SINGLE_XML_BYTES' }
+); // 15 MB max single XML / .rels entry
+export const PPTX_ZIP_BOMB_RATIO_CHECK_MIN_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_PPTX_RATIO_CHECK_MIN_BYTES,
+  20 * 1024 * 1024,
+  { min: 64 * 1024, max: 500 * 1024 * 1024, name: 'LOCAL_ADMIN_PPTX_RATIO_CHECK_MIN_BYTES' }
+); // Check aggregate compression ratio when > 20 MB
+export const PPTX_ENTRY_RATIO_CHECK_MIN_BYTES = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_PPTX_ENTRY_RATIO_MIN_BYTES,
+  5 * 1024 * 1024,
+  { min: 32 * 1024, max: 200 * 1024 * 1024, name: 'LOCAL_ADMIN_PPTX_ENTRY_RATIO_MIN_BYTES' }
+); // Check single-entry compression ratio when >= 5 MB
+export const MAX_PPTX_COMPRESSION_RATIO = 80; // Reject > 80x expansion ratio as Zip Bomb
+export const SOFFICE_CONVERT_TIMEOUT_MS = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_SOFFICE_TIMEOUT_MS,
+  180000,
+  { min: 50, max: 30 * 60 * 1000, name: 'LOCAL_ADMIN_SOFFICE_TIMEOUT_MS' }
+); // 180s headless conversion timeout for large decks
+export const GS_RENDER_TIMEOUT_MS = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_GS_TIMEOUT_MS,
+  45000,
+  { min: 50, max: 15 * 60 * 1000, name: 'LOCAL_ADMIN_GS_TIMEOUT_MS' }
+); // 45s per-page Ghostscript PNG render timeout
 export const MIN_EMBEDDED_IMAGE_BYTES = 3 * 1024; // Filter decorative icons < 3 KB
 export const REPEATED_IMAGE_SLIDE_RATIO = 0.5; // Filter logos/backgrounds appearing on > 50% of slides
 export const MAX_VISION_IMAGES_PER_BATCH = 6;
@@ -110,7 +238,11 @@ export const MAX_TAGS_COUNT = 20;
 export const MAX_TAG_LENGTH = 40;
 export const MAX_SOURCE_LABEL_CHARS = 120;
 export const AGY_PRINT_TIMEOUT = '10m';
-export const AGY_TIMEOUT_MS = 630000;
+export const AGY_TIMEOUT_MS = resolveBoundedIntEnv(
+  process.env.LOCAL_ADMIN_AGY_TIMEOUT_MS,
+  630000,
+  { min: 50, max: 60 * 60 * 1000, name: 'LOCAL_ADMIN_AGY_TIMEOUT_MS' }
+);
 export const AGY_MODELS_TIMEOUT_MS = 15000;
 export const AGY_USAGE_TIMEOUT_MS = 15000;
 export const MAX_REQUEST_DURATION_MS = 86 * 60 * 1000;

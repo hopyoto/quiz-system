@@ -1,8 +1,10 @@
 import path from 'node:path';
 import {
+  ABORT_REASONS,
   buildGeneratePrompt,
   detectAgyUsage,
   redactLocalPaths,
+  redactSensitiveText,
   runAgyHeadless,
 } from './agyClient.js';
 import {
@@ -36,7 +38,7 @@ import {
   readJobsState,
   readMaterialsState,
   readSchedulerState,
-  readUploadedMaterialFile,
+  resolveStoredUploadPath,
   saveUploadedMaterialFile,
 } from './stateStore.js';
 import {
@@ -48,71 +50,171 @@ import {
 } from './textExtractor.js';
 
 let activeRun = null;
+let reservingLock = false;
 let schedulerTimer = null;
 
+const defaultExecutors = Object.freeze({
+  extractDocumentFn: extractDocumentFromBuffer,
+  renderPdfPagesFn: renderPdfPagesToPngBuffers,
+  runAgyFn: runAgyHeadless,
+  detectUsageFn: detectAgyUsage,
+});
+
+let executors = { ...defaultExecutors };
+
+/**
+ * Override external heavy executors in low-memory automated tests without spawning large binaries.
+ * @param {Partial<typeof defaultExecutors>} overrides
+ */
+export function setSchedulerExecutorsForTest(overrides = {}) {
+  executors = {
+    ...defaultExecutors,
+    ...(overrides || {}),
+  };
+}
+
+export function resetSchedulerExecutorsForTest() {
+  executors = { ...defaultExecutors };
+}
+
 export function isAgyWorkerBusy() {
-  return Boolean(activeRun);
+  return Boolean(activeRun || reservingLock);
 }
 
 export function getActiveRunStatus() {
   if (!activeRun) return null;
   return {
     id: activeRun.id,
+    jobId: activeRun.jobId || null,
     kind: activeRun.kind,
+    trigger: activeRun.trigger || null,
     materialId: activeRun.materialId || null,
     materialTitle: activeRun.materialTitle || null,
+    chunkIndex: activeRun.chunkIndex ?? null,
+    totalChunks: activeRun.totalChunks ?? null,
     pageRange: activeRun.pageRange || null,
     startedAt: activeRun.startedAt,
   };
 }
 
 /**
- * Cancel the currently running agy job (manual or scheduled) and abort its process group.
+ * Cancel the currently running job and abort its child process group (`agy` / `soffice` / `gs`).
+ * Records `manual_cancel` by default so ONLY explicit cancel API calls log "已手動取消執行".
  */
-export function cancelActiveJob() {
+export function cancelActiveJob({ reason = ABORT_REASONS.MANUAL_CANCEL } = {}) {
   if (!activeRun) {
     return { cancelled: false, message: '目前沒有執行中的 agy 任務' };
   }
+  const normalizedReason =
+    typeof reason === 'string' && reason.trim() ? reason.trim() : ABORT_REASONS.MANUAL_CANCEL;
+  if (!activeRun.abortReason) {
+    activeRun.abortReason = normalizedReason;
+  }
   const snapshot = getActiveRunStatus();
   if (!activeRun.abortController.signal.aborted) {
-    activeRun.abortController.abort();
+    activeRun.abortController.abort(activeRun.abortReason);
   }
   return {
     cancelled: true,
+    reason: activeRun.abortReason,
+    jobId: snapshot.jobId,
     job: snapshot,
-    message: '已發送取消訊號，正在終止進行中的 agy 子行程群組',
+    message:
+      activeRun.abortReason === ABORT_REASONS.SERVER_SHUTDOWN
+        ? '服務正在關閉，已發送中斷訊號至進行中的子行程群組'
+        : '已發送取消訊號，正在終止進行中的 agy / soffice / gs 子行程群組',
   };
+}
+
+/**
+ * Abort any active background or direct job due to service restart / shutdown (SIGINT / SIGTERM),
+ * marking the reason as `server_shutdown` so logs record "服務重新啟動或關閉，任務已中斷".
+ */
+export function abortActiveJobForShutdown(_signalName = 'SIGTERM') {
+  if (!activeRun) {
+    return { interrupted: false, settledPromise: Promise.resolve() };
+  }
+  const settledPromise = activeRun.settledPromise || Promise.resolve();
+  cancelActiveJob({ reason: ABORT_REASONS.SERVER_SHUTDOWN });
+  return {
+    interrupted: true,
+    settledPromise,
+  };
+}
+
+export async function waitForActiveJobSettlement(timeoutMs = 1500) {
+  if (!activeRun?.settledPromise) return;
+  let timer = null;
+  const timeoutPromise = new Promise((resolve) => {
+    timer = setTimeout(resolve, timeoutMs);
+    timer.unref?.();
+  });
+  try {
+    await Promise.race([activeRun.settledPromise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 /**
  * Single-worker execution lock so scheduled jobs and manual requests never run two agy sessions concurrently.
  */
 export async function withAgyExecutionLock(
-  { kind, materialId = '', materialTitle = '', pageRange = '', abortController },
+  {
+    kind,
+    trigger = 'direct',
+    jobId = null,
+    materialId = '',
+    materialTitle = '',
+    chunkIndex = null,
+    totalChunks = null,
+    pageRange = '',
+    abortController,
+    _alreadyReserved = false,
+  },
   fn
 ) {
-  if (activeRun) {
+  if (activeRun || (!_alreadyReserved && reservingLock)) {
+    const busyDetail = activeRun
+      ? `${activeRun.kind}${activeRun.materialTitle ? `：${activeRun.materialTitle}` : ''}`
+      : '任務初始化中';
     throw createHttpError(
-      `目前已有任務執行中（${activeRun.kind}${activeRun.materialTitle ? `：${activeRun.materialTitle}` : ''}），請等待完成或先取消後再試。`,
+      `目前已有任務執行中（${busyDetail}），請等待完成或先取消後再試。`,
       409
     );
   }
 
   const controller = abortController || new AbortController();
-  activeRun = {
+  let resolveSettled;
+  const settledPromise = new Promise((resolve) => {
+    resolveSettled = resolve;
+  });
+
+  const runEntry = {
     id: generateStateId('run'),
+    jobId,
     kind,
+    trigger,
     materialId,
     materialTitle,
+    chunkIndex,
+    totalChunks,
     pageRange,
     startedAt: new Date().toISOString(),
     abortController: controller,
+    abortReason: null,
+    settledPromise,
   };
+  activeRun = runEntry;
+  reservingLock = false;
 
   try {
-    return await fn(controller.signal);
+    return await fn(controller.signal, runEntry);
   } finally {
-    activeRun = null;
+    if (activeRun === runEntry) {
+      activeRun = null;
+    }
+    resolveSettled();
   }
 }
 
@@ -219,7 +321,9 @@ export async function createMaterialFromUpload({
   pastExamRefText = '',
   pastExamRefTags = [],
 }) {
-  if (!file || !Buffer.isBuffer(file.buffer)) {
+  const hasDiskPath = Boolean(file && typeof file.path === 'string' && file.path.trim());
+  const hasBuffer = Boolean(file && Buffer.isBuffer(file.buffer));
+  if (!hasDiskPath && !hasBuffer) {
     throw createHttpError('請上傳教材檔案（.pptx / .ppt / .pdf / .md / .txt）', 400);
   }
 
@@ -247,7 +351,11 @@ export async function createMaterialFromUpload({
   }
 
   const materialId = generateStateId('mat');
-  const storedFilename = await saveUploadedMaterialFile(materialId, ext, file.buffer);
+  const storedFilename = await saveUploadedMaterialFile(
+    materialId,
+    ext,
+    hasDiskPath ? file.path : file.buffer
+  );
 
   const normalizedDifficulty = VALID_DIFFICULTIES.includes(difficulty)
     ? difficulty
@@ -352,243 +460,394 @@ function isQuotaOrRateLimitError(err) {
   );
 }
 
+const STAGE_TIMEOUT_LABELS = Object.freeze({
+  extract: '教材解析／簡報轉檔逾時',
+  render_images: '渲染圖片逾時',
+  ai_generate: 'AI 出題逾時',
+});
+
+/**
+ * Classify job termination / failure cause so ONLY explicit user cancel logs "已手動取消執行",
+ * while service shutdown, stage timeouts (`extract` / `render_images` / `ai_generate`), and unexpected
+ * errors each record distinct statuses and messages.
+ */
+export function classifyBatchFailure(
+  err,
+  { signal = null, runEntry = null, stage = 'ai_generate' } = {}
+) {
+  const signalReason =
+    typeof signal?.reason === 'string' && signal.reason.trim() ? signal.reason.trim() : null;
+  const abortReason =
+    runEntry?.abortReason ||
+    signalReason ||
+    (typeof err?.abortReason === 'string' && err.abortReason.trim() ? err.abortReason.trim() : null);
+
+  if (abortReason === ABORT_REASONS.MANUAL_CANCEL) {
+    return {
+      status: 'cancelled',
+      failureReason: 'manual_cancel',
+      stage,
+      errorMessage: '已手動取消執行',
+      chunkErrorMessage: '已手動取消執行',
+    };
+  }
+
+  if (abortReason === ABORT_REASONS.SERVER_SHUTDOWN) {
+    return {
+      status: 'interrupted',
+      failureReason: 'server_shutdown',
+      stage,
+      errorMessage: '服務重新啟動或關閉，任務已中斷',
+      chunkErrorMessage: '服務重新啟動或關閉，任務已中斷',
+    };
+  }
+
+  const rawErrorText = err instanceof Error ? err.message : String(err ?? '');
+  const rawMsg = (redactSensitiveText(rawErrorText) || redactLocalPaths(rawErrorText)).trim();
+
+  const isTimeout = Boolean(
+    err?.isTimeout ||
+      err?.statusCode === 504 ||
+      err?.code === 'ETIMEDOUT' ||
+      /逾時|timed?\s*out|timeout/i.test(rawMsg)
+  );
+  if (isTimeout) {
+    const resolvedStage = err?.timeoutStage || stage || 'ai_generate';
+    const stagePrefix = STAGE_TIMEOUT_LABELS[resolvedStage] || '執行逾時';
+    const hasStagePrefix =
+      rawMsg.startsWith('教材解析') ||
+      rawMsg.startsWith('渲染圖片') ||
+      rawMsg.startsWith('AI 出題');
+    const timeoutMessage = hasStagePrefix
+      ? rawMsg
+      : rawMsg
+        ? `${stagePrefix}：${rawMsg}`
+        : `${stagePrefix}：超過系統執行時限`;
+
+    return {
+      status: 'timeout',
+      failureReason: 'timeout',
+      stage: resolvedStage,
+      errorMessage: timeoutMessage,
+      chunkErrorMessage: timeoutMessage,
+    };
+  }
+
+  const fallbackSummary = rawMsg || '發生未預期的執行錯誤';
+  const errorMessage =
+    (err?.isAborted || signal?.aborted) && !fallbackSummary.startsWith('未預期')
+      ? `未預期的任務中斷：${fallbackSummary}`
+      : fallbackSummary;
+
+  return {
+    status: 'failed',
+    failureReason: 'unexpected_error',
+    stage,
+    errorMessage,
+    chunkErrorMessage: errorMessage,
+  };
+}
+
+async function executeLockedMaterialBatch({
+  material,
+  nextChunkPlan,
+  jobId,
+  startedAt,
+  trigger,
+  signal,
+  runEntry,
+}) {
+  let currentStage = 'extract';
+  try {
+    const storedPath = resolveStoredUploadPath(material.storedFilename);
+    const doc = await executors.extractDocumentFn(
+      {
+        path: storedPath,
+        originalname: material.originalFilename,
+      },
+      {
+        enableVision: material.enableVision,
+        pptxVisionMode: material.pptxVisionMode || 'embedded',
+        signal,
+      }
+    );
+    const structuredChunks = buildStructuredChunks(doc);
+    const targetChunk =
+      structuredChunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex) ||
+      structuredChunks[nextChunkPlan.chunkIndex - 1];
+
+    if (!targetChunk) {
+      throw createHttpError(`找不到教材第 ${nextChunkPlan.chunkIndex} 批對應內容`, 500);
+    }
+
+    let batchImages = Array.isArray(targetChunk.images) ? [...targetChunk.images] : [];
+    const pdfSource = doc.pdfPath || doc.pdfBuffer;
+    if (
+      material.enableVision &&
+      batchImages.length === 0 &&
+      pdfSource &&
+      Array.isArray(targetChunk.pdfRenderPages) &&
+      targetChunk.pdfRenderPages.length > 0
+    ) {
+      currentStage = 'render_images';
+      batchImages = await executors.renderPdfPagesFn(pdfSource, targetChunk.pdfRenderPages, {
+        maxImages: MAX_VISION_IMAGES_PER_BATCH,
+        signal,
+      });
+    }
+    batchImages = batchImages.slice(0, MAX_VISION_IMAGES_PER_BATCH);
+
+    currentStage = 'ai_generate';
+    const pastExamReferenceText = await buildPastExamStyleReference({
+      pastExamRefText: material.pastExamRefText,
+      pastExamRefTags: material.pastExamRefTags,
+    });
+
+    const promptText = buildGeneratePrompt({
+      sourceText: targetChunk.text,
+      count: material.questionsPerBatch,
+      difficulty: material.difficulty,
+      questionType: material.questionType,
+      tags: material.tags,
+      styleInstructions: material.styleInstructions,
+      pastExamReferenceText,
+      attachedImageNames: batchImages.map((img) => img.filename),
+      pageRangeLabel: targetChunk.pageRange,
+      chunkIndex: targetChunk.chunkIndex,
+      totalChunks: material.totalChunks,
+      avoidQuestions: material.generatedStems || [],
+    });
+
+    const structured = await executors.runAgyFn({
+      promptText,
+      effort: material.effort,
+      model: material.model,
+      images: batchImages,
+      signal,
+    });
+
+    const validQuestions = [];
+    const warnings = [];
+    if (doc.visionFallbackWarning) {
+      warnings.push(doc.visionFallbackWarning);
+    }
+    if (structured._effortFallbackWarning) {
+      warnings.push(structured._effortFallbackWarning);
+    }
+
+    for (const rawQ of structured.questions) {
+      const normalized = normalizeCandidateQuestion(rawQ, {
+        sourceType: 'ai_generated',
+        sourceLabel: material.sourceLabel,
+        tags: material.tags,
+      });
+      const check = validateQuestion(normalized);
+      if (check.valid) {
+        validQuestions.push(normalized);
+      } else {
+        warnings.push(`略過 1 題格式不完整之輸出：${check.errors.join('；')}`);
+      }
+    }
+
+    if (validQuestions.length === 0) {
+      throw createHttpError('本批未產出任何符合題庫格式的題目', 502);
+    }
+
+    const reviewItems = await appendItemsToReviewQueue(validQuestions, {
+      materialId: material.id,
+      materialTitle: material.title,
+      pageRange: targetChunk.pageRange,
+      visionUsed: batchImages.length > 0,
+      imageCount: batchImages.length,
+    });
+
+    const updatedMaterial = await mutateMaterialsState((state) => {
+      const target = state.materials.find((m) => m.id === material.id);
+      if (!target) return null;
+      const ch = target.chunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex);
+      if (ch) {
+        ch.status = 'completed';
+        ch.lastError = null;
+        ch.completedAt = new Date().toISOString();
+      }
+      const newStems = validQuestions
+        .map((q) => q.question.replace(/\s+/g, ' ').trim().slice(0, 140))
+        .filter(Boolean);
+      target.generatedStems = [...(target.generatedStems || []), ...newStems].slice(-100);
+      target.generatedTotal = (target.generatedTotal || 0) + validQuestions.length;
+      target.completedChunks = target.chunks.filter((c) => c.status === 'completed').length;
+      if (target.completedChunks >= target.totalChunks) {
+        target.status = 'completed';
+      }
+      target.updatedAt = new Date().toISOString();
+      return target;
+    });
+
+    const jobRecord = {
+      id: jobId,
+      trigger,
+      materialId: material.id,
+      materialTitle: material.title,
+      chunkIndex: nextChunkPlan.chunkIndex,
+      totalChunks: material.totalChunks,
+      pageRange: targetChunk.pageRange,
+      status: 'completed',
+      failureReason: null,
+      stage: 'completed',
+      generatedCount: validQuestions.length,
+      visionUsed: batchImages.length > 0,
+      imageCount: batchImages.length,
+      warnings,
+      error: null,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+    };
+
+    await mutateJobsState((state) => {
+      state.jobs.unshift(jobRecord);
+    });
+
+    return {
+      job: jobRecord,
+      material: updatedMaterial,
+      addedReviewItems: reviewItems,
+    };
+  } catch (err) {
+    const classified = classifyBatchFailure(err, {
+      signal,
+      runEntry,
+      stage: currentStage,
+    });
+
+    await mutateMaterialsState((state) => {
+      const target = state.materials.find((m) => m.id === material.id);
+      if (!target) return;
+      const ch = target.chunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex);
+      if (ch) {
+        ch.lastError = classified.chunkErrorMessage;
+      }
+      target.updatedAt = new Date().toISOString();
+    });
+
+    await mutateJobsState((state) => {
+      state.jobs.unshift({
+        id: jobId,
+        trigger,
+        materialId: material.id,
+        materialTitle: material.title,
+        chunkIndex: nextChunkPlan.chunkIndex,
+        totalChunks: material.totalChunks,
+        pageRange: nextChunkPlan.pageRange,
+        status: classified.status,
+        failureReason: classified.failureReason,
+        stage: classified.stage,
+        generatedCount: 0,
+        visionUsed: false,
+        imageCount: 0,
+        warnings: [],
+        error: classified.errorMessage,
+        startedAt,
+        finishedAt: new Date().toISOString(),
+      });
+    });
+
+    if (err && typeof err === 'object') {
+      err.classifiedFailure = classified;
+    }
+    throw err;
+  }
+}
+
+/**
+ * Validate material & pending chunk, synchronously acquire the single-worker lock, and launch
+ * the batch in the background completely decoupled from any triggering HTTP request/response.
+ */
+export async function enqueueMaterialNextBatch(
+  materialId,
+  { trigger = 'manual' } = {}
+) {
+  if (isAgyWorkerBusy()) {
+    const busyDetail = activeRun
+      ? `${activeRun.kind}${activeRun.materialTitle ? `：${activeRun.materialTitle}` : ''}`
+      : '任務初始化中';
+    throw createHttpError(
+      `目前已有任務執行中（${busyDetail}），請等待完成或先取消後再試。`,
+      409
+    );
+  }
+
+  reservingLock = true;
+  try {
+    const materialsState = await readMaterialsState();
+    const material = materialsState.materials.find((m) => m.id === materialId);
+    if (!material) {
+      throw createHttpError(`找不到教材 ID：${materialId}`, 404);
+    }
+
+    const nextChunkPlan = material.chunks.find((c) => c.status === 'pending');
+    if (!nextChunkPlan) {
+      throw createHttpError(`教材「${material.title}」已全數覆蓋完成，無待執行批次`, 400);
+    }
+
+    const controller = new AbortController();
+    const jobId = generateStateId('job');
+    const startedAt = new Date().toISOString();
+
+    const completionPromise = withAgyExecutionLock(
+      {
+        kind: trigger === 'scheduler' ? '定時排程出題' : '教材單批出題',
+        trigger,
+        jobId,
+        materialId: material.id,
+        materialTitle: material.title,
+        chunkIndex: nextChunkPlan.chunkIndex,
+        totalChunks: material.totalChunks,
+        pageRange: nextChunkPlan.pageRange,
+        abortController: controller,
+        _alreadyReserved: true,
+      },
+      async (signal, runEntry) =>
+        executeLockedMaterialBatch({
+          material,
+          nextChunkPlan,
+          jobId,
+          startedAt,
+          trigger,
+          signal,
+          runEntry,
+        })
+    );
+
+    // Prevent unhandled rejection when caller returns 202 Accepted without awaiting completionPromise.
+    completionPromise.catch(() => {});
+
+    return {
+      accepted: true,
+      jobId,
+      activeJob: getActiveRunStatus(),
+      materialId: material.id,
+      materialTitle: material.title,
+      chunkIndex: nextChunkPlan.chunkIndex,
+      totalChunks: material.totalChunks,
+      pageRange: nextChunkPlan.pageRange,
+      completionPromise,
+    };
+  } catch (err) {
+    reservingLock = false;
+    throw err;
+  }
+}
+
 /**
  * Execute the next pending chunk of a stored material and persist generated items to review-queue.json.
+ * Never binds HTTP req/res close or aborted events to the background job's AbortController.
  */
 export async function runMaterialNextBatch(
   materialId,
-  { trigger = 'manual', externalSignal = null } = {}
+  { trigger = 'manual' } = {}
 ) {
-  const materialsState = await readMaterialsState();
-  const material = materialsState.materials.find((m) => m.id === materialId);
-  if (!material) {
-    throw createHttpError(`找不到教材 ID：${materialId}`, 404);
-  }
-
-  const nextChunkPlan = material.chunks.find((c) => c.status === 'pending');
-  if (!nextChunkPlan) {
-    throw createHttpError(`教材「${material.title}」已全數覆蓋完成，無待執行批次`, 400);
-  }
-
-  const controller = new AbortController();
-  let onExternalAbort = null;
-  if (externalSignal) {
-    if (externalSignal.aborted) {
-      controller.abort();
-    } else {
-      onExternalAbort = () => controller.abort();
-      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
-    }
-  }
-
-  const jobId = generateStateId('job');
-  const startedAt = new Date().toISOString();
-
-  try {
-    return await withAgyExecutionLock(
-      {
-        kind: trigger === 'scheduler' ? '定時排程出題' : '教材單批出題',
-        materialId: material.id,
-        materialTitle: material.title,
-        pageRange: nextChunkPlan.pageRange,
-        abortController: controller,
-      },
-      async (signal) => {
-        try {
-          const fileBuf = await readUploadedMaterialFile(material.storedFilename);
-          const doc = await extractDocumentFromBuffer(
-            {
-              buffer: fileBuf,
-              originalname: material.originalFilename,
-            },
-            {
-              enableVision: material.enableVision,
-              pptxVisionMode: material.pptxVisionMode || 'embedded',
-            }
-          );
-          const structuredChunks = buildStructuredChunks(doc);
-          const targetChunk =
-            structuredChunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex) ||
-            structuredChunks[nextChunkPlan.chunkIndex - 1];
-
-          if (!targetChunk) {
-            throw createHttpError(
-              `找不到教材第 ${nextChunkPlan.chunkIndex} 批對應內容`,
-              500
-            );
-          }
-
-          let batchImages = Array.isArray(targetChunk.images) ? [...targetChunk.images] : [];
-          if (
-            material.enableVision &&
-            batchImages.length === 0 &&
-            doc.pdfBuffer &&
-            Array.isArray(targetChunk.pdfRenderPages) &&
-            targetChunk.pdfRenderPages.length > 0
-          ) {
-            batchImages = await renderPdfPagesToPngBuffers(
-              doc.pdfBuffer,
-              targetChunk.pdfRenderPages,
-              { maxImages: MAX_VISION_IMAGES_PER_BATCH }
-            );
-          }
-          batchImages = batchImages.slice(0, MAX_VISION_IMAGES_PER_BATCH);
-
-          const pastExamReferenceText = await buildPastExamStyleReference({
-            pastExamRefText: material.pastExamRefText,
-            pastExamRefTags: material.pastExamRefTags,
-          });
-
-          const promptText = buildGeneratePrompt({
-            sourceText: targetChunk.text,
-            count: material.questionsPerBatch,
-            difficulty: material.difficulty,
-            questionType: material.questionType,
-            tags: material.tags,
-            styleInstructions: material.styleInstructions,
-            pastExamReferenceText,
-            attachedImageNames: batchImages.map((img) => img.filename),
-            pageRangeLabel: targetChunk.pageRange,
-            chunkIndex: targetChunk.chunkIndex,
-            totalChunks: material.totalChunks,
-            avoidQuestions: material.generatedStems || [],
-          });
-
-          const structured = await runAgyHeadless({
-            promptText,
-            effort: material.effort,
-            model: material.model,
-            images: batchImages,
-            signal,
-          });
-
-          const validQuestions = [];
-          const warnings = [];
-          if (doc.visionFallbackWarning) {
-            warnings.push(doc.visionFallbackWarning);
-          }
-          if (structured._effortFallbackWarning) {
-            warnings.push(structured._effortFallbackWarning);
-          }
-
-          for (const rawQ of structured.questions) {
-            const normalized = normalizeCandidateQuestion(rawQ, {
-              sourceType: 'ai_generated',
-              sourceLabel: material.sourceLabel,
-              tags: material.tags,
-            });
-            const check = validateQuestion(normalized);
-            if (check.valid) {
-              validQuestions.push(normalized);
-            } else {
-              warnings.push(`略過 1 題格式不完整之輸出：${check.errors.join('；')}`);
-            }
-          }
-
-          if (validQuestions.length === 0) {
-            throw createHttpError('本批未產出任何符合題庫格式的題目', 502);
-          }
-
-          const reviewItems = await appendItemsToReviewQueue(validQuestions, {
-            materialId: material.id,
-            materialTitle: material.title,
-            pageRange: targetChunk.pageRange,
-            visionUsed: batchImages.length > 0,
-            imageCount: batchImages.length,
-          });
-
-          const updatedMaterial = await mutateMaterialsState((state) => {
-            const target = state.materials.find((m) => m.id === material.id);
-            if (!target) return null;
-            const ch = target.chunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex);
-            if (ch) {
-              ch.status = 'completed';
-              ch.lastError = null;
-              ch.completedAt = new Date().toISOString();
-            }
-            const newStems = validQuestions
-              .map((q) => q.question.replace(/\s+/g, ' ').trim().slice(0, 140))
-              .filter(Boolean);
-            target.generatedStems = [...(target.generatedStems || []), ...newStems].slice(-100);
-            target.generatedTotal = (target.generatedTotal || 0) + validQuestions.length;
-            target.completedChunks = target.chunks.filter((c) => c.status === 'completed').length;
-            if (target.completedChunks >= target.totalChunks) {
-              target.status = 'completed';
-            }
-            target.updatedAt = new Date().toISOString();
-            return target;
-          });
-
-          const jobRecord = {
-            id: jobId,
-            trigger,
-            materialId: material.id,
-            materialTitle: material.title,
-            chunkIndex: nextChunkPlan.chunkIndex,
-            totalChunks: material.totalChunks,
-            pageRange: targetChunk.pageRange,
-            status: 'completed',
-            generatedCount: validQuestions.length,
-            visionUsed: batchImages.length > 0,
-            imageCount: batchImages.length,
-            warnings,
-            error: null,
-            startedAt,
-            finishedAt: new Date().toISOString(),
-          };
-
-          await mutateJobsState((state) => {
-            state.jobs.unshift(jobRecord);
-          });
-
-          return {
-            job: jobRecord,
-            material: updatedMaterial,
-            addedReviewItems: reviewItems,
-          };
-        } catch (err) {
-          const isCancelled = Boolean(err?.isAborted || signal.aborted);
-          const safeMsg = redactLocalPaths(err instanceof Error ? err.message : String(err));
-
-          await mutateMaterialsState((state) => {
-            const target = state.materials.find((m) => m.id === material.id);
-            if (!target) return;
-            const ch = target.chunks.find((c) => c.chunkIndex === nextChunkPlan.chunkIndex);
-            if (ch) {
-              ch.lastError = isCancelled ? '已手動取消' : safeMsg;
-            }
-            target.updatedAt = new Date().toISOString();
-          });
-
-          await mutateJobsState((state) => {
-            state.jobs.unshift({
-              id: jobId,
-              trigger,
-              materialId: material.id,
-              materialTitle: material.title,
-              chunkIndex: nextChunkPlan.chunkIndex,
-              totalChunks: material.totalChunks,
-              pageRange: nextChunkPlan.pageRange,
-              status: isCancelled ? 'cancelled' : 'failed',
-              generatedCount: 0,
-              visionUsed: false,
-              imageCount: 0,
-              warnings: [],
-              error: isCancelled ? '已手動取消執行' : safeMsg,
-              startedAt,
-              finishedAt: new Date().toISOString(),
-            });
-          });
-
-          throw err;
-        }
-      }
-    );
-  } finally {
-    if (externalSignal && onExternalAbort) {
-      externalSignal.removeEventListener('abort', onExternalAbort);
-    }
-  }
+  const launched = await enqueueMaterialNextBatch(materialId, { trigger });
+  return launched.completionPromise;
 }
 
 function isInQuietHours(scheduler) {
@@ -743,16 +1002,191 @@ export async function updateSchedulerConfig(patch = {}) {
   });
 }
 
+async function finalizeSchedulerTickSuccess() {
+  await mutateSchedulerState((cur) => ({
+    ...cur,
+    lastTickAt: new Date().toISOString(),
+    nextTickAt: cur.enabled
+      ? new Date(Date.now() + cur.intervalHours * 3600_000).toISOString()
+      : null,
+    backoffUntil: null,
+    consecutiveErrors: 0,
+    lastError: null,
+    lastSkipReason: null,
+  }));
+}
+
+async function finalizeSchedulerTickError(err) {
+  const failureReason = err?.classifiedFailure?.failureReason || null;
+  if (
+    failureReason === 'manual_cancel' ||
+    failureReason === 'server_shutdown'
+  ) {
+    await mutateSchedulerState((cur) => ({
+      ...cur,
+      lastTickAt: new Date().toISOString(),
+      nextTickAt: cur.enabled
+        ? new Date(Date.now() + cur.intervalHours * 3600_000).toISOString()
+        : null,
+    }));
+    return err.classifiedFailure.errorMessage;
+  }
+
+  const safeMsg =
+    err?.classifiedFailure?.errorMessage ||
+    redactLocalPaths(err instanceof Error ? err.message : String(err));
+  const quotaIssue = isQuotaOrRateLimitError(err);
+
+  await mutateSchedulerState((cur) => {
+    const nextErrCount = (cur.consecutiveErrors || 0) + 1;
+    const baseMinutes = quotaIssue ? 30 : 15;
+    const backoffMinutes = Math.min(360, baseMinutes * 2 ** (nextErrCount - 1));
+    const backoffIso = new Date(Date.now() + backoffMinutes * 60_000).toISOString();
+
+    return {
+      ...cur,
+      lastTickAt: new Date().toISOString(),
+      backoffUntil: backoffIso,
+      nextTickAt: cur.enabled ? backoffIso : null,
+      consecutiveErrors: nextErrCount,
+      lastError: safeMsg,
+    };
+  });
+
+  return safeMsg;
+}
+
+/**
+ * Trigger an immediate scheduler run (`POST /api/scheduler/run-now`) in the background,
+ * synchronously reserving the first batch's jobId & worker lock before returning 202 Accepted.
+ * Never binds HTTP req/res events to the background job's AbortController.
+ */
+export async function enqueueSchedulerRunNow() {
+  if (isAgyWorkerBusy()) {
+    const busyDetail = activeRun
+      ? `${activeRun.kind}${activeRun.materialTitle ? `：${activeRun.materialTitle}` : ''}`
+      : '任務初始化中';
+    throw createHttpError(
+      `目前已有任務執行中（${busyDetail}），請等待完成或先取消後再試。`,
+      409
+    );
+  }
+
+  reservingLock = true;
+  let firstBatchPromise = null;
+  try {
+    const [scheduler, materialsState] = await Promise.all([
+      readSchedulerState(),
+      readMaterialsState(),
+    ]);
+    const initialTarget = selectNextSchedulableMaterial(
+      materialsState.materials,
+      scheduler.activeMaterialId
+    );
+    const firstChunkPlan = initialTarget?.chunks?.find((c) => c.status === 'pending') || null;
+
+    if (!initialTarget || !firstChunkPlan) {
+      reservingLock = false;
+      await mutateSchedulerState((cur) => ({
+        ...cur,
+        lastTickAt: new Date().toISOString(),
+        nextTickAt: cur.enabled
+          ? new Date(Date.now() + cur.intervalHours * 3600_000).toISOString()
+          : null,
+      }));
+      return {
+        accepted: false,
+        jobId: null,
+        activeJob: null,
+        skipped: 'no_pending_materials',
+        completionPromise: Promise.resolve({ skipped: 'no_pending_materials', executedBatches: 0 }),
+      };
+    }
+
+    const maxBatches = Math.min(2, Math.max(1, Number(scheduler.maxBatchesPerTick) || 1));
+    const controller = new AbortController();
+    const firstJobId = generateStateId('job');
+    const startedAt = new Date().toISOString();
+
+    firstBatchPromise = withAgyExecutionLock(
+      {
+        kind: '定時排程出題',
+        trigger: 'scheduler',
+        jobId: firstJobId,
+        materialId: initialTarget.id,
+        materialTitle: initialTarget.title,
+        chunkIndex: firstChunkPlan.chunkIndex,
+        totalChunks: initialTarget.totalChunks,
+        pageRange: firstChunkPlan.pageRange,
+        abortController: controller,
+        _alreadyReserved: true,
+      },
+      async (signal, runEntry) =>
+        executeLockedMaterialBatch({
+          material: initialTarget,
+          nextChunkPlan: firstChunkPlan,
+          jobId: firstJobId,
+          startedAt,
+          trigger: 'scheduler',
+          signal,
+          runEntry,
+        })
+    );
+
+    const activeSnapshot = getActiveRunStatus();
+
+    const completionPromise = (async () => {
+      let batchesDone = 0;
+      try {
+        await firstBatchPromise;
+        batchesDone += 1;
+
+        for (let i = 1; i < maxBatches; i += 1) {
+          const latestMaterials = await readMaterialsState();
+          const nextTarget = selectNextSchedulableMaterial(
+            latestMaterials.materials,
+            scheduler.activeMaterialId
+          );
+          if (!nextTarget) break;
+          await runMaterialNextBatch(nextTarget.id, { trigger: 'scheduler' });
+          batchesDone += 1;
+        }
+
+        await finalizeSchedulerTickSuccess();
+        return { executedBatches: batchesDone };
+      } catch (err) {
+        const safeMsg = await finalizeSchedulerTickError(err);
+        return { executedBatches: batchesDone, error: safeMsg };
+      }
+    })();
+
+    completionPromise.catch(() => {});
+
+    return {
+      accepted: true,
+      jobId: firstJobId,
+      activeJob: activeSnapshot,
+      completionPromise,
+    };
+  } catch (err) {
+    if (!firstBatchPromise) {
+      reservingLock = false;
+    }
+    throw err;
+  }
+}
+
 /**
  * Evaluate and execute due scheduled batches (safe against overlap, quiet hours, low quota, and error backoff).
  */
 export async function runSchedulerTickIfDue({
   force = false,
   checkQuota = !force,
-  detectUsageFn = detectAgyUsage,
+  detectUsageFn = null,
 } = {}) {
   if (isAgyWorkerBusy()) return { skipped: 'busy' };
 
+  const resolveUsage = detectUsageFn || executors.detectUsageFn;
   const scheduler = await readSchedulerState();
   if (!force && !scheduler.enabled) return { skipped: 'disabled' };
   if (!force && isInQuietHours(scheduler)) return { skipped: 'quiet_hours' };
@@ -803,7 +1237,7 @@ export async function runSchedulerTickIfDue({
       if (!target) break;
 
       if (checkQuota && minQuotaPercent > 0) {
-        const usage = await detectUsageFn({ refresh: true });
+        const usage = await resolveUsage({ refresh: true });
         const quotaCheck = evaluateQuotaForModel({
           usageEntries: usage?.entries || [],
           modelId: target.model || '',
@@ -823,6 +1257,8 @@ export async function runSchedulerTickIfDue({
               totalChunks: target.totalChunks,
               pageRange: nextPendingChunk?.pageRange || '低配額跳過',
               status: 'skipped_quota',
+              failureReason: 'low_quota',
+              stage: 'quota_check',
               generatedCount: 0,
               visionUsed: false,
               imageCount: 0,
@@ -854,39 +1290,10 @@ export async function runSchedulerTickIfDue({
       batchesDone += 1;
     }
 
-    await mutateSchedulerState((cur) => ({
-      ...cur,
-      lastTickAt: new Date().toISOString(),
-      nextTickAt: cur.enabled
-        ? new Date(Date.now() + cur.intervalHours * 3600_000).toISOString()
-        : null,
-      backoffUntil: null,
-      consecutiveErrors: 0,
-      lastError: null,
-      lastSkipReason: null,
-    }));
-
+    await finalizeSchedulerTickSuccess();
     return { executedBatches: batchesDone };
   } catch (err) {
-    const safeMsg = redactLocalPaths(err instanceof Error ? err.message : String(err));
-    const quotaIssue = isQuotaOrRateLimitError(err);
-
-    await mutateSchedulerState((cur) => {
-      const nextErrCount = (cur.consecutiveErrors || 0) + 1;
-      const baseMinutes = quotaIssue ? 30 : 15;
-      const backoffMinutes = Math.min(360, baseMinutes * 2 ** (nextErrCount - 1));
-      const backoffIso = new Date(Date.now() + backoffMinutes * 60_000).toISOString();
-
-      return {
-        ...cur,
-        lastTickAt: new Date().toISOString(),
-        backoffUntil: backoffIso,
-        nextTickAt: cur.enabled ? backoffIso : null,
-        consecutiveErrors: nextErrCount,
-        lastError: safeMsg,
-      };
-    });
-
+    const safeMsg = await finalizeSchedulerTickError(err);
     return { executedBatches: batchesDone, error: safeMsg };
   }
 }

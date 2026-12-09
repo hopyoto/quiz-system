@@ -1,8 +1,10 @@
+import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import multer from 'multer';
 import {
+  ABORT_REASONS,
   buildGeneratePrompt,
   buildParsePastExamPrompt,
   detectAgy,
@@ -15,11 +17,15 @@ import {
 } from './agyClient.js';
 import {
   CHUNK_TARGET_CHARS,
+  CHUNK_UPLOAD_SWITCH_BYTES,
+  DEFAULT_UPLOAD_CHUNK_BYTES,
   EXTRA_ALLOWED_ORIGINS,
+  formatBytesAsMbLabel,
   HOST,
   MAX_BATCHES_PER_REQUEST,
   MAX_CHUNKS,
   MAX_DIRECT_CHARS,
+  MAX_PPTX_UNCOMPRESSED_BYTES,
   MAX_PROMPT_UTF8_BYTES,
   MAX_QUESTIONS_PER_BATCH,
   MAX_REQUEST_DURATION_MS,
@@ -27,7 +33,9 @@ import {
   MAX_STYLE_INSTRUCTIONS_CHARS,
   MAX_TAG_LENGTH,
   MAX_TAGS_COUNT,
+  MAX_UPLOAD_CHUNK_BYTES,
   MAX_UPLOAD_FILE_BYTES,
+  MAX_UPLOAD_FILE_MB,
   MAX_VISION_IMAGES_PER_BATCH,
   PORT,
   QUESTIONS_FILE_PATH,
@@ -52,18 +60,20 @@ import {
   validateQuestion,
 } from './questionStore.js';
 import {
+  abortActiveJobForShutdown,
   appendItemsToReviewQueue,
   buildPastExamStyleReference,
   cancelActiveJob,
   createMaterialFromUpload,
+  enqueueMaterialNextBatch,
+  enqueueSchedulerRunNow,
   getActiveRunStatus,
   getSchedulerOverview,
   removeMaterialById,
-  runMaterialNextBatch,
-  runSchedulerTickIfDue,
   startSchedulerLoop,
   stopSchedulerLoop,
   updateSchedulerConfig,
+  waitForActiveJobSettlement,
   withAgyExecutionLock,
 } from './scheduler.js';
 import {
@@ -88,17 +98,26 @@ import {
   renderPdfPagesToPngBuffers,
   splitTextIntoChunks,
   stripControlChars,
+  terminateAllActiveExtractorProcesses,
 } from './textExtractor.js';
+import {
+  abortChunkedUpload,
+  cleanupOrphanTmpUploads,
+  cleanupRequestTempFiles,
+  completeChunkedUpload,
+  createSingleDiskUploadMiddleware,
+  initChunkedUpload,
+  resolveRequestUploadedFile,
+  writeUploadChunkStream,
+} from './uploadManager.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: MAX_UPLOAD_FILE_BYTES,
-  },
+const uploadSingleFile = createSingleDiskUploadMiddleware({
+  fieldName: 'file',
+  maxFileBytes: MAX_UPLOAD_FILE_BYTES,
 });
 
 const ALLOWED_HOSTS = new Set([
@@ -262,14 +281,15 @@ function parseBooleanFlag(value, defaultValue = false) {
   return defaultValue;
 }
 
-async function resolveCombinedSourceText(req) {
+async function resolveCombinedSourceText(req, { signal = null } = {}) {
   const parts = [];
   let sourceFormat = 'text';
   let pageCount = null;
   let filename = '';
 
-  if (req.file) {
-    const extracted = await extractTextFromBuffer(req.file);
+  const uploadedFile = await resolveRequestUploadedFile(req, { purpose: 'document' });
+  if (uploadedFile) {
+    const extracted = await extractTextFromBuffer(uploadedFile, { signal });
     parts.push(extracted.text);
     sourceFormat = extracted.format;
     pageCount = extracted.pageCount;
@@ -284,7 +304,7 @@ async function resolveCombinedSourceText(req) {
 
   const combinedText = stripControlChars(parts.join('\n\n')).trim();
   if (!combinedText) {
-    throw createHttpError('請上傳檔案（.pdf / .md / .txt）或貼上文字內容', 400);
+    throw createHttpError('請上傳檔案（.pdf / .pptx / .md / .txt）或貼上文字內容', 400);
   }
 
   return {
@@ -382,52 +402,47 @@ function prepareChunks(combinedText, autoChunk) {
 }
 
 /**
- * Track client disconnection and overall multi-batch wall-clock deadline so child processes
- * are immediately terminated when a browser tab closes, cancels, or exceeds total budget.
+ * Track client disconnection and overall multi-batch wall-clock deadline for SYNCHRONOUS endpoints only
+ * (`/api/ai/generate` and `/api/ai/parse-past-exam`).
+ * Uses `res.on('close', () => { if (!res.writableEnded) ... })` exclusively — never `req.on('close')`
+ * (which fires as soon as request body consumption finishes in Node.js 22) and is NEVER attached to
+ * background 202 Accepted material / scheduler tasks.
  */
-function createRequestAbortContext(req, res, maxDurationMs = MAX_REQUEST_DURATION_MS) {
+function createRequestAbortContext(_req, res, maxDurationMs = MAX_REQUEST_DURATION_MS) {
   const controller = new AbortController();
   let abortReason = null;
 
   const triggerAbort = (reason) => {
     if (!controller.signal.aborted) {
       abortReason = reason;
-      controller.abort();
+      controller.abort(reason);
     }
   };
 
-  const onReqAborted = () => triggerAbort('client_disconnected');
-  const onReqClose = () => {
-    if (!req.complete && !res.writableEnded) {
-      triggerAbort('client_disconnected');
-    }
-  };
   const onResClose = () => {
     if (!res.writableEnded) {
-      triggerAbort('client_disconnected');
+      triggerAbort(ABORT_REASONS.CLIENT_DISCONNECTED);
     }
   };
 
-  req.on('aborted', onReqAborted);
-  req.on('close', onReqClose);
   res.on('close', onResClose);
 
   const deadlineTimer = setTimeout(() => {
-    triggerAbort('request_deadline_exceeded');
+    triggerAbort(ABORT_REASONS.REQUEST_DEADLINE_EXCEEDED);
   }, maxDurationMs);
   deadlineTimer.unref();
 
   const cleanup = () => {
     clearTimeout(deadlineTimer);
-    req.off('aborted', onReqAborted);
-    req.off('close', onReqClose);
     res.off('close', onResClose);
   };
 
   return {
     controller,
     signal: controller.signal,
-    getAbortReason: () => abortReason,
+    getAbortReason: () =>
+      abortReason ||
+      (typeof controller.signal.reason === 'string' ? controller.signal.reason : null),
     cleanup,
   };
 }
@@ -469,7 +484,14 @@ app.get('/api/health', async (req, res, next) => {
       chunkTargetChars: CHUNK_TARGET_CHARS,
       maxQuestionsPerBatch: MAX_QUESTIONS_PER_BATCH,
       maxBatchesPerRequest: MAX_BATCHES_PER_REQUEST,
-      maxUploadMb: Math.round(MAX_UPLOAD_FILE_BYTES / (1024 * 1024)),
+      maxUploadBytes: MAX_UPLOAD_FILE_BYTES,
+      maxUploadMb: MAX_UPLOAD_FILE_MB,
+      maxPptxUncompressedMb: Math.round(MAX_PPTX_UNCOMPRESSED_BYTES / (1024 * 1024)),
+      chunkUpload: {
+        maxChunkBytes: MAX_UPLOAD_CHUNK_BYTES,
+        recommendedChunkBytes: DEFAULT_UPLOAD_CHUNK_BYTES,
+        switchThresholdBytes: CHUNK_UPLOAD_SWITCH_BYTES,
+      },
     });
   } catch (err) {
     next(err);
@@ -639,33 +661,93 @@ app.get('/api/templates/past-exam.json', (_req, res) => {
   res.send(getPastExamJsonTemplate());
 });
 
-app.post('/api/import/structured', upload.single('file'), async (req, res, next) => {
+// ==================== Secure Chunked Upload APIs (<= 8 MB per chunk, <= 250 MB total) ====================
+
+app.post('/api/uploads/init', async (req, res, next) => {
+  try {
+    const result = await initChunkedUpload({
+      filename: req.body?.filename,
+      mimeType: req.body?.mimeType,
+      totalSize: req.body?.totalSize,
+      totalChunks: req.body?.totalChunks,
+      chunkSize: req.body?.chunkSize,
+      purpose: req.body?.purpose,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+async function handleChunkUpload(req, res, next) {
+  try {
+    const contentType = String(req.get('content-type') || '').toLowerCase();
+    if (contentType.includes('application/json')) {
+      throw createHttpError(
+        '分塊內容請以 application/octet-stream 二進位串流上傳',
+        400,
+        'INVALID_CHUNK_CONTENT_TYPE'
+      );
+    }
+    const chunkIndex = req.query.chunkIndex ?? req.get('x-chunk-index');
+    const totalChunks = req.query.totalChunks ?? req.get('x-total-chunks');
+    const result = await writeUploadChunkStream({
+      uploadId: req.params.uploadId,
+      chunkIndex,
+      totalChunks,
+      reqStream: req,
+      contentLengthHeader: req.get('content-length'),
+    });
+    res.json(result);
+  } catch (err) {
+    if (err?.statusCode === 413) {
+      res.setHeader('Connection', 'close');
+    }
+    next(err);
+  }
+}
+
+app.post('/api/uploads/:uploadId/chunk', handleChunkUpload);
+app.put('/api/uploads/:uploadId/chunk', handleChunkUpload);
+
+app.post('/api/uploads/:uploadId/complete', async (req, res, next) => {
+  try {
+    const result = await completeChunkedUpload({
+      uploadId: req.params.uploadId,
+    });
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+async function handleAbortUpload(req, res, next) {
+  try {
+    const result = await abortChunkedUpload(req.params.uploadId);
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+app.post('/api/uploads/:uploadId/abort', handleAbortUpload);
+app.delete('/api/uploads/:uploadId', handleAbortUpload);
+
+app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
   try {
     let format = String(req.body?.format ?? '')
       .trim()
       .toLowerCase();
     let rawText = typeof req.body?.rawText === 'string' ? req.body.rawText : '';
 
-    if (req.file) {
-      const filename = decodeUploadFilename(req.file.originalname);
+    const uploadedFile = await resolveRequestUploadedFile(req, { purpose: 'structured' });
+    if (uploadedFile) {
+      const filename = decodeUploadFilename(uploadedFile.originalname);
       const ext = path.extname(filename).toLowerCase();
-      if (ext !== '.csv' && ext !== '.json') {
-        throw createHttpError(
-          `不支援的結構化匯入檔案副檔名「${ext || '無'}」，僅允許上傳 .csv 或 .json 檔案`,
-          400
-        );
-      }
-      const prefix = req.file.buffer.subarray(0, Math.min(req.file.buffer.length, 8));
-      if (
-        prefix.indexOf('%PDF-') === 0 ||
-        (prefix.length >= 4 && prefix[0] === 0x50 && prefix[1] === 0x4b)
-      ) {
-        throw createHttpError('上傳檔案為 PDF 或壓縮檔二進位內容，非純文字 CSV / JSON', 400);
-      }
       if (!format) {
         format = ext === '.csv' ? 'csv' : 'json';
       }
-      rawText = req.file.buffer.toString('utf8');
+      rawText = await fsp.readFile(uploadedFile.path, 'utf8');
     }
 
     if (!rawText.trim()) {
@@ -707,6 +789,7 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
       }
 
       const saved = await appendQuestions(validQuestions, QUESTIONS_FILE_PATH);
+      await cleanupRequestTempFiles(req);
       return res.status(201).json({
         committed: true,
         added: saved.added,
@@ -728,6 +811,7 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
       });
     }
 
+    await cleanupRequestTempFiles(req);
     return res.json({
       committed: false,
       questions: validQuestions,
@@ -737,10 +821,13 @@ app.post('/api/import/structured', upload.single('file'), async (req, res, next)
     });
   } catch (err) {
     return next(err);
+  } finally {
+    await cleanupRequestTempFiles(req);
   }
 });
 
-app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
+app.post('/api/ai/generate', uploadSingleFile, async (req, res, next) => {
+  const abortCtx = createRequestAbortContext(req, res);
   try {
     const enableVision = parseBooleanFlag(req.body?.enableVision, true);
     const pptxVisionMode = VALID_PPTX_VISION_MODES.includes(req.body?.pptxVisionMode)
@@ -752,8 +839,13 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
     let pageCount = null;
     let filename = '';
 
-    if (req.file) {
-      doc = await extractDocumentFromBuffer(req.file, { enableVision, pptxVisionMode });
+    const uploadedFile = await resolveRequestUploadedFile(req, { purpose: 'document' });
+    if (uploadedFile) {
+      doc = await extractDocumentFromBuffer(uploadedFile, {
+        enableVision,
+        pptxVisionMode,
+        signal: abortCtx.signal,
+      });
       fileText = doc.text;
       sourceFormat = doc.format;
       pageCount = doc.pageCount;
@@ -903,7 +995,6 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
     }
 
     req.socket?.setKeepAlive?.(true, 30000);
-    const abortCtx = createRequestAbortContext(req, res);
     const normalizedQuestions = [];
     const createdReviewItems = [];
     const previousStems = [];
@@ -930,17 +1021,18 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
             }
 
             let batchImages = Array.isArray(batch.images) ? [...batch.images] : [];
+            const pdfSource = doc?.pdfPath || doc?.pdfBuffer;
             if (
               enableVision &&
               batchImages.length === 0 &&
-              doc?.pdfBuffer &&
+              pdfSource &&
               Array.isArray(batch.pdfRenderPages) &&
               batch.pdfRenderPages.length > 0
             ) {
               batchImages = await renderPdfPagesToPngBuffers(
-                doc.pdfBuffer,
+                pdfSource,
                 batch.pdfRenderPages,
-                { maxImages: MAX_VISION_IMAGES_PER_BATCH }
+                { maxImages: MAX_VISION_IMAGES_PER_BATCH, signal }
               );
             }
             batchImages = batchImages.slice(0, MAX_VISION_IMAGES_PER_BATCH);
@@ -1067,6 +1159,7 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
       warnings.push(`偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似，已於待審核卡片標註提醒。`);
     }
 
+    await cleanupRequestTempFiles(req);
     res.json({
       questions: normalizedQuestions,
       reviewItems: createdReviewItems,
@@ -1092,14 +1185,21 @@ app.post('/api/ai/generate', upload.single('file'), async (req, res, next) => {
       },
     });
   } catch (err) {
+    if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
+      return;
+    }
     next(err);
+  } finally {
+    abortCtx.cleanup();
+    await cleanupRequestTempFiles(req);
   }
 });
 
-app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next) => {
+app.post('/api/ai/parse-past-exam', uploadSingleFile, async (req, res, next) => {
+  const abortCtx = createRequestAbortContext(req, res);
   try {
     const { combinedText, sourceFormat, pageCount, filename } =
-      await resolveCombinedSourceText(req);
+      await resolveCombinedSourceText(req, { signal: abortCtx.signal });
 
     const autoExplain = parseBooleanFlag(req.body?.autoExplain, false);
     const effort = VALID_EFFORT_LEVELS.includes(req.body?.effort)
@@ -1143,7 +1243,6 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
     }
 
     req.socket?.setKeepAlive?.(true, 30000);
-    const abortCtx = createRequestAbortContext(req, res);
     const normalizedQuestions = [];
     const warnings = [];
     let completedChunks = 0;
@@ -1267,6 +1366,7 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
       warnings.push(`偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似，已於待審核卡片標註提醒。`);
     }
 
+    await cleanupRequestTempFiles(req);
     res.json({
       questions: normalizedQuestions,
       reviewItems,
@@ -1287,7 +1387,13 @@ app.post('/api/ai/parse-past-exam', upload.single('file'), async (req, res, next
       },
     });
   } catch (err) {
+    if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
+      return;
+    }
     next(err);
+  } finally {
+    abortCtx.cleanup();
+    await cleanupRequestTempFiles(req);
   }
 });
 
@@ -1547,9 +1653,10 @@ app.get('/api/materials', async (_req, res, next) => {
   }
 });
 
-app.post('/api/materials', upload.single('file'), async (req, res, next) => {
+app.post('/api/materials', uploadSingleFile, async (req, res, next) => {
   try {
-    if (!req.file) {
+    const uploadedFile = await resolveRequestUploadedFile(req, { purpose: 'document' });
+    if (!uploadedFile) {
       throw createHttpError('請選擇要加入教材庫的檔案（.pptx / .ppt / .pdf / .md / .txt）', 400);
     }
 
@@ -1581,7 +1688,7 @@ app.post('/api/materials', upload.single('file'), async (req, res, next) => {
     }
 
     const material = await createMaterialFromUpload({
-      file: req.file,
+      file: uploadedFile,
       title: req.body?.title,
       sourceLabel: req.body?.sourceLabel,
       tags,
@@ -1597,9 +1704,12 @@ app.post('/api/materials', upload.single('file'), async (req, res, next) => {
       pastExamRefTags,
     });
 
+    await cleanupRequestTempFiles(req);
     res.status(201).json({ material });
   } catch (err) {
     next(err);
+  } finally {
+    await cleanupRequestTempFiles(req);
   }
 });
 
@@ -1667,22 +1777,20 @@ app.delete('/api/materials/:id', async (req, res, next) => {
 
 app.post('/api/materials/:id/run-next', async (req, res, next) => {
   try {
-    const abortCtx = createRequestAbortContext(req, res);
-    req.socket?.setKeepAlive?.(true, 30000);
-    try {
-      const result = await runMaterialNextBatch(String(req.params.id ?? '').trim(), {
-        trigger: 'manual',
-        externalSignal: abortCtx.signal,
-      });
-      res.json(result);
-    } catch (err) {
-      if (abortCtx.getAbortReason() === 'client_disconnected' || res.writableEnded) {
-        return;
-      }
-      throw err;
-    } finally {
-      abortCtx.cleanup();
-    }
+    const launched = await enqueueMaterialNextBatch(String(req.params.id ?? '').trim(), {
+      trigger: 'manual',
+    });
+    res.status(202).json({
+      accepted: true,
+      jobId: launched.jobId,
+      activeJob: launched.activeJob,
+      materialId: launched.materialId,
+      materialTitle: launched.materialTitle,
+      chunkIndex: launched.chunkIndex,
+      totalChunks: launched.totalChunks,
+      pageRange: launched.pageRange,
+      message: `已於背景啟動「${launched.materialTitle} · 第 ${launched.chunkIndex}/${launched.totalChunks} 批（${launched.pageRange}）」出題任務`,
+    });
   } catch (err) {
     next(err);
   }
@@ -1709,16 +1817,30 @@ app.put('/api/scheduler', async (req, res, next) => {
 
 app.post('/api/scheduler/run-now', async (_req, res, next) => {
   try {
-    const result = await runSchedulerTickIfDue({ force: true });
+    const launched = await enqueueSchedulerRunNow();
     const overview = await getSchedulerOverview();
-    res.json({ result, ...overview });
+    if (!launched.accepted) {
+      return res.status(200).json({
+        accepted: false,
+        jobId: null,
+        result: { skipped: launched.skipped },
+        ...overview,
+      });
+    }
+    return res.status(202).json({
+      accepted: true,
+      jobId: launched.jobId,
+      activeJob: launched.activeJob,
+      message: '已於背景啟動排程出題任務',
+      ...overview,
+    });
   } catch (err) {
-    next(err);
+    return next(err);
   }
 });
 
 app.post('/api/scheduler/cancel', (_req, res) => {
-  const result = cancelActiveJob();
+  const result = cancelActiveJob({ reason: ABORT_REASONS.MANUAL_CANCEL });
   res.json(result);
 });
 
@@ -1743,18 +1865,35 @@ app.post('/api/publish/questions', async (req, res, next) => {
   }
 });
 
-app.use((err, _req, res, _next) => {
+app.use((err, req, res, _next) => {
+  cleanupRequestTempFiles(req).catch(() => {});
+
   if (res.headersSent) {
     return;
   }
 
   if (err instanceof multer.MulterError) {
-    const maxMb = Math.round(MAX_UPLOAD_FILE_BYTES / (1024 * 1024));
-    const message =
-      err.code === 'LIMIT_FILE_SIZE'
-        ? `上傳檔案超過 ${maxMb} MB 大小限制`
-        : `檔案上傳錯誤：${err.message}`;
-    return res.status(400).json({ error: message });
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      res.setHeader('Connection', 'close');
+      const maxLabel = formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES);
+      return res.status(413).json({
+        error: `單檔大小超過 ${maxLabel} 上限，請壓縮或拆分檔案後再上傳`,
+        code: 'FILE_TOO_LARGE',
+        maxUploadBytes: MAX_UPLOAD_FILE_BYTES,
+        maxUploadMb: MAX_UPLOAD_FILE_MB,
+      });
+    }
+    return res.status(400).json({
+      error: `檔案上傳錯誤：${err.message}`,
+      code: 'UPLOAD_ERROR',
+    });
+  }
+
+  if (err?.type === 'entity.too.large') {
+    return res.status(413).json({
+      error: 'JSON 請求內容超過 5 MB 上限（大型檔案請透過檔案欄位或分塊上傳）',
+      code: 'JSON_PAYLOAD_TOO_LARGE',
+    });
   }
 
   if (err?.stderr) {
@@ -1766,14 +1905,29 @@ app.use((err, _req, res, _next) => {
     redactLocalPaths(err instanceof Error ? err.message : String(err)).trim() ||
     '伺服器處理失敗';
 
-  // Never expose raw CLI stderr or local home directory paths to HTTP clients.
-  return res.status(statusCode).json({
+  const payload = {
     error: safeMessage,
-  });
+  };
+  if (typeof err?.errorCode === 'string' && err.errorCode) {
+    payload.code = err.errorCode;
+    if (err.errorCode === 'FILE_TOO_LARGE') {
+      payload.maxUploadBytes = MAX_UPLOAD_FILE_BYTES;
+      payload.maxUploadMb = MAX_UPLOAD_FILE_MB;
+    }
+  }
+
+  // Never expose raw CLI stderr or local home directory paths to HTTP clients.
+  return res.status(statusCode).json(payload);
 });
 
-async function startServer() {
+export async function startServer() {
   await ensureStateDirectories();
+  const orphanCleanup = await cleanupOrphanTmpUploads();
+  if (orphanCleanup.removedCount > 0) {
+    console.log(
+      `[local-admin] 啟動清理：已清除 ${orphanCleanup.removedCount} 個超過 1 小時的孤兒上傳暫存項目`
+    );
+  }
   const [agyStatus, toolsStatus] = await Promise.all([
     detectAgy({ refresh: true }),
     detectConversionTools({ refresh: true }),
@@ -1796,6 +1950,9 @@ async function startServer() {
     console.log(
       `[local-admin] 多模態工具：Ghostscript (gs)=${toolsStatus.gs.available ? toolsStatus.gs.version : '未安裝'} · LibreOffice (soffice)=${toolsStatus.soffice.available ? toolsStatus.soffice.version : '未安裝（僅影響舊版 .ppt 與 PPTX 整頁渲染）'}`
     );
+    console.log(
+      `[local-admin] 上傳限制：單檔上限 ${formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES)}（> ${formatBytesAsMbLabel(CHUNK_UPLOAD_SWITCH_BYTES)} 自動切換 ${formatBytesAsMbLabel(DEFAULT_UPLOAD_CHUNK_BYTES)} 分塊上傳）`
+    );
     console.log(`[local-admin] 題庫檔案路徑：${QUESTIONS_FILE_PATH}`);
     startSchedulerLoop();
   });
@@ -1804,18 +1961,31 @@ async function startServer() {
   // extend only socket idle timeout above max multi-batch execution budget.
   server.setTimeout(SERVER_SOCKET_TIMEOUT_MS);
 
+  let shuttingDown = false;
   const shutdown = (sig) => {
-    console.info(`[local-admin] 收到 ${sig}，正在停止排程器並清理執行中的 agy 子行程...`);
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.info(`[local-admin] 收到 ${sig}，正在停止排程器並清理執行中的子行程...`);
     stopSchedulerLoop();
-    cancelActiveJob();
+    abortActiveJobForShutdown(sig);
     terminateAllActiveAgyProcesses({ immediate: false });
-    server.close(() => {
+    terminateAllActiveExtractorProcesses({ immediate: false });
+
+    const closeServerPromise = new Promise((resolve) => {
+      server.close(() => resolve());
+    });
+
+    Promise.allSettled([closeServerPromise, waitForActiveJobSettlement(1500)]).then(() => {
+      terminateAllActiveAgyProcesses({ immediate: true });
+      terminateAllActiveExtractorProcesses({ immediate: true });
       process.exit(0);
     });
+
     setTimeout(() => {
       terminateAllActiveAgyProcesses({ immediate: true });
+      terminateAllActiveExtractorProcesses({ immediate: true });
       process.exit(0);
-    }, 2000).unref();
+    }, 2200).unref();
   };
 
   process.once('SIGINT', () => shutdown('SIGINT'));
@@ -1823,7 +1993,16 @@ async function startServer() {
   process.once('exit', () => {
     stopSchedulerLoop();
     terminateAllActiveAgyProcesses({ immediate: true });
+    terminateAllActiveExtractorProcesses({ immediate: true });
   });
+
+  return server;
 }
 
-startServer();
+export { app };
+
+const isDirectEntry =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
+if (isDirectEntry) {
+  startServer();
+}
