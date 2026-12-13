@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T17:17:35.514Z",
+  "updatedAt": "2026-12-13T17:33:53.923Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -6521,6 +6521,531 @@
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-016",
+      "question": "在比較左心室功能曲線（ventricular function curve，縱軸為左心室心搏作功 left ventricular stroke work，橫軸為左心室舒張末期壓力 LVEDP）的實驗中，給予去甲腎上腺素（norepinephrine）後曲線相較於對照組（control）發生顯著變化。下列關於此曲線變化與生理意義的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "曲線向右下方移動且斜率變平，代表需更高的前負荷才能產生相同作功"
+        },
+        {
+          "key": "B",
+          "text": "曲線向左上方移動且斜率變陡，代表在相同的舒張末期壓力下心室能產生更大的心搏作功"
+        },
+        {
+          "key": "C",
+          "text": "曲線僅沿原對照組曲線向右上方滑動，反映純粹由靜脈回流增加引發的 Frank-Starling 效應"
+        },
+        {
+          "key": "D",
+          "text": "曲線轉為水平線，顯示交感神經遞質完全取代了心肌長度-張力關係"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據 Sarnoff 之左心室功能曲線（CV_lec_15 Slide 3），左心室心搏作功隨舒張末期壓力（LVEDP，代表前負荷）上升而增加，呈現內源性 Frank-Starling 機制；當給予去甲腎上腺素（norepinephrine）時，交感正性肌力作用與 Frank-Starling 機制產生協同效應，使整條心室功能曲線「向左上方移動且斜率變陡」，代表在任一相同的 LVEDP（前負荷）下，左心室皆能產生遠大於對照組的心搏作功（stroke work）。\n\n**各選項解析：**\n- **(A)** 錯誤。曲線向右下方移動且斜率變平代表心肌收縮力下降（如心臟衰竭），與去甲腎上腺素的正性肌力效應相反。\n- **(B)** 正確。去甲腎上腺素使心室功能曲線左上移並增陡，在相同前負荷下大幅提升心室作功。\n- **(C)** 錯誤。沿著原曲線移動係單純前負荷改變；去甲腎上腺素改變的是心肌收縮力（contractility），會造成整條曲線向上移位至新的功能曲線。\n- **(D)** 錯誤。給予去甲腎上腺素後曲線仍隨 LVEDP 上升而明顯攀升，證明 Frank-Starling 機制依然運作並與交感刺激協同。\n\n**出處：** Slide 3（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-017",
+      "question": "在離體心肌條的「頻率誘發調節（rate-induced regulation）」電生理實驗中，當電刺激間隔由 20 秒縮短至 0.63 秒時，心肌收縮力呈現階梯狀逐漸增強；同步記錄連續去極化第 1 次與第 7 次的膜電流時，發現第 7 次去極化的鈣離子內向電流（inward Ca2+ current）波谷由約 -7 nA 深達 -20 nA 且衰減更緩慢。此現象最合理的生理機轉為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "刺激頻率上升促使心肌末梢釋放大量乙醯膽鹼，延長動作電位高原期"
+        },
+        {
+          "key": "B",
+          "text": "刺激間隔縮短使肌漿網 Ca2+ pump 過度活化，導致胞內 Ca2+ 濃度逐漸下降"
+        },
+        {
+          "key": "C",
+          "text": "屬於外源性交感神經反射，需依賴血中兒茶酚胺濃度上升方能表現"
+        },
+        {
+          "key": "D",
+          "text": "屬於心肌內源性調節，高頻連續去極化使細胞內 Ca2+ 來不及完全清除並促進更多 Ca2+ 內流，進而增強收縮力"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 頻率誘發調節（rate-induced regulation）與 Frank-Starling 機制同屬心肌表現的兩大「內源性調控（intrinsic regulation）」（CV_lec_15 Slides 2、4–5）。當刺激間隔縮短（頻率升高）時，連續去極化造成內向 Ca2+ 電流振幅顯著增大且衰減變慢（第 7 次遠大於第 1 次），同時胞內 Ca2+ 來不及完全排除而累積並增加肌漿網儲鈣量，使後續每次收縮力隨之階梯狀增強。\n\n**各選項解析：**\n- **(A)** 錯誤。此實驗為心肌內源性特性，與副交感神經傳導物質乙醯膽鹼無關，且乙醯膽鹼對心肌為抑制而非增強作用。\n- **(B)** 錯誤。胞內 Ca2+ 濃度下降會削弱收縮力，與圖中 Ca2+ 內向電流增大且收縮力上升的實驗結果完全相反。\n- **(C)** 錯誤。頻率誘發調節屬於「內源性（intrinsic）」調控，於無神經與荷爾蒙支配的離體心肌即可表現。\n- **(D)** 正確。屬於心肌內源性調控，連續高頻去極化增加 Ca2+ 內向電流並使胞內 Ca2+ 累積，直接強化心肌收縮力。\n\n**出處：** Slides 2、4–5（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-018",
+      "question": "In an experiment measuring cardiac norepinephrine (NE) overflow during sympathetic nerve stimulation at 2 Hz and 4 Hz, adding simultaneous vagal stimulation (S + V) reduced NE overflow from ~30 to ~20 ng/min at 2 Hz and from ~55 to ~39 ng/min at 4 Hz. Combined with the cellular signaling diagram of autonomic cardiac interaction, which dual mechanism accounts for vagal antagonism of sympathetic effects?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Presynaptic vagal ACh inhibits sympathetic NE release, and postsynaptic muscarinic receptors activate Gi to inhibit adenylyl cyclase and cAMP generation."
+        },
+        {
+          "key": "B",
+          "text": "Presynaptic vagal ACh accelerates sympathetic NE synthesis, while postsynaptic muscarinic receptors activate Gs to compete for ATP."
+        },
+        {
+          "key": "C",
+          "text": "Vagal stimulation acts exclusively inside cardiomyocytes via Gq signaling without affecting neurotransmitter release from sympathetic nerve endings."
+        },
+        {
+          "key": "D",
+          "text": "Sympathetic NE and NPY stimulate vagal terminals to release more ACh, which then blocks β-adrenergic receptors directly."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據交感與副交感神經於心臟交互作用機制圖與 NE 溢出實驗（CV_lec_15 Slides 7–8），兩系統在「神經突觸前（inter-neuronal）」與「心肌細胞內（intracellular）」皆存在雙重拮抗：(1) 突觸前：迷走神經釋放的 ACh 直接抑制交感神經末梢釋放 NE（故 S + V 組的 NE overflow 在 2 Hz 與 4 Hz 皆顯著低於單獨交感刺激組 S）；同時交感釋放的 NE 與 neuropeptide Y（NPY）亦會反向抑制迷走末梢釋放 ACh；(2) 突觸後細胞內：交感 NE 經 β 受器活化 Gs 促進 adenylyl cyclase 產生 cAMP，而迷走 ACh 經 M 受器活化 Gi 抑制 adenylyl cyclase 減少 cAMP。\n\n**各選項解析：**\n- **(A)** 正確。完整涵蓋突觸前 ACh 抑制 NE 釋放（對應 Slide 8 柱狀圖）與突觸後 M 受器經 Gi 抑制 adenylyl cyclase（對應 Slide 7）。\n- **(B)** 錯誤。ACh 係「抑制」而非加速 NE 釋放，且 M 受器偶合的是抑制型 Gi 而非促進型 Gs。\n- **(C)** 錯誤。Slide 8 實驗直接測得同步刺激迷走神經使 NE overflow 顯著減少，明確證明存在突觸前神經間抑制作用。\n- **(D)** 錯誤。交感釋放的 NE 與 NPY 對迷走神經末梢為「抑制（-）」而非促進作用，且 ACh 係作用於 M 受器而非直接阻斷 β 受器。\n\n**出處：** Slides 7–8（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-019",
+      "question": "在心肌表現的化學荷爾蒙調控（chemical control）中，某種胰臟分泌的荷爾蒙可經由提升心肌細胞內 cAMP 濃度，同時產生正性肌力（inotropic）與正性變時（chronotropic）作用。下列何者最符合此描述？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "胰島素（Insulin）"
+        },
+        {
+          "key": "B",
+          "text": "甲狀腺荷爾蒙（Thyroid hormones）"
+        },
+        {
+          "key": "C",
+          "text": "升糖素（Glucagon）"
+        },
+        {
+          "key": "D",
+          "text": "氫羥腎上腺皮質素（Hydrocortisone）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據心肌表現之化學調控列表（CV_lec_15 Slide 9），升糖素（glucagon）直接透過活化腺苷酸環化酶增加胞內 cAMP，對心臟同時展現正性肌力（inotropic）與正性變時（chronotropic）效應（臨床上甚至可用於 β 阻斷劑過量之解毒強心）。\n\n**各選項解析：**\n- **(A)** 錯誤。講義標示胰島素（insulin）對心肌的作用為正性肌力（inotropic effect）與促進葡萄糖運輸（glucose transport），並非透過 cAMP 同時產生顯著正性變時作用。\n- **(B)** 錯誤。講義標示甲狀腺荷爾蒙主要與調節心肌 ATPase 活性（ATPase activity）相關，而非由胰臟分泌並直接經 cAMP 作用。\n- **(C)** 正確。升糖素（glucagon）明確標示為具有「inotropic & chronotropic effects; cAMP」。\n- **(D)** 錯誤。Hydrocortisone 屬腎上腺皮質荷爾蒙（壓力激素），並非胰臟分泌且不以直接 cAMP 路徑產生正性變時／肌力著稱。\n\n**出處：** Slide 9（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-020",
+      "question": "關於動脈血氧分壓下降（hypoxia）對整體心肌表現（myocardial performance）之影響，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "中度缺氧（moderate hypoxia）會使心肌表現上升，且此效應可被 β-腎上腺素受器拮抗劑大幅消除；重度缺氧（severe hypoxia）則使心肌表現下降"
+        },
+        {
+          "key": "B",
+          "text": "中度缺氧即直接抑制心肌收縮力使心肌表現下降，且給予 β-腎上腺素受器拮抗劑可逆轉此下降"
+        },
+        {
+          "key": "C",
+          "text": "不論中度或重度缺氧，心肌表現皆因化學感受器反射而持續上升，不會出現心肌功能抑制"
+        },
+        {
+          "key": "D",
+          "text": "中度缺氧使心肌表現上升主要係透過毒蕈鹼（muscarinic）受器活化，故可被 atropine 完全消除"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據血中氣體對心肌表現之調控（CV_lec_15 Slide 10）：在完整活體中，血氣變化對心臟的影響以中樞與周邊化學感受器反射為優勢（predominate）。於「中度缺氧（moderate hypoxia）」時，化學感受器興奮交感神經，使心肌表現（收縮力）反而「上升」，且此上升可被 β-腎上腺素受器拮抗劑大幅消除（證明由交感 β 路徑主導）；然而於「重度缺氧（severe hypoxia）」時，心肌細胞自身因嚴重缺氧能量枯竭而受直接抑制，導致心肌表現「下降」。\n\n**各選項解析：**\n- **(A)** 正確。精準符合講義 Slide 10 關於中度缺氧（交感主導上升、可被 β 阻斷劑消除）與重度缺氧（心肌表現下降）的雙相效應。\n- **(B)** 錯誤。中度缺氧在完整活體係使心肌表現「上升」而非下降，且 β 阻斷劑是消除該上升效應。\n- **(C)** 錯誤。重度缺氧會直接抑制心肌代謝與收縮功能，導致心肌表現下降。\n- **(D)** 錯誤。中度缺氧提升心肌表現係透過交感 β-腎上腺素受器（故可被 β-adrenergic antagonist 消除），而非副交感毒蕈鹼受器。\n\n**出處：** Slide 10（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-021",
+      "question": "In an isolated isovolumic left ventricle preparation (eliminating systemic neural reflexes), coronary arterial blood $PaCO_2$ is altered sequentially from 45 mm Hg (control) → 34 mm Hg → 86 mm Hg → 46 mm Hg. How does left ventricular systolic pressure respond during the transitions to 34 mm Hg and then to 86 mm Hg?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "It decreases at 34 mm Hg and increases markedly at 86 mm Hg due to direct myocardial stimulation by $CO_2$."
+        },
+        {
+          "key": "B",
+          "text": "It increases progressively at both 34 mm Hg and 86 mm Hg because coronary vasodilation always enhances contractility."
+        },
+        {
+          "key": "C",
+          "text": "It remains unchanged throughout because $CO_2$ can only modify myocardial performance indirectly via central chemoreceptors."
+        },
+        {
+          "key": "D",
+          "text": "It rises toward ~145 mm Hg when $PaCO_2$ drops to 34 mm Hg, and falls sharply toward ~50 mm Hg when $PaCO_2$ increases to 86 mm Hg."
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 二氧化碳對心肌表現具「直接（冠狀動脈 $P_{CO_2}$）」與「間接（全身動脈 $P_{CO_2}$ 刺激化學感受器興奮交感）」兩種相反效應（CV_lec_15 Slides 10–11）。在去除全身神經反射的「離體等容心室製備（isolated ventricle preparation）」中，僅呈現 $CO_2$ 經由改變細胞內 pH 對心肌的「直接抑制效應」：當冠狀動脈 $PaCO_2$ 由 45 降至 34 mmHg（較鹼性）時，左心室收縮壓由 ~95 mmHg 顯著升至 ~145 mmHg；當 $PaCO_2$ 驟升至 86 mmHg（高碳酸導致細胞內酸化）時，左心室收縮壓劇降至 ~50 mmHg；回復 46 mmHg 後壓力隨之回升。\n\n**各選項解析：**\n- **(A)** 錯誤。$CO_2$ 對離體心肌的直接效應為抑制（負性肌力）而非刺激；高 $PaCO_2$ 僅在完整活體透過化學感受器間接刺激交感神經才會提升心肌收縮力。\n- **(B)** 錯誤。86 mmHg 時左心室收縮壓呈現大幅下降，並非持續上升。\n- **(C)** 錯誤。$CO_2$ 可自由擴散進入心肌細胞降低胞內 pH，具強烈的直接心肌抑制效應。\n- **(D)** 正確。完全吻合講義 Slide 11 實驗紀錄曲線（B 點 34 mmHg 壓力升至 ~145 mmHg，C 點 86 mmHg 壓力降至 ~50 mmHg）。\n\n**出處：** Slides 10–11（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-022",
+      "question": "在分析細胞內酸中毒（intracellular acidosis）對心肌收縮張力與鈣離子濃度關係（Relative force vs. pCa，註：$pCa = -\\log[Ca^{2+}]$）的實驗中，當細胞內 pH 由 7.1 降至 6.8 時，曲線明顯向右移（朝較低 pCa 值、即較高 $[Ca^{2+}]$ 方向移動）且最大相對張力由 1.0 降至約 0.72。造成此現象的細胞機轉不包含下列何者？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "肌絲（myofilaments）對 $Ca^{2+}$ 的敏感度下降"
+        },
+        {
+          "key": "B",
+          "text": "肌漿網（SR）釋放 $Ca^{2+}$ 的量代償性大幅增加"
+        },
+        {
+          "key": "C",
+          "text": "肌動蛋白與肌凝蛋白（actomyosin）之間的交互作用減弱"
+        },
+        {
+          "key": "D",
+          "text": "在相同的細胞內 $[Ca^{2+}]$ 下，心肌產生的相對收縮力顯著下降"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據細胞內 pH 下降影響心肌收縮力之圖表與機轉整理（CV_lec_15 Slide 12），當細胞內 pH 降低（acidosis，由 7.1 降至 6.8）時，透過三大機轉全面抑制心肌收縮：(1) 降低肌漿網（SR）釋放 $Ca^{2+}$（↓ $Ca^{2+}$ release from SR）；(2) 降低肌絲對 $Ca^{2+}$ 的敏感度（↓ sensitivity of myofilaments to $Ca^{2+}$，表現為 Force-pCa 曲線右移，需更高 $[Ca^{2+}]$ 才達半最大張力）；(3) 減弱肌動蛋白-肌凝蛋白交互作用（↓ actomyosin interaction，表現為最大張力平台由 1.0 降至 ~0.72）。\n\n**各選項解析：**\n- **(A)** 錯誤。此為酸中毒正確機轉之一（造成曲線向右移至較低 pCa 值）。\n- **(B)** 正確。細胞內 pH 下降會「抑制／減少」肌漿網釋放 $Ca^{2+}$，絕非使其代償性大幅增加。\n- **(C)** 錯誤。此為酸中毒正確機轉之一（造成最大相對收縮力明顯下降）。\n- **(D)** 錯誤。從 Slide 12 曲線可直接讀出，在任一相同 pCa（相同 $[Ca^{2+}]$，例如 pCa = 5.4）下，pH 6.8 的相對收縮力皆遠低於 pH 7.1。\n\n**出處：** Slide 12（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-023",
+      "question": "某不可壓縮流體以恆定體積流量 $Q = 12\\text{ mL/sec}$ 依序流經串聯的三段圓管：甲段總截面積為 $2\\text{ cm}^2$、乙段總截面積為 $8\\text{ cm}^2$、丙段總截面積為 $0.5\\text{ cm}^2$。依水力系統連續方程式（$v = Q/A$），甲、乙、丙三段的平均流速（cm/sec）分別為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲：24；乙：96；丙：6"
+        },
+        {
+          "key": "B",
+          "text": "甲：6；乙：24；丙：1.5"
+        },
+        {
+          "key": "C",
+          "text": "甲：6；乙：1.5；丙：24"
+        },
+        {
+          "key": "D",
+          "text": "甲：12；乙：12；丙：12"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 在穩定連續流動的水力系統中，串聯各段之體積流量 $Q$ 必相等，且平均流速與總截面積成反比：$v = Q / A$（CV_lec_15 Slide 16；$1\\text{ mL} = 1\\text{ cm}^3$）。代入 $Q = 12\\text{ cm}^3\\text{/sec}$：甲段 $v = 12 / 2 = 6\\text{ cm/sec}$；乙段 $v = 12 / 8 = 1.5\\text{ cm/sec}$；丙段 $v = 12 / 0.5 = 24\\text{ cm/sec}$。\n\n**各選項解析：**\n- **(A)** 錯誤。此為誤將流量與截面積相乘（$Q \\times A$）所得之錯誤結果。\n- **(B)** 錯誤。將乙段（截面積最大、流速應最慢）與丙段（截面積最小、流速應最快）數值顛倒。\n- **(C)** 正確。依 $v = Q/A$ 算得甲 6、乙 1.5、丙 24 cm/sec，截面積越大流速越慢。\n- **(D)** 錯誤。各段相等的是「流量（$Q = 12\\text{ mL/sec}$）」，而非「流速（$v$）」。\n\n**出處：** Slide 16（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-024",
+      "question": "In an idealized frictionless tube with a constricted middle segment (segment B) flanked by wider segments A and C, paired Pitot tubes measure total pressure (upstream-facing tubes $P_1, P_3, P_5$) and lateral static pressure (side-facing tubes $P_2, P_4, P_6$). If fluid velocity increases from $100\\text{ cm/sec}$ in segment A (dynamic pressure $P_D = 3.8\\text{ mm Hg}$) to $200\\text{ cm/sec}$ in constricted segment B, how do dynamic pressure and lateral pressure change in segment B?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dynamic pressure quadruples to ~15 mm Hg, while lateral pressure ($P_4$) drops substantially below $P_2$ and $P_6$."
+        },
+        {
+          "key": "B",
+          "text": "Dynamic pressure doubles to ~7.6 mm Hg, while lateral pressure ($P_4$) rises above $P_2$ and $P_6$."
+        },
+        {
+          "key": "C",
+          "text": "Total pressure ($P_3$) quadruples while lateral pressure ($P_4$) remains identical to $P_2$ and $P_6$."
+        },
+        {
+          "key": "D",
+          "text": "Dynamic pressure drops to one-fourth (~0.95 mm Hg), causing lateral pressure ($P_4$) to rise sharply."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據流速與壓力關係（白努利原理與皮托管 Pitot tube 實驗，CV_lec_15 Slide 17）：$P_{\\text{Total}} = P_{\\text{Lateral}} + P_D$，其中動態壓 $P_D = \\frac{1}{2}\\rho v^2$ 與流速「平方」成正比。在無摩擦理想管路中，各段總壓相等（$P_1 = P_3 = P_5$）；當窄管 B 段流速由 $100\\text{ cm/sec}$ 增為 2 倍（$200\\text{ cm/sec}$）時，動態壓增為 $2^2 = 4$ 倍（由 $3.8\\text{ mmHg}$ 升至約 $15\\text{ mmHg}$），因此垂直管壁的側壓／靜壓（$P_4 = P_{\\text{Total}} - P_D$）必顯著低於寬管 A、C 段的 $P_2$ 與 $P_6$。\n\n**各選項解析：**\n- **(A)** 正確。動態壓與 $v^2$ 成正比而增為 4 倍（~15 mmHg），導致側壓 $P_4$ 明顯下降。\n- **(B)** 錯誤。動態壓與流速「平方」成正比（應為 4 倍而非 2 倍），且動態壓升高會使側壓下降而非上升。\n- **(C)** 錯誤。理想流體能量守恆下總壓 $P_1 = P_3 = P_5$ 維持不變，改變的是動態壓與側壓的分配。\n- **(D)** 錯誤。窄管流速上升而非下降，動態壓應增大而非縮小。\n\n**出處：** Slide 17（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-025",
+      "question": "依雷諾數公式（Reynolds number, $N_R = \\rho D v / \\eta$），一般當 $N_R < 2000$ 為穩定層流（laminar flow），$N_R > 3000$ 則易出現產生渦流（vortices）與跨中線流動的紊流（turbulent flow）。下列哪一項臨床或生理變化「最容易」使血管內 $N_R$ 升高而誘發紊流（雜音）？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "嚴重紅血球增多症導致血液黏滯度（$\\eta$）大幅上升且流速下降"
+        },
+        {
+          "key": "B",
+          "text": "微血管內管徑（$D$）極小且平均流速（$v$）極慢"
+        },
+        {
+          "key": "C",
+          "text": "嚴重貧血（血比容大幅降低使血液黏滯度 $\\eta$ 下降）且心輸出量代償增加導致血流速度（$v$）加快"
+        },
+        {
+          "key": "D",
+          "text": "血漿密度（$\\rho$）下降同時流速（$v$）減半"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據雷諾數公式 $N_R = \\frac{\\rho D v}{\\eta}$（CV_lec_15 Slide 19），$N_R$ 與血液密度（$\\rho$）、管徑（$D$）及流速（$v$）呈正比，與血液黏滯度（$\\eta$）呈反比。嚴重貧血使血比容下降、血液黏滯度 $\\eta$（分母）顯著降低，加上心輸出量與流速 $v$（分子）升高，雙重效應大幅推升 $N_R$，最容易超過 3000 而產生紊流與心雜音。\n\n**各選項解析：**\n- **(A)** 錯誤。黏滯度 $\\eta$ 上升（分母變大）且流速 $v$ 下降（分子變小），會使 $N_R$ 大幅降低，傾向維持層流。\n- **(B)** 錯誤。微血管 $D$ 極小且 $v$ 極慢，使 $N_R$ 極小（遠小於 2000），幾乎必為層流。\n- **(C)** 正確。黏滯度 $\\eta$ 下降加上流速 $v$ 上升會共同大幅提高 $N_R$，最易產生紊流。\n- **(D)** 錯誤。密度 $\\rho$ 與流速 $v$ 雙雙下降會使分子縮小，降低 $N_R$。\n\n**出處：** Slide 19（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-026",
+      "question": "在符合 Poiseuille 定律的圓柱硬管層流實驗中，基準狀態下流體體積流量為 $Q_1 = 10\\text{ mL/sec}$。若維持管子兩端壓力差（$\\Delta P$）不變，但同時將管長增為原本的 2 倍（$L_2 = 2L_1$）、流體黏滯度增為原本的 2 倍（$\\eta_2 = 2\\eta_1$），且管內半徑亦增為原本的 2 倍（$r_2 = 2r_1$），則新的流量 $Q_2$ 應為多少 mL/sec？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "20"
+        },
+        {
+          "key": "B",
+          "text": "40"
+        },
+        {
+          "key": "C",
+          "text": "80"
+        },
+        {
+          "key": "D",
+          "text": "160"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據 Poiseuille 定律 $Q = \\frac{\\Delta P \\pi r^4}{8 \\eta L}$（CV_lec_15 Slides 18、21–22），在壓力差 $\\Delta P$ 不變時，流量與半徑四次方成正比，與黏滯度及管長成反比：$Q_2 = Q_1 \\times \\frac{(r_2/r_1)^4}{(\\eta_2/\\eta_1)(L_2/L_1)} = 10 \\times \\frac{2^4}{2 \\times 2} = 10 \\times \\frac{16}{4} = 40\\text{ mL/sec}$。\n\n**各選項解析：**\n- **(A)** 錯誤。此為誤將半徑以三次方計算（$10 \\times 8 / 4 = 20$）之錯誤結果。\n- **(B)** 正確。半徑加倍帶來 16 倍流量增益，被管長加倍（$\\div 2$）與黏滯度加倍（$\\div 2$）抵銷為 $16 / 4 = 4$ 倍，故 $10 \\times 4 = 40\\text{ mL/sec}$。\n- **(C)** 錯誤。此為漏算管長或黏滯度其中一項加倍（僅除以 2：$10 \\times 16 / 2 = 80$）之結果。\n- **(D)** 錯誤。160 mL/sec 是僅半徑加倍而管長與黏滯度不變時的結果（$10 \\times 16 = 160$）。\n\n**出處：** Slides 18、21–22（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-027",
+      "question": "在 Lipowsky 等人直接量測微循環單一血管「單位長度血流阻力（Resistance/Length, $R/l$）」與血管直徑（58 μm 動脈側至 58 μm 靜脈側）的關係圖中，單位長度阻力於哪一類單一血管達到最高峰？且為何體循環整體總周邊阻力的主要調節部位仍為小動脈而非該血管床？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "高峰位於 58 μm 動脈側；因大動脈管壁厚且彈性高"
+        },
+        {
+          "key": "B",
+          "text": "高峰位於 34 μm 靜脈側；因靜脈血流速度慢導致黏滯度升高"
+        },
+        {
+          "key": "C",
+          "text": "高峰位於 18 μm 小動脈；因微血管內幾乎沒有水力阻力"
+        },
+        {
+          "key": "D",
+          "text": "高峰位於直徑約 7 μm 的單一微血管；但因無數微血管高度並聯降低整體總阻力，加上微血管缺乏平滑肌無法主動調節管徑，故總周邊阻力主要由具平滑肌的小動脈調控"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據單位長度阻力對血管管徑關係圖（CV_lec_15 Slide 23），因阻力與半徑四次方成反比（$R/l \\propto 1/r^4$），「單一血管」的單位長度阻力（$R/l$）在管徑最小的微血管（直徑約 $7\\,\\mu\\text{m}$）處呈現極為尖銳的高峰（高達數百 $\\text{mmHg}/[\\text{mm}^3/\\text{sec}]/\\mu\\text{m}$）；然而在整體循環網路中，極大量微血管採「並聯排列（$1/R_t = \\sum 1/R_i$，Slide 25）」大幅壓低微血管床總阻力，且微血管壁缺乏平滑肌，因此全身周邊總阻力的主要主動調節部位為上游富含平滑肌的小動脈（arterioles）。\n\n**各選項解析：**\n- **(A)** 錯誤。58 μm 動脈側管徑較寬，單位長度阻力落於圖中最底部的 ~0.05–0.1 區間，並非高峰。\n- **(B)** 錯誤。34 μm 靜脈側 $R/l$ 約在 1 附近，遠低於 7 μm 微血管的數百倍高峰。\n- **(C)** 錯誤。單一微血管因管徑最小，其單位長度水力阻力實為最高而非無阻力。\n- **(D)** 正確。精準區分「單一微血管 $R/l$ 最高（Slide 23）」與「整體並聯降阻及小動脈平滑肌主動調節（Slides 22、25）」兩大重要觀念。\n\n**出處：** Slides 22–23、25（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-028",
+      "question": "A single cylindrical wide vessel of cross-sectional area $A_w$ has a hydraulic resistance of $R_w$. If this single vessel is replaced by 4 identical parallel narrow vessels of the same length, each having a cross-sectional area $A_n = \\frac{1}{4} A_w$ (so that the total combined cross-sectional area remains equal to $A_w$), what is the total hydraulic resistance ($R_t$) of the 4 parallel narrow vessels?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R_t = R_w$"
+        },
+        {
+          "key": "B",
+          "text": "$R_t = 4 R_w$"
+        },
+        {
+          "key": "C",
+          "text": "$R_t = 16 R_w$"
+        },
+        {
+          "key": "D",
+          "text": "$R_t = \\frac{1}{4} R_w$"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據水力阻力與截面積公式及並聯阻力推導（CV_lec_15 Slide 26）：因圓管截面積 $A = \\pi r^2$，將 $r^4 = (A/\\pi)^2$ 代入 $R = 8\\eta L / (\\pi r^4)$，可得 $R = k / A^2$。單一根細管截面積 $A_n = \\frac{1}{4}A_w$，故單根細管阻力 $R_n = k / (\\frac{1}{4}A_w)^2 = 16 k / A_w^2 = 16 R_w$。將 4 根相同細管並聯：$\\frac{1}{R_t} = \\frac{1}{R_n} + \\frac{1}{R_n} + \\frac{1}{R_n} + \\frac{1}{R_n} = \\frac{4}{R_n}$，因此總阻力 $R_t = \\frac{R_n}{4} = \\frac{16 R_w}{4} = 4 R_w$。這說明即使「總截面積相同」，分散成較細的並聯管路仍會使總阻力大幅上升。\n\n**各選項解析：**\n- **(A)** 錯誤。此為誤以為總截面積不變則總阻力不變的直覺陷阱；由於阻力與截面積「平方」成反比，並聯 4 條無法完全抵銷單管增為 16 倍的阻力。\n- **(B)** 正確。$R_n = 16 R_w$，4 管並聯後 $R_t = 16 R_w / 4 = 4 R_w$。\n- **(C)** 錯誤。$16 R_w$ 是「單一根」細管的阻力 $R_n$，尚未計算 4 管並聯後的等效阻力。\n- **(D)** 錯誤。總阻力應增為 4 倍而非降為 $1/4$。\n\n**出處：** Slide 26（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-029",
+      "question": "在比較血液於「內徑 1 mm 硬質毛細管黏度計（capillary tube viscometer）」與「活體犬後肢血管床（hind leg）」之相對黏滯度（relative viscosity）隨血比容（hematocrit ratio, 10% 至 80%）變化的實驗中，下列觀察結果何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "活體後肢血管床的相對黏滯度在所有血比容下皆顯著高於毛細管黏度計"
+        },
+        {
+          "key": "B",
+          "text": "在活體後肢血管床中，血比容上升不會影響血液的相對黏滯度"
+        },
+        {
+          "key": "C",
+          "text": "兩者的相對黏滯度皆隨血比容上升呈非線性增加，但活體後肢血管床的上升幅度顯著較毛細管黏度計緩和"
+        },
+        {
+          "key": "D",
+          "text": "當血比容超過 50% 後，毛細管黏度計的相對黏滯度轉為下降而後肢血管床持續上升"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據 Levy & Share 之血液流變學實驗圖（CV_lec_15 Slide 27）：隨著血比容由 10% 升至 80%，不論在 1 mm 玻璃毛細管黏度計或活體犬後肢血管床中，血液相對黏滯度皆呈非線性（指數樣）上升，尤其在血比容超過 50% 後斜率更陡；但由於活體血管具彈性擴張特性且包含大量管徑極小的微循環（存在 Fåhræus-Lindqvist 降黏滯效應），故在相同高血比容下，活體後肢（hind leg）的表觀相對黏滯度遠低於硬質 1 mm 毛細管黏度計，上升曲線明顯較平緩。\n\n**各選項解析：**\n- **(A)** 錯誤。圖中毛細管黏度計（紅線）在各血比容下皆顯著高於活體後肢（藍線），剛好相反。\n- **(B)** 錯誤。活體後肢的相對黏滯度仍隨血比容增加而明顯上升（尤其高血比容時），並非不受影響。\n- **(C)** 正確。兩者皆與血比容呈非線性正相關，且活體後肢血管床受血比容升高造成的黏滯度增幅顯著較小。\n- **(D)** 錯誤。血比容超過 50% 後，毛細管黏度計的相對黏滯度反而呈現更劇烈的陡升。\n\n**出處：** Slide 27（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-030",
+      "question": "When blood with a constant systemic feed hematocrit flows through progressively narrower tubes (from 600 μm down to <50 μm) and across the in vivo microcirculation from arterioles to capillaries to venules, which rheologic behavior is observed?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Below a tube diameter of ~0.3 mm (300 μm), both apparent relative viscosity and intravascular relative hematocrit ratio ($H_{\\text{micro}}/H_{\\text{sys}}$) decrease substantially, reaching a minimum in capillaries."
+        },
+        {
+          "key": "B",
+          "text": "Below a tube diameter of ~0.3 mm, apparent relative viscosity rises sharply due to red blood cell crowding while hematocrit ratio increases above 1.0."
+        },
+        {
+          "key": "C",
+          "text": "Apparent relative viscosity decreases linearly from 10 mm down to 0.5 mm, but remains completely constant below 0.3 mm."
+        },
+        {
+          "key": "D",
+          "text": "The intravascular hematocrit ratio ($H_{\\text{micro}}/H_{\\text{sys}}$) peaks at its highest value in 7–10 μm capillaries and falls in larger arterioles and venules."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據血液於微細管徑之流變學三張經典圖（CV_lec_15 Slides 28–30）：(1) Fåhræus-Lindqvist 效應（Slide 28）：在固定供血血比容下，管徑大於約 0.3 mm（300 μm）時相對黏滯度幾乎維持恆定（~5.2），但管徑小於 0.3 mm 後相對黏滯度隨管徑縮小而急劇下降；(2) Fåhræus 效應（Slide 29）：管徑小於約 200 μm 時，管內相對血比容比例亦隨管徑變小而顯著降低（主因紅血球軸向集中於流速較快的管軸中央，平均通過時間短於周邊血漿）；(3) 活體微循環量測（Slide 30）：$H_{\\text{micro}}/H_{\\text{sys}}$ 由 70 μm 小動脈向微血管下降，於直徑 ~7–10 μm 的微血管處達最低谷，再往 70 μm 小靜脈回升，此現象降低微循環阻力並有助於物質交換。\n\n**各選項解析：**\n- **(A)** 正確。完整且精準整合 Slides 28–30 之 Fåhræus-Lindqvist 效應與微循環血比容 U 型分布曲線。\n- **(B)** 錯誤。在管徑小於 0.3 mm（300 μm）至微血管尺度下，表觀黏滯度與管內相對血比容皆是「下降」而非上升。\n- **(C)** 錯誤。與 Slide 28 剛好相反：大於 0.3 mm 幾乎維持平緩恆定，小於 0.3 mm 才顯著下降。\n- **(D)** 錯誤。依據 Slide 30，$H_{\\text{micro}}/H_{\\text{sys}}$ 在微血管處為「最低點（谷底）」而非最高峰。\n\n**出處：** Slides 28–30（CV_lec_15-The Cardiac Pump Hemodynamics (2+3)）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
