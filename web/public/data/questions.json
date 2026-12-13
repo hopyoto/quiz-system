@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T13:07:47.537Z",
+  "updatedAt": "2026-12-13T16:27:32.753Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -1620,7 +1620,7 @@
       "explanation": "【最佳正解解析】\n根據頭頸部組織起源（Tissue Origin）分布圖，紅色標示區域代表源自軸旁中胚層（paraxial mesoderm，包含體節 somites 與體節原 somitomeres）的構造，在頭骨部分包含頂骨（parietal）、顳骨岩部（petrous part of temporal bone，圖中標示為 Pet. temp.）及枕骨（occipitals），這些構造屬於腦顱（neurocranium）的一部分。因此選項 (B) 的配對完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：在組織起源分布圖中，頂骨（parietal）標示為紅色（源自軸旁中胚層），但額骨（frontal）標示為藍色，係源自神經嵴（neural crest），構成部分的腦顱（neurocranium），並非源自軸旁中胚層。\n- (C) 錯誤：蝶骨（sphenoid，圖中標示為 Sphen）標示為藍色（源自神經嵴），但甲狀軟骨（thyroid cartilage）屬於喉軟骨（laryngeals，圖中標示為黃色，包含杓狀軟骨 arytenoid、甲狀軟骨 thyroid、角狀軟骨 corniculate 與環狀軟骨 cricoid），其胚胎來源為側板中胚層（lateral plate mesoderm），而非神經嵴。\n- (D) 錯誤：環狀軟骨（cricoid cartilage）確實為黃色標示的喉軟骨，源自側板中胚層；但顳骨鱗部（squamous part of temporal bone，圖中標示為 Sq. temp.）在圖中標示為藍色，其胚胎來源為神經嵴（neural crest），而非側板中胚層。\n\n【教材出處頁碼】\n出處：Page 3, 4, 5",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1655,7 +1655,7 @@
       "explanation": "【最佳正解解析】\n在第一對咽弓（1st pharyngeal arch）的骨骼分化中，腹側的下頜突（mandibular process）內部包含米克爾軟骨（Meckel's cartilage）。此軟骨在後續發育中大部分會退化消失，僅有兩個小型的背側部分保留下來，並形成中耳的鎚骨（malleus）與砧骨（incus）。至於下頜骨（mandible），並非由米克爾軟骨直接骨化轉變，而是由下頜突的神經嵴間葉組織（neural crest mesenchyme）透過膜內骨化（membranous ossification）形成。\n\n【逐項誤選項排除】\n- (A) 錯誤：米克爾軟骨並不直接經由軟骨內骨化形成下頜骨主體，且保留下來形成鎚骨與砧骨的是其「背側」部分，而非退化消失。下頜骨是由下頜突的神經嵴間葉經膜內骨化形成。\n- (C) 錯誤：上頜突（maxillary process）屬於第一咽弓的「背側部（dorsal portion）」，在顏面發育時位於原口（stomodeum）的「外側（lateral）」；位於原口尾側（caudal）且屬於腹側部（ventral portion）的是下頜突（mandibular prominence/process）。\n- (D) 錯誤：依據 Page 12–13 的衍生構造著色圖譜，第一咽弓（紅色標示）僅衍生出鎚骨（malleus）與砧骨（incus）；鐙骨（stapes）與莖突（styloid process）在圖中以藍色標示，屬於第二咽弓（hyoid arch）的衍生構造，並非源自米克爾軟骨。\n\n出處：Page 11, 12, 13",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1690,7 +1690,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 19 文字與右側剖面圖譜，第四與第六咽弓軟骨融合形成喉部的甲狀軟骨（thyroid cartilage）、環狀軟骨（cricoid cartilage）、杓狀軟骨（arytenoid）、角狀軟骨（corniculate）與楔形軟骨（cuneiform）；圖中亦以紅色與綠色色塊標示位於舌骨下方、氣管軟骨環（tracheal rings）上方的甲狀軟骨與環狀軟骨。在肌肉與神經支配方面，第四咽弓衍生的肌肉包含環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx），由第四咽弓神經——迷走神經的上喉支（superior laryngeal branch of the vagus）支配；而喉內肌（intrinsic muscles of the larynx）則由第六咽弓神經——迷走神經的返喉支（recurrent laryngeal branch of the vagus）支配。因此選項 A 最為正確。\n\n【逐項誤選項排除】\n- B 錯誤：由 Page 14 與 Page 17 的肌肉分布圖譜（圖 B）可見，二腹肌（digastric muscle）具有雙重咽弓來源：前腹（anterior belly）以黃色標示，源自第一咽弓，與嚼肌（temporalis、masseter、pterygoids）、下頜舌骨肌（mylohyoid）、張鼓膜肌（tensor tympani）及張顎肌（tensor palatine）同受三叉神經下頜支（V3）支配（Page 14–15）；但後腹（posterior belly）以粉紅色標示，源自第二咽弓，受第二咽弓神經——顏面神經（facial nerve）支配（Page 17）。\n- C 錯誤：依據 Page 16、Page 18 與 Page 19 的軟骨衍生物圖譜，第二咽弓軟骨（hyoid arch / Reichert's cartilage）形成鐙骨（stapes）、顳骨莖突（styloid process of the temporal bone）、莖突舌骨韌帶（stylohyoid ligament），以及舌骨小角（lesser horn）與「舌骨體上半（upper part of the body of hyoid bone）」；而第三咽弓軟骨則形成「舌骨體下半（lower part of the body）」與舌骨大角（greater horn）。本選項將舌骨體上半與下半的來源互換，故為錯誤敘述。\n- D 錯誤：由 Page 17 與 Page 18 文字及 Page 14/17 肌肉圖譜（圖 B）可知，莖突舌骨肌（stylohyoid，圖中以粉紅色標示）源自第二咽弓，與鐙骨肌（stapedius）、二腹肌後腹、耳肌（auricular）及顏面表情肌同受顏面神經（facial nerve）支配；僅有莖突咽肌（stylopharyngeus，圖中以藍色標示）源自第三咽弓並受舌咽神經（glossopharyngeal nerve）支配。\n\n【教材出處頁碼】\n出處：Page 14, 15, 16, 17, 18, 19",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1725,7 +1725,7 @@
       "explanation": "【最佳正解解析】：由頭頸部組織起源示意圖可知，神經脊細胞（neural crest cells，圖中藍色部分）衍生自前腦、中腦與後腦區域的神經外胚層（neuroectoderm），遷移至咽弓與顏面區後，會形成全部的咽顱（viscerocranium）以及部分的腦顱（neurocranium）。圖中藍色標記的骨骼包含額骨（Frontal）、鼻骨（Nasal）、淚骨（Lacrimal）、顴骨（Zygomatic）、上頷骨（Maxilla）、門齒骨（Incisive）、下頷骨（Mandible）、蝶骨（Sphen）、顳骨鱗部（Sq. temp.）以及舌骨（Hyoids），因此選項 A 的三個構造皆源自神經脊細胞。\n\n【逐項誤選項排除】：\n- B 錯誤：頂骨（Parietal）與枕骨（Occipitals）在圖中為紅色標記，源自體節旁中胚層（paraxial mesoderm），僅蝶骨（Sphen）源自神經脊細胞。\n- C 錯誤：頂骨（Parietal）為紅色標記的體節旁中胚層衍生物，並非神經脊細胞形成。\n- D 錯誤：顳骨岩部（Pet. temp.）為紅色標記的體節旁中胚層衍生物，與顳骨鱗部（Sq. temp.）的胚胎來源不同。\n\n出處：Page 3, 5",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1760,7 +1760,7 @@
       "explanation": "【最佳正解解析】：根據組織起源分類，頭顱顏面區的所有隨意肌（all voluntary muscles of craniofacial region）以及頭部背側區域的真皮與結締組織（dermis and connective tissues in dorsal region of the head）皆源自體節旁中胚層（paraxial mesoderm），而非側板中胚層，因此側板中胚層異常時此類構造最不受影響。\n\n【逐項誤選項排除】：\n- A 錯誤：環狀軟骨（cricoid cartilage）屬於喉軟骨之一，與喉部結締組織皆由側板中胚層（圖中黃色部分）發育而來，會受到影響。\n- B 錯誤：甲狀軟骨（thyroid cartilage）與杓狀軟骨（arytenoid cartilage）均源自側板中胚層，屬於會受影響的喉軟骨構造。\n- D 錯誤：角狀軟骨（corniculate cartilage）亦屬於側板中胚層衍生的喉軟骨，因此會受發育障礙影響。\n\n出處：Page 3, 4",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1795,7 +1795,7 @@
       "explanation": "【最佳正解解析】：依據教材內容，體節旁中胚層（paraxial mesoderm）會形成前腦尾側的腦膜（meninges caudal to the prosencephalon），而神經脊細胞（neural crest cells）則可分化形成軟腦膜與蜘蛛膜（pia and arachnoid），兩者共同參與頭顱腦膜的組成。\n\n【逐項誤選項排除】：\n- A 錯誤：體節旁中胚層形成腦顱（neurocranium）骨骼的方式為膜內骨化（intramembranous ossification），而非軟骨骨化。\n- C 錯誤：神經脊細胞除了形成全部的咽顱（viscerocranium）外，亦形成部分的腦顱（neurocranium），且其成骨方式同時包含軟骨骨化（cartilaginous ossification）與膜內骨化（intramembranous ossification）。\n- D 錯誤：牙本質（dentin）與肌腱（tendon）確實源自神經脊細胞，但頭顱顏面區的所有隨意肌（voluntary muscles）係源自體節旁中胚層，而非神經脊細胞。\n\n出處：Page 3, 5",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1830,7 +1830,7 @@
       "explanation": "【最佳正解解析】：外胚層基板（ectodermal placodes）又稱為咽上基板（epipharyngeal placodes）。根據教材文字與示意圖，咽上基板會與形成神經元的神經脊細胞（neural crest cells）共同合作，形成第 5、7、9、10 對腦神經的感覺神經節（cranial sensory ganglia）。\n\n【逐項誤選項排除】：\n- A 錯誤：咽上基板必須與神經脊細胞共同參與，且形成的是「感覺神經節（sensory ganglia）」，而非運動神經節。\n- B 錯誤：由示意圖可見，標示 VII 的咽上基板位於第 2 咽弓上方（第 1 咽弓上方為 V），且其合作對象為神經脊細胞，而非側板中胚層。\n- D 錯誤：由示意圖可見，標示 IX 的基板位於第 3 咽弓上方、X 位於第 4–6 咽弓上方（第 2 咽弓上方為 VII），且全部咽顱是由遷移進入咽弓與顏面區的神經脊細胞所形成。\n\n出處：Page 5, 6",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1865,7 +1865,7 @@
       "explanation": "【最佳正解解析】：根據第 7 頁文字與發育圖譜，咽弓（pharyngeal arches）出現於胚胎第 4 週與第 5 週；在標示為 25 days 的 A 圖（屬於第 4 週）中，已可清楚看到第 1 與第 2 咽弓（1st and 2nd pharyngeal arches）以及頭端的顱神經孔（cranial neuropore）與尾端的尾神經孔（caudal neuropore）。\n\n【逐項誤選項排除】：\n- B 錯誤：由 28 days 的 B 圖即可觀察到聽基板（otic placode）與水晶體基板（lens placode），並非等到第 5 週（C 圖）才出現。\n- C 錯誤：咽弓除了參與頸部形成外，在顏面發育（face formation）中也扮演重要角色；此外，肢芽（limb bud）與心包膜腫大（pericardial swelling）係標示於第 5 週的 C 圖，第 28 天的 B 圖標示的是心臟隆起（heart bulge）與臍帶（umbilical cord）。\n- D 錯誤：在 25 days 的 A 圖中仍可見到卵黃管（vitelline duct）與連接柄（connecting stalk），而臍帶（umbilical cord）標示於 28 days 的 B 圖，咽裂（pharyngeal clefts）則標示於第 5 週的 C 圖。\n\n出處：Page 7",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1900,7 +1900,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 8 投影片內容與圖示，咽囊（pharyngeal pouches）沿著咽部（前腸頭端，the cranial part of the foregut）的側壁出現，向周圍間葉組織（mesenchyme）穿入，但並不會與外部的咽裂（external clefts）形成開放相通的通道（do not establish an open communication with the external clefts）。從右側橫切圖可見，咽囊內側由內胚層（endoderm，黃色標示）襯裡，外側咽裂則由外胚層（ectoderm，藍色標示）覆蓋，兩者之間仍受組織分隔。\n\n【逐項誤選項排除】\n- A：左側矢狀圖明確標示甲狀腺原基（thyroid primordium）位於盲孔下方（under foramen cecum），而非位於喉口（laryngeal opening）下方；位於喉口下方的是氣管與肺芽（trachea and lung bud）。\n- C：咽囊源自咽部側壁（前腸頭端）並由內胚層（endoderm）襯裡，外胚層（ectoderm）則覆蓋於外部表面與咽裂（pharyngeal cleft），兩者位置不可混淆。\n- D：圖中各咽弓（pharyngeal arches）的核心為間葉組織，內部包含動脈（artery）、神經（nerve）與軟骨（cartilage），而非由咽囊直接穿通形成開放性管腔連通體外。\n\n【教材出處頁碼】\n出處：Page 8",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1935,7 +1935,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 9 投影片所述，咽弓（pharyngeal arches）的結構由外至內依序為表面外胚層（surface ectoderm）、核心間葉組織（mesenchymal tissue / mesoderm）與內側內胚層上皮（endodermal epithelium）。其中，中胚層（mesoderm）發育為頭頸部肌肉（musculature of the face and neck）；每個咽弓皆有其專屬的肌肉成分與對應的腦神經（cranial nerve），且當肌肉細胞遷移（migrate）至最終位置時，會攜帶其原本所屬咽弓的神經成分一同移動。\n\n【逐項誤選項排除】\n- A：神經脊細胞（neural crest cells）遷移進入咽弓後，主要參與形成顏面部的骨骼成分（skeletal components of the face），而非頭頸部肌肉組織。\n- B：表面外胚層（surface ectoderm）構成咽弓的最外層覆蓋，並非形成顏面肌肉的核心組織；顏面與頸部肌肉係由中胚層（mesoderm）衍生。\n- D：咽弓肌肉細胞在遷移過程中會攜帶其原本所屬的腦神經成分一同移動，而非遷移至目標位置後才由當地鄰近的內胚層上皮誘導產生新的腦神經支配。\n\n【教材出處頁碼】\n出處：Page 9",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -1970,7 +1970,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 10 投影片文字與左上角矢狀血管發育圖示，供應咽弓的動脈血源自原始心臟（primordial heart）的動脈幹（truncus arteriosus），該動脈幹為心臟發出的共同動脈主幹；咽弓動脈（pharyngeal arch arteries）由此發出後，會繞過原始咽部（primordial pharynx）行進，最終匯入背大動脈（dorsal aorta）。\n\n【逐項誤選項排除】\n- B：血流方向恰好相反；咽弓動脈係由原始心臟的動脈幹（truncus arteriosus）發出並進入背大動脈（dorsal aorta），而非由背大動脈發出再流回動脈幹。\n- C：甲狀腺憩室（thyroid diverticulum）為甲狀腺原基，呼吸芽（respiratory bud）則位於咽部腹側下方；咽弓動脈並非由呼吸芽發出，亦非終止於咽膜或甲狀腺原基。\n- D：根據左下角切面圖（section B），各咽弓內部包含軟骨、神經、肌肉與動脈，第 1 咽膜（1st pharyngeal membrane）位於第 1 咽囊與外部咽裂交界處，並非動脈的起點；且咽弓動脈最終匯入背大動脈，而非食道壁微血管網。\n\n【教材出處頁碼】\n出處：Page 10",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -2005,7 +2005,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 11 投影片文字與三階段發育圖譜，第 4 週結束時顏面中央由原口（stomodeum）形成，周圍由第一對咽弓包圍；至第 42 天胚胎時，原口周圍共有 5 個間葉隆起（mesenchymal prominences），分別為：位於原口頭側（cranial）的 1 個額鼻隆起（frontonasal prominence）、位於原口兩側（lateral）的 2 個上頜隆起（maxillary prominences，源自第 1 咽弓背側部），以及位於原口尾側（caudal）的 2 個下頜隆起（mandibular prominences，源自第 1 咽弓）。此外，約 24 天圖示標明口咽膜（oropharyngeal membrane）約於第 26 天開啟，而約 30 天圖示則顯示鼻基板（nasal placode）出現於額鼻隆起上。\n\n【逐項誤選項排除】\n- A：口咽膜（oropharyngeal membrane）於圖示中明確標註約在第 26 天開啟（opens around day 26），而非遲至第 35 天才開啟；且第 35 天圖示主要顯示咽裂（pharyngeal clefts）、肢芽（limb bud）與心包腫大（pericardial swelling）。\n- B：第 42 天胚胎共有 5 個而非 3 個間葉隆起；且上頜隆起（2 個）位於原口兩側（lateral），並非尾側，下頜隆起（2 個）才位於原口尾側（caudal）。\n- C：額鼻隆起位於原口頭側（cranial），並非源自第 1 咽弓；源自第 1 咽弓的是兩側的上頜隆起（背側部）與尾側的下頜隆起。\n\n【教材出處頁碼】\n出處：Page 11",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -2040,7 +2040,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 12 與 Page 13 投影片文字及彩色標記胎兒頭顱圖示，第 1 咽弓分為背側的上頜突（maxillary process）與腹側的下頜突（mandibular process）。下頜突內的米克爾軟骨（Meckel's cartilage）日後大多消失，僅其背側兩個小部分保留並發育為中耳的鎚骨（malleus）與砧骨（incus）。另一方面，上頜突的神經脊間葉細胞經膜內骨化（membranous ossification）形成前上頜骨（premaxillary）、上頜骨（maxillary）、顴骨（zygomatic bone）及部分顳骨（temporal bone）；下頜突的神經脊間葉細胞亦經膜內骨化形成下頜骨（mandible）。\n\n【逐項誤選項排除】\n- A：米克爾軟骨並非透過軟骨內骨化直接變成整個下頜骨；下頜骨係由下頜突的神經脊間葉細胞經膜內骨化（membranous ossification）形成，且鐙骨（stapes）在圖示中為藍色標記（源自第 2 咽弓／舌骨弓），而非源自米克爾軟骨。\n- B：前上頜骨、上頜骨、顴骨與部分顳骨是透過膜內骨化（membranous ossification）形成，而非軟骨內骨化；且莖突（styloid process）與莖突舌骨韌帶（stylohyoid ligament）在圖中為藍色標記（屬第 2 咽弓衍生物），並非第 1 咽弓產物。\n- D：米克爾軟骨並未不留任何構造；其背側兩個小部分保留形成鎚骨（malleus）與砧骨（incus）；此外，下頜骨為第 1 咽弓下頜突神經脊間葉細胞形成，而非源自第 2 咽弓（hyoid arch）中胚層。\n\n【教材出處頁碼】\n出處：Page 12, 13",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -2075,7 +2075,7 @@
       "explanation": "**正確答案機制：** 發育時鐘分期（developmental clock staging）以發育時間為基準，優點是能較佳反映發育的動態進程，但其核心限制正是容易受到溫度、營養狀況等外部環境因素影響而產生偏差。\n\n**各選項解析：**\n- **(A)** 錯誤。Carnegie 階段提供結構化的形態描述、利於統一與比較，但其缺點正是主要著重於形態特徵，可能無法完全描述胚胎內部的生物學過程。\n- **(B)** 正確。完全符合發育時鐘分期的優點（反映動態過程）與缺點（受溫度與營養狀況等外部因素影響）。\n- **(C)** 錯誤。組織和器官分期專注於特定組織或器官的發育，優點是適用於專門研究，但缺點正是無法提供全面的胚胎發育描述。\n- **(D)** 錯誤。基因表達分期的優點恰為能揭示基因與分子機制，而其缺點則是需要較為複雜的技術與設備。\n\n**出處：** Slide 2",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2109,7 +2109,7 @@
       "explanation": "**正確答案機制：** 人類心臟最初形成於脊索前板區（prechordal plate region）的心原區（cardiogenic region）之臟壁中胚層（splanchnic mesoderm）；隨著胚胎生長與摺疊，心臟被帶往腹側下方進入解剖位置，並於第 22–23 天（第 3 週）開始跳動，成為體內最早具功能的系統。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟起源於臟壁中胚層（splanchnic mesoderm）而非體壁中胚層，且人類心臟於第 22–23 天（第 3 週）即開始跳動，並非第 5 週。\n- **(B)** 錯誤。側摺後融合的原始心管發育為心內膜（endocardium），而心肌層（myocardium）與心外膜（epicardium）則由包圍原始心管的中胚層發育而來，與外胚層無關。\n- **(C)** 正確。精確描述心臟的起源胚層、摺疊後的解剖移位方向與第 22–23 天開始跳動的時程。\n- **(D)** 錯誤。心血管系統在第 3 週末即建立血液循環以滿足快速生長胚胎的養分需求，早於第 5 週的心腔分隔。\n\n**出處：** Slide 4, Slide 12, Slide 13, Slide 16",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2143,7 +2143,7 @@
       "explanation": "**正確答案機制：** 自然界中魚與蠑螈的新生心肌細胞並非來自原生細胞或幹細胞，而是由心肌細胞自行再生。Gabisonia 與 Mauro Giacca 團隊（《Nature》2019）在豬心肌梗塞後，以腺相關病毒載體輸送 microRNA-199a，誘導既有心肌細胞自行去分化（dedifferentiation）與增殖（proliferation），使豬心臟功能在 1 個月後幾乎完全恢復，惟該篇研究亦指出其刺激了不受控的心臟修復（uncontrolled cardiac repair）。\n\n**各選項解析：**\n- **(A)** 錯誤。魚類與蠑螈的心臟再生是由心肌細胞自行再生而非由幹細胞轉化；Lin⁻ c-kit⁺ 成人心臟幹細胞與骨髓細胞再生心肌之學說屬於 Piero Anversa 團隊引發 31 篇建議撤稿爭議之研究。\n- **(B)** 錯誤。NHLBI 聲明指出，DSMB 並未在試驗中發現受試者安全疑慮（did not have any participant safety concerns），暫停 CONCERT-HF 是因相關細胞治療基礎文獻遭到建議撤稿而對其科學基礎產生疑慮，基於審慎原則進行審查。\n- **(C)** 錯誤。Mauro Giacca 教授明確指出 microRNA 方法並非施打去分化外部細胞，而是誘導既有心肌細胞自行去分化與增殖。\n- **(D)** 正確。準確結合了 microRNA-199a 透過 AAV 載體誘導心肌細胞去分化增殖、1 個月功能恢復以及「uncontrolled cardiac repair」的關鍵發現。\n\n**出處：** Slide 6, Slide 7",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2177,7 +2177,7 @@
       "explanation": "**正確答案機制：** 來自臟壁中胚層、絨毛膜間質、卵黃囊與臍帶的間質細胞分化並聚集為血管母細胞（angioblasts），形成血島（blood islands）。隨著腔隙化進行，血島外層細胞扁平化成為內皮細胞（endothelial cells）並彼此融合形成原始血管管腔，內部細胞則分化為原始血球（primitive blood cells）。\n\n**各選項解析：**\n- **(A)** 錯誤。將內外層細胞的命運顛倒；內皮細胞由血島外圍細胞扁平化形成，原始血球位於中央管腔內。\n- **(B)** 正確。符合血島演變為原始血管（A → B → C 圖示）的細胞分化順序。\n- **(C)** 錯誤。血島兼具造血與形成早期血管內皮的雙重功能，中央細胞分化為原始血球而非僅靠凋亡清空。\n- **(D)** 錯誤。血島明確起源於卵黃囊（yolk sac）等胚外中胚層與間質結構，並與胚內主動脈及主靜脈的血管叢相連。\n\n**出處：** Slide 12, Slide 13",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2211,7 +2211,7 @@
       "explanation": "**正確答案機制：** 原始心管最初為第一對主動脈弓（first aortic arches）向尾側的延續，融合後縱向伸長並由頭側至尾側（S → I，即動脈端至靜脈端）依序形成五個膨大節段：動脈幹（Truncus arteriosus）→ 心球（Bulbus cordis）→ 原始心室（Primitive ventricle）→ 原始心房（Primitive atrium）→ 靜脈竇（Sinus venosus）。\n\n**各選項解析：**\n- **(A)** 正確。完全符合第 22 天原始心管自頭側（動脈端）向尾側（靜脈端）之解剖排列。\n- **(B)** 錯誤。此為由尾側（靜脈端）往頭側（動脈端）的血流方向，與題幹所問之頭側往尾側（S → I）順序相反。\n- **(C)** 錯誤。將 Bulbus cordis 與 Primitive ventricle 的相對位置顛倒；Bulbus cordis 位於 Truncus arteriosus 下方與 Primitive ventricle 上方之間。\n- **(D)** 錯誤。Truncus arteriosus 位於最頭側（直接連接第一主動脈弓），且 Sinus venosus 位於最尾側（Primitive atrium 下方）。\n\n**出處：** Slide 14, Slide 15, Slide 16",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2245,7 +2245,7 @@
       "explanation": "**正確答案機制：** 第 26 天胚胎心臟尚未完成分隔，仍為串聯式單管流路。原始心室發育為未來的左心室，而心球近端發育為未來的右心室，因此血液依序流經：靜脈竇（Sinus venosus）→ 心房原基（Primitive atrium）→ 將來的左心室（Future left ventricle）→ 將來的右心室（Future right ventricle）→ 心球（Conus cordis）→ 動脈幹（Truncus arteriosus）→ 主動脈囊（Aortic sac）。\n\n**各選項解析：**\n- **(A)** 錯誤。這是典型考試陷阱：在胚胎第 26 天單管串聯流路中，血液會先經過「將來的左心室」，才進入「將來的右心室」，而非先右後左。\n- **(B)** 正確。與教材第 23 頁紅字標註的第 26 天胚胎心臟血流順序完全一致。\n- **(C)** 錯誤。心球（Conus cordis）屬於流出道結構，位於心室之後、動脈幹之前，不可能位於心房與心室之間。\n- **(D)** 錯誤。動脈幹（Truncus arteriosus）位於心球（Conus cordis）之後、緊接主動脈囊，順序錯亂。\n\n**出處：** Slide 23",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2279,7 +2279,7 @@
       "explanation": "**正確答案機制：** 第 4 週至第 5 週初期，房室管背側與腹側壁細胞增生突起，形成背側與腹側心內膜墊（dorsal and ventral endocardial cushions）。兩者相向生長並融合，將共同房室管分隔為左、右房室管；同時心內膜墊的生長亦負責封閉第一中隔（septum primum）與心內膜墊之間的原孔（ostium primum）。\n\n**各選項解析：**\n- **(A)** 正確。心內膜墊同時主導左、右房室管的分隔以及原孔（ostium primum）的關閉。\n- **(B)** 錯誤。動脈幹嵴與心球嵴位於流出道（bulbus cordis 與 truncus arteriosus），負責螺旋融合形成主動脈肺動脈中隔，不分隔房室管。\n- **(C)** 錯誤。第二中隔位於第一中隔右側並形成卵圓孔，出現於原孔縮小及第二孔形成之後，不負責分隔共同房室管。\n- **(D)** 錯誤。心室底部肌性嵴參與形成肌性心室中隔，心肉柱為心室內壁肌性小樑結構，均不負責分隔房室管或關閉原孔。\n\n**出處：** Slide 17, Slide 18, Slide 19",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2313,7 +2313,7 @@
       "explanation": "**正確答案機制：** 第 4 週末起，新月形的原膈（septum primum）自共同心房頂部向心內膜墊生長，其下方空隙為原孔（foramen/ostium primum）。隨著原孔逐漸縮小並由心內膜墊生長而關閉前，第一中隔上方出現次孔（foramen/ostium secundum）維持血流通道。第 5 週時，次膈（septum secundum）在第一中隔的**右側**發育，中央留下開口即為卵圓孔（foramen ovale），與次孔形成交錯通路。\n\n**各選項解析：**\n- **(A)** 錯誤。第二中隔發育於第一中隔的**右側**（right of the septum primum），而非左側；且第二孔在原孔縮小時即已形成以維持右向左分流。\n- **(B)** 錯誤。胎兒時期心房中隔必須透過卵圓孔與第二孔保持開放（直到第 37–38 週出生後因壓力差關閉留下卵圓窩 fossa ovalis），第二中隔不會與心內膜墊完全密合。\n- **(C)** 錯誤。將兩孔歸屬顛倒：原孔與第二孔皆屬於第一中隔（septum primum）上的開口，而卵圓孔（foramen ovale）則屬於第二中隔（septum secundum）上的開口。\n- **(D)** 正確。完整且精確呈現第一中隔、原孔、第二孔、第二中隔（位於第一中隔右側）及卵圓孔的時序與空間位置。\n\n**出處：** Slide 4, Slide 17, Slide 19, Slide 20, Slide 21",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2347,7 +2347,7 @@
       "explanation": "**正確答案機制：** 第 5–6 週時，心室底部存在原始肌性嵴；隨著左、右心室持續生長，其內側（中線）壁融合形成肌性心室中隔（muscular interventricular septum），並與上方的膜性心室中隔（membranous interventricular septum）共同構成心室中隔。同時，第 6 週心室內壁已可見明顯的肌性小樑——心肉柱（trabeculae carneae）。\n\n**各選項解析：**\n- **(A)** 錯誤。由第 20 頁切面圖可見，靜脈竇瓣位於右心房（septum secundum 右側），而四條肺靜脈的入口位於左心房（foramen secundum 左側）。\n- **(B)** 錯誤。第 21 頁切面圖以紅線特別標註心室中隔由上方的「Membranous interventricular septum」與下方的「Muscular interventricular septum」兩部分組成。\n- **(C)** 正確。準確說明肌性心室中隔的形成機制（左右心室內側壁隨生長融合）以及膜性心室中隔的存在。\n- **(D)** 錯誤。第 21 頁第 6 週切面圖已清楚標示心室內壁的小樑／心肉柱（trabeculae carneae），並非出生後才出現。\n\n**出處：** Slide 20, Slide 21",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2381,7 +2381,7 @@
       "explanation": "**正確答案機制：** 第 5 週起，構成流出道的心球（bulbus cordis）與動脈幹（truncus arteriosus）內部分別發育出連續的心球嵴（bulbar ridges）與動脈幹嵴（truncal ridges）。從第 24 頁三個連續橫切面（1、2、3）可見，嵴突方向由水平轉為垂直再轉回水平，呈「螺旋式上升」融合為主動脈肺動脈中隔（aorticopulmonary septum），藉此將單一流出道分隔為主動脈（aorta）與肺動脈幹（pulmonary trunk）。\n\n**各選項解析：**\n- **(A)** 錯誤。橫切面 1、2、3 明確顯示嵴突方向發生螺旋旋轉（水平 → 垂直 → 水平），形成螺旋狀中隔而非筆直中隔。\n- **(B)** 正確。精確描述心球嵴與動脈幹嵴連續螺旋融合形成主動脈肺動脈中隔並分隔兩大動脈的過程。\n- **(C)** 錯誤。位置敘述相反：動脈幹嵴（truncal ridges）位於較遠端的動脈幹，心球嵴（bulbar ridges）位於較近端的心球，且兩者連續並融合。\n- **(D)** 錯誤。背側與腹側房室心內膜墊負責分隔房室管與關閉原孔，流出道的螺旋分隔主要由動脈幹嵴與心球嵴融合完成。\n\n**出處：** Slide 22, Slide 23, Slide 24",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2415,7 +2415,7 @@
       "explanation": "**正確答案機制：** 第 5 週時，位於神經管下方的心臟神經脊細胞（cardiac neural crest cells）會開始遷移，經由發育中的主動脈弓動脈（圖示標註第 3、4、6 弓）進入心球動脈幹（conotruncus），直接參與流出道（outflow tract）與主動脈肺動脈中隔的分隔，將其劃分為發育中的主動脈與肺動脈幹。\n\n**各選項解析：**\n- **(A)** 錯誤。血島與成對心內膜心管融合發生於第 3 週，源自中胚層與血管母細胞，早於第 5 週神經脊遷移。\n- **(B)** 錯誤。第二中隔發育源自心房壁本身向右側生長，非心臟神經脊細胞經主動脈弓遷移進入的主要標的。\n- **(C)** 正確。阻斷心臟神經脊遷移至心球動脈幹，最直接影響流出道（主動脈與肺動脈幹）之分隔。\n- **(D)** 錯誤。肌性心室中隔與心肉柱源自心室心肌壁之擴張與融合，不依賴心臟神經脊經主動脈弓遷移進入心球動脈幹。\n\n**出處：** Slide 24",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2449,7 +2449,7 @@
       "explanation": "**正確答案機制：** 分子調控圖示明確指出：外胚層訊號（ectodermal signals）會**抑制**心原中胚層形成；相反地，內胚層衍生的訊號（**BMP2、FGF8、Shh/Ihh 與 Crescent**）會**促進**臟壁中胚層內形成心原中胚層。此外，內胚層因子搭配中胚層的 **`mil` 基因**共同引導兩側心管移向中線融合。\n\n**各選項解析：**\n- **(A)** 錯誤。外胚層與內胚層的調控方向完全寫反：外胚層為抑制，內胚層（BMP2、FGF8、Shh/Ihh、Crescent）為促進。\n- **(B)** 錯誤。時期與拮抗劑對應顛倒：囊胚期（blastula stage）為 Nodal、FGF8、**BMP-antagonists**；原腸胚期（gastrula stage）才轉為 BMP、FGF、**Wnt-antagonists**。\n- **(C)** 正確。完整且精確呈現外胚層抑制、內胚層促進因子群，以及內胚層因子與中胚層 `mil` 基因導引心管至中線的機制。\n- **(D)** 錯誤。原腸胚期為 Wnt-antagonists 作用，且心管移向中線明確需要內胚層因子與中胚層 `mil` 基因，而非外胚層 Wnt 活化。\n\n**出處：** Slide 25",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2483,7 +2483,7 @@
       "explanation": "**正確答案機制：** 在原腸胚期 Hensen's node 建立左右不對稱性時，左側表現 `Shh`、`CFC`、`Nodal`、`Lefty`、`BMP2`、`Nkx2.5`、`Nkx2.3` 與 **`Pitx2`**；右側則表現 `BMP4`、`FGF8`、`BMP2`、`Nkx2.5` 以及 **`cSNR`**，其中 `cSNR` 的關鍵功能正是**抑制右側的 `Pitx2`**（cSNR inhibits Pitx2）。因此剔除右側 `cSNR` 會直接解除對 `Pitx2` 的抑制。\n\n**各選項解析：**\n- **(A)** 正確。Slide 25 明確標註右側訊息路徑為 `cSNR (inhibits Pitx2)`，而左側表現 `Pitx2`。\n- **(B)** 錯誤。`Tbx5` 參與心管彎曲形態發生（looping morphogenesis，與 `BMP4` 共同調控）及心房／心室發育，並非右側 `cSNR` 直接抑制的標誌基因。\n- **(C)** 錯誤。`Hand1` 標示於心室發育階段（與 `Tbx20`、`Tbx2`、`Nkx2.5`、`Tbx5`、`Bmp10`、`Irx4` 並列），並非 Hensen's node 左右軸中受 `cSNR` 抑制的分子。\n- **(D)** 錯誤。`COUP TF-II` 標示於心房發育因子群（與 `Tbx5`、`Gata4`、`Nkx2.5` 並列），與 Hensen's node 的 `cSNR` 抑制路徑無直接對應。\n\n**出處：** Slide 25",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2517,7 +2517,7 @@
       "explanation": "**正確答案機制：** Slide 25 中特別以紅圈標出核心重點：**`BMP` 啟動上皮-間質轉化（epithelial EMT）**，而 **`TGFβ` 協助形成心內膜墊（endocardial cushions）以及二尖瓣與三尖瓣（mitral and tricuspid valves）**。兩者缺損會直接導致 EMT 失敗與房室瓣膜及心內膜墊發育異常。\n\n**各選項解析：**\n- **(A)** 正確。直接對應教材中以紅圈強調的心內膜墊與房室瓣（二尖瓣、三尖瓣）發育分子機制。\n- **(B)** 錯誤。`Tbx5` 與 `BMP4` 在圖中標示為調控心管彎曲形態發生（looping morphogenesis）的關鍵組合，而非專司房室管 EMT 與二尖瓣／三尖瓣形成。\n- **(C)** 錯誤。`Nodal`、`Lefty` 與 `CFC` 為原腸胚期左側軸向不對稱性訊號。\n- **(D)** 錯誤。`Foxc1/c2`、`Tbx1`、`Fgf10`（搭配 `BMP2`、`Shh`、`Nkx2.5`、`Pitx2`、`Fgf8`）標示於心臟流出道（outflow tract）發育階段，與房室瓣膜 EMT 路徑不同。\n\n**出處：** Slide 25",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2551,7 +2551,7 @@
       "explanation": "**正確答案機制：** Slide 25 以醒目紅字與紅圈多次強調：**`Nkx2.5` is specifically/particularly required for left ventricular (LV) chamber development**。在心室發育因子群（`Tbx20`、`Tbx2`、`Nkx2.5`、`Tbx5`、`Bmp10`、`Hand1`、`Irx4`）中，`Nkx2.5` 對左心室腔室發育具有關鍵且不可替代的專一需求。\n\n**各選項解析：**\n- **(A)** 錯誤。雖然 `Nkx2.5` 亦與 `Tbx5`、`Gata4`、`COUP TF-II` 共同參與心房發育，但教材明確強調其具「專一／特別需求（specifically/particularly required）」的腔室是左心室而非右心房。\n- **(B)** 錯誤。卵黃囊血島為早期胚外血管母細胞聚集結構，不屬於 `Nkx2.5` 專一調控之心臟腔室。\n- **(C)** 錯誤。流出道階段雖有 `Nkx2.5` 與 `BMP2`、`Shh`、`Foxc1/c2`、`Tbx1`、`Pitx2`、`Fgf8`、`Fgf10` 參與，但並非 `Nkx2.5` 最具腔室專一性需求的結構。\n- **(D)** 正確。直接對應 Slide 25 紅字標示「Nkx2.5 is specifically required for left ventricular chamber development !!!」以及心室標註「Nkx2.5 (particularly required for LV development)」。\n\n**出處：** Slide 25",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2585,7 +2585,7 @@
       "explanation": "**正確答案機制：** 胎兒肺臟尚未運作，右心血液雖需透過卵圓孔由右心房分流至左心房，但若完全沒有血液流經右心室，右心室將會發育不全（fail to develop）。因此仍有部分血液由右心房進入右心室並泵入肺動脈幹，接著再經由動脈導管（ductus arteriosus）分流至主動脈。\n\n**各選項解析：**\n- **(A)** 正確。直接對應胎兒循環保留右心室血流以促進其發育，並搭配動脈導管二次分流至主動脈的核心生理機制。\n- **(B)** 錯誤。胎兒時期卵圓孔的分流方向是由右心房流向左心房（right atrium → left atrium），並非左向右。\n- **(C)** 錯誤。靜脈導管（ductus venosus）是讓來自臍靜脈的血液繞過肝臟直接匯入下腔靜脈，位於入心之前，與右心室泵血無關。\n- **(D)** 錯誤。閉鎖時程正好相反：動脈導管約於出生後 2–3 個月閉鎖成為動脈韌帶，而卵圓孔約於出生後 1 年左右完成解剖關閉；且動脈導管連接的是肺動脈幹與主動脈，並非心房分流。\n\n**出處：** Slide 26, Slide 31, Slide 32",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2619,7 +2619,7 @@
       "explanation": "**正確答案機制：** 第 5 週胚胎具三對主要靜脈：卵黃靜脈（vitelline veins，其中**右側卵黃靜脈**形成門靜脈與上腸繫膜靜脈）、臍靜脈（umbilical veins，**左臍靜脈**經靜脈導管連接右肝心通道以繞過肝竇狀隙）及主靜脈（cardinal veins，為胎兒身體主要靜脈引流）。出生後胎盤循環停止：**左臍靜脈閉鎖為肝圓韌帶（ligamentum teres hepatis）**、**靜脈導管閉鎖為靜脈韌帶（ligamentum venosum）**、**臍動脈閉鎖為臍內側韌帶**。\n\n**各選項解析：**\n- **(A)** 錯誤。門靜脈與上腸繫膜靜脈源自右側（非左側）卵黃靜脈；臍動脈閉鎖形成的是臍內側韌帶，肝圓韌帶源自左臍靜脈。\n- **(B)** 正確。三組胚胎血管與出生後衍生物／閉鎖韌帶之對應皆完全正確。\n- **(C)** 錯誤。將左臍靜脈（→ 肝圓韌帶）、臍動脈（→ 臍內側韌帶）與靜脈導管（→ 靜脈韌帶）的閉鎖遺蹟張冠李戴。\n- **(D)** 錯誤。主靜脈是胎兒軀體主要的靜脈引流系統，與胎盤引流及動脈韌帶（源自第 6 左主動脈弓遠端之動脈導管）無關。\n\n**出處：** Slide 27, Slide 28",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2653,7 +2653,7 @@
       "explanation": "**正確答案機制：** 第 4 對主動脈弓呈不對稱分化：**左側形成部分主動脈弓（arch of aorta）**，**右側形成右鎖骨下動脈（right subclavian artery）近端**；第 6 對主動脈弓之**雙側近端形成肺動脈（pulmonary arteries）**，**左側遠端留存為動脈導管（ductus arteriosus）**，右側遠端則退化消失。\n\n**各選項解析：**\n- **(A)** 錯誤。上頜動脈由第 1 對主動脈弓小段腹側部形成；第 2 對背側部形成舌骨及鐙骨動脈（hyoid & stapedial arteries）；內頸動脈起始部源自第 3 對主動脈弓。\n- **(B)** 錯誤。將第 4 對主動脈弓的左右衍生物完全顛倒。\n- **(C)** 正確。精確描述第 4 對與第 6 對主動脈弓之左右不對稱衍生物。\n- **(D)** 錯誤。發育退化（50% 為退化痕跡 rudimentary，50% 從未發育）的是第 5 對主動脈弓，而非第 6 對。\n\n**出處：** Slide 29, Slide 30",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2687,7 +2687,7 @@
       "explanation": "**正確答案機制：** 胎兒循環的主要血流路徑為：胎盤（Placenta）→ 臍靜脈（umbilical vein）→ 靜脈導管（ductus venosus）→ 下腔靜脈（IVC）→ 右心房（RA）→ 卵圓孔（foramen ovale）→ 左心房（LA）→ 左心室（LV）→ 主動脈（aorta）→ 腹下動脈（hypogastric arteries）→ 臍動脈（umbilical arteries）→ 胎盤。這三個血管分流讓胎兒血流得以繞過在子宮內由胎盤代行功能的**肺（lungs）、肝（liver）與腎（kidneys）**。\n\n**各選項解析：**\n- **(A)** 錯誤。高氧血是由臍靜脈（而非臍動脈）自胎盤帶回並經靜脈導管進入下腔靜脈（非上腔靜脈）；且三個繞過的器官為肺、肝、腎，並非脾臟。\n- **(B)** 錯誤。臍靜脈經由靜脈導管（非門靜脈）繞過肝臟進入下腔靜脈，且卵圓孔位於左右心房之間，並非連接肺動脈幹與主動脈。\n- **(C)** 錯誤。連接臍靜脈與下腔靜脈以繞過肝臟的是靜脈導管（ductus venosus），不是動脈導管（ductus arteriosus）。\n- **(D)** 正確。完整且精確還原 Slide 32 所列之胎兒主血流順序與三個被繞過之器官（肺、肝、腎）。\n\n**出處：** Slide 31, Slide 32",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2721,7 +2721,7 @@
       "explanation": "**正確答案機制：** 胚胎初始微血管叢（primary vascular bed / capillary plexus）由血管母細胞與血島透過 **vasculogenesis** 從頭建立；既有血管在 **VEGF** 調控下萌芽、分支與重塑則為 **angiogenesis**（伴隨周細胞 pericytes 與血管平滑肌細胞 vSMCs 招募）。**Lymphangiogenesis** 則是由靜脈萌芽出淋巴內皮細胞（LEC sprouting from the vein）形成淋巴囊（lymphatic sacs），再進一步發育為淋巴微血管與集合管。\n\n**各選項解析：**\n- **(A)** 正確。精確整合 vasculogenesis、VEGF 調控之 angiogenesis 與由靜脈萌芽的 lymphangiogenesis 機制。\n- **(B)** 錯誤。將 vasculogenesis（從頭建立初始血管床）與 angiogenesis（既有血管受 VEGF 調控萌芽分支）的定義完全顛倒。\n- **(C)** 錯誤。由 Slide 35 圖示可見，淋巴內皮細胞係從**靜脈**萌芽（LEC sprouting from the vein）形成淋巴囊，並非由背主動脈平滑肌細胞轉分化。\n- **(D)** 錯誤。Slide 35 右下圖明確顯示管腔形成機制為：細胞內形成空泡（intracellular formation of vacuoles）→ 空泡於細胞內融合 → 空泡與細胞間質膜融合 → 形成連續管腔（lumen formation）。\n\n**出處：** Slide 34, Slide 35",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2755,7 +2755,7 @@
       "explanation": "**正確答案機制：** 胚胎第一代造血源自暫時性的血島（blood islands）；**第二代造血幹細胞**則源自胚內中胚層的**主動脈-性腺-中腎區（aorta-gonad-mesonephros, AGM region）**，隨後定殖肝臟與脾臟進入肝脾期（hepato-lienal period），最終定殖骨髓成為永久造血組織。依 Slide 37 時間軸（各處具重疊）：卵黃囊（第 4 週）→ 體部間質與血管（第 5 週）→ 肝臟（第 6 週）→ 脾臟、胸腺與淋巴腺（2–3 個月）→ 骨髓（第 4 個月）。\n\n**各選項解析：**\n- **(A)** 錯誤。血島為第一代暫時性造血來源，非第二代；且骨髓於第 4 個月才接手永久造血，不可能早於第 4 週。\n- **(B)** 正確。完整且精準對應第二代造血幹細胞之 AGM 起源、肝脾期定殖以及 Slide 37 的各部位出現時程。\n- **(C)** 錯誤。第二代造血幹細胞源自胚內中胚層的 AGM 區，且必經肝脾期（hepato-lienal period）後才定殖骨髓。\n- **(D)** 錯誤。Slide 37 明確強調各造血位置存在時間重疊（There is overlap in production sites），且肝臟自第 6 週、骨髓自第 4 個月即已啟動造血。\n\n**出處：** Slide 36, Slide 37",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2789,7 +2789,7 @@
       "explanation": "**正確答案機制：** 心臟壁各層來源如下：(1) **心內膜（Endocardium）** 源自心管內皮（endothelium of the heart tube）；(2) **心膠質（Cardiac Jelly）** 為分隔心肌層與心管內皮之間的膠狀結締組織；(3) **心肌層（Myocardium）** 源自包圍心包體腔的臟壁中胚層（splanchnic mesoderm），並在心管彎曲期間有額外心肌細胞加入流出道；(4) **心外膜（Epicardium）** 源自**靜脈竇（sinus venosus）的間皮細胞（mesothelial cells）**，向頭側（cranially）擴散覆蓋於心肌層外表面。\n\n**各選項解析：**\n- **(A)** 錯誤。心膠質位於**心肌層與心管內皮（心內膜）之間**，並非心肌層與心外膜之間。\n- **(B)** 錯誤。心肌層源自**臟壁中胚層**（splanchnic mesoderm）而非體壁中胚層，且在心管彎曲期間明確會有額外心肌細胞加入流出道（outflow tract）。\n- **(C)** 正確。精確描述心外膜源自靜脈竇間皮細胞向頭側擴散，以及心膠質分隔心肌與內皮之解剖位置與性質。\n- **(D)** 錯誤。心內膜直接源自原始心管的內皮層，並非由心外膜細胞向內遷移形成。\n\n**出處：** Slide 39",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2823,7 +2823,7 @@
       "explanation": "**正確答案機制：** 心管彎曲發生於第 4 週初期：依 Slide 41 圖示，**第 23 天為直心管（Straight Heart Tube）** → **第 24 天彎曲成 C 型環（C-Shaped Loop）** → **第 25 天進一步折疊成 S 型環（S-Shaped Loop）**。由色塊箭頭動態可見，原本位於尾端的原始心房（黃色）與靜脈竇（紅色）沿背側向頭側（上方）移動，而心球（藍色）與心室（綠色）向下／腹側彎曲，使心房最終就位於心室上方與背側。\n\n**各選項解析：**\n- **(A)** 錯誤。時間順序完全顛倒：第 23 天為直心管，第 25 天才形成 S 型環。\n- **(B)** 錯誤。過程中靜脈竇與原始心房是向**頭側（上方）**移位（對應成人心房在心室上方之位置），而非向尾側移至最低處。\n- **(C)** 錯誤。心管彎曲發生於第 4 週（早於第 5–6 週心腔分隔）；且依 Slide 47 時間軸，竇房結（SA node）係於第 4–5 週交界才可辨識，第 2 週僅見原條前心細胞與雙側心原區。\n- **(D)** 正確。精確符合第 23 → 24 → 25 天 Straight → C-shaped → S-shaped 演變與各心管區段位移方向。\n\n**出處：** Slide 38, Slide 41, Slide 47",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2857,7 +2857,7 @@
       "explanation": "**正確答案機制：** Slide 43 將心臟中隔的形成歸納為兩種機制：(1) **組織生長（Tissue growth）**：兩團或以上主動增生的組織塊在同一平面彼此靠近並融合，將單一腔室分隔為二；(2) **過度生長（Overgrowth）**：腔室除了一條未能生長的狹窄帶狀區（narrow strip which fails to grow）外，其餘所有位置皆持續生長擴張，結果在兩腔室之間形成隔板但仍留下一條連通兩腔室的小通道（small canal）。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述實際上定義的是過度生長（overgrowth），而非組織生長（tissue growth）。\n- **(B)** 正確。完整且精確區分「過度生長（留有小通道）」與「組織生長（多團組織同平面相向融合）」兩種機制。\n- **(C)** 錯誤。過度生長的特徵正是因中間狹窄帶不生長而會**留下一條連接兩腔室的小通道**，無法單獨達成完全無孔的密閉分隔。\n- **(D)** 錯誤。組織生長的核心機制是兩團以上主動生長的組織塊（如心內膜墊或流出道嵴）相向靠近並融合，而非靠凋亡挖空。\n\n**出處：** Slide 43",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2891,7 +2891,7 @@
       "explanation": "**正確答案機制：** 房室瓣發育順序為「**心內膜墊（上、下心內膜墊融合分隔共同房室管，外側墊位於兩側）→ 房室管 → 房室瓣**」；隨後心室心肌於第 5–6 週與第 7 週逐步形成瓣葉與肌索（muscular cords），至第 20 週轉化為連接瓣葉的**腱索（chordae tendineae）**與心室壁的**乳頭肌（papillary muscles）**。半月瓣（主動脈瓣與肺動脈瓣）則由**融合的左右心球嵴（fused bulbar ridges）與瓣膜腫部（valve swellings）**形成，且其瓣葉囊袋係於**朝向主動脈／動脈流出道側**凹陷形成。\n\n**各選項解析：**\n- **(A)** 正確。完整且精確涵蓋房室瓣（心內膜墊→房室管→房室瓣，及第 20 週腱索與乳頭肌）與半月瓣（融合心球嵴＋瓣膜腫部、朝向主動脈側凹陷）的關鍵發育機制。\n- **(B)** 錯誤。腱索與乳頭肌屬於房室瓣（二尖瓣與三尖瓣）構造；半月瓣源自心球嵴與瓣膜腫部，無腱索或乳頭肌附著。\n- **(C)** 錯誤。第 5–6 週至第 7 週尚為心肌與肌索結構，至第 20 週才呈現清晰的腱索與乳頭肌，且半月瓣並不具備腱索與乳頭肌。\n- **(D)** 錯誤。分隔共同房室管為左右房室管的是**上、下（背、腹）心內膜墊**在中線融合，外側墊位於兩側；主動脈半月瓣則源自流出道的心球嵴與瓣膜腫部。\n\n**出處：** Slide 46",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2925,7 +2925,7 @@
       "explanation": "**正確答案機制：** 心房中隔缺損（ASD）約佔先天性心臟病的 **10%**，**女性較常見**（more common in females）；最常見異常為卵圓孔未閉，最常見分型為**第二孔型（ostium secundum）**（其餘包含 ostium primum、sinus venosus、common atrium）。成因包括第一房間隔吸收過多形成超大卵圓孔、第二房間隔發育異常使卵圓孔瓣未覆蓋，或卵圓孔瓣出現多個穿孔。典型為**左向右分流（非發紺性 acyanotic）**，但若日後進展為**右向左分流（如 Eisenmenger syndrome）**，則會出現發紺。\n\n**各選項解析：**\n- **(A)** 錯誤。佔 25% 且男性較常見的是心室中隔缺損（VSD）；ASD 佔 10%、女性較常見，且典型為非發紺性左向右分流。\n- **(B)** 錯誤。ASD 最常見分型為第二孔型（ostium secundum），並非原孔型；且心室膜部中隔發育不全造成的是 VSD 而非 ASD。\n- **(C)** 正確。流行病學、最常見分型、典型分流方向及 Eisenmenger 症候群引發發紺之機制皆完全正確。\n- **(D)** 錯誤。第一房間隔吸收過多、第二房間隔發育異常與卵圓孔瓣穿孔正是 ASD 的核心胚胎成因；動脈導管平滑肌未收縮則會導致 PDA。\n\n**出處：** Slide 50",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2959,7 +2959,7 @@
       "explanation": "**正確答案機制：** 心室中隔缺損（VSD）約佔先天性心臟病的 **25%**，**男性較多見**（more frequent in males）。其膜部缺損源自**膜性心室中隔（membranous IV septum）或心內膜墊（endocardial cushions）生長／擴展不全**，使心室間孔無法閉合；肌部缺損則源自肌部發育出現孔道。約 **30–50% 的 VSD 會自行閉合**，但大型 VSD 會在嬰兒期引發呼吸困難（dyspnoea）與心臟衰竭。\n\n**各選項解析：**\n- **(A)** 錯誤。佔 6–8% 且女性為男性 2–3 倍的是動脈導管閉鎖不全（PDA）；VSD 佔 25%、男性較多見，且 30–50% 可自行閉合。\n- **(B)** 正確。精確涵蓋 VSD 的流行病學、膜部缺損之胚胎成因（心內膜墊／膜性中隔發育不全）與 30–50% 自行閉合率。\n- **(C)** 錯誤。肌部缺損是肌部發育出現孔道；主動脈肺動脈中隔偏向合併肺動脈狹窄與右心室肥大屬於法洛氏四合症（Tetralogy of Fallot）。\n- **(D)** 錯誤。由 Slide 51 圖示可見單純 VSD 為左心室流向右心室之分流；新生兒最常見的發紺性心臟病則是大血管轉位（TGA）。\n\n**出處：** Slide 51",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -2993,7 +2993,7 @@
       "explanation": "**正確答案機制：** 法洛氏四合症（Tetralogy of Fallot）佔先天性心臟病 **9–14%**，胚胎學根源為**主動脈肺動脈中隔偏向（主A肺A隔偏向）**，導致四項經典畸形：(1) **肺動脈狹窄（pulmonary stenosis）**、(2) **心室中隔缺損（VSD）**、(3) **主動脈向右移位（dextroposition of aorta）**、(4) **右心室肥大（RV hypertrophy）**。由於肺動脈出口狹窄阻礙血液輸往肺部，加上未經氧合的靜脈血經由心室缺口逆流入左心室，使動、靜脈混合血進入全身循環而造成發紺（cyanosis）。\n\n**各選項解析：**\n- **(A)** 正確。完整涵蓋四項經典異常、主動脈肺動脈中隔偏向成因與右向左分流導致全身混合血發紺之機制。\n- **(B)** 錯誤。四項畸形全數寫錯（應為肺動脈狹窄、VSD、主動脈向右移位、右心室肥大），且非心內膜墊單純未融合所致。\n- **(C)** 錯誤。將大血管轉位（TGA）、PDA 與 PAPVD 混入法洛氏四合症之定義。\n- **(D)** 錯誤。法洛氏四合症因肺動脈狹窄與靜脈血經 VSD 逆流進入左心室／主動脈，明確會造成動靜脈混合血循環全身而表現為**發紺（cyanosis）**。\n\n**出處：** Slide 52",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -3027,7 +3027,7 @@
       "explanation": "**正確答案機制：** 大血管轉位（Transposition of the Great Vessels, TGA）約佔先天性心臟病 **0–11%**，解剖特徵為**主動脈（aorta）起自右心室（RV）**、**肺動脈幹（pulmonary trunk）起自左心室（LV）**。它是**新生兒時期最常見的發紺性心臟病（most common cause of cyanotic heart disease in newborns）**，需經由外科手術矯正。\n\n**各選項解析：**\n- **(A)** 錯誤。此為部份肺靜脈回流異常（PAPVD），僅佔先天性心臟病 `< 4%`，並非新生兒最常見之發紺性心臟病。\n- **(B)** 錯誤。此為動脈導管閉鎖不全（PDA），主要為出生後動脈導管平滑肌未收縮造成主動脈至肺動脈分流，非新生兒最常見發紺性心臟病。\n- **(C)** 正確。直接對應大血管轉位（TGA）的定義、解剖異常（Aorta from RV, Pulmonary trunk from LV）與新生兒最常見發紺性心臟病之地位。\n- **(D)** 錯誤。此為心房中隔缺損（ASD），典型表現為非發紺性左向右分流。\n\n**出處：** Slide 53",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -3061,7 +3061,7 @@
       "explanation": "**正確答案機制：**\n1. **動脈導管閉鎖不全（PDA）**：佔先天性心臟病 **6–8%**，**女性發生率為男性的 2–3 倍**，且**常見於早產新生兒（preterm newborns）**；其機轉為**出生後動脈導管平滑肌壁未能收縮（failure of contraction of the muscular wall of the DA）**，處理方式為自行閉合或外科手術閉合。\n2. **部份肺靜脈回流異常（PAPVD）**：佔先天性心臟病 **`< 4%`**，**女性較常見**；因**肺靜脈全部或部分缺乏與左心房（LA）之連接，改開口匯入右心房（RA）、任一體靜脈或兩者兼具**，造成肺循環負荷過重（overloaded pulmonary circuit），引發**發紺（cyanosis）、呼吸急促（tachypnoea）與呼吸困難（dyspnoea）**，治療方式為**外科轉向手術（surgical redirection）**。\n\n**各選項解析：**\n- **(A)** 錯誤。PDA 女性發生率為男性 2–3 倍且常見於早產兒；動脈導管源自第 6 對左側主動脈弓遠端，非第 4 對右側主動脈弓。\n- **(B)** 錯誤。PAPVD 是肺靜脈缺乏與**左心房（LA）**之連接而匯入右心房／體靜脈，會造成肺循環超載並引發發紺、呼吸急促與呼吸困難。\n- **(C)** 錯誤。PDA 可自行閉合或以外科手術閉合，PAPVD 則以外科轉向手術治療；且兩者成因皆非第一房間隔過度吸收（該項屬於 ASD）。\n- **(D)** 正確。完整且精確比對 PDA 與 PAPVD 的流行病學、病生理機轉、臨床表現與處置方式。\n\n**出處：** Slide 30, Slide 54, Slide 55",
       "tags": [
         "Embryology",
-        "Cardiovascular Development"
+        "Development of Cardiovascular System 李學德"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
@@ -3095,7 +3095,7 @@
       "explanation": "【最佳正解解析】：依據第一咽弓肌肉衍生物與圖譜（Page 14 圖 B），黃色標記代表第一咽弓肌肉，包含咀嚼肌群（顳肌 temporalis、咬肌 masseter、翼肌 pterygoids）、二腹肌前腹（anterior belly of the digastric）、下頜舌骨肌（mylohyoid）、張鼓膜肌（tensor tympani）與張顎肌（tensor palatine）。圖 B 清楚顯示二腹肌前腹為黃色（第一咽弓），而後腹為粉紅色（第二咽弓）。\n\n【逐項誤選項排除】：\n- (B) 錯誤：二腹肌後腹、莖突舌骨肌、鐙骨肌與頰肌皆為圖 B 中粉紅色標記的第二咽弓衍生肌肉（由面神經支配），並非第一咽弓來源。\n- (C) 錯誤：顳肌與咬肌雖屬第一咽弓肌肉，但提腭肌（levator palatine）與環甲肌（cricothyroid）屬於第四咽弓衍生肌肉（Page 19）。\n- (D) 錯誤：僅二腹肌前腹為第一咽弓肌肉；莖突咽肌為圖 B 藍色標記的第三咽弓肌肉（Page 18），耳肌與口輪匝肌則為粉紅色標記的第二咽弓肌肉（Page 17）。\n\n出處：Page 14, 17, 18, 19",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -3130,7 +3130,7 @@
       "explanation": "【最佳正解解析】：依據第一咽弓神經支配與顏面感覺分佈圖譜（Page 15），第一咽弓形成顏面真皮（dermis of the face），其皮膚感覺由三叉神經上頜支（V2，圖 B 粉紅色區域，涵蓋中臉部與上唇）與下頜支（V3，圖 B 藍色區域，涵蓋下頜與下唇）負責；而第一咽弓肌肉的運動神經支配則來自三叉神經下頜支（V3）。\n\n【逐項誤選項排除】：\n- (A) 錯誤：三叉神經下頜支（V3）僅負責第一咽弓肌肉運動與下臉部感覺，中臉部（粉紅色區域）皮膚感覺由上頜支（V2）負責。\n- (C) 錯誤：從圖 B 的顏色分佈可見，上臉部（眼神經支 V1 區域）未標記為第一咽弓真皮分佈區，第一咽弓顏面真皮的感覺支配僅由 V2 與 V3 提供。\n- (D) 錯誤：圖 C 中粉紅色（V2）與藍色（V3）標記顯示鼻腔、顎部與前部口腔／舌部黏膜感覺主要與第一咽弓三叉神經分支相關，綠色標記的第二咽弓（面神經 VII）並非鼻腔與顎部主要黏膜感覺來源。\n\n出處：Page 15",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -3165,7 +3165,7 @@
       "explanation": "【最佳正解解析】：依據第二咽弓骨骼與軟骨圖譜（Page 16），第二咽弓又稱舌骨弓（hyoid arch），其軟骨為 Reichert's cartilage（圖 A 與圖 B 綠色標記），發育形成鐙骨（stapes）、顳骨莖突（styloid process of the temporal bone）、莖突舌骨韌帶（stylohyoid ligament），以及舌骨小角與舌骨體上半（lesser horn and upper part of the body of hyoid bone）。\n\n【逐項誤選項排除】：\n- (A) 錯誤：鎚骨、砧骨與蝶下頜韌帶在圖 B 中呈淡黃／粉紅虛線區相關之第一咽弓（Meckel's cartilage）衍生物，而非第二咽弓軟骨。\n- (C) 錯誤：鐙骨雖屬第二咽弓，但舌骨大角為第三咽弓軟骨（棕色）衍生，甲狀軟骨則為第四與第六咽弓軟骨（藍色）融合形成。\n- (D) 錯誤：顳骨莖突源自第二咽弓，但鎚骨前韌帶源自第一咽弓（Meckel's cartilage），舌骨體下半則源自第三咽弓軟骨。\n\n出處：Page 16, 18, 19",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -3200,7 +3200,7 @@
       "explanation": "【最佳正解解析】：依據第三咽弓圖譜（Page 18），第三咽弓軟骨（圖 A 與圖 B 棕色標記，含紅線標註之舌骨大角）發育形成舌骨體下半與舌骨大角（lower part of the body and greater horn of the hyoid bone）；其衍生肌肉為莖突咽肌（stylopharyngeus muscle），並由第三咽弓神經——舌咽神經（glossopharyngeal nerve, CN IX）支配。\n\n【逐項誤選項排除】：\n- (B) 錯誤：莖突舌骨肌、面神經（CN VII）與舌骨小角及舌骨體上半皆屬於第二咽弓衍生物（Pages 16–17）。\n- (C) 錯誤：莖突咽肌由舌咽神經支配而非迷走神經上喉支（第四咽弓神經）；且甲狀軟骨為第四與第六咽弓軟骨融合形成（Page 19）。\n- (D) 錯誤：咽下縮肌為第四咽弓肌肉（由迷走神經上喉支支配），而環狀軟骨為第四與第六咽弓軟骨融合形成（Page 19）。\n\n出處：Page 16, 17, 18, 19",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -3235,7 +3235,7 @@
       "explanation": "【最佳正解解析】：依據第四至第六咽弓投影片（Page 19），第四咽弓的肌肉包含環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx），此三者皆由第四咽弓的神經——迷走神經上喉支（superior laryngeal branch of the vagus）支配。\n\n【逐項誤選項排除】：\n- (A) 錯誤：第四與第六咽弓軟骨融合形成甲狀軟骨、環狀軟骨、杓狀軟骨、角狀軟骨與楔形軟骨，但並不包含氣管軟骨環（tracheal rings，圖中環狀軟骨下方未著色之構造）。\n- (C) 錯誤：喉部內在肌（intrinsic muscles of the larynx）由第六咽弓神經（迷走神經喉返支 recurrent laryngeal branch）支配，但環甲肌屬於第四咽弓肌肉，由上喉支支配。\n- (D) 錯誤：提腭肌（levator palatine）雖屬第四咽弓肌肉並由迷走神經上喉支支配，但張顎肌（tensor palatine）屬於第一咽弓肌肉，由三叉神經下頜支（V3）支配（Pages 14–15）。\n\n出處：Page 14, 15, 19",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -3270,8 +3270,8 @@
       "explanation": "**正確答案機制：** 心包膜為雙層纖維漿液囊（fibroserous sac），由外向內依序為纖維心包膜（fibrous pericardium）與漿膜心包膜（serous pericardium）；其中漿膜心包膜再分為壁層（parietal layer）與臟層（visceral layer，即心外膜 epicardium），兩者之間為含 15 至 50 mL 心包膜液的心包腔（pericardial cavity），可限制心臟過度移動並提供潤滑。\n\n**各選項解析：**\n- **(A)** 正確。完整且準確描述由外向內之心包膜層次，並點出漿膜心包膜臟層即為心外膜（epicardium）。\n- **(B)** 錯誤。心外膜對應的是漿膜心包膜的「臟層（visceral layer）」而非壁層，且纖維心包膜位於最外層，並不直接接觸心肌。\n- **(C)** 錯誤。心包膜液是由心外膜最外層的間皮細胞（mesothelium，單層扁平上皮）所分泌，而非心內膜的內皮細胞。\n- **(D)** 錯誤。心包腔位於漿膜心包膜的壁層與臟層之間，而非纖維心包膜與漿膜壁層之間。\n\n**出處：** Slide 8, Slide 9, Slide 10",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3305,8 +3305,8 @@
       "explanation": "**正確答案機制：** 心外膜（epicardium，又稱臟層漿膜心包膜）覆蓋於心臟外表面，由最外層分泌心包膜液的間皮細胞（mesothelium，單層扁平上皮）及下方的心外膜下層（subepicardium）構成；心外膜下層為疏鬆結締組織，內含神經、血管與大量脂肪細胞，緊鄰心肌層外側。\n\n**各選項解析：**\n- **(A)** 錯誤。心內膜的內皮下層位於心臟內側，由緻密結締組織（膠原與彈性纖維）、纖維母細胞及平滑肌細胞組成，非脂肪豐富的疏鬆結締組織。\n- **(B)** 錯誤。心內膜下層位於心臟腔室側與心肌之間，特徵為含有小血管、神經與柏金氏纖維（Purkinje fibers），且不在心肌層外側。\n- **(C)** 正確。單層扁平間皮細胞加上富含脂肪細胞、神經與血管的心外膜下疏鬆結締組織，為心外膜典型組織學特徵。\n- **(D)** 錯誤。纖維心包膜為緻密纖維層（dense fibrous layer），不含緊覆心肌的脂肪性心外膜下層。\n\n**出處：** Slide 10, Slide 13",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3340,8 +3340,8 @@
       "explanation": "**正確答案機制：** 心肌層是心臟壁最厚的一層，四個腔室中以左心室（left ventricle）最厚、右心房（right atrium）最薄。心肌細胞由疏鬆結締組織分隔，具有 1 個（偶爾 2 個）位於細胞中央的細胞核、分支相連的網狀結構、大量粒線體、大型橫小管（T-tubules）與心間盤（intercalated discs）。\n\n**各選項解析：**\n- **(A)** 錯誤。心肌層最厚處為左心室、最薄處為右心房；且多核位於周邊是骨骼肌特徵，非心肌細胞特徵。\n- **(B)** 正確。左心室心肌最厚、右心房心肌最薄，且心肌細胞具 1–2 個中央細胞核及大型橫小管。\n- **(C)** 錯誤。最薄的心肌層在右心房而非右心室；心肌細胞間以疏鬆結締組織分隔，且具有大型橫小管（缺乏橫小管者為柏金氏纖維）。\n- **(D)** 錯誤。左心房心肌遠薄於左心室；心肌細胞具分支連結與心間盤，並非非分支長柱狀。\n\n**出處：** Slide 11, Slide 12",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3375,8 +3375,8 @@
       "explanation": "**正確答案機制：** 心間盤（intercalated discs）為連結相鄰心肌細胞的特化複合構造，包含黏著帶（fascia adherens）互相連結、橋粒（desmosomes）負責穩固固定並傳遞收縮力量（convey the force of contraction），以及間隙連接（gap junctions）負責傳播動作電位（propagate action potentials）。題幹指出機械性收縮力量傳遞受損而電訊號傳導保留，故最主要受損構造為橋粒。\n\n**各選項解析：**\n- **(A)** 錯誤。間隙連接的功能是讓離子流通以傳播動作電位，若主要受損會以電氣傳導障礙為主。\n- **(B)** 正確。橋粒位於心間盤，專門提供機械性錨定以承受並傳遞心肌收縮力量。\n- **(C)** 錯誤。橫小管為肌膜向內凹陷的管狀構造，並非心間盤用來傳遞相鄰細胞間機械張力的連接構造。\n- **(D)** 錯誤。肌漿網位於心肌細胞質內負責鈣離子儲存與釋放，不屬於細胞間的心間盤連接構造。\n\n**出處：** Slide 12",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3410,8 +3410,8 @@
       "explanation": "**正確答案機制：** 心內膜（endocardium）為心臟最內層，由內（腔室側）而外（心肌側）依序分為三層：1. 內皮層（endothelium，單層扁平上皮與基底膜）；2. 內皮下層（subendothelial layer，中間層，含平滑肌細胞、纖維母細胞及含膠原與彈性纖維的緻密結締組織）；3. 心內膜下層（subendocardial layer，最深層，為疏鬆結締組織，與心肌相接並含小血管、神經與柏金氏纖維）。\n\n**各選項解析：**\n- **(A)** 錯誤。內皮層為最內層（第一層），並非含有緻密結締組織與平滑肌的中間層。\n- **(B)** 錯誤。心外膜下層位於心臟最外側的心外膜內，與心內膜層次無關。\n- **(C)** 錯誤。兩者順序顛倒；緻密結締組織與平滑肌位於內皮下層，柏金氏纖維則位於更深層的心內膜下層。\n- **(D)** 正確。中間層為內皮下層（subendothelial layer），最深層接觸心肌且含柏金氏纖維者為心內膜下層（subendocardial layer）。\n\n**出處：** Slide 13",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3445,8 +3445,8 @@
       "explanation": "**正確答案機制：** 心臟瓣膜表面覆蓋薄層內皮，內部由三層結締組織構成：提供機械強度的纖維層（fibrosa，緻密不規則結締組織）在房室瓣位於心室面，但在半月瓣（主動脈瓣、肺動脈瓣）位於「動脈面（arterial surface）」；中間為具吸震功能的海綿層（spongiosa，含蛋白聚醣與糖胺聚醣的疏鬆結締組織）；負責彈性伸展與回彈的房室層在半月瓣稱為心室層（ventricularis），位於「心室面（ventricular surface）」。\n\n**各選項解析：**\n- **(A)** 正確。半月瓣由動脈面至心室面依序為纖維層（fibrosa）→ 海綿層（spongiosa）→ 心室層（ventricularis），且各層組織成分完全符合。\n- **(B)** 錯誤。方向完全顛倒，將動脈面與心室面的構造對調。\n- **(C)** 錯誤。半月瓣不含心房層（atrialis 僅見於房室瓣之心房面），且纖維層與海綿層的位置及成分皆錯誤。\n- **(D)** 錯誤。海綿層位於瓣膜中央而非動脈面表層，且瓣膜表面為內皮（endothelium）而非間皮細胞，心室層亦非上皮層。\n\n**出處：** Slide 14",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3480,8 +3480,8 @@
       "explanation": "**正確答案機制：** 在房室瓣（如二尖瓣）中，纖維層（fibrosa）由緻密不規則結締組織構成，為心臟纖維環（skeletal rings）的延伸，位於房室瓣的心室面（ventricular surface）並延續至腱索（chordae tendineae），提供主要機械強度；海綿層（spongiosa）位於中央，為富含蛋白聚醣與糖胺聚醣的疏鬆結締組織，負責吸收衝擊（shock-absorbing）。\n\n**各選項解析：**\n- **(A)** 錯誤。心房層位於房室瓣的「心房面（atrial surface）」，且延續成腱索的是纖維層而非心房層。\n- **(B)** 錯誤。海綿層由疏鬆結締組織構成，負責吸震；由緻密不規則結締組織提供機械強度者為纖維層。\n- **(C)** 正確。準確指出房室瓣纖維層的位置（心室面）與延續性（纖維環→纖維層→腱索），以及海綿層的吸震成分。\n- **(D)** 錯誤。瓣膜表面覆蓋薄層內皮（endothelium）而非間皮細胞，且負責彈性伸展與回彈者為心房層（atrialis）而非海綿層。\n\n**出處：** Slide 14",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3515,8 +3515,8 @@
       "explanation": "**正確答案機制：** 心臟纖維骨架（cardiac fibrous skeleton）主要由位於心內膜的緻密不規則結締組織（dense irregular connective tissue）組成，包含三大構造：包圍主動脈、肺動脈及房室瓣口的纖維環（fibrous rings）、鄰近纖維環的左右纖維三角（fibrous trigones），以及構成心室中膈、心房中膈或房室中膈部分的隔膜部（membranous parts）。其三大功能為錨定與支撐心臟瓣膜、提供心肌穩固附著點，以及作為心房與心室間的電氣絕緣體。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟纖維骨架由位於心內膜的緻密不規則結締組織構成，非彈性軟骨，且乳頭肌為心肌而非纖維骨架成分。\n- **(B)** 錯誤。成分為緻密不規則結締組織而非疏鬆結締組織，且纖維環同時包圍大血管口及左右房室瓣口（atrioventricular orifices）。\n- **(C)** 錯誤。心臟纖維骨架不含平滑肌，係以被動結締組織屏障達成電氣絕緣，而非主動釋放化學抑制訊號。\n- **(D)** 正確。完整涵蓋心臟纖維骨架的組織類型、三大構造與三大生理功能。\n\n**出處：** Slide 15",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3550,8 +3550,8 @@
       "explanation": "**正確答案機制：** 竇房結（SA node）為心臟節律點，位於右心房與上腔靜脈（SVC）交界處並受自律神經調控；房室結（AV node）則位於心房中膈的柯氏三角（Triangle of Koch）內、鄰近冠狀竇（coronary sinus），柯氏三角的解剖標誌包含托達羅肌腱（Tendon of Todaro）、三尖瓣環／中膈瓣葉（septal tricuspid leaflet）及冠狀竇區域，其頂點鄰近中央纖維體與希氏束（His bundle）。\n\n**各選項解析：**\n- **(A)** 錯誤。位於柯氏三角內且鄰近冠狀竇者為房室結（AV node），而非竇房結。\n- **(B)** 正確。精確描述房室結於心房中膈柯氏三角的定位與周圍解剖標誌。\n- **(C)** 錯誤。右心房與上腔靜脈交界處為竇房結（SA node）所在，且竇房結明確受自律神經影響。\n- **(D)** 錯誤。房室束（bundle of His）承接房室結而非竇房結，並進入心室中膈（interventricular septum）內分枝。\n\n**出處：** Slide 16",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3585,8 +3585,8 @@
       "explanation": "**正確答案機制：** 心臟電衝動的五步驟傳導路徑為：1. 竇房結（SA node）產生衝動並遍布心房，經節間徑（internodal pathway）抵達房室結；2. 房室結（AV node）細胞延遲衝動傳向房室束；3. 房室束（bundle of His）將衝動導入心室中膈；4. 於心室中膈內分出左、右束支（bundle branches）；5. 衝動交予兩側心室的柏金氏纖維（Purkinje fibers），自心內膜下層穿入並分布於心室心肌。\n\n**各選項解析：**\n- **(A)** 錯誤。衝動須先經節間徑至房室結，再進入房室束，並非由竇房結直接傳給房室束。\n- **(B)** 錯誤。房室結細胞的功能是「延遲（delay）」而非加速衝動傳導。\n- **(C)** 正確。完整且精準符合講義所示五階段傳導順序及柏金氏纖維由心內膜下層穿入心肌的走向。\n- **(D)** 錯誤。柏金氏纖維位於心內膜下層（subendocardium）而非心外膜下層，且為接收束支訊號後向外分布至心室心肌。\n\n**出處：** Slide 16, Slide 17",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3620,8 +3620,8 @@
       "explanation": "**正確答案機制：** 竇房結與房室結由特化的結節心肌細胞（modified cardiac muscle fibers）構成，其組織學特徵為：體積比周圍心房心肌細胞小、肌原纖維數量較少、缺乏典型心間盤（lack of typical intercalated discs）、透過間隙連接（gap junctions）傳遞電化學刺激，並包埋於緻密膠原結締組織（dense collagenous tissues）之中。\n\n**各選項解析：**\n- **(A)** 正確。完全符合竇房結與房室結心肌細胞的五大核心組織學特徵。\n- **(B)** 錯誤。體積較大、肝醣淡染、具心間盤且缺橫小管係柏金氏纖維（Purkinje fibers）之特徵，非結節心肌細胞。\n- **(C)** 錯誤。結節心肌細胞的肌原纖維較少、缺乏典型心間盤，且包埋於緻密膠原組織而非脂肪組織。\n- **(D)** 錯誤。竇房結與房室結細胞屬於特化心肌細胞（modified cardiac muscle fibers），並非神經元，且明確透過間隙連接傳遞電化學訊號。\n\n**出處：** Slide 18",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3655,8 +3655,8 @@
       "explanation": "**正確答案機制：** 柏金氏纖維（Purkinje fibers）為位於心內膜下結締組織的特化心肌細胞，其體積較周圍心室心肌細胞大，因細胞質儲存大量肝醣（glycogen）而呈現淡染（light cytoplasmic staining），也因此較心室心肌細胞更能耐受缺氧；其肌原纖維（myofibrils）分布於細胞周邊，具備心間盤（intercalated discs），但缺乏橫小管（transverse tubules）。\n\n**各選項解析：**\n- **(A)** 錯誤。柏金氏纖維體積比周圍心室心肌細胞「大」而非小，且因富含肝醣而呈淡染而非深紅染色。\n- **(B)** 錯誤。柏金氏纖維「具有」心間盤但「缺乏」橫小管，此選項恰好顛倒。\n- **(C)** 錯誤。肌原纖維位於細胞「周邊」而非中央核心，且細胞內儲存供能以抵抗缺氧的物質是肝醣（glycogen）而非脂肪滴。\n- **(D)** 正確。完整且精確對應柏金氏纖維的體積、肝醣淡染與耐缺氧機制、周邊肌原纖維、有心間盤與缺橫小管等特徵。\n\n**出處：** Slide 19",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3690,8 +3690,8 @@
       "explanation": "**正確答案機制：** 在肺循環中，右心室將缺氧血（deoxygenated blood）經肺動脈瓣（屬於半月瓣）泵入左、右肺動脈前往肺臟，於氣血屏障（blood-air barrier）完成氣體交換後，由肺靜脈將含氧血（oxygenated blood）送回左心房；隨後進入體循環，由心肌層最厚的左心室泵出含氧血至全身，再將缺氧血送回心肌層最薄的右心房。\n\n**各選項解析：**\n- **(A)** 正確。肺動脈攜帶缺氧血、肺動脈瓣屬半月瓣、肺臟於氣血屏障進行氣體交換、肺靜脈帶含氧血回左心房，敘述完全正確。\n- **(B)** 錯誤。肺靜脈攜帶的是「含氧血」，且左心房與左心室之間為二尖瓣（mitral/bicuspid valve）而非三尖瓣。\n- **(C)** 錯誤。右心房接收的是來自體循環的「缺氧血」，且右心房心肌層為四個腔室中「最薄」者。\n- **(D)** 錯誤。二尖瓣（僧帽瓣）與三尖瓣為房室瓣，主動脈瓣與肺動脈瓣則為心室與大血管之間的半月瓣（semilunar valves）。\n\n**出處：** Slide 5, Slide 7, Slide 11",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3725,8 +3725,8 @@
       "explanation": "**正確答案機制：** 延腦（medulla oblongata）內含兩大心血管自律調節中樞：心跳加速中樞（cardioacceleratory center）調控交感神經動作電位頻率，經胸段脊髓與交感神經幹神經節延伸出交感心臟神經（sympathetic cardiac nerves），增加心跳速率（heart rate）與心搏量／收縮力（stroke volume / force of contraction）；心跳抑制中樞（cardioinhibitory center，迷走神經背側運動核）則經副交感迷走神經（CN X）支配竇房結與房室結，降低心跳速率。\n\n**各選項解析：**\n- **(A)** 錯誤。迷走神經屬副交感神經且由心跳抑制中樞支配，效應為降低心跳速率。\n- **(B)** 錯誤。胸段脊髓與交感神經幹屬於交感神經路徑，受心跳加速中樞調控而非心跳抑制中樞。\n- **(C)** 正確。準確配對延腦兩大中樞、傳出神經路徑（交感心臟神經 vs. 副交感迷走神經 CN X）與生理效應。\n- **(D)** 錯誤。迷走神經背側運動核發出的傳出纖維為迷走神經（CN X），並非舌咽神經（CN IX）。\n\n**出處：** Slide 20",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3760,8 +3760,8 @@
       "explanation": "**正確答案機制：** 心血管系統的三大特化感覺受器為：1. 化學受器（chemoreceptors，頸動脈體位於總頸動脈分叉處、主動脈體位於主動脈弓），偵測 $O_2$、$CO_2$ 與 pH 變化；2. 感壓受器（baroreceptors，高壓受器，位於頸動脈竇與主動脈弓），偵測動脈血壓；3. 容積受器（volume receptors，低壓受器，位於心房與大靜脈壁內），偵測中心靜脈壓與心臟擴張。在傳入神經路徑上，頸動脈竇／頸動脈體經舌咽神經（CN IX）、主動脈弓感壓／化學受器經迷走神經（CN X）傳入延腦孤立核（solitary nucleus）。\n\n**各選項解析：**\n- **(A)** 錯誤。頸動脈體（carotid body）是偵測 $O_2$、$CO_2$ 與 pH 的化學受器（非感壓受器），且其傳入神經為舌咽神經（CN IX）而非迷走神經。\n- **(B)** 正確。感壓受器位置（頸動脈竇／主動脈弓）、對應傳入腦神經（CN IX／CN X）及容積受器定位與功能（心房與大靜脈壁內、偵測中心靜脈壓與心臟擴張）皆完全正確。\n- **(C)** 錯誤。位於心房與大靜脈壁內的是低壓容積受器（volume receptors），而化學受器位於總頸動脈分叉處（頸動脈體）與主動脈弓（主動脈體）。\n- **(D)** 錯誤。主動脈弓之化學與感壓受器皆由迷走神經（CN X）傳入而非舌咽神經（CN IX），且傳出調節竇房結的神經亦非舌咽神經。\n\n**出處：** Slide 21",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Heart"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3795,8 +3795,8 @@
       "explanation": "**正確答案機制：** 大多數血管壁由內至外分為三層：1. 內膜層（tunica intima）：單層扁平內皮細胞、內皮下層（偶見平滑肌細胞）及內彈性膜（IEL）；2. 中膜層（tunica media）：環狀排列（circumferential）的平滑肌細胞、結締組織（彈性蛋白、網狀纖維與蛋白聚醣）及外彈性膜（EEL）；3. 外膜層（tunica adventitia）：縱向排列（longitudinally arranged）的膠原組織與少量彈性纖維，於大血管中可見血管滋養管（vasa vasorum）與血管神經（nervi vasorum）。\n\n**各選項解析：**\n- **(A)** 錯誤。內膜層覆蓋的是單層扁平上皮（內皮），邊界為內彈性膜（IEL）而非外彈性膜（EEL），且縱向膠原纖維屬於外膜層。\n- **(B)** 錯誤。中膜層的平滑肌細胞呈「環狀（circumferential）」而非縱向排列，且血管滋養管與血管神經主要分布於外膜層（大血管外層），不貫穿內皮下方。\n- **(C)** 錯誤。環狀平滑肌位於中膜層，外膜層主要為縱向膠原纖維，且內彈性膜位於內膜與中膜之間。\n- **(D)** 正確。完整且精確呈現三層血管壁之細胞、纖維排列方向與邊界構造。\n\n**出處：** Slide 22",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3830,8 +3830,8 @@
       "explanation": "**正確答案機制：** 彈性動脈（管徑 >10 mm，如主動脈、肺動脈幹、頭臂動脈幹、腹腔動脈幹、總頸動脈、鎖骨下動脈與總髂動脈）的內膜層較肌性動脈厚且內彈性膜不明顯（inconspicuous）；中膜層由多層平滑肌細胞與 40–70 層同心圓狀有孔彈性膜（fenestrated elastin）構成，不含纖維母細胞（no fibroblasts），外彈性膜（EEL）亦難以辨識；外膜層主細胞為纖維母細胞與巨噬細胞，含供應外層的血管滋養管（vasa vasorum）與釋放血管收縮劑正腎上腺素（norepinephrine）的無髓鞘節後交感血管神經（nervi vasorum）。\n\n**各選項解析：**\n- **(A)** 錯誤。內膜層較薄且具顯著波浪狀 IEL 是「肌性動脈（muscular artery）」的特徵；彈性動脈的內膜層反而相對較厚且 IEL 不明顯。\n- **(B)** 正確。精確描述彈性動脈中膜層之多層有孔彈性膜、缺乏纖維母細胞，以及外膜層血管滋養管與交感血管神經特徵。\n- **(C)** 錯誤。彈性動脈中膜層不含纖維母細胞（平滑肌細胞負責合成胞外基質），且外彈性膜（EEL）難以辨識（difficult to discern）。\n- **(D)** 錯誤。頭臂動脈幹、腹腔動脈幹、總頸動脈、鎖骨下動脈與總髂動脈皆屬於彈性動脈。\n\n**出處：** Slide 23, Slide 24, Slide 29",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3865,8 +3865,8 @@
       "explanation": "**正確答案機制：** 肌性動脈（muscular arteries / distributing arteries，管徑約 2–10 mm，涵蓋體內多數具名動脈）最具辨識度的組織學標誌為：相對較薄的內膜層搭配極為明顯且呈波浪狀的內彈性膜（prominent undulating IEL）、由大量平滑肌細胞（約 40 層）與膠原纖維構成且不含纖維母細胞的中膜層、於較大肌性動脈中清晰可見的外彈性膜（EEL），以及相較於彈性動脈更為厚實的外膜層。\n\n**各選項解析：**\n- **(A)** 錯誤。彈性動脈管徑 >10 mm，中膜層充滿 40–70 層有孔彈性膜，且 IEL 與 EEL 皆不明顯。\n- **(B)** 錯誤。微動脈管徑僅 0.01–0.1 mm，中膜層僅 1–2 層平滑肌，且缺乏外彈性膜。\n- **(C)** 正確。管徑 2–10 mm、顯著波浪狀 IEL、厚平滑肌中膜且無纖維母細胞、有明顯 EEL 與相對厚實外膜，皆為肌性動脈經典特徵。\n- **(D)** 錯誤。中型靜脈通常管壁薄、管腔扁塌、缺乏明確的 IEL 與 EEL，且外膜層厚於中膜層。\n\n**出處：** Slide 23, Slide 25, Slide 29, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3900,8 +3900,8 @@
       "explanation": "**正確答案機制：** 區分微動脈（arterioles）與小動脈（small arteries）的核心組織學標準為平滑肌層數、管徑與內彈性膜：微動脈管徑約 10–100 μm（0.01–0.1 mm），中膜層僅有 1–2 層平滑肌細胞，內彈性膜可能缺失，完全缺乏外彈性膜，外膜薄且界線模糊；小動脈管徑約 0.1–2 mm，具有內彈性膜（IEM），中膜層可達 8–10 層平滑肌細胞。\n\n**各選項解析：**\n- **(A)** 正確。血管甲（45 μm、1–2 層平滑肌、無 EEL、界線模糊外膜）符合微動脈；血管乙（0.5 mm、具 IEM、8 層平滑肌）符合小動脈。\n- **(B)** 錯誤。微血管管徑僅 4–10 μm 且完全沒有中膜層平滑肌；肌性小靜脈僅有 1–2 層平滑肌且無 IEM。\n- **(C)** 錯誤。微血管後靜脈沒有真正的中膜層平滑肌，而微動脈不會出現高達 8 層的平滑肌。\n- **(D)** 錯誤。肌性動脈管徑為 2–10 mm（約 40 層平滑肌），彈性動脈大於 10 mm，皆遠大於題幹尺寸。\n\n**出處：** Slide 23, Slide 26, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3935,8 +3935,8 @@
       "explanation": "**正確答案機制：** 微循環床（microcirculatory / microvascular bed）由微動脈（arterioles）、相連的微血管網（capillary network）與微血管後靜脈（postcapillary venules）共同組成功能單位。微動脈分出較小的小動脈分支（metarterioles）作為血流調節器，其平滑肌細胞在真微血管入口處形成微血管前括約肌（precapillary sphincters）；當括約肌舒張時微血管床充分灌流，收縮時則增加血管阻力，使血液經由直通通道繞過真微血管床。\n\n**各選項解析：**\n- **(A)** 錯誤。微循環床功能單位包含微動脈、微血管網與微血管後靜脈。\n- **(B)** 錯誤。效應顛倒；括約肌「舒張」時微血管床灌流良好，「收縮」時才提高阻力使血液繞過微血管床。\n- **(C)** 錯誤。小動脈分支僅由內皮、基底膜與形成括約肌的平滑肌細胞及稀疏疏鬆結締組織構成，不含厚 IEL 或 8 層平滑肌。\n- **(D)** 正確。準確說明小動脈分支與微血管前括約肌收縮提高阻力、使血液繞過微血管床之調節機制。\n\n**出處：** Slide 27, Slide 29",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -3970,8 +3970,8 @@
       "explanation": "**正確答案機制：** 替代微血管路徑包括三類：1. 動靜脈吻合／分流（AV anastomoses/shunts，動脈直連靜脈）：在皮膚「開啟」AV shunt 可減少皮膚微血管血流以保存體溫（conserving body heat）；在陰莖「關閉」AV shunt 則將血流導入陰莖海綿體（corpora cavernosa）引發勃起反應；2. 靜脈門脈系統（capillary bed → vein → capillary bed）：見於腦下垂體前葉（anterior pituitary）與肝臟（hepatic portal system），可快速、高濃度輸送荷爾蒙或養分至第二微血管床；3. 動脈門脈系統（afferent arteriole → capillaries → efferent arteriole）：見於腎臟。\n\n**各選項解析：**\n- **(A)** 錯誤。皮膚 AV shunt 開啟是「減少」表層微血管血流以「保存體溫」；勃起反應則是「關閉」AV shunt 將血流導入海綿體。\n- **(B)** 正確。精準配對靜脈門脈系統（腦下垂體前葉與肝臟）與動脈門脈系統（腎臟）之串聯構造與生理目的。\n- **(C)** 錯誤。肝門靜脈系統為靜脈門脈系統（腸胃微血管床 → 肝門靜脈 → 肝竇第二微血管床），並非動脈門脈系統。\n- **(D)** 錯誤。仰賴門脈系統的是腦下垂體「前葉」而非後葉；腎臟屬於「動脈」門脈系統而非靜脈門脈系統。\n\n**出處：** Slide 28",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4005,8 +4005,8 @@
       "explanation": "**正確答案機制：** 微血管管徑 4–10 μm，管壁僅存內膜層（單層內皮細胞與基底膜），無中膜與外膜層；周圍包繞的外被細胞（pericytes）具收縮能力可調節血流，且屬於未分化間葉幹細胞（undifferentiated mesenchymal stem cells）。其中連續性微血管（continuous capillaries）管徑最小，內皮細胞與基底膜皆無開口，以緊密連接（tight/occluding junctions）相連僅容許較小分子通過，常見於結締組織、心肌、骨骼肌、平滑肌、皮膚、肺臟與中樞神經系統。\n\n**各選項解析：**\n- **(A)** 錯誤。此無孔洞微血管為連續性微血管，且外被細胞（pericytes）是未分化間葉幹細胞，並非無分化能力的終末平滑肌。\n- **(B)** 錯誤。連續性微血管是三類微血管中管徑「最小」者（最大者為竇狀微血管），且同時分布於皮膚、肺臟、肌肉與結締組織。\n- **(C)** 正確。連續性微血管的結構、最小管徑、分布器官與外被細胞的收縮及間葉幹細胞特性皆完全吻合。\n- **(D)** 錯誤。微血管僅具內膜層（tunica intima），沒有中膜層（tunica media）或平滑肌層。\n\n**出處：** Slide 30, Slide 31, Slide 34, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4040,8 +4040,8 @@
       "explanation": "**正確答案機制：** 通透性微血管（fenestrated capillaries）的特徵為內皮細胞體形成直徑 70–80 nm 的小孔洞（fenestrations），鄰近內皮細胞於邊緣皺褶仍形成緊密連接（tight junctions），外圍則包覆「連續的基底膜（continuous basal lamina）」作為選擇性過濾屏障；其管徑居中（intermediate diameter），主要分布於液體與代謝物吸收或激素分泌旺盛部位，如內分泌腺、腎臟、膽囊、胰臟與腸道。\n\n**各選項解析：**\n- **(A)** 正確。準確吻合通透性微血管的孔洞特徵、連續基底膜濾過功能、中等管徑與典型分布器官。\n- **(B)** 錯誤。允許完整血球細胞通過且基底膜不連續者為不連續性／竇狀微血管，並非具連續基底膜與 70–80 nm 孔洞的通透性微血管。\n- **(C)** 錯誤。通透性微血管內皮於邊緣皺褶仍具緊密連接（tight junctions），且其基底膜為「連續（continuous）」而非不連續。\n- **(D)** 錯誤。連續性微血管不具 fenestrations，此處 70–80 nm 孔洞為通透性微血管的典型構造。\n\n**出處：** Slide 32, Slide 34",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4075,8 +4075,8 @@
       "explanation": "**正確答案機制：** 不連續性微血管（discontinuous capillaries，又稱竇狀微血管 sinusoidal capillaries / sinusoids）具有三類微血管中最大的管徑，內皮細胞間存在可供細胞（如血球）通過的大型細胞間隙（large intercellular clefts），同時具有許多大型孔洞（large fenestrations）與不連續／不完整的基底膜（discontinuous/incomplete basal lamina），典型見於肝臟、脾臟與骨髓（以及淋巴結與特定內分泌腺）。\n\n**各選項解析：**\n- **(A)** 錯誤。此為連續性微血管（continuous capillaries）的特徵，阻擋大分子與細胞自由進出。\n- **(B)** 錯誤。此為通透性微血管（fenestrated capillaries）的特徵，連續基底膜無法讓完整細胞直接穿越。\n- **(C)** 錯誤。竇狀微血管的基底膜呈「不連續（discontinuous）」且同時兼具大型孔洞與細胞間隙。\n- **(D)** 正確。完整列出竇狀微血管的最大管徑、大型細胞間隙、大孔洞與不連續基底膜四大特徵，對應肝、脾與骨髓需求。\n\n**出處：** Slide 33, Slide 34",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4110,8 +4110,8 @@
       "explanation": "**正確答案機制：** 小靜脈（venules）依序分為微血管後靜脈（PCV）、集合小靜脈（CV）與肌型小靜脈（MV）：PCV（10–50 μm）具內皮、基底膜與比微血管更廣泛分布的外被細胞（pericytes），無真正中膜層，對組織胺（histamine）與血清素（serotonin）敏感，高內皮靜脈（HEVs）即屬特化 PCV；進入 CV 時收縮細胞增加；到了 MV（約 0.1 mm／50–100 μm）則出現 1–2 層平滑肌構成的中膜層與薄外膜層，且不再具有外被細胞（no pericytes）。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述誤將肌型小靜脈（1–2 層平滑肌、無外被細胞）的特徵套用在 PCV 上。\n- **(B)** 正確。精準區分 PCV（對組織胺／血清素敏感、無真正中膜、外被細胞廣泛、含 HEVs）與 MV（約 0.1 mm、1–2 層平滑肌中膜、薄外膜、無外被細胞）。\n- **(C)** 錯誤。具廣泛外被細胞且對組織胺敏感者為 PCV；MV 具備平滑肌中膜且缺乏外被細胞。\n- **(D)** 錯誤。與微動脈相比，PCV 具有「較大管腔（large lumens）」與較薄管壁（僅單純內皮與偶見外被細胞），並無內彈性膜。\n\n**出處：** Slide 36, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4145,8 +4145,8 @@
       "explanation": "**正確答案機制：** 與典型中型（肌性）動脈相比，中型靜脈（1–10 mm）在切片中多呈扁平或塌陷狀（flattened/collapsed），具較薄管壁與較大管腔、內皮通常平滑、具有防止血液逆流的瓣膜（valves）；其內彈性膜通常缺失或薄且不連續，缺乏外彈性膜（no EEL），中膜層較薄（環狀平滑肌夾雜膠原與彈性纖維），外膜層明顯厚於中膜層（且外膜下可見縱向排列平滑肌與膠原彈性纖維網）。\n\n**各選項解析：**\n- **(A)** 錯誤。圓形小管腔、厚壁與波浪狀內皮為典型中型動脈（MA）的特徵，非中型靜脈。\n- **(B)** 錯誤。中型靜脈缺乏外彈性膜（no EEL），且其外膜層比中膜層厚。\n- **(C)** 正確。完整且精確呈現中型靜脈在管腔形狀、瓣膜、彈性膜缺失及外膜厚於中膜等方面的核心鑑別點。\n- **(D)** 錯誤。瓣膜存在於小型、中型與部分大型靜脈中（Slide 35、37、39）。\n\n**出處：** Slide 35, Slide 37, Slide 42, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4180,8 +4180,8 @@
       "explanation": "**正確答案機制：** 大靜脈（large veins，管徑 >10 mm，如下腔靜脈）的三層特徵為：1. 內膜層（tunica intima）較薄（attenuated）且邊界不清，含內皮、基底膜、少量內皮下層與部分平滑肌細胞；2. 中膜層（tunica media）相對較薄，含環狀排列平滑肌細胞（2–15 層）、膠原纖維與部分纖維母細胞（some fibroblasts）；3. 外膜層（tunica adventitia）為「最厚的一層（the thickest layer）」，最大特色為含有顯著的縱向平滑肌細胞束（longitudinal bundles of SMCs）、膠原與彈性纖維、血管滋養管與血管神經，且於大靜脈匯入心臟處可見心肌細胞延伸（cardiac muscle extensions / myocardial sleeves）。\n\n**各選項解析：**\n- **(A)** 正確。大靜脈最厚層為含縱向平滑肌束之外膜層，中膜含環狀平滑肌與部分纖維母細胞，且近心端具心肌袖套延伸。\n- **(B)** 錯誤。含縱向平滑肌束且最厚的一層是「外膜層（tunica adventitia）」，中膜層在大靜脈中相對較薄且為環狀平滑肌。\n- **(C)** 錯誤。大靜脈內膜層很薄（attenuated）且與中膜邊界不清楚（the boundary is not clear），亦無明顯波浪狀 IEL。\n- **(D)** 錯誤。大靜脈中膜層「含有」部分纖維母細胞（unlike 彈性／肌性動脈中膜無纖維母細胞），且外膜層具有血管滋養管。\n\n**出處：** Slide 38, Slide 39, Slide 44",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4215,8 +4215,8 @@
       "explanation": "**正確答案機制：** 根據內皮細胞主要功能與活性分子對照：調節血流與阻力方面，血管收縮物質為內皮素（endothelin）與血管張力素轉化酶（ACE），血管擴張物質為內皮衍生舒張因子／一氧化氮（EDRF/NO）與前列環素（prostacyclin / $PGI_2$）；抗血栓屏障方面，抗凝／抗血栓物質包含血栓調節素（thrombomodulin）、$PGI_2$、組織型纖溶酶原活化劑（tPA）、抗凝血酶 III（antithrombin III）與肝素（heparin），促血栓物質則為組織凝血活酶、vWF 與 PAI；胞外基質維護方面，基底膜由第四型膠原蛋白（Type IV collagen）與層黏連蛋白（laminin）組成，醣萼（glycocalyx）則為蛋白聚醣（proteoglycans）。\n\n**各選項解析：**\n- **(A)** 錯誤。NO（EDRF）與前列環素（$PGI_2$）屬於「血管擴張劑（vasodilators）」而非血管收縮劑。\n- **(B)** 錯誤。組織凝血活酶、vWF 與 PAI 皆屬於「促血栓劑（prothrombogenic agents）」，非抗血栓物質。\n- **(C)** 錯誤。肝素（heparin）與 TGF-β 屬於「生長抑制因子（growth-inhibiting factors）」；生長促進因子應為 PDGF 與造血群落刺激因子（GM-CSF、G-CSF、M-CSF）。\n- **(D)** 正確。血管收縮劑（endothelin、ACE）、血管擴張劑（EDRF/NO、$PGI_2$）與基底膜合成成分（Type IV collagen、laminin）全數配對正確。\n\n**出處：** Slide 40",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4250,8 +4250,8 @@
       "explanation": "**正確答案機制：** 內皮細胞胞質內具有特有的桿狀包涵體，稱為韋伯－帕拉德小體（Weibel-Palade bodies）。其儲存兩大核心功能蛋白：1. 溫韋伯氏因子（von Willebrand factor, vWF）：由心臟與血管內膜內皮細胞合成的醣蛋白，可結合第八凝血因子（factor VIII）並在內皮受損處促進血小板黏附（hemostasis / thrombosis）；2. P-選擇素（P-selectin）：一種細胞黏附分子，在小靜脈內皮參與白血球與內皮細胞的辨識，使白血球停滯並進行跨內皮遷移（trans-endothelial migration）至受傷或感染處（inflammation）。\n\n**各選項解析：**\n- **(A)** 錯誤。內皮細胞桿狀包涵體稱為 Weibel-Palade bodies，非 Purkinje bodies，且其於活化時釋放促血栓之 vWF 以止血。\n- **(B)** 正確。準確辨識 Weibel-Palade bodies 並正確配對 vWF（結合 factor VIII、血小板黏附）與 P-selectin（小靜脈白血球辨識與跨內皮遷移）。\n- **(C)** 錯誤。Weibel-Palade bodies 位於「內皮細胞」（而非平滑肌細胞），廣泛見於心臟及動脈／靜脈內皮。\n- **(D)** 錯誤。此包涵體為 Weibel-Palade bodies 而非吞飲小泡，且該選項將 vWF 與 P-selectin 的功能完全互換。\n\n**出處：** Slide 29, Slide 41",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
@@ -4285,12 +4285,182 @@
       "explanation": "**正確答案機制：** 各類血管之結構高度配合其功能：1. 動脈（高壓輸出）：管壁厚實強韌，含肌肉、彈性纖維與纖維組織，管腔較窄且隨心跳脈動變化，無瓣膜（心臟半月瓣除外），藉強度與彈性承受脈動、防止破裂並維持壓力波；2. 微血管（物質交換）：管壁極薄僅單層細胞厚、管腔極窄剛好供單一紅血球通過，無需厚壁（大部分血壓已耗損），使血液貼近組織利於擴散，亦容許白血球自管壁細胞間擠出，無瓣膜；3. 靜脈（低壓回心）：管壁薄（主要為纖維組織，肌肉與彈性組織遠少於動脈）、管腔寬大以降低血流阻力，並具瓣膜（+）防止血液逆流。\n\n**各選項解析：**\n- **(A)** 錯誤。動脈與微血管皆無瓣膜（(-)），瓣膜僅存在於靜脈（(+)）以防止低壓血液逆流。\n- **(B)** 錯誤。微血管無平滑肌層，管壁僅單細胞厚且管腔極窄，僅夠紅血球單行通過，並非寬大高壓血管。\n- **(C)** 正確。完整且精準統整動脈、微血管與靜脈的管壁結構、管腔特性、瓣膜有無與生理功能適應。\n- **(D)** 錯誤。靜脈寬大管腔的意義是「降低」血流阻力（offers less resistance），且其中膜平滑肌遠薄於動脈，回流屬低壓系統。\n\n**出處：** Slide 42, Slide 43",
       "tags": [
         "Histology",
-        "Cardiovascular System",
-        "Blood Vessels"
+        "CV Block",
+        "The Heart & Blood vessels 蔣偉程"
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
       "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-ai-20261213-0048f7",
+      "question": "一名病患於頸部手術後出現聲音沙啞，耳鼻喉科醫師以軟式喉鏡檢視喉部構造，特別評估角狀軟骨（corniculate cartilage）與楔狀軟骨（cuneiform cartilage）之左右對稱性以判斷是否存在迷走神經（CN X）喉返神經麻痺，並對照杓狀軟骨（arytenoid cartilage）各面解剖圖譜進行立體定位。關於此三對成對喉軟骨的解剖特徵與臨床意義，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "杓狀軟骨前外側面的上下兩個凹陷中，上方凹陷附著聲帶肌（vocalis muscle），下方凹陷附著前庭韌帶（vestibular ligament），兩者之間以前外側脊分隔"
+        },
+        {
+          "key": "B",
+          "text": "角狀軟骨（聖托里尼軟骨）位於杓狀軟骨頂端並連接喉方膜，而楔狀軟骨則包埋於喉方膜內部，兩者皆負責維持周圍軟組織張力與形狀以防止塌陷"
+        },
+        {
+          "key": "C",
+          "text": "杓狀軟骨底面呈凸面與環狀軟骨前下方形成環杓關節，其向前延伸的肌突（muscular process）連接聲帶，向後外側延伸的聲帶突（vocal process）供多條喉肌附著"
+        },
+        {
+          "key": "D",
+          "text": "楔狀軟骨直接坐落於杓狀軟骨頂端的關節面上以支撐前庭韌帶，臨床上檢視其與杓狀軟骨之對稱性主要用於診斷外喉神經（external laryngeal nerve）損傷"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據喉軟骨解剖圖譜與臨床重點，角狀軟骨（corniculate cartilage，又稱聖托里尼軟骨 / cartilages of Santorini）為成對軟骨，直接坐落於杓狀軟骨（arytenoid cartilage）頂端（apex）的關節面上並連接喉方膜（quadrangular membrane）；楔狀軟骨（cuneiform cartilage）同樣為成對軟骨，位於喉方膜內部（並未直接與杓狀軟骨頂端相接）。此兩對小軟骨皆負責維持周圍軟組織的張力與形狀，避免喉部入口周圍組織塌陷，臨床上亦藉由喉鏡檢視兩者是否對稱，作為判斷迷走神經（CN X）喉返神經麻痺的重要依據，故選項 B 最為正確。\n\n【逐項誤選項排除】：\n- 選項 A 錯誤：依據杓狀軟骨前外側面的細部構造圖示，前外側脊（ridge on anterolateral surface）將前外側面分隔為上下兩個凹陷，其中「上方」凹陷附著前庭韌帶（vestibular ligament），「下方」凹陷則附著聲帶肌（vocalis muscle）；本選項將上下附著構造顛倒。\n- 選項 C 錯誤：杓狀軟骨呈角錐形，坐落於環狀軟骨「後上方」，其底面（base）為「凹面（concave）」而非凸面，用以與環狀軟骨形成環杓關節（cricoarytenoid joint）；此外，向前延伸的突起為連接聲帶的聲帶突（vocal process），向後外側延伸且供多條喉肌附著以控制聲帶者為肌突（muscular process），本選項將兩者名稱與位置完全互換。\n- 選項 D 錯誤：坐落於杓狀軟骨頂端關節面者為角狀軟骨，而非包埋於喉方膜內的楔狀軟骨；且檢視角狀與楔狀軟骨之對稱性主要用於評估迷走神經之「喉返神經（recurrent laryngeal nerve）」麻痺，而非外喉神經損傷。\n\n【教材出處頁碼】：出處：Page 25",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-13T14:50:25.769Z"
+    },
+    {
+      "id": "q-ai-20261213-969ba5",
+      "question": "頭頸外科醫師進行上喉神經阻斷術與頸部深層探查時，對照喉部外在韌帶（extrinsic ligaments）立體解剖圖譜與喉部冠狀切面影像，以辨識舌骨、甲狀軟骨、環狀軟骨周邊的韌帶附著與神經血管穿行路徑。下列關於喉部外在韌帶與鄰近神經血管構造之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲狀舌骨膜（thyrohyoid membrane）外側開孔供迷走神經之外喉神經（external laryngeal nerve）與上喉動靜脈穿入，其正中增厚處稱為正中甲狀舌骨韌帶並內含麥粒軟骨（triticeal cartilage）"
+        },
+        {
+          "key": "B",
+          "text": "環甲韌帶（cricothyroid ligament）屬於連結甲狀軟骨與環狀軟骨的外在韌帶，其下緣延續為環氣管韌帶（cricotracheal ligament）並有下喉動脈穿行進入喉腔"
+        },
+        {
+          "key": "C",
+          "text": "舌骨會厭韌帶（hyo-epiglottic ligament）連結舌骨與甲狀軟骨上緣，位於甲狀舌骨膜淺層，手術中可作為辨識上喉神經內支與上甲狀腺靜脈的體表界標"
+        },
+        {
+          "key": "D",
+          "text": "甲狀舌骨膜連結舌骨與甲狀軟骨，其外側增厚形成外側甲狀舌骨韌帶（內含麥粒軟骨），並由迷走神經之內喉神經（internal laryngeal nerve）及上喉動靜脈穿過其開孔進入喉部"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】：依據喉部外在韌帶（extrinsic ligaments）立體解剖圖譜與冠狀切面影像，甲狀舌骨膜（thyrohyoid membrane）連結舌骨（hyoid bone）與甲狀軟骨（thyroid cartilage）；其前正中增厚處稱為正中甲狀舌骨韌帶（median thyrohyoid ligament），後外側緣增厚處則形成外側甲狀舌骨韌帶（lateral thyrohyoid ligaments），且外側甲狀舌骨韌帶內包埋有麥粒軟骨（triticeal cartilage）。於甲狀舌骨膜外側可見一明顯開孔，專供迷走神經之內喉神經（internal laryngeal nerve，上喉神經內支）以及上喉動靜脈（superior laryngeal artery and vein）穿入喉部，故選項 D 最為正確。\n\n【逐項誤選項排除】：\n- 選項 A 錯誤：穿過甲狀舌骨膜外側開孔的神經為「內喉神經（internal laryngeal nerve）」，而非支配環甲肌的外喉神經；且麥粒軟骨（triticeal cartilage）位於「外側」甲狀舌骨韌帶內，而非正中甲狀舌骨韌帶內。\n- 選項 B 錯誤：喉部三大外在韌帶為甲狀舌骨膜、舌骨會厭韌帶與環氣管韌帶，環甲韌帶（cricothyroid ligament）屬於喉部「內在韌帶（intrinsic ligaments）」。此外，環氣管韌帶連結環狀軟骨與氣管，而冠狀切面顯示下喉動脈係與喉返神經共同於環狀軟骨下方鄰近甲狀腺內側上行，並非穿過環甲韌帶延續構造。\n- 選項 C 錯誤：舌骨會厭韌帶（hyo-epiglottic ligament）係連結「舌骨與會厭軟骨（hyoid bone ↔ epiglottis）」，位於舌骨內側深處而非連結甲狀軟骨上緣或位於甲狀舌骨膜淺層。\n\n【教材出處頁碼】：出處：Page 26, 27, 29",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-13T14:50:25.769Z"
+    },
+    {
+      "id": "q-ai-20261213-037d28",
+      "question": "耳鼻喉科住院醫師以直接喉鏡由上往下（superior view）觀察病患喉腔內壁，同時對照喉部內在韌帶（intrinsic ligaments）剝離圖譜，比較彈性圓錐（conus elasticus）與喉方膜（quadrangular membrane）的邊界構成及發聲機制。下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "彈性圓錐由外側環甲韌帶（lateral cricothyroid ligament）與聲帶韌帶（vocal ligament）共同構成；聲門（glottis）由無血管的聲帶（vocal folds）與聲門裂（rima glottidis）組成，負責發聲及作為咳嗽續壓閥門"
+        },
+        {
+          "key": "B",
+          "text": "喉方膜上方游離緣增厚形成前庭韌帶（vestibular ligament），下方則連接會厭軟骨與杓狀軟骨，由前庭皺褶與前庭裂共同構成主要發聲與調節音高的結構"
+        },
+        {
+          "key": "C",
+          "text": "於喉鏡由上往下的俯視圖中，聲帶皺褶位於前庭皺褶的較外側且較上方，因此聲門裂（rima glottidis）顯得較寬，而楔狀結節（cuneiform tubercle）位於角狀結節（corniculate tubercle）的後內側"
+        },
+        {
+          "key": "D",
+          "text": "環甲韌帶（cricothyroid ligament）上緣為前庭韌帶、下緣為環狀軟骨、前緣為甲狀軟骨、後緣為杓狀軟骨，其正中與外側兩部分皆併入彈性圓錐以防止異物掉入氣管"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：依據喉部內在韌帶（intrinsic ligaments）與由上往下之喉鏡圖譜，彈性圓錐（conus elasticus）係由「外側環甲韌帶（lateral cricothyroid ligament）」與其上緣游離增厚的「聲帶韌帶（vocal ligament）」共同組成（不包含正中環甲韌帶）。聲帶韌帶由後方杓狀軟骨（聲帶突）連接至前方甲狀軟骨，其覆蓋黏膜所構成之無血管（avascular）聲帶（vocal folds / true vocal cords）與兩側之間的聲門裂（rima glottidis）合稱為聲門（glottis），主要負責發聲以及作為咳嗽時的續壓閥門，故選項 A 最為正確。\n\n【逐項誤選項排除】：\n- 選項 B 錯誤：喉方膜（quadrangular membrane）前緣連接會厭軟骨、後緣連接杓狀軟骨與角狀軟骨，其「下緣（inferior margin）」而非上緣形成前庭韌帶（vestibular ligament）；且前庭皺褶（假聲帶，false vocal cords）與前庭裂（rima vestibuli）跟發聲無關，主要功能為防止異物掉入氣道。\n- 選項 C 錯誤：由喉鏡「由上往下看」的俯視圖可知，前庭皺褶（vestibular fold）位於聲帶（vocal fold）的較外側且較上方，因此前庭裂（rima vestibuli）較寬，聲帶與聲門裂（rima glottidis）位於較內側且較深處；同時沿杓會厭皺褶（aryepiglottic fold）由前外側往後內側排列時，楔狀結節（cuneiform tubercle）位於角狀結節（corniculate tubercle）的「前外側」，本選項將兩組空間位置均顛倒。\n- 選項 D 錯誤：環甲韌帶（cricothyroid ligament）的上緣為「聲帶韌帶（vocal ligament）」（而非前庭韌帶），下緣接環狀軟骨、前接甲狀軟骨、後接杓狀軟骨；且彈性圓錐僅包含「外側」環甲韌帶與聲帶韌帶（不含正中環甲韌帶），而防止異物掉入為前庭皺褶之功能。\n\n【教材出處頁碼】：出處：Page 27, 28",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-13T14:50:25.769Z"
+    },
+    {
+      "id": "q-ai-20261213-08d579",
+      "question": "臨床團隊檢視喉部冠狀切面（coronal section through larynx）解剖圖譜，分析一位職業歌手在發聲與咳嗽保護反射過程中，喉腔由上而下各分區的黏膜皺褶、潤滑機制、續壓腔室及周邊肌肉神經之立體對應關係。下列關於喉腔各分區解剖與生理功能之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "喉腔由上而下依序為喉前庭（vestibule）、聲帶皺褶（vocal fold）、喉室（ventricle）、前庭皺褶（vestibular fold）與聲門下腔（infraglottic region）"
+        },
+        {
+          "key": "B",
+          "text": "喉前庭（vestibule）富含黏液腺體，發聲時受鄰近喉方膜外側肌纖維擠壓以潤滑前庭皺褶，並作為發聲與咳嗽時蓄積氣流壓力的主要續壓腔"
+        },
+        {
+          "key": "C",
+          "text": "喉室（ventricle）位於前庭皺褶與聲帶皺褶之間，因富含黏液而在發聲時受周圍肌肉纖維擠壓以潤滑聲帶；其下方的聲門下腔則為發聲與咳嗽的續壓腔"
+        },
+        {
+          "key": "D",
+          "text": "冠狀切面中聲門下腔的外側壁主要由喉方膜構成，聲帶肌（vocalis muscle）則直接貼附於前庭皺褶外側，下方鄰近甲狀腺處可見上喉動脈與內喉神經上行"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】：依據喉部冠狀切面（coronal section through larynx）解剖與功能標註，喉腔由上而下區分為喉前庭（vestibule）→ 前庭韌帶／皺褶（vestibular ligament/fold）→ 喉室（ventricle）→ 聲帶韌帶／皺褶（vocal ligament/fold）→ 聲門下腔（infraglottic region）。其中位於前庭皺褶與聲帶皺褶之間的喉室富含黏液，在發聲時可受周圍肌肉纖維擠壓以分泌黏液潤滑聲帶（vocal fold）；而位於聲帶下方的聲門下腔（infraglottic region）則作為發聲與咳嗽時的續壓腔，故選項 C 最為正確。\n\n【逐項誤選項排除】：\n- 選項 A 錯誤：由上而下的正確解剖順序為先經過上方的「前庭皺褶（vestibular fold）」，再經過喉室（ventricle），最後才到達下方的「聲帶皺褶（vocal fold）」與聲門下腔；本選項將前庭皺褶與聲帶皺褶的上下順序顛倒。\n- 選項 B 錯誤：喉前庭（vestibule）的外側壁為喉方膜、上邊界為杓會厭韌帶，其核心生理功能為「關閉喉入口與刺激咳嗽反射」；富含黏液並受肌纖維擠壓以潤滑聲帶的是「喉室（ventricle）」，作為發聲與咳嗽續壓腔的則是「聲門下腔（infraglottic region）」，本選項將三個腔室之功能張冠李戴。\n- 選項 D 錯誤：冠狀切面顯示喉方膜構成的是上方「喉前庭」之外側壁，聲門下腔外側壁為彈性圓錐（環甲皺褶）與環狀軟骨；聲帶肌（vocalis muscle）直接貼附於「聲帶皺褶（vocal fold）」外側而非前庭皺褶外側；且下方鄰近甲狀腺與環狀軟骨處上行者為「喉返神經（recurrent laryngeal nerve）與下喉動脈（inferior laryngeal artery）」，上喉動脈與內喉神經係位於上方舌骨與甲狀軟骨之間。\n\n【教材出處頁碼】：出處：Page 29",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-13T14:50:25.769Z"
+    },
+    {
+      "id": "q-ai-20261213-5a0f20",
+      "question": "一名病患於甲狀腺切除手術後，神經電生理檢查顯示單側迷走神經之外喉神經（external laryngeal nerve）發生選擇性損傷，但同側喉返神經（recurrent laryngeal nerve）傳導功能完全正常。對照喉部內在肌群由上往下之生物力學示意圖與肌肉附著路徑，評估此病患患側喉內肌功能保留與喪失之情形，下列判斷何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "患側環甲肌（cricothyroid muscle）因受喉返神經支配而功能保留，仍可將甲狀軟骨往前往下移動以拉長聲帶；但位於聲帶韌帶內側之聲帶肌（vocalis muscle）將因失神經而喪失縮短聲帶的能力"
+        },
+        {
+          "key": "B",
+          "text": "患側連結甲狀軟骨後內側與環狀軟骨前外側之環甲肌（cricothyroid muscle）喪失功能，導致甲狀軟骨往前往下移動以拉長聲帶的機轉受損；但杓橫肌、杓斜肌與杓會厭肌仍可協同縮小喉部入口"
+        },
+        {
+          "key": "C",
+          "text": "患側環杓後肌（posterior cricoarytenoid muscle）與環杓外側肌（lateral cricoarytenoid muscle）因附著於杓狀軟骨肌突且由外喉神經支配而麻痺，但甲杓肌（thyroarytenoid muscle）功能不受影響"
+        },
+        {
+          "key": "D",
+          "text": "患側聲帶韌帶外側之聲帶肌（vocalis muscle）與內側之甲杓肌（thyroarytenoid muscle）將失去放鬆聲帶韌帶之作用，且杓會厭肌無法將會厭軟骨往下拉以縮小喉部入口"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據喉部內在肌群之神經支配原則，絕大多數喉內肌皆由迷走神經（CN X）的喉返神經（recurrent laryngeal nerve）支配，唯獨「環甲肌（cricothyroid muscle）」係由「外喉神經（external laryngeal nerve）」支配。環甲肌連結甲狀軟骨後內側與環狀軟骨前外側，收縮時可將甲狀軟骨往前往下移動，進而使聲帶拉長。當病患僅有單側外喉神經選擇性損傷而喉返神經完好時，患側環甲肌將失能並使聲帶拉長機轉受損；相對地，由喉返神經支配之杓橫肌（將兩側杓狀軟骨拉近）、杓斜肌（延伸為杓會厭肌）及杓會厭肌（將會厭往下拉）皆功能完好，仍可協同縮小喉部入口，故選項 B 最為正確。\n\n【逐項誤選項排除】：\n- 選項 A 錯誤：環甲肌係唯一由「外喉神經」支配的喉內肌，因此在此病患中會喪失功能；反之，位於聲帶韌帶內側的聲帶肌（vocalis muscle）由完好的喉返神經支配，仍保留縮短（放鬆）聲帶韌帶的能力。\n- 選項 C 錯誤：環杓後肌（連結杓狀軟骨與環狀軟骨後側）與環杓外側肌（連結杓狀軟骨與環狀軟骨前外側）雖然皆附著於杓狀軟骨肌突，但兩者均由「喉返神經」而非外喉神經支配，因此在喉返神經完好的情況下並不會麻痺。\n- 選項 D 錯誤：依據聲帶韌帶兩側肌群之解剖配置，位於「外側」者為甲杓肌（thyroarytenoid muscle），位於「內側」者為聲帶肌（vocalis muscle），本選項將內外側位置互換；此外，甲杓肌、聲帶肌（共同作用為縮短／放鬆聲帶韌帶）與杓會厭肌皆受完好的喉返神經支配，其收縮功能並未喪失。\n\n【教材出處頁碼】：出處：Page 30",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-13T14:50:25.769Z"
     }
   ]
 }
