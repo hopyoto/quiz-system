@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T16:27:32.753Z",
+  "updatedAt": "2026-12-13T16:45:42.277Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -4461,6 +4461,782 @@
       "sourceType": "ai_generated",
       "sourceLabel": "mouth_tongue_larynx_Hou",
       "createdAt": "2026-12-13T14:50:25.769Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-001",
+      "question": "The fourth heart sound is caused by",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "closure of the mitral and pulmonary valves"
+        },
+        {
+          "key": "B",
+          "text": "vibrations in the ventricular wall during systole"
+        },
+        {
+          "key": "C",
+          "text": "ventricular filling"
+        },
+        {
+          "key": "D",
+          "text": "closure of the mitral and tricuspid valves"
+        },
+        {
+          "key": "E",
+          "text": "retrograde flow in the vena cava"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 第四心音（fourth heart sound, S4，又稱心房音 atrial sound）為低頻震盪聲，發生於心室舒張末期之心房收縮期（atrial systole），由心房收縮將剩餘血液推入心室（晚期的心室充血 ventricular filling）所引發之血液與心腔壁震動產生。\n\n**各選項解析：**\n- **(A)** 錯誤。二尖瓣（mitral valve）關閉與第一心音相關，肺動脈瓣（pulmonary valve）關閉與第二心音相關，兩者並非同時關閉且皆不產生第四心音。\n- **(B)** 錯誤。心室收縮期（systole）發生的是第一心音（收縮開始時房室瓣關閉）及之後的射血期，並非第四心音。\n- **(C)** 正確。心房收縮加速舒張末期的心室充血（ventricular filling），造成血液與心室壁震動而產生第四心音。\n- **(D)** 錯誤。二尖瓣與三尖瓣（房室瓣）於等容收縮期開始時關閉，產生的是第一心音（S1）。\n- **(E)** 錯誤。腔靜脈逆流並非第四心音的產生機制。\n\n**出處：** 108 學年度心血管生理學考古題（108.50；1106-生理-D08 共筆 p. 27、34；CV_lec_14 Slide 12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-002",
+      "question": "Currents caused by opening of which of the following channels contribute to the repolarization phase of the action potential of ventricular muscle fibers?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Na+ channels"
+        },
+        {
+          "key": "B",
+          "text": "Cl- channels"
+        },
+        {
+          "key": "C",
+          "text": "Ca2+ channels"
+        },
+        {
+          "key": "D",
+          "text": "K+ channels"
+        },
+        {
+          "key": "E",
+          "text": "HCO3- channels"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心室肌動作電位（ventricular action potential）的再極化期（repolarization phase，特別是第 3 期快速再極化）主要由電壓閘控鉀離子通道（K+ channels）開啟，導致大量 K+ 順著電化學梯度流出細胞（外向電流），使膜電位回復至靜止膜電位。\n\n**各選項解析：**\n- **(A)** 錯誤。快速 Na+ 通道開啟導致 Na+ 內流，負責第 0 期快速去極化（depolarization）。\n- **(B)** 錯誤。Cl- 通道並非心室肌動作電位主要再極化電流的來源。\n- **(C)** 錯誤。L-type Ca2+ 通道開啟造成 Ca2+ 內流，主要維持第 2 期高原期（plateau phase），延緩再極化。\n- **(D)** 正確。K+ 通道開啟產生 K+ 外流（outward current），促使心室肌細胞進行再極化。\n- **(E)** 錯誤。HCO3- 通道與心室肌動作電位再極化無關。\n\n**出處：** 108 學年度心血管生理學考古題（108.49；1106-生理-D08 共筆 p. 27、34）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-003",
+      "question": "Within the normal physiological range, how do preload and afterload affect stroke volume?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Preload increases stroke volume; afterload decreases stroke volume."
+        },
+        {
+          "key": "B",
+          "text": "Preload decreases stroke volume; afterload increases stroke volume."
+        },
+        {
+          "key": "C",
+          "text": "Both increase stroke volume."
+        },
+        {
+          "key": "D",
+          "text": "Both decrease stroke volume."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 在正常生理範圍內，前負荷（preload，主要由靜脈回流與心室舒張末期容積 EDV 決定）增加會拉伸心肌纖維，依 Frank-Starling 定律增強心肌收縮力，進而增加心搏量（stroke volume, SV）；後負荷（afterload，主要由主動脈壓決定）為心室射血必須克服的阻力，後負荷增加會使主動脈瓣延後開啟、提前關閉，縮短射血期並增加收縮末期容積（ESV），使心搏量下降。\n\n**各選項解析：**\n- **(A)** 正確。前負荷上升可透過 Frank-Starling 機制增加心搏量；後負荷上升則因射血阻力增加而降低心搏量。\n- **(B)** 錯誤。與生理方向完全相反。\n- **(C)** 錯誤。後負荷增加會阻礙心室射血，降低而非增加心搏量。\n- **(D)** 錯誤。正常生理範圍內前負荷增加會提升而非降低心搏量。\n\n**出處：** 109、112、115、118 學年度心血管生理學考古題（109.38、112.39、115.49、118.10；1106-生理-D08 共筆 p. 27、33–34、36；CV_lec_14 Slides 4、9、14）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-004",
+      "question": "During isovolumetric ventricular relaxation",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "left ventricular pressure exceeds aortic pressure"
+        },
+        {
+          "key": "B",
+          "text": "atrial pressure is less than ventricular pressure"
+        },
+        {
+          "key": "C",
+          "text": "ventricular pressure is increasing"
+        },
+        {
+          "key": "D",
+          "text": "the atrioventricular valves are open."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 在心室等容舒張期（isovolumetric ventricular relaxation），主動脈瓣剛因左心室壓低於主動脈壓而關閉，左心室壓正迅速下降但仍高於左心房壓（atrial pressure < ventricular pressure），因此房室瓣尚未開啟；四個瓣膜皆關閉，心室容積維持不變。\n\n**各選項解析：**\n- **(A)** 錯誤。此期左心室壓已低於主動脈壓（正是主動脈瓣關閉的原因）。\n- **(B)** 正確。此期心室壓仍高於心房壓，故房室瓣維持關閉，直到心室壓降至低於心房壓時房室瓣才打開進入充血期。\n- **(C)** 錯誤。心室正在舒張，心室壓迅速下降而非上升。\n- **(D)** 錯誤。等容舒張期所有心臟瓣膜（包括房室瓣與半月瓣）皆處於關閉狀態。\n\n**出處：** 110 學年度心血管生理學考古題（110.18；1106-生理-D08 共筆 p. 27、34；CV_lec_14 Slides 8、11–12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-005",
+      "question": "在心動週期中，主動脈瓣膜的關閉，最早發生於下列哪一階段？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心室等容收縮期（isovolumetric contraction）"
+        },
+        {
+          "key": "B",
+          "text": "心室等容舒張期（isovolumetric relaxation）"
+        },
+        {
+          "key": "C",
+          "text": "心室快速充血期（rapid filling）"
+        },
+        {
+          "key": "D",
+          "text": "心室快速射血期（rapid ejection）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心室射血期結束、心室開始舒張時，左心室壓迅速下降並低於主動脈壓，導致主動脈血液短暫逆流衝擊主動脈瓣使其關閉（產生第二心音 S2），此事件即標誌著心室等容舒張期（isovolumetric relaxation）的開始。\n\n**各選項解析：**\n- **(A)** 錯誤。等容收縮期開始時關閉的是房室瓣（二尖瓣與三尖瓣），而主動脈瓣於等容收縮期結束時開啟。\n- **(B)** 正確。主動脈瓣關閉發生於射血期終點與等容舒張期起點。\n- **(C)** 錯誤。心室快速充血期開始時發生的是房室瓣開啟，主動脈瓣在此之前即已關閉。\n- **(D)** 錯誤。心室快速射血期主動脈瓣處於完全打開狀態，讓血液由左心室射入主動脈。\n\n**出處：** 110 學年度心血管生理學考古題（110.32；1106-生理-D08 共筆 p. 27、34；CV_lec_14 Slides 11–12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-006",
+      "question": "Under physiological conditions and without any contribution from the nervous or endocrine systems, an increase in which of the following would result in an increase in stroke volume?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heart rate"
+        },
+        {
+          "key": "B",
+          "text": "Excitation-contraction coupling"
+        },
+        {
+          "key": "C",
+          "text": "Resting muscle length"
+        },
+        {
+          "key": "D",
+          "text": "Total peripheral resistance"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 在沒有神經與內分泌系統外在調控的情況下，心臟可透過內源性 Frank-Starling 機制（長度-張力關係 length-tension relationship）調整心搏量：當靜脈回流增加使舒張末期心肌初始長度（resting muscle length）增加時，肌節內橫橋（cross-bridge）結合效率提升，使收縮力與心搏量（SV）隨之增加。\n\n**各選項解析：**\n- **(A)** 錯誤。單純提高心率（如心房節律 pacing）會縮短舒張充血時間，導致心室充血量減少、心搏量反而下降。\n- **(B)** 錯誤。興奮-收縮偶合（excitation-contraction coupling）的增強（正性肌力作用）主要依賴交感神經或兒茶酚胺等外源性調控，並非題幹所述不依賴神經/內分泌的初始長度效應（註：早期考古題此選項曾作 Excitation transduction）。\n- **(C)** 正確。依據 Frank-Starling 定律，生理範圍內靜止心肌纖維長度增加會直接增加收縮張力與心搏量，不需神經或內分泌介入。\n- **(D)** 錯誤。周邊總阻力增加會提高後負荷（afterload），反而使心搏量下降。\n\n**出處：** 111、112、114、115、118 學年度心血管生理學考古題（111.23、112.23、114.38、115.38、118.9；1106-生理-D08 共筆 p. 28、33、35–36；CV_lec_14 Slides 3–4；CV_lec_15 Slide 3）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-007",
+      "question": "關於 excitation-contraction coupling 的描述，下列何者為非？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Action potential 激活後，鈣離子藉由 L-type Ca2+ channel 流入細胞"
+        },
+        {
+          "key": "B",
+          "text": "鈣離子從 L-type Ca2+ channel 流入細胞後，會引發鈣離子由 sarcoplasmic reticulum 釋放（藉由 ryanodine receptors）"
+        },
+        {
+          "key": "C",
+          "text": "鈣離子單純從 L-type Ca2+ channel 流入細胞後，不需要 sarcoplasmic reticulum 的鈣離子釋放即可增加 cytosolic 鈣離子至 10⁻⁵ M，完成心臟肌肉細胞的正常收縮"
+        },
+        {
+          "key": "D",
+          "text": "Cardiotonic steroid，如毛地黃（digitalis）會結合並抑制心臟細胞之鈉-鉀離子幫浦（Na+-K+ pump）的功能"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心肌細胞的興奮-收縮偶合（excitation-contraction coupling）仰賴「鈣誘發鈣釋放」（calcium-induced calcium release, CICR）：動作電位傳至 T 小管使 L-type Ca2+ 通道開啟，少量細胞外 Ca2+ 流入後作為觸發訊號，刺激肌漿網（SR）上的 ryanodine receptors 開啟，釋出大量儲存的 Ca2+ 進入細胞質，才能使胞質 Ca2+ 濃度足以與 troponin C 結合引發正常心肌收縮；單靠細胞外經 L-type 通道流入的 Ca2+ 並不足以完成正常收縮。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述本身正確：動作電位去極化使細胞膜與 T 小管上的 L-type Ca2+ 通道開啟，引發 Ca2+ 內流。\n- **(B)** 錯誤。此敘述本身正確：內流的 Ca2+ 結合並活化肌漿網上的 ryanodine receptors，觸發大量 Ca2+ 釋放（CICR）。\n- **(C)** 正確。此敘述為非：單純經 L-type Ca2+ 通道進入的鈣離子量不足以將胞質 Ca2+ 提升至足以引發正常收縮的濃度，必須依賴肌漿網釋放大量 Ca2+。\n- **(D)** 錯誤。此敘述本身正確：強心苷（cardiac glycosides / cardiotonic steroids，如毛地黃 digitalis）抑制 Na+-K+ ATPase，導致胞內 Na+ 累積並減弱 Na+-Ca2+ 交換蛋白排出 Ca2+，進而增強心肌收縮力。\n\n**出處：** 115、116 學年度心血管生理學考古題（115.27、116.27；1106-生理-D08 共筆 p. 30、35；CV_lec_14 Slide 5）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-008",
+      "question": "在心動週期中，房室瓣（atrioventricular valves）的瓣膜關閉，最早發生於下列哪一階段？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心室快速充血期（rapid filling）"
+        },
+        {
+          "key": "B",
+          "text": "心室快速射血期（rapid ejection）"
+        },
+        {
+          "key": "C",
+          "text": "心室等容舒張期（isovolumetric relaxation）"
+        },
+        {
+          "key": "D",
+          "text": "心室等容收縮期（isovolumetric contraction）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 當心室開始收縮時，心室內壓力迅速升高並超過心房壓力，血液回衝導致房室瓣（二尖瓣與三尖瓣）立即關閉（產生第一心音 S1），而此時心室壓仍低於動脈壓、半月瓣尚未打開，故進入心室等容收縮期（isovolumetric contraction）。\n\n**各選項解析：**\n- **(A)** 錯誤。心室快速充血期時房室瓣處於開啟狀態，血液由心房流入心室。\n- **(B)** 錯誤。心室快速射血期房室瓣早已在等容收縮期就關閉，此期開啟的是主動脈瓣與肺動脈瓣。\n- **(C)** 錯誤。等容舒張期最早發生關閉的是半月瓣（主動脈瓣與肺動脈瓣），房室瓣此時仍維持關閉。\n- **(D)** 正確。房室瓣關閉即標誌著心室等容收縮期的開始。\n\n**出處：** 116 學年度心血管生理學考古題（116.42；1106-生理-D08 共筆 p. 31、35；CV_lec_14 Slides 8、11–12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-009",
+      "question": "Regarding the autonomic control of the heart rate at rest, which of the following is the most important factor?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sympathetic control"
+        },
+        {
+          "key": "B",
+          "text": "Parasympathetic control"
+        },
+        {
+          "key": "C",
+          "text": "Resting cardiac muscle length"
+        },
+        {
+          "key": "D",
+          "text": "Circulating hormones"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 竇房結（SA node）的固有心率（intrinsic heart rate）約為每分鐘 100 次，但人在安靜休息時心率約 60–70 次/分，主要係由副交感神經（迷走神經 vagal tone）持續抑制所主導（parasympathetic influences preponderate over sympathetic effects）；藥物交叉實驗顯示阻斷副交感（atropine）造成的心率上升幅度遠大於阻斷交感（propranolol）造成的心率下降幅度。\n\n**各選項解析：**\n- **(A)** 錯誤。休息狀態下交感張力較低，且同時刺激時副交感神經對心率的抑制佔優勢。\n- **(B)** 正確。靜止時心率主要由副交感神經（右側迷走神經支配 SA node）的抑制性張力主導調控。\n- **(C)** 錯誤。靜止心肌長度透過 Frank-Starling 定律調節的是心搏量（SV），而非自主神經對心率（HR）的控制。\n- **(D)** 錯誤。循環荷爾蒙（如腎上腺素）在壓力或運動時影響顯著，並非靜止時自主神經控制心率的最主要因子。\n\n**出處：** 110、111 學年度心血管生理學考古題（110.23、111.30；1106-生理-D08 共筆 p. 31、35；CV_lec_14 Slides 16、21）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-010",
+      "question": "A 30-year-old quadriplegic man could not breathe spontaneously and required tracheal intubation and artificial respiration. The tracheal catheter was temporarily disconnected from the respirator to permit nursing care. The heart rate of the patient was expected to",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "decrease"
+        },
+        {
+          "key": "B",
+          "text": "increase"
+        },
+        {
+          "key": "C",
+          "text": "no change"
+        },
+        {
+          "key": "D",
+          "text": "stop"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 周邊化學感受器（peripheral chemoreceptors）受缺氧與高碳酸血症刺激時具有兩條效應路徑：主要效應（primary effect）直接興奮延腦迷走神經中樞使心率下降；次要效應（secondary effect）透過過度換氣引起的肺部牽張（increased lung stretch）與低碳酸血症抑制迷走中樞，使心率上升。該四肢癱瘓病人無法自主呼吸，暫時脫離呼吸器後缺乏肺部擴張與換氣代償（次要效應消失），僅剩周邊化學感受器的主要效應作用於迷走中樞，故心率顯著下降（bradycardia）。\n\n**各選項解析：**\n- **(A)** 正確。缺乏自主呼吸使次要效應消失，缺氧直接透過周邊化學感受器刺激延腦迷走神經中樞，導致心率減慢（如講義第 33 頁心電圖 R-R 間距明顯拉長）。\n- **(B)** 錯誤。心率上升需要完整的呼吸反應（肺牽張受器活化與低碳酸血症）產生次要效應來壓過主要效應，本病人無法自主呼吸故不會發生。\n- **(C)** 錯誤。動脈血氧下降會強烈活化化學感受器反射，心率會明顯改變而非不變。\n- **(D)** 錯誤。暫時斷開呼吸器引發的是迷走反射性心搏過緩，而非立即心跳停止。\n\n**出處：** 110、111 學年度心血管生理學考古題（110.29、111.32；1106-生理-D08 共筆 p. 31、35；CV_lec_14 Slides 31–33）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-011",
+      "question": "Stretch receptors in the aortic arch and carotid sinus",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "stimulate secretion of atrial natriuretic peptide"
+        },
+        {
+          "key": "B",
+          "text": "serve as baroreceptors that affect activity of the vagus and sympathetic nerves"
+        },
+        {
+          "key": "C",
+          "text": "serve as osmoreceptors that stimulate the release of ADH"
+        },
+        {
+          "key": "D",
+          "text": "stimulate renin secretion, thus increasing angiotensin II formation"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 位於主動脈弓（aortic arch）與頸動脈竇（carotid sinus）管壁的牽張感受器（stretch receptors）即為動脈感壓感受器（arterial baroreceptors），能即時偵測動脈壓變化並經由第 IX、X 對腦神經傳至延腦孤束核（NTS），進而調節迷走神經（副交感）與交感神經活性以維持平均動脈壓恆定。（註：1106-D08 共筆第 18 題選項 B 誤植為與選項 A 相同文字，本題依 1117-M23 共筆 Part 1 第 4 題完整原題還原選項 B。）\n\n**各選項解析：**\n- **(A)** 錯誤。刺激心房利尿鈉肽（ANP）分泌的是位於心房壁的牽張感受器，而非主動脈弓與頸動脈竇。\n- **(B)** 正確。主動脈弓與頸動脈竇的牽張感受器即為感壓感受器，負責調控迷走神經與交感神經輸出。\n- **(C)** 錯誤。滲透壓感受器（osmoreceptors）位於下視丘，並非動脈弓或頸動脈竇。\n- **(D)** 錯誤。腎素（renin）分泌主要由腎臟近腎絲球細胞（JG cells）受腎灌流壓下降、緻密斑訊號或交感神經刺激所調控，高壓刺激感壓感受器反而會抑制交感並減少腎素分泌。\n\n**出處：** 108、110、115 學年度心血管生理學考古題（108.47、110.20、115.44；1106-生理-D08 共筆 p. 31、35；1117-生理-M23 共筆 p. 11、13；CV_lec_14 Slides 23–25；CV_lec_18 Slide 18）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-012",
+      "question": "Respiratory sinus arrhythmia is exaggerated when",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "vagal tone is enhanced"
+        },
+        {
+          "key": "B",
+          "text": "vagal tone is suppressed"
+        },
+        {
+          "key": "C",
+          "text": "sympathetic tone is enhanced"
+        },
+        {
+          "key": "D",
+          "text": "sympathetic tone is suppressed"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 呼吸性竇性心律不整（respiratory sinus arrhythmia, RSA）表現為吸氣時心率上升、呼氣時心率下降，由於迷走神經（副交感）具備潛伏期短與消失快的特性（不經第二傳訊者且富含乙醯膽鹼酯酶），能緊密追隨每次呼吸週期，因此 RSA 主要由延腦心搏迷走中樞（cardiac vagal center）的節律性抑制與放電所驅動；當基礎迷走神經張力（vagal tone）增強時，吸吐氣之間的心率波動幅度會更明顯。\n\n**各選項解析：**\n- **(A)** 正確。RSA 主要由迷走神經調控，增強迷走神經張力會放大吸氣抑制迷走與呼氣釋放迷走之間的心率差。\n- **(B)** 錯誤。抑制迷走神經張力（例如給予 atropine）會減弱甚至消除 RSA。\n- **(C)** 錯誤。交感神經作用慢、衰減也慢，無法跟上單次呼吸週期的快速心率變動，增強交感張力不會是放大 RSA 的主要機制。\n- **(D)** 錯誤。單純抑制交感張力並非直接放大 RSA 的主因，RSA 振幅主要由迷走神經張力決定。\n\n**出處：** 110 學年度心血管生理學考古題（110.25；1106-生理-D08 共筆 p. 31、35；CV_lec_14 Slides 28–30）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-013",
+      "question": "Starling's law of the heart",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "does not operate in the failing heart."
+        },
+        {
+          "key": "B",
+          "text": "does not operate during exercise."
+        },
+        {
+          "key": "C",
+          "text": "explains the increase in heart rate produced by exercise."
+        },
+        {
+          "key": "D",
+          "text": "explains the increase in cardiac output that occurs when venous return is increased."
+        },
+        {
+          "key": "E",
+          "text": "explains the increase in cardiac output when the sympathetic nerves supplying the heart are stimulated."
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** Frank-Starling 心臟定律闡述心室收縮力（與心搏量）隨舒張末期容積（EDV）或心肌初始長度增加而增強的內源性特性，其核心生理功能為使心輸出量（cardiac output）自動與靜脈回流（venous return）同步匹配，不需依賴外在神經或荷爾蒙調控。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟衰竭患者的心室功能曲線雖下移且較平緩，但仍運作於 Frank-Starling 曲線（只是在相同前負荷下作功較低）。\n- **(B)** 錯誤。運動時靜脈回流大幅增加，Frank-Starling 機制與交感神經共同協同提升心搏量。\n- **(C)** 錯誤。運動時心率上升是由交感神經興奮與副交感神經抑制所致，並非 Frank-Starling 定律。\n- **(D)** 正確。靜脈回流增加會提高心室舒張末期容積（前負荷），經由 Frank-Starling 機制增加心搏量與心輸出量。\n- **(E)** 錯誤。交感神經刺激屬於外源性正性肌力與正性變時調控（使整條心室功能曲線左上移），而非內源性的 Frank-Starling 定律本身。\n\n**出處：** 110、115 學年度心血管生理學考古題（110.21、115.45；1106-生理-D08 共筆 p. 32、35；CV_lec_14 Slide 4；CV_lec_15 Slide 3）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-014",
+      "question": "下列何者最可能增加心肌細胞的收縮力（contractility）？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "促進肌漿網（sarcoplasmic reticulum）上的鈣離子幫浦（Ca2+ ATPase）的活性"
+        },
+        {
+          "key": "B",
+          "text": "抑制肌漿網（sarcoplasmic reticulum）上 ryanodine receptors 的活性"
+        },
+        {
+          "key": "C",
+          "text": "抑制細胞膜上鈉-鉀幫浦（Na+-K+ ATPase）的活性"
+        },
+        {
+          "key": "D",
+          "text": "增加細胞膜上鈉-鈣交換蛋白（Na+-Ca2+ exchanger）的活性"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 抑制心肌細胞膜上的 Na+-K+ ATPase（即強心苷 cardiac glycosides 如毛地黃的藥理機制）會使細胞內 Na+ 濃度累積，減小跨膜 Na+ 濃度梯度，進而降低次級主動運輸 Na+-Ca2+ 交換蛋白（NCX）將 Ca2+ 排出細胞的效率，使細胞內與肌漿網儲存的 Ca2+ 增加，顯著提升心肌收縮力（contractility）。\n\n**各選項解析：**\n- **(A)** 錯誤。依據本課程講義機制（CV_lec_14 Slide 5），活化 SR 上 Ca2+ pump（SERCA，經磷酸化 phospholamban）主要目的在於加速 Ca2+ 回收至 SR 以縮短收縮時間、加速舒張（lusitropy），而非單獨作為本題核心的正性肌力機制。\n- **(B)** 錯誤。抑制 ryanodine receptors 會減少肌漿網釋放 Ca2+，使心肌收縮力下降。\n- **(C)** 正確。抑制 Na+-K+ ATPase 造成胞內 Na+ 上升、間接抑制 Ca2+ 外排，增加胞內 Ca2+ 而增強心肌收縮力。\n- **(D)** 錯誤。增加正常順向運作的 Na+-Ca2+ 交換蛋白活性會加速將 Ca2+ 排出細胞外，降低胞內 Ca2+ 與收縮力。\n\n**出處：** 113、114、116 學年度心血管生理學考古題（113.33、114.45、116.47；1106-生理-D08 共筆 p. 32、36；CV_lec_14 Slide 5）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-015",
+      "question": "An increase in baroreceptor discharges would lead to which of the following physiological changes?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "A decrease in heart rate (bradycardia)"
+        },
+        {
+          "key": "B",
+          "text": "An increase in stroke volume"
+        },
+        {
+          "key": "C",
+          "text": "Inhibition of cardiac sympathetic activity without affecting parasympathetic activity"
+        },
+        {
+          "key": "D",
+          "text": "Inhibition of parasympathetic activity without affecting sympathetic activity"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 當動脈血壓上升使頸動脈竇與主動脈弓管壁受牽張時，感壓感受器（baroreceptors）放電頻率增加，訊號傳至延腦孤束核（NTS）後會「同時抑制交感神經活性並增強副交感（迷走）神經活性」，導致心率下降（bradycardia）、心肌收縮力下降與周邊血管舒張，使血壓回降。\n\n**各選項解析：**\n- **(A)** 正確。感壓感受器放電增加會活化迷走神經並抑制交感神經，直接導致心率減慢（心搏過緩）。\n- **(B)** 錯誤。心臟交感神經活性受抑制會使心肌收縮力降低，心搏量應下降而非上升。\n- **(C)** 錯誤。感壓反射會同時增強副交感神經活性，而非僅影響交感神經。\n- **(D)** 錯誤。感壓感受器放電增加時副交感神經是被活化（而非抑制），且交感神經會同時被抑制。\n\n**出處：** 116、117、118 學年度心血管生理學考古題（116.46、117.30、118.7；1106-生理-D08 共筆 p. 32–33、36；1117-生理-M23 共筆 p. 11、13；CV_lec_14 Slides 24–25）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-016",
+      "question": "During the isovolumic contraction phase of a normal cardiac cycle, which of the following represents the correct pressure relationship among cardiac chambers?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aortic pressure > Left ventricular pressure > Left atrial pressure"
+        },
+        {
+          "key": "B",
+          "text": "Aortic pressure > Left atrial pressure > Left ventricular pressure"
+        },
+        {
+          "key": "C",
+          "text": "Left ventricular pressure > Aortic pressure > Left atrial pressure"
+        },
+        {
+          "key": "D",
+          "text": "Left ventricular pressure > Left atrial pressure > Aortic pressure"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 在等容收縮期（isovolumic contraction），左心室開始收縮使左心室壓迅速超過左心房壓（導致二尖瓣關閉），但左心室壓尚未超過主動脈舒張末期壓力（約 80 mmHg），故主動脈瓣仍保持關閉；因此三者壓力關係為：主動脈壓 > 左心室壓 > 左心房壓。\n\n**各選項解析：**\n- **(A)** 正確。左心室壓介於左心房壓與主動脈壓之間，確保二尖瓣與主動脈瓣皆處於關閉狀態以維持等容積。\n- **(B)** 錯誤。若左心房壓高於左心室壓，二尖瓣將開啟而屬於心室充血期，非等容收縮期。\n- **(C)** 錯誤。當左心室壓超過主動脈壓時，主動脈瓣會立即開啟並進入心室射血期（ventricular ejection）。\n- **(D)** 錯誤。生理狀態下主動脈壓不可能低於左心房壓。\n\n**出處：** 117、118 學年度心血管生理學考古題（117.37、118.10；1106-生理-D08 共筆 p. 32–34、36；CV_lec_14 Slides 8、11–12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-017",
+      "question": "Mr. Wang suffered blood loss in a car accident, resulting in a decrease in mean arterial pressure (MAP). Which of the following is least related to this phenomenon?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "A marked reduction in total blood volume"
+        },
+        {
+          "key": "B",
+          "text": "Decreased parasympathetic activity distributed to the heart"
+        },
+        {
+          "key": "C",
+          "text": "Decreased peripheral venous pressure and reduced venous return"
+        },
+        {
+          "key": "D",
+          "text": "A significant decrease in end-diastolic volume"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 失血導致平均動脈壓（MAP）下降的因果鏈為：總血量大幅下降 → 周邊靜脈壓與靜脈回流減少 → 心房壓與心室舒張末期容積（EDV）減少 → 心搏量（SV）與心輸出量（CO）下降 → 平均動脈壓下降。相對地，分布至心臟的副交感神經活性減少是血壓下降後由感壓反射啟動的「代償機制」（用來提升心率、拉回血壓），並非造成血壓下降的原因。\n\n**各選項解析：**\n- **(A)** 錯誤。失血造成總血量驟減是引發低血壓最直接的起始原因。\n- **(B)** 正確。副交感神經活性降低會促使心率上升以代償血壓，屬於低血壓後的反射性代償結果，與造成 MAP 下降最不相關。\n- **(C)** 錯誤。總血量下降直接造成周邊靜脈壓與靜脈回流減少，是低血壓因果鏈的關鍵步驟。\n- **(D)** 錯誤。靜脈回流減少導致心室舒張末期容積（前負荷）明顯下降，經 Frank-Starling 機制使心搏量與 MAP 下降。\n\n**出處：** 117、118 學年度心血管生理學考古題（117.38、118.8；1106-生理-D08 共筆 p. 32–33、36；1112-生理-M13 共筆 p. 25、28；1117-生理-M23 共筆 p. 30、32；CV_lec_19 Slides 25、36）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1106-D08 / 1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-018",
+      "question": "When the radius of the resistance vessels is increased, which of the following is increased?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Systolic blood pressure"
+        },
+        {
+          "key": "B",
+          "text": "Diastolic blood pressure"
+        },
+        {
+          "key": "C",
+          "text": "Viscosity of the blood"
+        },
+        {
+          "key": "D",
+          "text": "Hematocrit"
+        },
+        {
+          "key": "E",
+          "text": "Capillary blood flow"
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "explanation": "**正確答案機制：** 阻力血管（resistance vessels，主要為小動脈 arterioles）半徑增加（血管舒張）時，依水力阻力公式 $R = 8\\eta L / (\\pi r^4)$，阻力大幅下降；依 Poiseuille 定律 $Q = \\Delta P \\pi r^4 / (8\\eta L)$，流入下游微血管床的血流量（capillary blood flow）顯著增加。\n\n**各選項解析：**\n- **(A)** 錯誤。小動脈舒張降低周邊總阻力（TPR），動脈血壓（含收縮壓）傾向下降而非上升。\n- **(B)** 錯誤。周邊阻力降低使舒張期血液較快流向周邊，舒張壓會下降而非上升。\n- **(C)** 錯誤。血液黏滯度主要受血比容影響，在一般粗血管中與管徑無關，單純小動脈舒張不必然使其增加。\n- **(D)** 錯誤。血比容（hematocrit）為紅血球容積比例，不會因小動脈舒張而直接增加。\n- **(E)** 正確。小動脈舒張降低微血管前阻力，使進入微血管的血流量顯著增加。\n\n**出處：** 108 學年度心血管生理學考古題（108s.54；1112-生理-M13 共筆 p. 8–9；CV_lec_15 Slides 18、21–22；CV_lec_17 Slide 23）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Hemodynamics",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-019",
+      "question": "If a vessel were to dilate to twice its previous area, and if pressure remained constant, blood flow through this vessel would",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase by a factor of 16"
+        },
+        {
+          "key": "B",
+          "text": "Increase by a factor of 4"
+        },
+        {
+          "key": "C",
+          "text": "Increase by a factor of 2"
+        },
+        {
+          "key": "D",
+          "text": "Decrease by a factor of 1"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 圓管截面積 $A = \\pi r^2$，當血管擴張使「截面積（area）」變為原來的 2 倍時，半徑 $r$ 僅變為原來的 $\\sqrt{2}$ 倍。依 Poiseuille 定律，在壓力差、管長與黏滯度不變的情況下，血流量 $Q \\propto r^4 \\propto A^2$，故血流量變為 $(\\sqrt{2})^4 = 2^2 = 4$ 倍。\n\n**各選項解析：**\n- **(A)** 錯誤。16 倍是「半徑（radius）」增為 2 倍時的結果（$2^4 = 16$），本題題幹問的是「截面積（area）」增為 2 倍，為經典陷阱。\n- **(B)** 正確。截面積變為 2 倍代表半徑變為 $\\sqrt{2}$ 倍，代入 $r^4$ 後血流量增為 4 倍。\n- **(C)** 錯誤。血流量與半徑四次方（截面積平方）成正比，並非與截面積呈一次線性正比。\n- **(D)** 錯誤。血管擴張阻力下降，血流量應增加而非減少。\n\n**出處：** 108–112、114–118 學年度心血管生理學考古題（108s.46、109.34、110.27、111.26、112.26、114.40、115.41、116.38、117.33、118.18；1112-生理-M13 共筆 p. 8–9；CV_lec_15 Slides 18、21–22）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Hemodynamics",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-020",
+      "question": "Which of the following has the highest total cross-sectional area in the body?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arteries"
+        },
+        {
+          "key": "B",
+          "text": "Arterioles"
+        },
+        {
+          "key": "C",
+          "text": "Capillaries"
+        },
+        {
+          "key": "D",
+          "text": "Venules"
+        },
+        {
+          "key": "E",
+          "text": "Veins"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 雖然單一根微血管的管徑極小（約 7 μm），但全身微血管高度並聯分支、數量極為龐大，使其「總截面積（total cross-sectional area）」居所有血管之冠；依據連續方程式 $v = Q/A$，微血管的平均血流速度也因此最慢，有利於組織與血液間的氣體及物質交換。\n\n**各選項解析：**\n- **(A)** 錯誤。動脈分支較少，總截面積遠小於微血管，流速較快。\n- **(B)** 錯誤。小動脈為主要阻力調節部位，總截面積大於動脈但遠小於微血管。\n- **(C)** 正確。微血管網數量最龐大，總截面積在體循環中最大。\n- **(D)** 錯誤。小靜脈為微血管匯集後之血管，總截面積小於微血管。\n- **(E)** 錯誤。靜脈雖然容納最多總血量（約 61%，順應性最高），但總截面積遠小於微血管。\n\n**出處：** 112、115、116 學年度心血管生理學考古題（112.25、115.40、116.39；1112-生理-M13 共筆 p. 8–9；CV_lec_15 Slide 16）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Hemodynamics",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-021",
+      "question": "若血液黏滯係數（blood viscosity）增加時，最可能直接引起下列哪一改變？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "周邊總阻力（total peripheral resistance）增加"
+        },
+        {
+          "key": "B",
+          "text": "小動脈（arterioles）半徑增加"
+        },
+        {
+          "key": "C",
+          "text": "平均動脈壓（mean arterial pressure）下降"
+        },
+        {
+          "key": "D",
+          "text": "心搏量（stroke volume）增加"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據水力阻力公式（hydraulic resistance equation）$R = 8\\eta L / (\\pi r^4)$，血管阻力 $R$ 與流體黏滯係數 $\\eta$ 成正比；當血液黏滯度增加（例如紅血球增多導致血比容上升）時，會直接使周邊總阻力（total peripheral resistance, TPR）上升。\n\n**各選項解析：**\n- **(A)** 正確。阻力與血液黏滯度成正比，黏滯度上升直接導致周邊總阻力增加。\n- **(B)** 錯誤。血液黏滯度增加不會直接引起小動脈半徑擴張。\n- **(C)** 錯誤。周邊總阻力增加在心輸出量不變時會使平均動脈壓上升，而非下降。\n- **(D)** 錯誤。周邊阻力上升會提高左心室後負荷，傾向降低而非增加心搏量。\n\n**出處：** 112、114、115 學年度心血管生理學考古題（112.31、114.49、115.50；1112-生理-M13 共筆 p. 8–9；CV_lec_15 Slides 22、27；CV_lec_18 Slide 25）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Hemodynamics",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
 }
