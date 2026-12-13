@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T16:45:42.277Z",
+  "updatedAt": "2026-12-13T16:55:52.447Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -5236,6 +5236,766 @@
       ],
       "sourceType": "past_exam",
       "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-022",
+      "question": "The pressure in a skeletal muscle capillary is 35 mm Hg at the arteriolar end and 14 mm Hg at the venular end. The interstitial pressure is 0 mm Hg. The colloid osmotic pressure is 25 mm Hg in the capillary and 1 mm Hg in the interstitium. The net force producing fluid movement across the capillary wall at its arteriolar end is",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 mm Hg out of the capillary"
+        },
+        {
+          "key": "B",
+          "text": "10 mm Hg into the capillary"
+        },
+        {
+          "key": "C",
+          "text": "11 mm Hg out of the capillary"
+        },
+        {
+          "key": "D",
+          "text": "11 mm Hg into the capillary"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據 Starling 淨過濾壓公式（Net Filtration Pressure, NFP）：$NFP = (P_c - P_{IF}) - (\\pi_p - \\pi_{IF})$。本題詢問「小動脈端（arteriolar end）」，代入數據：$P_c = 35\\text{ mmHg}$、$P_{IF} = 0\\text{ mmHg}$、$\\pi_p = 25\\text{ mmHg}$、$\\pi_{IF} = 1\\text{ mmHg}$，可得 $NFP = (35 - 0) - (25 - 1) = 35 - 24 = +11\\text{ mmHg}$。因數值為正，代表淨力量促使液體由微血管濾出至組織間隙（out of the capillary）。\n\n**各選項解析：**\n- **(A)** 錯誤。此為未扣除組織間隙膠體滲透壓（$\\pi_{IF} = 1\\text{ mmHg}$）所算出的誤算結果（$35 - 25 = 10\\text{ mmHg}$）。\n- **(B)** 錯誤。不僅數值未計入 $\\pi_{IF}$，方向也誤判為吸收（into the capillary）；若計算小靜脈端則為 $(14 - 0) - (25 - 1) = -10\\text{ mmHg}$（10 mmHg into the capillary），為典型看錯「動脈端／靜脈端」的陷阱。\n- **(C)** 正確。小動脈端淨過濾壓為 $(35 - 0) - (25 - 1) = +11\\text{ mmHg}$，促使液體向外濾出微血管。\n- **(D)** 錯誤。淨過濾壓為正值，代表淨移動方向為濾出（out of the capillary），而非吸收進入微血管。\n\n**出處：** 110、113、115、116、117、118 學年度心血管生理學考古題（110、113.1、115.43、116.41、117.28、118.14；1112-生理-M13 共筆 p. 24、27；CV_lec_17 Slide 27）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-023",
+      "question": "一位 40 歲男性，其心輸出量（cardiac output）為每分鐘 5 L，心跳速率每分鐘 72 次。若測得其全身周邊血管總阻力為 18 mmHg/L/min，假設其收縮壓為 130 毫米汞柱（mmHg），其舒張壓的值最接近多少 mmHg？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "70"
+        },
+        {
+          "key": "B",
+          "text": "80"
+        },
+        {
+          "key": "C",
+          "text": "90"
+        },
+        {
+          "key": "D",
+          "text": "100"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 首先依據歐姆定律計算平均動脈壓（MAP）：$MAP = CO \\times TPR = 5\\text{ L/min} \\times 18\\text{ mmHg/(L/min)} = 90\\text{ mmHg}$。接著代入平均動脈壓近似公式 $MAP = DBP + \\frac{1}{3}(SBP - DBP) = \\frac{2}{3}DBP + \\frac{1}{3}SBP$，可得 $90 = \\frac{2}{3}DBP + \\frac{1}{3}(130)$，解得 $2DBP = 270 - 130 = 140$，故舒張壓 $DBP = 70\\text{ mmHg}$。\n\n**各選項解析：**\n- **(A)** 正確。由 $MAP = 90\\text{ mmHg}$ 與 $SBP = 130\\text{ mmHg}$ 推得 $DBP = (3 \\times 90 - 130) / 2 = 70\\text{ mmHg}$。\n- **(B)** 錯誤。若舒張壓為 80 mmHg，則 $MAP = 80 + (130 - 80)/3 \\approx 96.7\\text{ mmHg}$，與 $5 \\times 18 = 90\\text{ mmHg}$ 不符。\n- **(C)** 錯誤。90 mmHg 是該名男性的平均動脈壓（MAP），並非舒張壓（DBP）。\n- **(D)** 錯誤。若舒張壓為 100 mmHg，則 $MAP = 100 + (130 - 100)/3 = 110\\text{ mmHg}$，遠高於計算值。\n\n**出處：** 116、117 學年度心血管生理學考古題（116.44、117.29；1112-生理-M13 共筆 p. 13、24、27；CV_lec_15 Slide 22；CV_lec_17 Slide 12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-024",
+      "question": "下列何者不會導致周邊／腹腔靜脈壓（venous pressure）之增加？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "靜脈的順應性（venous compliance）增加"
+        },
+        {
+          "key": "B",
+          "text": "投射至靜脈的交感神經活性（sympathetic activity）增加"
+        },
+        {
+          "key": "C",
+          "text": "吸氣活動（inspiration movements）"
+        },
+        {
+          "key": "D",
+          "text": "全身血量（blood volume）增加"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 順應性定義為 $C = \\Delta V / \\Delta P$，代表血管容納血液而壓力不劇烈上升的能力。若靜脈順應性增加（血管更易擴張、靜脈張力下降），在相同血量下靜脈內壓力反而會下降，不會導致靜脈壓上升。相對地，講義列出促使周邊／腹腔靜脈壓上升進而促進靜脈回流的四大因子為：交感神經支配靜脈（venoconstriction）、總血量上升、骨骼肌幫浦與吸氣運動（吸氣時橫膈下降使腹腔壓上升、胸內壓下降）。\n\n**各選項解析：**\n- **(A)** 正確。靜脈順應性增加代表血管更容易擴張儲血，會使靜脈壓下降而非上升。\n- **(B)** 錯誤。交感神經活化使靜脈平滑肌收縮（降低順應性、提高靜脈張力），直接提高靜脈壓與靜脈回流。\n- **(C)** 錯誤。吸氣時橫膈下移壓迫腹腔使腹腔靜脈壓升高，同時胸腔負壓擴大，共同形成驅動靜脈回流的壓力梯度（對應講義第 33 頁四大因子之一）。\n- **(D)** 錯誤。全身總血量增加會使靜脈腔室充盈量上升，直接提高靜脈壓。\n\n**出處：** 116、117 學年度心血管生理學考古題（116.49、117.30、117.31；1112-生理-M13 共筆 p. 24、27；1117-生理-M23 共筆 p. 31、33；CV_lec_17 Slide 33）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-025",
+      "question": "Which of the following statements is correct?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "The myogenic response refers to the ability of vascular smooth muscle to dilate in response to an increase in arterial blood pressure."
+        },
+        {
+          "key": "B",
+          "text": "The myogenic response refers to the ability of vascular smooth muscle to constrict in response to an increase in arterial blood pressure."
+        },
+        {
+          "key": "C",
+          "text": "The myogenic response refers to the ability of vascular smooth muscle to constrict in response to an increase in sympathetic activity."
+        },
+        {
+          "key": "D",
+          "text": "The myogenic response refers to the ability of vascular smooth muscle to constrict in response to a decrease in arterial blood pressure."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 肌源性反應（myogenic response）為血管平滑肌本身的內源性自動調節（autoregulation）機制，與內皮細胞或交感神經無關：當動脈灌流壓或跨壁壓（transmural pressure）升高使血管壁被拉扯時，血管平滑肌會「主動收縮」使管徑縮小、阻力增加，以維持組織血流量恆定並保護下游微血管。\n\n**各選項解析：**\n- **(A)** 錯誤。血壓升高時肌源性反應是引起血管平滑肌「收縮（constrict）」，而非舒張（dilate）。\n- **(B)** 正確。動脈壓升高導致跨壁壓上升時，血管平滑肌主動收縮以維持血流恆定，即為肌源性反應。\n- **(C)** 錯誤。交感神經活性增加引起的血管收縮屬於外源性神經調控（extrinsic neural control），並非內源性的肌源性反應。\n- **(D)** 錯誤。動脈血壓下降時，管壁牽張減少，血管平滑肌會「舒張」以降低阻力並恢復血流，而非收縮。\n\n**出處：** 116、117 學年度心血管生理學考古題（116.52、117.32；1112-生理-M13 共筆 p. 24、28；1117-生理-M23 共筆 p. 12–13；CV_lec_18 Slides 6–7）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-026",
+      "question": "Which of the following does not regulate pulse pressure?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "heart rate"
+        },
+        {
+          "key": "B",
+          "text": "arterial compliance"
+        },
+        {
+          "key": "C",
+          "text": "stroke volume"
+        },
+        {
+          "key": "D",
+          "text": "speed of ejection of stroke volume"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 脈壓（pulse pressure = 收縮壓 − 舒張壓）主要由三個直接因子決定（CV_lec_17 Slide 12）：(1) 心搏量（stroke volume, SV，成正比）、(2) 心搏量射出速度（speed of ejection of stroke volume，成正比）、(3) 動脈順應性（arterial compliance，成反比）。心率（heart rate）主要透過 $CO = HR \\times SV$ 決定心輸出量與平均動脈壓，並非講義定義之脈壓直接決定因子。\n\n**各選項解析：**\n- **(A)** 正確。心率不屬於決定脈壓的三大直接因子（SV、射血速度、動脈順應性）。\n- **(B)** 錯誤。動脈順應性越低（動脈越僵硬），相同心搏量造成的動脈壓升幅越大，脈壓顯著增加。\n- **(C)** 錯誤。心搏量增加會使單次收縮進入動脈樹的血量增量變大，直接增加脈壓。\n- **(D)** 錯誤。射血速度越快，單位時間內湧入大動脈的血液來不及流向周邊，使收縮壓峰值與脈壓上升。\n\n**出處：** 116、117、118 學年度心血管生理學考古題（116.40、117.20、118.12；1112-生理-M13 共筆 p. 25、28；CV_lec_17 Slides 12、16–18）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-027",
+      "question": "Vascular smooth muscle can directly respond to changes in pressure. This type of control is called",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metabolic"
+        },
+        {
+          "key": "B",
+          "text": "Extrinsic"
+        },
+        {
+          "key": "C",
+          "text": "Vasogenic"
+        },
+        {
+          "key": "D",
+          "text": "Myogenic"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 血管平滑肌直接感應血管內壓力（跨壁壓 transmural pressure）變化而產生收縮或舒張反應的內源性調節機制，稱為肌源性調控（myogenic regulation / myogenic response）。實驗顯示即使移除血管內皮細胞，此反應仍完整保留。\n\n**各選項解析：**\n- **(A)** 錯誤。代謝性調控（metabolic regulation）是由局部組織缺氧或代謝產物（如 adenosine、CO2、H+、K+）累積所驅動的血管舒張。\n- **(B)** 錯誤。外源性調控（extrinsic control）係指來自血管外部的神經（交感／副交感）與體液荷爾蒙調節，而非血管平滑肌對壓力的直接反應。\n- **(C)** 錯誤。Vasogenic 並非本課程周邊血流調控分類中之標準術語。\n- **(D)** 正確。血管平滑肌對跨壁壓變化的直接反應稱為肌源性（myogenic）調控。\n\n**出處：** 108、111、112、113、114、115、118 學年度心血管生理學考古題（108.44、111.22、112.24、113.24、114.39、115.39、118.15；1112-生理-M13 共筆 p. 25、28；1117-生理-M23 共筆 p. 11、13；CV_lec_18 Slides 5、7）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-028",
+      "question": "收縮壓（systolic pressure）為 148 mmHg、舒張壓（diastolic pressure）為 82 mmHg，其平均動脈壓（mean arterial blood pressure）為多少 mmHg？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "66"
+        },
+        {
+          "key": "B",
+          "text": "104"
+        },
+        {
+          "key": "C",
+          "text": "115"
+        },
+        {
+          "key": "D",
+          "text": "133"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 由於靜止心率下心室舒張期約佔心動週期的 2/3、收縮期約佔 1/3，平均動脈壓近似公式為：$MAP = DBP + \\frac{1}{3}(SBP - DBP)$。先求脈壓 $PP = 148 - 82 = 66\\text{ mmHg}$，再代入得 $MAP = 82 + \\frac{1}{3} \\times 66 = 82 + 22 = 104\\text{ mmHg}$。\n\n**各選項解析：**\n- **(A)** 錯誤。66 mmHg 是脈壓（$148 - 82 = 66$），並非平均動脈壓。\n- **(B)** 正確。$82 + \\frac{1}{3}(148 - 82) = 104\\text{ mmHg}$。\n- **(C)** 錯誤。115 mmHg 為收縮壓與舒張壓的單純算術平均 $(148 + 82)/2$，忽略了舒張期時間較長的生理事實。\n- **(D)** 錯誤。數值明顯高於公式計算結果。\n\n**出處：** 111、112、113、114、115 學年度心血管生理學考古題（111.29、112.27、113.27、114.41、115.42；1112-生理-M13 共筆 p. 25、28；CV_lec_17 Slides 11–12）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-029",
+      "question": "下列何者最有可能引起血壓下降？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "活化小動脈血管平滑肌的腎上腺素 β1 型受器（β1 adrenergic receptors）"
+        },
+        {
+          "key": "B",
+          "text": "開啟小動脈血管平滑肌細胞上的鈣離子通道（calcium channel）"
+        },
+        {
+          "key": "C",
+          "text": "增加小動脈的一氧化氮（NO）含量"
+        },
+        {
+          "key": "D",
+          "text": "活化血管張力素轉換酶（angiotensin-converting enzyme）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 一氧化氮（nitric oxide, NO）由血管內皮細胞將 L-arginine 催化合成並擴散至血管平滑肌細胞，活化鳥苷酸環化酶（guanylyl cyclase）使胞內 cGMP 上升，引發小動脈平滑肌舒張，進而降低周邊總阻力（TPR）與平均動脈壓。\n\n**各選項解析：**\n- **(A)** 錯誤。引起骨骼肌與肝臟小動脈舒張的是 β2 腎上腺素受器；β1 受器主要分布於心臟（增加心率與心肌收縮力）及腎臟近腎絲球細胞（刺激腎素釋放），活化 β1 會使血壓上升而非下降。\n- **(B)** 錯誤。開啟血管平滑肌細胞膜上的 Ca2+ 通道會使胞內 Ca2+ 上升，結合 calmodulin 活化 MLCK 導致小動脈收縮、周邊阻力與血壓上升。\n- **(C)** 正確。小動脈 NO 增加可透過 cGMP 路徑促使血管平滑肌舒張、降低周邊阻力，最可能引起血壓下降。\n- **(D)** 錯誤。活化血管張力素轉換酶（ACE）會將 angiotensin I 轉化為強效血管收縮素 angiotensin II，並促進醛固酮分泌，導致血壓上升。\n\n**出處：** 117 學年度心血管生理學考古題（117.32；1112-生理-M13 共筆 p. 25、28；CV_lec_17 Slides 24–25；CV_lec_18 Slide 4；CV_lec_19 Slide 32）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-030",
+      "question": "關於脈搏壓（pulse pressure）的敘述，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "收縮壓（systolic pressure）增加時，脈搏壓一定會增加"
+        },
+        {
+          "key": "B",
+          "text": "脈搏壓的大小與動脈的順應性（compliance）無關"
+        },
+        {
+          "key": "C",
+          "text": "脈搏壓可能因心搏量（stroke volume）增加而上升"
+        },
+        {
+          "key": "D",
+          "text": "脈搏壓可能因舒張壓（diastolic pressure）的上升而上升"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 脈搏壓（pulse pressure）定義為收縮壓減去舒張壓（$PP = SBP - DBP$），在動脈順應性不變的情況下，脈搏壓與心室每次收縮注入動脈樹的血量增量（主要由心搏量 stroke volume 決定）呈正比，因此心搏量增加可導致脈搏壓上升。\n\n**各選項解析：**\n- **(A)** 錯誤。若收縮壓與舒張壓同時上升相同幅度（或舒張壓升幅更大），兩者差值（脈搏壓）不一定會增加。\n- **(B)** 錯誤。脈搏壓與動脈順應性呈明顯負相關（順應性越低、血管越硬，脈搏壓越大）。\n- **(C)** 正確。心搏量是影響脈搏壓的三大因子之一，心搏量增加會使脈搏壓上升。\n- **(D)** 錯誤。在收縮壓不變的前提下，舒張壓單獨上升會使 $SBP - DBP$ 縮小，導致脈搏壓下降而非上升。\n\n**出處：** 112、113、114、115 學年度心血管生理學考古題（112.35、113.35、114.47、115.47；1112-生理-M13 共筆 p. 25–26、28–29；CV_lec_17 Slides 12、16–18）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-031",
+      "question": "正常情況下，下列何者所含的血液容積最大？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心臟"
+        },
+        {
+          "key": "B",
+          "text": "動脈"
+        },
+        {
+          "key": "C",
+          "text": "靜脈"
+        },
+        {
+          "key": "D",
+          "text": "微血管"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 靜脈與小靜脈（veins and venules）屬於容量血管（capacitance vessels），其順應性約為動脈的 19–20 倍，在靜止狀態下體循環靜脈與小靜脈容納全身約 61% 的血液容積，為各循環腔室中最大者。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟約佔全身血液容積的 9%。\n- **(B)** 錯誤。體循環動脈約佔全身血液容積的 11%。\n- **(C)** 正確。體循環靜脈與小靜脈順應性最高，含全身約 61% 的血液容積，居所有血管之冠。\n- **(D)** 錯誤。體循環小動脈與微血管合計僅約佔全身血液容積的 7%（微血管總截面積最大，但總容積遠小於靜脈）。\n\n**出處：** 114、115 學年度心血管生理學考古題（114.54、115.51；1112-生理-M13 共筆 p. 26、29；CV_lec_17 Slide 31）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Vascular System",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-032",
+      "question": "下列有關小動脈（arterioles）調控之敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "骨骼肌的小動脈管壁平滑肌收縮僅受 β-腎上腺受器（β-adrenergic receptor）調控。"
+        },
+        {
+          "key": "B",
+          "text": "腎上腺素與血管的 α-腎上腺受器（α-adrenergic receptor）結合後會使小動脈血管擴張。"
+        },
+        {
+          "key": "C",
+          "text": "增加副交感神經對血管平滑肌的刺激，會使小動脈血管收縮。"
+        },
+        {
+          "key": "D",
+          "text": "若供應某器官之血流下降，此器官的小動脈可能發生擴張現象。"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 當供應某器官之動脈灌流壓或血流下降時，會引發血流自動調節（flow autoregulation）：一方面局部組織氧氣下降、代謝產物（adenosine、CO2、H+、K+）累積，另一方面血管壁牽張減少（肌源性反應減弱），兩者共同促使該器官小動脈平滑肌舒張、降低阻力，使血流量恢復趨近正常。\n\n**各選項解析：**\n- **(A)** 錯誤。骨骼肌小動脈平滑肌同時具有 α 與 β 腎上腺素受器，且引起血管「收縮」的是 α 受器（β 受器為舒張）。\n- **(B)** 錯誤。腎上腺素結合血管 α-腎上腺素受器會引起平滑肌收縮（vasoconstriction），而非擴張。\n- **(C)** 錯誤。大部分周邊阻力血管缺乏顯著副交感支配，且膽鹼性或副交感神經作用（如經內皮釋放 NO）係引起血管舒張而非收縮。\n- **(D)** 正確。器官血流下降時可藉由血流自動調節（代謝物堆積與肌源性舒張）使小動脈擴張以代償性增加灌流。\n\n**出處：** 114、115、117 學年度心血管生理學考古題（114.51、115.53、117.36；1112-生理-M13 共筆 p. 26、29；1117-生理-M23 共筆 p. 12–13；CV_lec_18 Slides 9、13–14）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-033",
+      "question": "Which of the following is NOT a regulatory mechanism of peripheral blood flow?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Myogenic regulation"
+        },
+        {
+          "key": "B",
+          "text": "Metabolic regulation"
+        },
+        {
+          "key": "C",
+          "text": "Endothelium-mediated regulation"
+        },
+        {
+          "key": "D",
+          "text": "Rate regulation"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據講義分類（CV_lec_18 Slide 5），周邊血流調節（Regulation of Peripheral Blood Flow）的內源性控制（intrinsic control）包含三大機制：(1) 自動調節與肌源性調控（autoregulation and myogenic regulation）、(2) 內皮媒介調控（endothelium-mediated regulation）、(3) 代謝調控（metabolic regulation）。相對地，頻率誘發調節（rate-induced regulation / rate regulation）屬於「心肌表現（myocardial performance）」的內源性調控機制，而非周邊血管血流調控機制。\n\n**各選項解析：**\n- **(A)** 錯誤。肌源性調控為周邊血流三大內源性控制機制之一。\n- **(B)** 錯誤。代謝調控（主動性充血、反應性充血等）為周邊血流三大內源性控制機制之一。\n- **(C)** 錯誤。內皮細胞感應剪力釋放 NO 調節管徑，為周邊血流三大內源性控制機制之一。\n- **(D)** 正確。Rate regulation（頻率誘發調節）屬於心肌收縮力的內源性調控（CV_lec_15 Slides 2、4），並非周邊血管血流調控機制。\n\n**出處：** 110、111、113、114、115、117、118 學年度心血管生理學考古題（110.30、111.33、113.36、114.48、115.48、117.34、118.16；1112-生理-M13 共筆 p. 26、29；1117-生理-M23 共筆 p. 11、13；CV_lec_15 Slide 2；CV_lec_18 Slide 5）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1112-M13 / 1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-034",
+      "question": "Regarding effects of epinephrine on vessels, which of the following statements is correct? It stimulates adrenergic",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "α receptors to produce constriction and β receptors to produce dilation."
+        },
+        {
+          "key": "B",
+          "text": "α receptors to produce dilation and β receptors to produce constriction."
+        },
+        {
+          "key": "C",
+          "text": "both α and β receptors to produce dilation."
+        },
+        {
+          "key": "D",
+          "text": "both α and β receptors to produce constriction."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 腎上腺素（epinephrine）對血管平滑肌的效應取決於受器種類與濃度（CV_lec_18 Slides 13–14）：刺激 α-腎上腺素受器引起血管收縮（vasoconstriction）；刺激 β-腎上腺素受器（主要為骨骼肌與肝臟小動脈之 β2 受器）則引起血管舒張（vasodilation）。在骨骼肌小動脈中，因 β 受器對腎上腺素親和力較高，低濃度腎上腺素以舒張為主，高濃度則活化 α 受器轉為收縮。\n\n**各選項解析：**\n- **(A)** 正確。α 受器媒介血管收縮，β 受器媒介血管舒張。\n- **(B)** 錯誤。將 α 與 β 受器的血管效應顛倒。\n- **(C)** 錯誤。α 受器活化係引起血管收縮而非舒張。\n- **(D)** 錯誤。β 受器活化係引起血管舒張而非收縮。\n\n**出處：** 108、110、113 學年度心血管生理學考古題（108.48、110.24、113.32；1117-生理-M23 共筆 p. 12–13；CV_lec_18 Slides 13–14）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-035",
+      "question": "若完全切除動物的感壓接受器（baroreceptor）神經路徑，下列何者最符合切除後短期內平均動脈壓的變化？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "顯著升高"
+        },
+        {
+          "key": "B",
+          "text": "顯著下降"
+        },
+        {
+          "key": "C",
+          "text": "先降後升"
+        },
+        {
+          "key": "D",
+          "text": "完全不受影響"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 正常血壓下，頸動脈竇與主動脈弓的感壓感受器持續發放傳入神經訊號至延腦孤束核（NTS），對血管運動中樞（RVLM 交感輸出）施以持續性的張力性抑制（tonic inhibition）。若完全切除感壓感受器神經路徑，中樞突然喪失所有傳入放電（等效於偵測到極低血壓），解除對交感中樞的抑制並降低迷走活性，導致短期內交感神經大量放電、心率與周邊阻力急劇上升，平均動脈壓顯著升高（類似講義第 20 頁阻尼脈壓使竇神經放電驟降後平均動脈壓升高之機制）。\n\n**各選項解析：**\n- **(A)** 正確。失去感壓感受器的張力性抑制訊號後，短期內交感興奮占絕對優勢，平均動脈壓顯著升高。\n- **(B)** 錯誤。感壓感受器傳入放電減少會誘發升壓反射，而非導致血壓下降。\n- **(C)** 錯誤。切除神經路徑後立即解除對交感血管運動中樞的抑制，血壓直接升高而非先降後升。\n- **(D)** 錯誤。感壓反射負責短期血壓穩定，切除後短期內血壓會顯著升高且波動幅度大增（長期則由腎臟體液機制將平均值拉回，但短期必顯著升高）。\n\n**出處：** 114 學年度心血管生理學考古題（114.53；1117-生理-M23 共筆 p. 12–13；CV_lec_18 Slides 18、20–21）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Regulation of Arterial Pressure",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-036",
+      "question": "Which of the following would NOT cause a change in mean circulatory filling pressure (Pmc) on a vascular function curve?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blood volume"
+        },
+        {
+          "key": "B",
+          "text": "Venomotor tone"
+        },
+        {
+          "key": "C",
+          "text": "Blood reservoir"
+        },
+        {
+          "key": "D",
+          "text": "Peripheral resistance"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 平均循環充盈壓（mean circulatory pressure, $P_{mc}$）係指心臟停止跳動、心輸出量與血流皆為零（$CO = 0$）時，整個循環系統達成靜態平衡的壓力（正常約 7 mmHg）。由於此時沒有血流通過阻力血管（小動脈），周邊阻力（peripheral resistance）對靜態壓力毫無影響，僅會改變血管功能曲線的斜率（繞著相同的 $P_{mc}$ 截距旋轉）；唯有總血量、靜脈張力與血液儲庫動員會改變血管充盈程度，使 $P_{mc}$ 改變並造成曲線平行移動。\n\n**各選項解析：**\n- **(A)** 錯誤。輸血增加血量會使 $P_{mc}$ 上升、失血減少血量會使 $P_{mc}$ 下降（血管功能曲線平行移動）。\n- **(B)** 錯誤。靜脈張力（venomotor tone）增加會將非壓力容積轉為有效循環血量，使 $P_{mc}$ 上升，效果與輸血類似。\n- **(C)** 錯誤。皮膚、肝、肺、脾等血液儲庫（blood reservoirs）發生顯著靜脈收縮時會釋放儲血至循環，直接提高 $P_{mc}$。\n- **(D)** 正確。周邊阻力不改變總血量與靜脈容積分布，當 $CO = 0$ 時無血流通過阻力，因此不會改變 $P_{mc}$。\n\n**出處：** 117、118 學年度心血管生理學考古題（117.38、118.17；1117-生理-M23 共筆 p. 30、32；CV_lec_19 Slides 8、10–13）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-037",
+      "question": "In response to hemorrhage, which of the following is not a negative feedback mechanism?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "the baroreceptor reflex"
+        },
+        {
+          "key": "B",
+          "text": "release of endogenous vasoconstrictor substances"
+        },
+        {
+          "key": "C",
+          "text": "Renal conservation of salt and water"
+        },
+        {
+          "key": "D",
+          "text": "CNS depression"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 失血後的負回饋代償機制（negative feedback mechanisms，旨在拉回血壓，CV_lec_19 Slide 27）包含六項：1. 感壓感受器反射、2. 化學感受器反射、3. 腦缺血反應（BP < 40 mmHg 活化交感腎上腺系統）、4. 組織液再吸收、5. 內源性血管收縮物質釋放、6. 腎臟保留鹽分與水分。相對地，中樞神經系統抑制（CNS depression）屬於「正回饋惡化機制」（CV_lec_19 Slide 33），嚴重且長期的腦部低灌流使中樞血管運動神經元衰竭、交感張力崩解，反而使血壓進一步暴跌進入失血性休克。\n\n**各選項解析：**\n- **(A)** 錯誤。感壓感受器反射為最快速的短期負回饋代償機制。\n- **(B)** 錯誤。釋放內源性血管收縮物質（如 vasopressin、angiotensin II、catecholamines）可提升周邊阻力，屬於負回饋機制。\n- **(C)** 錯誤。腎臟透過 RAAS 與醛固酮保留水鈉以回復血容量，屬於長期負回饋機制。\n- **(D)** 正確。CNS depression 為失血性休克的五大正回饋惡化機制之一，會加速循環衰竭。\n\n**出處：** 108、110、111、112、113、114 學年度心血管生理學考古題（108.41、110.17、111.21、112.22、113.22、114.37；1117-生理-M23 共筆 p. 30、32；CV_lec_19 Slides 27、33）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-038",
+      "question": "Hemorrhage（大出血）所引起的 positive feedback mechanisms 中不包括",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alkalosis"
+        },
+        {
+          "key": "B",
+          "text": "Cardiac failure"
+        },
+        {
+          "key": "C",
+          "text": "Inadequate cerebral blood flow"
+        },
+        {
+          "key": "D",
+          "text": "Aberration of blood clotting"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 大出血進入不可逆失血性休克的正回饋機制（positive feedback mechanisms，CV_lec_19 Slide 33）包含五項：1. 心衰竭（cardiac failure）、2. 酸血症（acidosis，而非鹼血症 alkalosis）、3. 中樞神經抑制（CNS depression，源於腦血流不足 inadequate cerebral blood flow）、4. 凝血異常（aberrations of blood clotting，早期高凝、晚期低凝）、5. 網狀內皮系統抑制（depression of RES）。嚴重失血因組織缺氧、無氧代謝產生乳酸與腎臟排酸功能下降，導致的是「酸血症（acidosis）」而非鹼血症（alkalosis）。\n\n**各選項解析：**\n- **(A)** 正確。大出血導致組織缺氧與酸性代謝物累積，引發的是酸血症（acidosis），而非鹼血症（alkalosis）。\n- **(B)** 錯誤。心衰竭（冠狀動脈低灌流造成心肌收縮力惡化）是正回饋機制之一。\n- **(C)** 錯誤。嚴重腦血流不足引發中樞神經抑制（CNS depression），屬於正回饋機制之一。\n- **(D)** 錯誤。凝血機能異常（hypercoagulability 與後續消耗性 hypocoagulability）屬於正回饋機制之一。\n\n**出處：** 113 學年度心血管生理學考古題（113.39；1117-生理-M23 共筆 p. 30、32；CV_lec_19 Slides 33–35）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-039",
+      "question": "Which of the following does not dilate arterioles in the skin?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase body temperature"
+        },
+        {
+          "key": "B",
+          "text": "Epinephrine"
+        },
+        {
+          "key": "C",
+          "text": "Bradykinin"
+        },
+        {
+          "key": "D",
+          "text": "Substance P"
+        },
+        {
+          "key": "E",
+          "text": "Vasopressin"
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "explanation": "**正確答案機制：** 血管加壓素（vasopressin / AVP）是全身強效且單純的血管收縮素（vasoconstrictor），透過血管平滑肌 V1 受器引起小動脈強烈收縮，不會舒張皮膚小動脈。（註：依 CV_lec_17 Slide 25 Table 31-3，epinephrine 在骨骼肌與肝臟小動脈透過 β2 受器引起舒張，但在皮膚小動脈實以 α 受器收縮為主；惟 108 學年度原考題與共筆官方答案將純收縮因子 (E) Vasopressin 列為標準答案，應考時請留意此題原答案鍵為 E。）\n\n**各選項解析：**\n- **(A)** 錯誤。體溫或局部溫度上升會促使皮膚小動脈擴張以利散熱。\n- **(B)** 錯誤。在共筆與原題架構中，腎上腺素具 β-腎上腺素受器舒張小動脈之能力，故原題未選為「純不舒張」之答案（但生理細節上須知其於皮膚以 α 收縮為主、僅於骨骼肌與肝臟以 β2 舒張）。\n- **(C)** 錯誤。緩激肽（bradykinin，屬 kinins，汗腺活化時於皮膚局部生成）為強效血管舒張物質，可顯著擴張皮膚小動脈。\n- **(D)** 錯誤。P 物質（Substance P）列於講義 Table 31-3 之血管舒張因子，可引起皮膚等組織小動脈擴張。\n- **(E)** 正確。血管加壓素（vasopressin）為強效血管收縮荷爾蒙，絕不會舒張皮膚小動脈。\n\n**出處：** 108 學年度心血管生理學考古題（108.57；1117-生理-M23 共筆 p. 30、32；CV_lec_17 Slide 25；CV_lec_19 Slide 23）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-040",
+      "question": "During exercise, all of the following occur except",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "increased stroke volume"
+        },
+        {
+          "key": "B",
+          "text": "increased cardiac rate"
+        },
+        {
+          "key": "C",
+          "text": "shunting of blood from visceral organs to skeletal muscle and heart"
+        },
+        {
+          "key": "D",
+          "text": "increased vasoconstriction of coronary arteries"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 運動時心肌代謝需求與耗氧量劇增，冠狀動脈會因局部代謝性血管舒張（active hyperemia，如 adenosine、低 O2、高 CO2 等）而顯著「舒張（vasodilation）」，使冠狀動脈血流量增加以滿足心肌需求，絕非發生冠狀動脈收縮（vasoconstriction）。\n\n**各選項解析：**\n- **(A)** 錯誤。運動時靜脈回流增加（肌肉幫浦與靜脈收縮）加上交感正性肌力作用，使心搏量（stroke volume）上升。\n- **(B)** 錯誤。運動中樞與肌源反射抑制迷走神經、活化交感神經，使心率（cardiac rate）顯著上升。\n- **(C)** 錯誤。交感神經使內臟與非活動肌肉血管收縮，而活動骨骼肌與心肌因強烈局部代謝產物舒張血管，將血流重新分配至骨骼肌與心臟。\n- **(D)** 正確。運動時冠狀動脈應發生代謝性舒張以增加心肌供氧，不會出現冠狀動脈收縮增強。\n\n**出處：** 110 學年度心血管生理學考古題（110.19；1117-生理-M23 共筆 p. 31–32；CV_lec_19 Slides 21–24）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-041",
+      "question": "For regulation of arterial blood pressure, which of the following mechanisms may take several hours to be fully activated?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "chemoreceptors reflex"
+        },
+        {
+          "key": "B",
+          "text": "baroreceptors reflex"
+        },
+        {
+          "key": "C",
+          "text": "renal body fluid"
+        },
+        {
+          "key": "D",
+          "text": "central ischemia responses"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據血壓調控機制時間軸圖（CV_lec_19 Slide 37），神經反射機制（感壓感受器反射、化學感受器反射、中樞神經缺血反應）皆在血壓驟變後「數秒至數分鐘內」迅速啟動達峰值；相對地，腎臟-體液血壓控制系統（renal-blood volume pressure control，含醛固酮留水留鈉）需耗時「數小時至數天」才會完全啟動，但具備近乎無限大的回饋增益（infinite feedback gain），負責長期血壓恆定。\n\n**各選項解析：**\n- **(A)** 錯誤。化學感受器反射在數秒至 1–2 分鐘內即快速啟動達最大增益。\n- **(B)** 錯誤。感壓感受器反射是最快速的短期調控機制，在數秒內即達最大反應。\n- **(C)** 正確。腎臟體液調控機制啟動緩慢，需數小時至數日方完全發揮長期調控作用。\n- **(D)** 錯誤。中樞神經缺血反應（CNS ischemic response）於嚴重低血壓後 15–30 秒內即迅速啟動並於數分鐘內達高峰。\n\n**出處：** 116 學年度心血管生理學考古題（116.53；1117-生理-M23 共筆 p. 31–32；CV_lec_18 Slide 21；CV_lec_19 Slide 37）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-past-042",
+      "question": "若因車禍而失血（hemorrhage）約 20% 血量，在身體啟動代償機制（reflex compensations）後，下列何者最可能比失血前增高？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心搏量（stroke volume）"
+        },
+        {
+          "key": "B",
+          "text": "心輸出量（cardiac output）"
+        },
+        {
+          "key": "C",
+          "text": "血管周邊總阻力（total peripheral resistance）"
+        },
+        {
+          "key": "D",
+          "text": "平均動脈壓（mean arterial pressure）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 失血 20% 導致總血量、靜脈回流與舒張末期容積下降，心搏量（SV）與心輸出量（CO）皆下降，使平均動脈壓（MAP）降低。感壓感受器放電減少引發強烈交感神經興奮，透過大量收縮周邊小動脈使「血管周邊總阻力（TPR）」與心率（HR）上升至「高於失血前基線」，以 $MAP = CO \\times TPR$ 盡力將血壓拉回趨近正常（但因屬負回饋代償，SV、CO 與 MAP 皆難以超過失血前水準）。\n\n**各選項解析：**\n- **(A)** 錯誤。總血量減少 20% 使前負荷明顯下降，即使交感增強心肌收縮力，心搏量仍低於失血前。\n- **(B)** 錯誤。心輸出量雖經反射性心率上升而部分回升，但仍低於或僅趨近失血前水準，不會比失血前更高。\n- **(C)** 正確。交感神經強烈刺激小動脈收縮及內源性縮血管荷爾蒙（如 vasopressin、angiotensin II）釋放，使周邊總阻力顯著高於失血前。\n- **(D)** 錯誤。負回饋代償機制的誤差修正只能將平均動脈壓拉回趨近正常值，不會超調至高於失血前的正常血壓。\n\n**出處：** 114 學年度心血管生理學考古題（114.52；1117-生理-M23 共筆 p. 31、33；CV_lec_19 Slides 25、36）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "Integrative Control of Circulation",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
