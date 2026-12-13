@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T12:47:05.128Z",
+  "updatedAt": "2026-12-13T12:58:25.910Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -3066,6 +3066,181 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
       "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-ai-20261212-ae2761",
+      "question": "檢視第一與第二咽弓肌肉衍生圖譜，圖中以黃色標記第一咽弓肌肉、粉紅色標記第二咽弓肌肉，其中「二腹肌（digastric muscle）」的前腹與後腹分別呈現不同顏色。若一名病患因胚胎期第一咽弓肌肉前驅細胞發育不全，下列哪一組肌肉構造最可能同時受損（同屬第一咽弓衍生）？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "二腹肌前腹（anterior belly of the digastric）、下頜舌骨肌（mylohyoid）、張鼓膜肌（tensor tympani）與張顎肌（tensor palatine）"
+        },
+        {
+          "key": "B",
+          "text": "二腹肌後腹（posterior belly of the digastric）、莖突舌骨肌（stylohyoid）、鐙骨肌（stapedius）與頰肌（buccinator）"
+        },
+        {
+          "key": "C",
+          "text": "顳肌（temporalis）、咬肌（masseter）、提腭肌（levator palatine）與環甲肌（cricothyroid）"
+        },
+        {
+          "key": "D",
+          "text": "二腹肌前腹（anterior belly of the digastric）、莖突咽肌（stylopharyngeus）、耳肌（auricular）與口輪匝肌（orbicularis oris）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：依據第一咽弓肌肉衍生物與圖譜（Page 14 圖 B），黃色標記代表第一咽弓肌肉，包含咀嚼肌群（顳肌 temporalis、咬肌 masseter、翼肌 pterygoids）、二腹肌前腹（anterior belly of the digastric）、下頜舌骨肌（mylohyoid）、張鼓膜肌（tensor tympani）與張顎肌（tensor palatine）。圖 B 清楚顯示二腹肌前腹為黃色（第一咽弓），而後腹為粉紅色（第二咽弓）。\n\n【逐項誤選項排除】：\n- (B) 錯誤：二腹肌後腹、莖突舌骨肌、鐙骨肌與頰肌皆為圖 B 中粉紅色標記的第二咽弓衍生肌肉（由面神經支配），並非第一咽弓來源。\n- (C) 錯誤：顳肌與咬肌雖屬第一咽弓肌肉，但提腭肌（levator palatine）與環甲肌（cricothyroid）屬於第四咽弓衍生肌肉（Page 19）。\n- (D) 錯誤：僅二腹肌前腹為第一咽弓肌肉；莖突咽肌為圖 B 藍色標記的第三咽弓肌肉（Page 18），耳肌與口輪匝肌則為粉紅色標記的第二咽弓肌肉（Page 17）。\n\n出處：Page 14, 17, 18, 19",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:19:32.108Z"
+    },
+    {
+      "id": "q-ai-20261212-53e599",
+      "question": "依據第一咽弓神經支配與顏面感覺分佈，關於第一咽弓衍生的顏面真皮感覺與肌肉運動神經支配，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一咽弓肌肉的運動支配與顏面真皮的感覺支配皆完全由三叉神經下頜支（V3）單獨負責"
+        },
+        {
+          "key": "B",
+          "text": "顏面中段皮膚（圖 B 粉紅色區域）由上頜支（V2）支配感覺，下頜皮膚（圖 B 藍色區域）由下頜支（V3）支配感覺，且第一咽弓肌肉由 V3 支配運動"
+        },
+        {
+          "key": "C",
+          "text": "三叉神經眼神經支（V1）與上頜支（V2）共同負責第一咽弓衍生顏面真皮的感覺支配，而 V3 僅負責咀嚼肌運動"
+        },
+        {
+          "key": "D",
+          "text": "圖 C 顯示鼻腔、顎部與舌部黏膜皆源自第二咽弓（綠色標記），由面神經（VII）負責其一般體感覺支配"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據第一咽弓神經支配與顏面感覺分佈圖譜（Page 15），第一咽弓形成顏面真皮（dermis of the face），其皮膚感覺由三叉神經上頜支（V2，圖 B 粉紅色區域，涵蓋中臉部與上唇）與下頜支（V3，圖 B 藍色區域，涵蓋下頜與下唇）負責；而第一咽弓肌肉的運動神經支配則來自三叉神經下頜支（V3）。\n\n【逐項誤選項排除】：\n- (A) 錯誤：三叉神經下頜支（V3）僅負責第一咽弓肌肉運動與下臉部感覺，中臉部（粉紅色區域）皮膚感覺由上頜支（V2）負責。\n- (C) 錯誤：從圖 B 的顏色分佈可見，上臉部（眼神經支 V1 區域）未標記為第一咽弓真皮分佈區，第一咽弓顏面真皮的感覺支配僅由 V2 與 V3 提供。\n- (D) 錯誤：圖 C 中粉紅色（V2）與藍色（V3）標記顯示鼻腔、顎部與前部口腔／舌部黏膜感覺主要與第一咽弓三叉神經分支相關，綠色標記的第二咽弓（面神經 VII）並非鼻腔與顎部主要黏膜感覺來源。\n\n出處：Page 15",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:19:32.108Z"
+    },
+    {
+      "id": "q-ai-20261212-ccab87",
+      "question": "檢視第二咽弓軟骨（Reichert's cartilage）發育命運圖譜，若胎兒在發育過程中第二咽弓軟骨分化受阻，下列哪一組骨骼與韌帶構造最可能同時出現發育異常？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鎚骨（malleus）、砧骨（incus）與蝶下頜韌帶（sphenomandibular ligament）"
+        },
+        {
+          "key": "B",
+          "text": "鐙骨（stapes）、顳骨莖突（styloid process）、莖突舌骨韌帶（stylohyoid ligament）與舌骨小角（lesser cornu of hyoid bone）"
+        },
+        {
+          "key": "C",
+          "text": "鐙骨（stapes）、舌骨大角（greater cornu of hyoid bone）與甲狀軟骨（thyroid cartilage）"
+        },
+        {
+          "key": "D",
+          "text": "顳骨莖突（styloid process）、鎚骨前韌帶（anterior ligament of malleus）與舌骨體下半（lower part of body of hyoid bone）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據第二咽弓骨骼與軟骨圖譜（Page 16），第二咽弓又稱舌骨弓（hyoid arch），其軟骨為 Reichert's cartilage（圖 A 與圖 B 綠色標記），發育形成鐙骨（stapes）、顳骨莖突（styloid process of the temporal bone）、莖突舌骨韌帶（stylohyoid ligament），以及舌骨小角與舌骨體上半（lesser horn and upper part of the body of hyoid bone）。\n\n【逐項誤選項排除】：\n- (A) 錯誤：鎚骨、砧骨與蝶下頜韌帶在圖 B 中呈淡黃／粉紅虛線區相關之第一咽弓（Meckel's cartilage）衍生物，而非第二咽弓軟骨。\n- (C) 錯誤：鐙骨雖屬第二咽弓，但舌骨大角為第三咽弓軟骨（棕色）衍生，甲狀軟骨則為第四與第六咽弓軟骨（藍色）融合形成。\n- (D) 錯誤：顳骨莖突源自第二咽弓，但鎚骨前韌帶源自第一咽弓（Meckel's cartilage），舌骨體下半則源自第三咽弓軟骨。\n\n出處：Page 16, 18, 19",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:19:32.108Z"
+    },
+    {
+      "id": "q-ai-20261212-e84634",
+      "question": "根據第三咽弓發育圖譜，舌骨（hyoid bone）在胚胎發育上具有雙重咽弓來源。若某病患因第三咽弓衍生物發育異常而出現吞嚥時咽部上提障礙，下列關於其受損肌肉、神經支配與該軟骨衍生構造的配對，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "莖突咽肌（stylopharyngeus）；舌咽神經（glossopharyngeal nerve）；舌骨大角與舌骨體下半"
+        },
+        {
+          "key": "B",
+          "text": "莖突舌骨肌（stylohyoid）；面神經（facial nerve）；舌骨小角與舌骨體上半"
+        },
+        {
+          "key": "C",
+          "text": "莖突咽肌（stylopharyngeus）；迷走神經上喉支（superior laryngeal nerve）；舌骨大角與甲狀軟骨"
+        },
+        {
+          "key": "D",
+          "text": "咽下縮肌（constrictors of pharynx）；舌咽神經（glossopharyngeal nerve）；舌骨體下半與環狀軟骨"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：依據第三咽弓圖譜（Page 18），第三咽弓軟骨（圖 A 與圖 B 棕色標記，含紅線標註之舌骨大角）發育形成舌骨體下半與舌骨大角（lower part of the body and greater horn of the hyoid bone）；其衍生肌肉為莖突咽肌（stylopharyngeus muscle），並由第三咽弓神經——舌咽神經（glossopharyngeal nerve, CN IX）支配。\n\n【逐項誤選項排除】：\n- (B) 錯誤：莖突舌骨肌、面神經（CN VII）與舌骨小角及舌骨體上半皆屬於第二咽弓衍生物（Pages 16–17）。\n- (C) 錯誤：莖突咽肌由舌咽神經支配而非迷走神經上喉支（第四咽弓神經）；且甲狀軟骨為第四與第六咽弓軟骨融合形成（Page 19）。\n- (D) 錯誤：咽下縮肌為第四咽弓肌肉（由迷走神經上喉支支配），而環狀軟骨為第四與第六咽弓軟骨融合形成（Page 19）。\n\n出處：Page 16, 17, 18, 19",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:19:32.108Z"
+    },
+    {
+      "id": "q-ai-20261212-68ac3a",
+      "question": "依據第四至第六咽弓發育與喉部軟骨顏色標記圖譜，關於第四與第六咽弓衍生之軟骨、肌肉及其迷走神經分支支配的敘述，下列何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第四與第六咽弓軟骨融合形成甲狀軟骨（圖中紅色）、環狀軟骨（圖中綠色）、杓狀軟骨、角狀軟骨、楔形軟骨與氣管軟骨環（tracheal rings）"
+        },
+        {
+          "key": "B",
+          "text": "環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx）屬於第四咽弓肌肉，由迷走神經上喉支（superior laryngeal branch）支配"
+        },
+        {
+          "key": "C",
+          "text": "喉部內在肌（intrinsic muscles of the larynx）與環甲肌（cricothyroid）皆屬於第六咽弓肌肉，統一由迷走神經喉返支（recurrent laryngeal branch）支配"
+        },
+        {
+          "key": "D",
+          "text": "提腭肌（levator palatine）與張顎肌（tensor palatine）同屬第四咽弓衍生肌肉，皆受迷走神經上喉支支配以維持軟顎張力"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據第四至第六咽弓投影片（Page 19），第四咽弓的肌肉包含環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx），此三者皆由第四咽弓的神經——迷走神經上喉支（superior laryngeal branch of the vagus）支配。\n\n【逐項誤選項排除】：\n- (A) 錯誤：第四與第六咽弓軟骨融合形成甲狀軟骨、環狀軟骨、杓狀軟骨、角狀軟骨與楔形軟骨，但並不包含氣管軟骨環（tracheal rings，圖中環狀軟骨下方未著色之構造）。\n- (C) 錯誤：喉部內在肌（intrinsic muscles of the larynx）由第六咽弓神經（迷走神經喉返支 recurrent laryngeal branch）支配，但環甲肌屬於第四咽弓肌肉，由上喉支支配。\n- (D) 錯誤：提腭肌（levator palatine）雖屬第四咽弓肌肉並由迷走神經上喉支支配，但張顎肌（tensor palatine）屬於第一咽弓肌肉，由三叉神經下頜支（V3）支配（Pages 14–15）。\n\n出處：Page 14, 15, 19",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:19:32.108Z"
     }
   ]
 }
