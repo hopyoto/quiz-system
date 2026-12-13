@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T18:20:24.874Z",
+  "updatedAt": "2026-12-13T18:41:59.689Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -8885,6 +8885,531 @@
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-076",
+      "question": "一位 55 歲男性於基準狀態下心跳速率（HR）為 75 次/分、心搏量（SV）為 80 mL、全身周邊總阻力（TPR）為 15 mmHg/(L/min)，測得血壓為 110/80 mmHg（脈壓 30 mmHg）。日後因慢性小動脈收縮使 TPR 升高至 20 mmHg/(L/min)，且穩態下其 HR 仍維持 75 次/分、SV 維持 80 mL，此時測得舒張壓（DBP）為 100 mmHg。關於其新的平均動脈壓（MAP）、收縮壓（SBP）、脈壓（PP）及在 SV 未變下脈壓變化的主因，下列何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "MAP = 120 mmHg、SBP = 130 mmHg、PP = 30 mmHg；因 SV 與 HR 皆未改變，脈壓必維持 30 mmHg 不變"
+        },
+        {
+          "key": "B",
+          "text": "MAP = 120 mmHg、SBP = 160 mmHg、PP = 60 mmHg；高壓狀態將動脈操作點推向非線性壓力-容積曲線較平緩的低順應性（low $C_a$）區段，使相同 SV 造成更大脈壓"
+        },
+        {
+          "key": "C",
+          "text": "MAP = 120 mmHg、SBP = 140 mmHg、PP = 40 mmHg；因高周邊總阻力使動脈順應性代償性升高，略為拉大脈壓"
+        },
+        {
+          "key": "D",
+          "text": "MAP = 100 mmHg、SBP = 160 mmHg、PP = 60 mmHg；因動脈血量大幅減少使舒張壓下降而擴大脈壓"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 本題整合心輸出量、歐姆定律、平均動脈壓近似公式與高血壓非線性動脈順應性曲線：(1) 心輸出量 $CO = HR \\times SV = 75 \\times 0.08\\text{ L} = 6.0\\text{ L/min}$；(2) 依歐姆定律（CV_lec_15 Slide 22），新穩態平均動脈壓 $MAP = CO \\times TPR = 6.0 \\times 20 = 120\\text{ mmHg}$；(3) 依 $MAP = DBP + \\frac{1}{3}PP$（CV_lec_17 Slide 12），代入 $MAP = 120$、$DBP = 100$，得 $\\frac{1}{3}PP = 20 \\Rightarrow PP = 60\\text{ mmHg}$，故 $SBP = 100 + 60 = 160\\text{ mmHg}$；(4) 儘管 HR 與 SV 皆未改變，脈壓卻由 30 mmHg 倍增至 60 mmHg，原因在於真實動脈的壓力-容積曲線具非線性向上凸特性（CV_lec_17 Slide 20），當高 TPR 將平均動脈壓推升至高壓區段時，動脈壁緊繃、斜率變平（低順應性 low $C_a$），注入相同 SV 即引起更劇烈的脈壓波動。\n\n**各選項解析：**\n- **(A)** 錯誤。若 SBP = 130、DBP = 100 mmHg，算得 $MAP = 100 + 30/3 = 110\\text{ mmHg}$，與 $CO \\times TPR = 120\\text{ mmHg}$ 矛盾；且忽略高血壓下動脈順應性下降對脈壓的放大效應。\n- **(B)** 正確。數值計算（MAP 120、SBP 160、PP 60 mmHg）與非線性高壓區低順應性機轉完全無誤。\n- **(C)** 錯誤。若 SBP = 140、DBP = 100 mmHg，則 $MAP = 113.3\\text{ mmHg} \\ne 120\\text{ mmHg}$；且高壓使動脈順應性「下降」而非升高。\n- **(D)** 錯誤。MAP 應為 $6 \\times 20 = 120\\text{ mmHg}$ 而非 100 mmHg，且高 TPR 穩態下動脈血量係增加而非減少。\n\n**出處：** CV_lec_14 Slide 14；CV_lec_15 Slide 22；CV_lec_17 Slides 12、14、20",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-077",
+      "question": "In an anesthetized animal with intact vascular beds, researchers perform two separate interventions: Intervention I is selective electrical stimulation of the left stellate ganglion (isolated cardiac sympathetic fibers); Intervention II is isolated systemic arteriolar vasoconstriction that doubles total peripheral resistance without directly changing blood volume or myocardial contractility. Which comparison accurately integrates their autonomic asymmetry and coupled cardiac–vascular equilibrium shifts?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intervention I markedly raises heart rate without changing left ventricular systolic pressure and shifts the equilibrium point upward and rightward; Intervention II shifts only the vascular function curve downward."
+        },
+        {
+          "key": "B",
+          "text": "Intervention I increases both cardiac output and central venous pressure ($P_{RA}$ and $P_{LA}$ rise together); Intervention II raises $P_{mc}$ and shifts the equilibrium point vertically upward."
+        },
+        {
+          "key": "C",
+          "text": "Intervention I strongly elevates left ventricular systolic pressure with minimal change in heart rate and shifts the equilibrium point upward and leftward (higher CO, lower $P_{RA}$ and $P_{LA}$); Intervention II shifts both curves downward around an unchanged $P_{mc}$, moving the equilibrium point nearly vertically downward (lower CO, minimal change in CVP)."
+        },
+        {
+          "key": "D",
+          "text": "Both interventions shift the cardiac function curve upward while rotating the vascular function curve clockwise, leaving cardiac output unchanged in both cases."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 本題整合心臟交感左右不對稱性（CV_lec_14 Slide 20）與心臟-血管偶合曲線分析（CV_lec_19 Slides 15–16、19）：(1) 介入一（選擇性刺激左側星狀神經節）：左側星狀神經節主要支配左心室心肌而極少支配 SA node，故引發極強正性肌力效應（LVP 暴升）而心率幾乎不變（CV_lec_14 Slide 20）；在偶合曲線上，僅心臟功能曲線左上移、血管功能曲線不變，使平衡點向「左上方」移位（A → D），表現為主動脈血流／CO 上升，同時左、右心房壓（$P_{LA}$、$P_{RA}$ / CVP）雙雙驟降（CV_lec_19 Slides 15–16）；(2) 介入二（單獨全身小動脈收縮提高 TPR）：因總血量不變，平均循環充盈壓 $P_{mc}$ 固定，血管功能曲線繞 $P_{mc}$ 向下旋轉，同時後負荷上升使心臟功能曲線亦下移，兩條曲線的新交點幾乎「垂直下移」（A → B），表現為 CO 顯著下降而 CVP 幾乎不變（CV_lec_19 Slide 19）。\n\n**各選項解析：**\n- **(A)** 錯誤。主要提升心率的是「右側」星狀神經節；且刺激心臟交感神經係使平衡點往「左上方」而非右上方移位；另提高 TPR 會「同時」下移兩條曲線。\n- **(B)** 錯誤。Sarnoff 實測顯示刺激左側星狀神經節使 $P_{LA}$ 與 $P_{RA}$ 雙雙「下降」（非上升）；提高 TPR 亦不改變 $P_{mc}$ 且使 CO 下降。\n- **(C)** 正確。精準整合左側星狀神經節不對稱特性與兩種介入在偶合曲線上的交點移動方向。\n- **(D)** 錯誤。介入二（高後負荷）係將心臟功能曲線「下移」，且兩項介入皆明顯改變心輸出量。\n\n**出處：** CV_lec_14 Slides 19–20；CV_lec_19 Slides 15–16、19",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-078",
+      "question": "一名健康成人於意外中急性失血 20% 總血量（未立即輸液），身體迅速啟動短期神經反射與後續體液轉移代償。下列何者最完整且正確地串聯了「延腦感壓神經傳導物質迴路 → 阻力／容量血管反應 → 微血管 Starling 力變化 → 18 小時後血液組成」的完整因果鏈？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "感壓傳入放電減少 → NTS（Glu）與 CVLM/IVLM（GABA）活性下降 → RVLM（Glu）去抑制活化胸髓 IML → 交感靜脈收縮排血＋小動脈收縮降低微血管靜水壓（$P_c$）→ 淨過濾壓轉負促使組織液再吸收 → 18 小時後血漿容積升至約 113%、紅血球維持約 80%，血漿膠體滲透壓與血比容均下降"
+        },
+        {
+          "key": "B",
+          "text": "感壓傳入放電增加 → NTS 釋放 GABA 直接抑制 RVLM → 交感小動脈舒張提高 $P_c$ → 微血管濾出增加 → 18 小時後血漿容積降至 60%、血漿膠體滲透壓上升"
+        },
+        {
+          "key": "C",
+          "text": "感壓傳入放電減少 → CVLM/IVLM 釋放大量 GABA 興奮 RVLM → 小動脈收縮升高微血管靜水壓（$P_c$）→ 組織液被壓回淋巴管 → 18 小時後紅血球與血漿容積同步回升至 98%"
+        },
+        {
+          "key": "D",
+          "text": "感壓傳入放電減少 → 迷走神經中樞高度活化 → 僅靠動員靜脈儲血而微血管靜水壓不變 → 18 小時後總血量仍停留在 80% 且血漿膠體滲透壓完全不變"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講整合延腦感壓迴路（CV_lec_18 Slide 18）、Mellander 交感阻力與容量血管雙重反應（CV_lec_18 Slide 12）、微血管 Starling 淨過濾壓（CV_lec_17 Slide 27）及失血後 18 小時體液轉移（CV_lec_19 Slides 29–30, Table 12-6）：(1) 失血致動脈壓下降 → 感壓感受器（尤以頸動脈竇為主）傳入放電 ↓ → 延腦 NTS（Glu）興奮減少 → CVLM/IVLM 釋放抑制性 GABA 減少 → RVLM 解除抑制（去抑制）而經由 Glu 球脊髓路徑強烈興奮胸髓 IML 交感輸出；(2) 交感神經收縮靜脈（動員容量血管儲血）並收縮上游小動脈（降低下游微血管靜水壓 $P_c$）；(3) $P_c$ 下降使 $NFP = (P_c - P_{IF}) - (\\pi_p - \\pi_{IF})$ 轉為負值，引發大量無細胞、低蛋白組織間液被再吸收進入微血管；(4) 至失血後 18 小時，總血量回升至正常值的 98%、血漿容積擴張至 113%，而紅血球容積仍停留在 80%，呈現明顯血液稀釋（血漿膠體滲透壓與血比容雙雙下降）。\n\n**各選項解析：**\n- **(A)** 正確。從延腦核團神經傳導物質、微血管 Starling 力到 18 小時體液數據，每個環節皆嚴密吻合講義。\n- **(B)** 錯誤。失血時感壓放電係「減少」而非增加，NTS 釋放 Glu 而非 GABA，且小動脈係「收縮」而非舒張。\n- **(C)** 錯誤。GABA 對 RVLM 為抑制性而非興奮性；上游小動脈收縮係「降低」而非升高下游微血管靜水壓 $P_c$；18 小時後紅血球容積仍為 80%（未回升至 98%）。\n- **(D)** 錯誤。失血時迷走活性受抑制（交感活化），且微血管再吸收會在 18 小時內使總血量回升至 98% 並降低血漿膠體滲透壓。\n\n**出處：** CV_lec_17 Slide 27；CV_lec_18 Slides 12、18；CV_lec_19 Slides 25、29–30、36",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-079",
+      "question": "一位 68 歲嚴重慢性左心室衰竭合併高血容量症（hypervolemia）患者，在心臟-血管偶合曲線圖上處於低心輸出量且極高中央靜脈壓的位置（類似講義 Serious heart failure 與 Hypervolemia 之交點 E）。醫師同時給予強心苷（cardiac glycoside，如毛地黃）與利尿劑治療。關於這兩種藥物在細胞分子機制與心臟-血管偶合曲線上的整合效應，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "強心苷直接開啟肌膜 $Na^+-K^+$ pump 加速排出 $Ca^{2+}$ 使心臟功能曲線下移；利尿劑則提高 $P_{mc}$ 使血管功能曲線右移"
+        },
+        {
+          "key": "B",
+          "text": "強心苷透過活化 cAMP-PK 磷酸化 phospholamban 使血管功能曲線右移；利尿劑則直接提升心肌收縮力使心臟功能曲線上移"
+        },
+        {
+          "key": "C",
+          "text": "強心苷與利尿劑皆僅作用於血管功能曲線（使其繞固定 $P_{mc}$ 向右旋轉），不影響心臟功能曲線"
+        },
+        {
+          "key": "D",
+          "text": "強心苷抑制肌膜 $Na^+-K^+$ pump 使胞內 $Na^+$ 累積、減弱 $Na^+-Ca^{2+}$ exchanger 排鈣而增加胞內 $Ca^{2+}$，使「心臟功能曲線」向上移位（提高 CO、降低 CVP）；利尿劑則減少總血量與 $P_{mc}$，使「血管功能曲線」向左下方平行移位以進一步大幅降低過高的 CVP"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 本題整合強心苷分子藥理機制（CV_lec_14 Slide 5）與心臟衰竭／血量偶合曲線（CV_lec_19 Slides 11、15、18）：(1) 強心苷（cardiac glycosides，如毛地黃）：抑制心肌細胞膜 $Na^+-K^+$ pump → 細胞內 $Na^+$ 累積 → 降低 $Na^+-Ca^{2+}$ exchanger 將 $Ca^{2+}$ 排出細胞的驅動力 → 胞內 $Ca^{2+}$ 與收縮力增加 → 在偶合曲線圖上將低平的「心臟功能曲線」向上移位（朝較佳功能曲線移動，提高 CO 並壓低 CVP）；(2) 利尿劑：排除過多體液以降低總血量 → 降低平均循環充盈壓 $P_{mc}$ → 將「血管功能曲線」向左下方平行移位（由 Hypervolemia 移回 Normovolemia），因嚴重心衰竭曲線平緩，血量下降可大幅減輕過高的靜脈鬱血壓力（CVP）而幾乎不損及心輸出量。\n\n**各選項解析：**\n- **(A)** 錯誤。強心苷係「抑制」$Na^+-K^+$ pump（增加胞內 $Ca^{2+}$、使心臟曲線「上移」），且利尿劑係「降低」總血量與 $P_{mc}$（使血管曲線「左移」）。\n- **(B)** 錯誤。活化 cAMP-PK 磷酸化 phospholamban 是兒茶酚胺（交感神經）的路徑，且其影響的是心臟功能曲線而非血管功能曲線；利尿劑不直接強化心肌收縮力。\n- **(C)** 錯誤。強心苷直接作用於心肌收縮力（上移心臟功能曲線），而利尿劑係改變總血量與 $P_{mc}$（平行左移血管功能曲線，非繞固定 $P_{mc}$ 旋轉）。\n- **(D)** 正確。精準整合強心苷的離子幫浦機制與雙藥在心臟／血管兩條曲線上的互補治療效應。\n\n**出處：** CV_lec_14 Slide 5；CV_lec_19 Slides 11、15、18",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-080",
+      "question": "A healthy 24-year-old medical student at rest has a baseline heart rate of 62 beats/min with pronounced respiratory sinus arrhythmia (RSA). Following intravenous administration of atropine alone (muscarinic receptor antagonist), heart rate surges to ~116 beats/min—higher than the intrinsic heart rate of ~100 beats/min—and beat-to-beat RSA virtually disappears. Which integrated physiological explanation best accounts for BOTH observations?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atropine blocks rapid, second-messenger-independent vagal ACh-regulated $K^+$ channels (eliminating the fast-onset/fast-decay vagal modulation required for RSA) and simultaneously removes both presynaptic vagal inhibition of sympathetic NE release and postsynaptic $G_i$ inhibition of adenylyl cyclase, unmasking unopposed resting sympathetic tone above the ~100 beats/min intrinsic rate."
+        },
+        {
+          "key": "B",
+          "text": "Atropine directly activates cardiac $\\beta$-adrenergic receptors and $G_s$ signaling, which accelerates slow cAMP kinetics enough to abolish RSA while raising heart rate to 116 beats/min."
+        },
+        {
+          "key": "C",
+          "text": "Atropine inhibits cholinesterase at the SA node, causing persistent ACh accumulation that clamps heart rate at 116 beats/min and prevents phrenic nerve firing."
+        },
+        {
+          "key": "D",
+          "text": "Resting heart rate is predominantly maintained by sympathetic tone; atropine removes sympathetic vasoconstriction and triggers a Bainbridge reflex that raises heart rate to 116 beats/min."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講整合固有心率雙藥交叉實驗（CV_lec_14 Slide 16）、迷走神經快反應動力學與 RSA（CV_lec_14 Slides 17–18、28–30）及交感-副交感雙重拮抗機制（CV_lec_14 Slide 21；CV_lec_15 Slides 7–8）：(1) 單獨給予 atropine 使心率由 ~62 飆升至 ~116 次/分（高於雙重阻斷之固有心率 ~100 次/分），因為阻斷毒蕈鹼受器後不僅解除副交感對 SA node 的直接抑制（ACh 調控型 $K^+$ 通道），同時也解除了突觸前 ACh 對交感 NE 釋放的抑制與突觸後 $G_i$ 對 adenylyl cyclase 的抑制，讓原本被副交感壓制的靜止交感張力完整顯現（若此時再加給 propranolol 才會降回 ~100 次/分固有心率）；(2) RSA 依賴迷走神經「短潛伏期（不經第二傳訊者直開 $K^+$ 通道）＋快速衰退（富含膽鹼酯酶）」以追隨單次呼吸週期，阻斷毒蕈鹼受器後，反應緩慢的交感神經無法驅動單次呼吸節律波動，故 RSA 幾乎消失。\n\n**各選項解析：**\n- **(A)** 正確。精準串聯固有心率實驗數值（62 → 116 vs. 100）、迷走動力學（RSA）以及突觸前／後雙重拮抗（ACh 抑制 NE 與 $G_i$ 抑制 adenylyl cyclase）。\n- **(B)** 錯誤。Atropine 為毒蕈鹼受器拮抗劑（副交感阻斷劑），並非 β-腎上腺素受器致效劑。\n- **(C)** 錯誤。Atropine 阻斷受器而非抑制膽鹼酯酶，且 ACh 累積會導致嚴重心搏過緩而非 116 次/分，也不會停止膈神經放電。\n- **(D)** 錯誤。休息時係由「副交感」張力占主導，且 atropine 升高心率是直接阻斷 SA node 毒蕈鹼受器所致，並非透過 Bainbridge 反射。\n\n**出處：** CV_lec_14 Slides 16–21、28–30；CV_lec_15 Slides 7–8",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-081",
+      "question": "在未獲有效急救的嚴重失血性休克後期（出血後第 3 小時），動脈血 pH 由 7.45 進行性惡化至 7.15 並伴隨嚴重組織缺氧，Crowell 與 Guyton 實測其左心室功能曲線（CO vs. 左心房壓）急劇向右下方塌陷。整合血氣調控心肌表現與休克正回饋機制，下列哪一項敘述最能解釋此時期「進行性心臟衰竭」的機轉？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "嚴重缺氧持續透過化學感受器與交感 β 受器增強心肌表現，但因酸血症使 Force-pCa 曲線左移導致心肌僵直無法舒張"
+        },
+        {
+          "key": "B",
+          "text": "不同於中度缺氧可藉交感 β 路徑提升心肌表現，嚴重缺氧會直接抑制心肌效能；同時細胞內酸中毒會減少肌漿網釋放 $Ca^{2+}$、降低肌絲對 $Ca^{2+}$ 的敏感度（Force-pCa 曲線右移）並減弱肌動蛋白-肌凝蛋白交互作用，形成惡化低血壓與冠狀動脈低灌流的正回饋循環"
+        },
+        {
+          "key": "C",
+          "text": "動脈血 pH 降至 7.15 會促使冠狀動脈 $PaCO_2$ 下降，藉由直接效應大幅削弱左心室收縮壓"
+        },
+        {
+          "key": "D",
+          "text": "休克後期心臟衰竭純粹源於副交感神經經由高血壓感壓反射過度活化，與細胞內 pH 或缺氧無關"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 本題整合血中氣體／酸中毒對心肌細胞收縮的機轉（CV_lec_15 Slides 10–12）與失血性休克正回饋心臟衰竭曲線（CV_lec_19 Slides 33–35）：(1) 缺氧雙相效應（CV_lec_15 Slide 10）：中度缺氧雖透過化學感受器與 β-腎上腺素路徑暫時提高心肌表現，但進入「重度缺氧（severe hypoxia）」後心肌直接受抑、表現下降；(2) 酸中毒三大細胞機轉（CV_lec_15 Slide 12；CV_lec_19 Slide 35）：休克後期缺氧、酸性代謝物累積及腎功能惡化使動脈 pH 降至 ~7.15，引發細胞內酸中毒：減少 SR 釋放 $Ca^{2+}$、降低肌絲對 $Ca^{2+}$ 敏感度（Force-pCa 曲線向低 pCa／高 $[Ca^{2+}]$ 方向「右移」）、減弱 actomyosin 交互作用（最大張力平台下降）；(3) 上述因素使心室功能曲線持續右下塌陷（CV_lec_19 Slide 34），心輸出量與動脈壓進一步暴跌，冠狀動脈灌流更差，陷入致命正回饋。\n\n**各選項解析：**\n- **(A)** 錯誤。重度缺氧使心肌表現「下降」（非持續增強），且酸中毒係使 Force-pCa 曲線「右移」（敏感度下降）而非左移。\n- **(B)** 正確。完整且精準串聯重度缺氧、酸中毒三大細胞機轉與失血性休克正回饋衰竭迴路。\n- **(C)** 錯誤。冠狀動脈 $PaCO_2$ 下降（較鹼性）在離體實驗中會「升高」而非削弱左心室收縮壓（CV_lec_15 Slide 11）；酸血症休克是高酸／高 $H^+$ 抑制收縮力。\n- **(D)** 錯誤。失血性休克為嚴重「低血壓」，不會引發高血壓感壓反射，且細胞內酸中毒與嚴重缺氧正是驅動進行性心肌衰竭的核心正回饋因子。\n\n**出處：** CV_lec_15 Slides 10–12；CV_lec_19 Slides 33–35",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-082",
+      "question": "在一段穩態層流的水力管路系統中，流體以恆定總流量 $Q = 400\\text{ mL/sec}$ 依序流經三個串聯區段：(1) 原始寬管段（截面積 $A_w = 4\\text{ cm}^2$、水力阻力 $R_w$、平均流速 $100\\text{ cm/sec}$、動態壓 $P_D = 3.8\\text{ mmHg}$）；(2) 分支為 4 條長度與原始寬管相同之並聯細管段，每條細管截面積為 $A_n = 1\\text{ cm}^2$（故 4 條總截面積仍等於 $4\\text{ cm}^2$）；(3) 隨後重新匯聚為單一狹窄管段（截面積 $A_c = 2\\text{ cm}^2$）。關於各段平均流速、並聯細管段總阻力（$R_t$）及狹窄管段之動態壓與側壓變化，下列何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "並聯細管段內每條平均流速為 25 cm/sec、總阻力 $R_t = R_w$；狹窄管段流速為 200 cm/sec、動態壓升至 ~7.6 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "並聯細管段內每條平均流速為 100 cm/sec、總阻力 $R_t = 16 R_w$；狹窄管段動態壓升至 ~15 mmHg 且側壓同步升高"
+        },
+        {
+          "key": "C",
+          "text": "並聯細管段內每條平均流速仍為 100 cm/sec、但總阻力增為 $R_t = 4 R_w$；狹窄管段流速加倍為 200 cm/sec，使動態壓增為 4 倍（~15 mmHg）且側壓（靜壓）顯著下降"
+        },
+        {
+          "key": "D",
+          "text": "並聯細管段內每條平均流速為 400 cm/sec、總阻力降為 $R_t = \\frac{1}{4} R_w$；狹窄管段動態壓降為 ~0.95 mmHg 且側壓上升"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 本題整合血液動力學三大核心公式（CV_lec_15 Slides 16、17、26）：(1) 連續方程式（$v = Q / A_{\\text{total}}$，Slide 16）：並聯細管段總截面積為 $4 \\times 1 = 4\\text{ cm}^2 = A_w$（或單管 $Q_n = 100\\text{ mL/sec}, A_n = 1\\text{ cm}^2$），故細管內平均流速仍為 $100 / 1 = 100\\text{ cm/sec}$；狹窄管段 $A_c = 2\\text{ cm}^2$，流速為 $400 / 2 = 200\\text{ cm/sec}$（增為 2 倍）；(2) 同總截面積 4 管並聯阻力（Slide 26）：因 $R = k / A^2$，單條細管面積為 $1/4$ 故 $R_n = 16 R_w$，4 條並聯後總阻力 $R_t = R_n / 4 = 16 R_w / 4 = 4 R_w$；(3) Pitot tube 動態壓與側壓關係（$P_{\\text{Total}} = P_{\\text{Lateral}} + P_D$、$P_D = \\rho v^2 / 2$，Slide 17）：狹窄管段流速增為 2 倍，動態壓與流速平方成正比而增為 $2^2 = 4$ 倍（$3.8 \\times 4 \\approx 15\\text{ mmHg}$），扣除增加的動態壓後，垂直管壁之側壓（靜壓）顯著下降。\n\n**各選項解析：**\n- **(A)** 錯誤。細管內每條流速應為 100 cm/sec（非 25 cm/sec），總阻力應為 $4 R_w$（非 $R_w$），且動態壓與流速「平方」成正比應為 ~15 mmHg（非 7.6 mmHg）。\n- **(B)** 錯誤。$16 R_w$ 是「單條」細管的阻力，4 條並聯後總阻力為 $4 R_w$；且動態壓升高時側壓係「下降」而非升高。\n- **(C)** 正確。流速（100 / 200 cm/sec）、並聯總阻力（$4 R_w$）與動態壓／側壓變化（~15 mmHg、側壓降）三項全數精準。\n- **(D)** 錯誤。三項推算方向與倍數皆誤。\n\n**出處：** CV_lec_15 Slides 16–17、25–26",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-083",
+      "question": "臨床上比較一名嚴重真性紅血球增多症患者（血比容 Hct = 70%）與一名嚴重貧血患者（血比容 Hct = 20%）。整合血液流變學（血比容、Fåhræus-Lindqvist 效應）、水力阻力公式與雷諾數（$N_R = \\rho D v / \\eta$），下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hct = 70% 患者因血液黏滯度極高，使其大動脈內的雷諾數遠高於貧血患者，故極易出現收縮期紊流雜音"
+        },
+        {
+          "key": "B",
+          "text": "Hct = 70% 患者在活體肢體血管床測得的相對黏滯度增幅遠高於在 1 mm 硬質毛細管黏度計中測得的數值"
+        },
+        {
+          "key": "C",
+          "text": "不論血比容為 70% 或 20%，當血液進入直徑小於 0.3 mm 的小動脈與微血管時，表觀黏滯度與管內相對血比容皆會大幅升高至高於全身大血管數值"
+        },
+        {
+          "key": "D",
+          "text": "Hct = 70% 患者因血液黏滯度呈非線性劇增而直接推升周邊總阻力（TPR），惟活體微循環因具彈性與小管徑（$< 0.3\\text{ mm}$）降黏滯／降血比容效應而部分緩和阻力上升；相對地，Hct = 20% 患者因黏滯度 $\\eta$ 下降且流速 $v$ 代償上升，最容易使 $N_R$ 超過 3000 而誘發紊流"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 本題整合血比容-黏滯度曲線（CV_lec_15 Slide 27）、小管徑降黏滯與微循環血比容谷底效應（CV_lec_15 Slides 28–30）、水力阻力公式（CV_lec_15 Slide 22；CV_lec_18 Slide 25）及雷諾數（CV_lec_15 Slide 19）：(1) Hct 升至 70%：位於血比容-黏滯度指數陡升區，黏滯度 $\\eta$ 劇增直接推升周邊總阻力（$R = 8\\eta L / \\pi r^4$），同時因 $\\eta$ 位於雷諾數分母（$N_R = \\rho D v / \\eta$），$N_R$ 反而下降而不易產生紊流；但相較於硬質 1 mm 毛細管黏度計，活體血管具彈性且管徑小於 0.3 mm（300 μm）時表觀黏滯度與相對血比容（$H_{\\text{micro}}/H_{\\text{sys}}$）顯著下降，因而部分緩衝了活體血管床的阻力升幅；(2) Hct 降至 20%（嚴重貧血）：$\\eta$ 顯著降低（分母變小）加上心輸出量與流速 $v$ 代償升高（分子變大），共同推升 $N_R > 3000$，極易引發紊流與功能性心雜音。\n\n**各選項解析：**\n- **(A)** 錯誤。高黏滯度 $\\eta$ 會使雷諾數 $N_R$ 顯著「降低」，不易產生紊流；易發生紊流雜音的是低黏滯、高流速的嚴重貧血患者。\n- **(B)** 錯誤。CV_lec_15 Slide 27 顯示活體後肢（hind leg）相對黏滯度隨血比容上升的幅度遠「低於」硬質 1 mm 毛細管黏度計。\n- **(C)** 錯誤。CV_lec_15 Slides 28–30 顯示當管徑小於 0.3 mm 時，表觀黏滯度與微循環血比容（$H_{\\text{micro}}/H_{\\text{sys}}$）皆顯著「下降」，於微血管達最低谷。\n- **(D)** 正確。完整且無誤地整合高血比容與貧血在黏滯度、TPR、微循環流變學及雷諾數上的雙重對照。\n\n**出處：** CV_lec_15 Slides 19、22、27–30；CV_lec_18 Slide 25",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-084",
+      "question": "During vigorous dynamic exercise (workload 900 kg-m/min), a healthy adult exhibits a rise in heart rate from 60 to 170 beats/min, a nearly 3-fold increase in cardiac output, a rise in systolic pressure from 125 to 185 mm Hg with only a modest rise in diastolic pressure (~65 to ~80 mm Hg, widening pulse pressure), and a marked rise in arteriovenous $O_2$ difference. Which integrated set of cardiovascular mechanisms explains ALL of these simultaneous changes?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Brain exercise centers reset arterial baroreceptors upward while muscle mechano-/chemoreceptors reinforce sympathetic activation (raising HR, contractility, ejection speed, and visceral vasoconstriction); skeletal-muscle pump and venoconstriction boost venous return/SV; intense local metabolic vasodilation in active skeletal muscle (and coronary arteries) lowers total peripheral resistance (restraining diastolic pressure), while faster ejection and higher SV widen pulse pressure."
+        },
+        {
+          "key": "B",
+          "text": "Arterial baroreceptors are reset downward so elevated blood pressure drives parasympathetic withdrawal; widespread sympathetic vasoconstriction raises total peripheral resistance, which widens pulse pressure by raising diastolic pressure more than systolic pressure."
+        },
+        {
+          "key": "C",
+          "text": "Heart rate rises to 170 beats/min solely via the Bainbridge reflex while sympathetic nerves to the heart are inhibited by elevated systolic pressure, keeping myocardial contractility and ejection speed unchanged."
+        },
+        {
+          "key": "D",
+          "text": "Total peripheral resistance drops primarily because sympathetic discharge to abdominal organs and kidneys is shut off, diverting the majority of increased cardiac output into the viscera and lowering A-V $O_2$ difference."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講整合脈壓決定因子（CV_lec_17 Slide 12）、靜脈回流骨骼肌幫浦（CV_lec_17 Slides 32–33）、心肌交感正性肌力與加速射血（CV_lec_14 Slides 5–6）以及運動整合調控（CV_lec_19 Slides 21–24）：(1) 中樞與反射：大腦運動中樞將動脈感壓感受器「向上重設（reset upward）」，配合骨骼肌機械與化學感受器傳入，持續抑制副交感、增強交感輸出至心臟（HR 升至 170、收縮力與射血速度大幅上升）、靜脈（收縮配合骨骼肌幫浦維持高靜脈回流與 SV）及腹腔內臟／腎臟（血管收縮將血流分流）；(2) 血管阻力與脈壓：活動骨骼肌與冠狀動脈因局部強烈代謝物（adenosine、$H^+$、$K^+$、$CO_2$、↓$O_2$）產生主動性充血舒張，壓過內臟收縮而使全身 **TPR 顯著下降**（抑制舒張壓過度上升）；同時較高的 SV 與極快的射血速度使收縮壓大幅攀升，形成顯著變寬的脈壓；(3) 氧氣萃取：骨骼肌大量耗氧使動靜脈氧含量差（A-V $O_2$ difference）由 ~5 升至 ~16 mL/dL。\n\n**各選項解析：**\n- **(A)** 正確。全面且精確涵蓋運動時心率、心輸出量、TPR 下降、脈壓變寬、血流重分配與感壓向上重設之整合機轉。\n- **(B)** 錯誤。感壓感受器係「向上重設（reset upward）」，運動時 TPR 係顯著「下降」，且收縮壓升幅遠大於舒張壓。\n- **(C)** 錯誤。運動時心臟交感神經高度活化（心肌收縮力與射血速度大幅增加），絕非受抑制。\n- **(D)** 錯誤。運動時腹腔內臟與腎臟交感縮血管神經強烈放電（血流減少、轉供骨骼肌），且 A-V $O_2$ difference 係顯著上升而非下降。\n\n**出處：** CV_lec_14 Slides 5–6；CV_lec_17 Slides 12、32–33；CV_lec_19 Slides 21–24",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-085",
+      "question": "從一位早期心血管疾病患者（血管內皮細胞功能喪失，但血管平滑肌細胞功能完全正常）分離出阻力小動脈，依序進行三項離體生理測試：(1) 階梯式提高跨壁壓（transmural pressure）由 40 至 120 cm $H_2O$；(2) 固定跨壁壓於 65 cm $H_2O$，階梯式提高縱向壓力梯度（longitudinal pressure gradient）由 0 至 50 cm $H_2O$；(3) 分別由管腔給予乙醯膽鹼（ACh）與硝普鹽（sodium nitroprusside, NP）。此小動脈在三項測試中的預期綜合表現為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1) 肌源性收縮完全消失（僅被動擴張）；(2) 縱向剪力誘發舒張完整保留；(3) ACh 與 NP 皆能引起完全舒張"
+        },
+        {
+          "key": "B",
+          "text": "(1) 肌源性收縮完全消失；(2) 縱向剪力誘發舒張完全消失；(3) ACh 可引起舒張，但 NP 完全無效"
+        },
+        {
+          "key": "C",
+          "text": "(1) 跨壁壓誘發的肌源性收縮完整保留（不依賴內皮）；(2) 縱向壓力梯度誘發的流量舒張反應完全消失（依賴內皮釋放 NO）；(3) ACh 無法誘發舒張，但 NP 仍可繞過內皮直接經 cGMP 路徑引起完整平滑肌舒張"
+        },
+        {
+          "key": "D",
+          "text": "(1) 肌源性收縮完整保留；(2) 縱向剪力誘發舒張完整保留；(3) ACh 與 NP 皆無法誘發平滑肌舒張"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 本題整合血管內皮依賴性與非依賴性三大經典離體小動脈實驗（CV_lec_17 Slide 24；CV_lec_18 Slides 7–8）：(1) 跨壁壓上升（肌源性反應，CV_lec_18 Slide 7）：實驗證實「去除內皮（Endothelium removed）」與「內皮完整」曲線幾乎重疊，故內皮受損時平滑肌主動肌源性收縮依然完整保留；(2) 固定跨壁壓、提高縱向壓力梯度（內皮媒介流量／剪力調控，CV_lec_18 Slide 8）：去除內皮後管徑呈水平線、擴張完全消失，證明其嚴格依賴內皮感應剪力並釋放 NO；(3) ACh vs. NP 藥理測試（CV_lec_17 Slide 24）：ACh 須經內皮受器將 L-arginine 轉為 NO，故內皮受損時失效；NP 為外源性 NO 供應劑，直接擴散至完整平滑肌活化 guanylyl cyclase → cGMP 造成完全舒張。\n\n**各選項解析：**\n- **(A)** 錯誤。將內皮依賴性（測試 2 與 ACh）與非依賴性（測試 1 肌源性收縮）結果完全搞反。\n- **(B)** 錯誤。肌源性收縮不依賴內皮故會保留；且內皮受損時應是 ACh 無效、NP 有效。\n- **(C)** 正確。三項測試結果皆精準對應 CV_lec_17 Slide 24 與 CV_lec_18 Slides 7–8 之實驗曲線。\n- **(D)** 錯誤。縱向壓力梯度舒張依賴完整內皮故會消失；且平滑肌完整時 NP 必能誘發完整舒張。\n\n**出處：** CV_lec_17 Slide 24；CV_lec_18 Slides 7–8",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-086",
+      "question": "比較兩種動脈脈壓異常情境：情境甲為一位 78 歲主動脈嚴重硬化（高彈性係數 $E_p$、低順應性 $C_a$）但 CO、TPR 與平均動脈壓暫維持正常之長者；情境乙為動物實驗中將頸動脈竇灌流壓由正常脈動（80–120 mmHg）人為阻尼為無脈動的恆定 100 mmHg（damped pulse pressure，平均壓維持 100 mmHg 不變）。關於兩者之血流動力學與神經反射後果，下列敘述何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "情境甲因低順應性使脈壓縮小、舒張期微血管血流更連續且心肌耗氧量下降；情境乙因平均頸動脈竇壓未變故全身平均動脈壓不變"
+        },
+        {
+          "key": "B",
+          "text": "情境甲呈現「收縮壓升高、舒張壓降低」（脈壓擴大）、舒張期微血管灌流減弱，且左心室輸出相同 SV 須作更多機械功並消耗更多氧氣；情境乙因喪失脈動性牽張使竇神經放電頻率下降，反射性引起全身平均動脈壓升高"
+        },
+        {
+          "key": "C",
+          "text": "情境甲的動脈管徑脈動幅度（$\\Delta D$）較年輕人顯著放大且心肌耗氧量不變；情境乙因脈壓歸零使竇神經連續高頻放電而造成嚴重低血壓"
+        },
+        {
+          "key": "D",
+          "text": "情境甲與情境乙皆會導致感壓感受器過度放電，進而反射性降低全身平均動脈壓與心率"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 本題整合老化主動脈順應性／彈性係數／心肌耗氧量（CV_lec_17 Slides 5–10、18）與阻尼脈壓感壓反射實驗（CV_lec_18 Slide 20）：(1) 情境甲（僵硬老化主動脈，高 $E_p$、低 $C_a$）：在相同 CO、TPR 與平均動脈壓下，收縮期主動脈無法有效擴張儲血（$\\Delta D$ 變小），迫使血液於收縮期推升收縮壓，舒張期又缺乏彈性回彈支撐使舒張壓更低（脈壓顯著擴大）且微血管舒張期血流減弱；同時如硬管模型與原生主動脈比較實驗所示，左心室為維持相同 SV 必須做更高機械功（最高可達 2 倍）且心肌每搏耗氧量顯著升高（CV_lec_17 Slides 5–10、18）；(2) 情境乙（頸動脈竇阻尼脈壓）：雖然平均竇壓維持 100 mmHg，但因失去每次心跳的脈動性動態牽張刺激，竇神經放電頻率明顯下降，延腦誤判為血壓下降而活化交感輸出，使全身平均動脈壓反射性顯著升高（CV_lec_18 Slide 20）。\n\n**各選項解析：**\n- **(A)** 錯誤。低順應性係「擴大」脈壓、惡化舒張期微血管灌流並「增加」心肌耗氧量；且阻尼脈壓會顯著改變竇神經放電與全身血壓。\n- **(B)** 正確。精準整合老化剛性動脈與阻尼脈壓實驗兩大核心機轉。\n- **(C)** 錯誤。老化動脈每次心搏的管徑變化量 $\\Delta D$ 明顯「縮小」（CV_lec_17 Slide 9），且阻尼脈壓使竇神經放電「變稀」並造成血壓「上升」。\n- **(D)** 錯誤。情境乙（阻尼脈壓）使感壓感受器放電「減少」而非過度放電，並引起升壓而非降壓。\n\n**出處：** CV_lec_17 Slides 5–10、18；CV_lec_18 Slide 20",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-087",
+      "question": "An experimental animal receives rapid intravenous volume loading (+30 mL/kg). Integrating the vascular–cardiac coupling diagram, atrial/arterial reflexes, humoral release, and heart rate–stroke volume kinetics, which description most accurately explains the overall hemodynamic response?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volume loading shifts the vascular function curve leftward (lowering $P_{mc}$ and right atrial pressure), silencing the Bainbridge reflex so heart rate rises solely via the baroreceptor reflex while cardiac output drops by 50%."
+        },
+        {
+          "key": "B",
+          "text": "Volume loading raises $P_{mc}$ and right atrial pressure, causing the baroreceptor reflex to completely override the Bainbridge reflex so heart rate drops markedly while stroke volume doubles."
+        },
+        {
+          "key": "C",
+          "text": "Volume loading shifts only the cardiac function curve upward without altering $P_{mc}$, stimulating aldosterone secretion to further elevate systemic arterial pressure."
+        },
+        {
+          "key": "D",
+          "text": "Volume loading increases $P_{mc}$ and shifts the vascular function curve rightward/upward (raising right atrial pressure and CO); elevated right atrial stretch stimulates both ANP release (vasodilation) and the Bainbridge reflex (HR ↑), which overrides the antagonizing baroreceptor reflex (HR ↓) so HR and CO both rise markedly (~100%), while baroreceptor restraint and shorter diastolic filling keep SV near 0% net change."
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講整合靜脈輸液之 Bainbridge vs. 感壓反射拮抗與 ANP（CV_lec_14 Slides 26–27）、輸血／血量增加之血管功能曲線右移（CV_lec_19 Slides 11、17）以及心率上升壓縮舒張充血期對心搏量之影響（CV_lec_19 Slide 20）：(1) 體液負荷（+30 mL/kg）提高總血量與 $P_{mc}$，使血管功能曲線向右上方平行移位，提升中央靜脈壓／右心房壓與心輸出量（CV_lec_19 Slides 11、17）；(2) 右心房壓上升直接牽張心房受器，一方面促使心房分泌 ANP（產生血管舒張效應），另一方面啟動 Bainbridge 反射（強烈推升 HR）；(3) 同時心輸出量與動脈壓升高啟動動脈感壓反射（抑制交感、欲降低 HR 與 SV），兩反射呈拮抗狀態；在體液負荷下 Bainbridge 反射對心率占上風（HR 與 CO 皆大增 ~100%），而感壓反射抑制加上高心率縮短舒張充血時間使心搏量（SV）幾乎維持 0% 淨變化（CV_lec_14 Slides 26–27；CV_lec_19 Slide 20）。\n\n**各選項解析：**\n- **(A)** 錯誤。此為「體液流失（volume depletion，-30 mL/kg）」之表現，與本題體液負荷（+30 mL/kg）完全相反。\n- **(B)** 錯誤。在體液負荷時係由 Bainbridge 反射壓過感壓反射使 HR 顯著「上升」，而非下降，且 SV 幾乎未倍增。\n- **(C)** 錯誤。體液負荷改變總血量與 $P_{mc}$，係平移「血管功能曲線」而非心臟功能曲線，且高右心房壓會刺激 ANP 而非醛固酮。\n- **(D)** 正確。完整且精準串聯血管功能曲線右移、ANP、Bainbridge vs. Baroreceptor 拮抗及 SV 維持 ~0% 淨變化的全部機轉。\n\n**出處：** CV_lec_14 Slides 26–27；CV_lec_19 Slides 11、17、20",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-088",
+      "question": "比較兩個去除代償反應的經典生理學情境：情境一為一位無法自主呼吸的四肢癱瘓病人暫時脫離呼吸器，導致嚴重低血氧與高碳酸血症（CV_lec_14 Slide 33）；情境二為離體去神經等容左心室製備，將冠狀動脈灌流血之 $PaCO_2$ 由 45 驟升至 86 mmHg（CV_lec_15 Slide 11）。關於情境一之心率（HR）與情境二之左心室收縮壓（LV systolic pressure）變化，以及兩者共同揭示的生理原則，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "情境一 HR 顯著下降（揭露周邊化學感受器直接興奮延腦迷走中樞的主要效應），情境二左心室收縮壓顯著下降（揭露高冠狀動脈 $PaCO_2$ 經細胞內酸化對心肌的直接抑制效應）；兩者共同顯示在完整可自主呼吸活體中，次要／間接反射常掩蓋原始的直接抑制性心臟效應"
+        },
+        {
+          "key": "B",
+          "text": "情境一 HR 顯著上升，情境二左心室收縮壓顯著下降；顯示缺氧與高碳酸血症對心臟之原始直接效應方向完全相反"
+        },
+        {
+          "key": "C",
+          "text": "情境一 HR 顯著下降，情境二左心室收縮壓顯著上升；因高冠狀動脈 $PaCO_2$ 會直接活化心肌 β-腎上腺素受器"
+        },
+        {
+          "key": "D",
+          "text": "兩者皆因缺乏自主呼吸與神經支配而維持完全不變，證明血氣變化僅能透過肺牽張受器影響心臟"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講深度對照兩個「移除次要／間接代償後揭露原始直接抑制效應」的經典課程實驗：(1) 情境一（四肢癱瘓病人脫離呼吸器／肺塌陷實驗，CV_lec_14 Slides 31–33）：在正常可自主呼吸者中，周邊化學感受器刺激過度換氣產生肺牽張與低碳酸血症之「次要效應（secondary effects）」抑制迷走中樞，使心率上升（如 CV_lec_18 Slide 22 後半段）；但在無法自主呼吸時次要效應消失，直接興奮延腦迷走中樞的「主要效應（primary effect）」顯現，使 HR 明顯下降（ECG R-R 間距拉長）；(2) 情境二（離體等容左心室灌流高 $PaCO_2$，CV_lec_15 Slides 10–11）：在完整活體中，全身動脈高 $PaCO_2$ 刺激化學感受器興奮交感（間接效應 indirect effect）常使心肌收縮力上升；但於離體去神經心室中，間接交感反射消失，冠狀動脈高 $PaCO_2$（86 mmHg）造成細胞內酸中毒之「直接抑制效應（direct effect）」顯現，使左心室收縮壓驟降至 ~50 mmHg。\n\n**各選項解析：**\n- **(A)** 正確。精準掌握兩大跨講實驗之共同邏輯：原始直接／主要效應皆為抑制心臟（HR ↓ 與 LVP ↓），平時常被完整活體的次要／間接代償機制所掩蓋。\n- **(B)** 錯誤。無法自主呼吸病人脫離呼吸器後，缺乏次要效應，HR 係顯著「下降」而非上升。\n- **(C)** 錯誤。離體心室面對 86 mmHg 高 $PaCO_2$ 時左心室收縮壓係顯著「下降」（非上升），且 $CO_2$ 不會直接活化 β 受器。\n- **(D)** 錯誤。兩實驗分別呈現劇烈心搏過緩（R-R 間距倍增）與左心室收縮壓驟降（95 → 50 mmHg），絕非維持不變。\n\n**出處：** CV_lec_14 Slides 31–33；CV_lec_15 Slides 10–11；CV_lec_18 Slide 22",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-089",
+      "question": "某骨骼肌微血管床基準狀態下之 Starling 參數為：小動脈端 $P_c = 35\\text{ mmHg}$、小靜脈端 $P_c = 15\\text{ mmHg}$、$P_{IF} = 0\\text{ mmHg}$、$\\pi_p = 28\\text{ mmHg}$、$\\pi_{IF} = 3\\text{ mmHg}$（淨膠體滲透壓差 25 mmHg）。若此肌肉血管床先後經歷兩種局部干預：干預一為持續局部交感縮血管神經刺激（動脈壓恆定，如 Mellander 實驗）；干預二為股動脈完全夾閉 60 秒後放開（反應性充血）。關於兩種干預下微血管 $P_c$、淨過濾壓（NFP）、組織容積及「血流受限型（flow-limited）」小分子溶質輸送量的綜合變化，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "干預一使 $P_c$ 上升、NFP 轉正促進濾出而增加組織容積，同時提高血流受限溶質輸送量；干預二則相反"
+        },
+        {
+          "key": "B",
+          "text": "干預一與干預二因動脈壓在穩態時皆維持正常，故微血管 $P_c$ 與 NFP 皆不變，僅影響擴散受限溶質而不影響血流受限溶質"
+        },
+        {
+          "key": "C",
+          "text": "干預一小動脈收縮使微血管 $P_c$ 下降、NFP 傾向負值促使組織液淨吸收（組織容積繼靜脈排血後持續緩降），並因血流量銳減而減少血流受限溶質的組織輸送；干預二解除夾閉後局部小動脈強烈代謝／肌源性舒張，血流量大幅超越基準值且 $P_c$ 上升（傾向濾出），顯著提高血流受限溶質往遠端組織的輸送"
+        },
+        {
+          "key": "D",
+          "text": "干預二放開夾閉後因分子量超過 60,000 的溶質開始大量自由擴散，使血漿膠體滲透壓驟降為零並造成組織容積劇減"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 本題跨講整合微血管 Starling 淨過濾壓（CV_lec_17 Slide 27）、血流受限 vs. 擴散受限運輸（CV_lec_17 Slide 30）、反應性充血（CV_lec_18 Slide 10）與 Mellander 交感縮血管實驗（CV_lec_18 Slide 12）：(1) 干預一（局部交感刺激）：收縮靜脈迅速排空組織內儲血（快速降容），同時收縮微血管前小動脈（阻力血管）使微血管血流銳減且下游 $P_c$ 顯著下降；$P_c$ 降幅使整段微血管 $NFP = (P_c - P_{IF}) - 25$ 更傾向負值，驅動組織間液淨吸收（第二相緩慢降容），並因流速驟降而大幅減少高通透、短距離「血流受限溶質（flow-limited transport）」的下游輸送；(2) 干預二（阻斷 60 秒後放開之反應性充血）：缺血期累積的代謝產物與低跨壁壓引發極強小動脈舒張，放開後血流遠超基準值（overshoot），上游阻力驟降使更多動脈壓傳遞至微血管導致 $P_c$ 上升（傾向濾出），同時高流速將血流受限型小分子迅速帶往微血管遠端，大幅提升組織總輸送量。\n\n**各選項解析：**\n- **(A)** 錯誤。將干預一（小動脈收縮致 $P_c \\downarrow$、吸收、血流降）與干預二（小動脈舒張致 $P_c \\uparrow$、濾出、血流升）的效應完全顛倒。\n- **(B)** 錯誤。微血管靜水壓 $P_c$ 高度受上游小動脈阻力調節（即使主動脈壓恆定），且血流量劇變正是「血流受限溶質」輸送量的直接決定因素。\n- **(C)** 正確。嚴密串聯 Starling 力、Mellander 雙相組織容積變化、反應性充血與 flow-limited transport 四大概念。\n- **(D)** 錯誤。分子量超過 60,000 的大分子跨微血管擴散極微（CV_lec_17 Slide 29），反應性充血不會使血漿膠體滲透壓歸零。\n\n**出處：** CV_lec_17 Slides 27、29–30；CV_lec_18 Slides 10、12",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-090",
+      "question": "A healthy adult sustains an acute hemorrhage that briefly lowers mean arterial pressure (MAP) to 35 mm Hg before bleeding is controlled, after which the patient compensates spontaneously along Recovery Path A (without intravenous resuscitation). Which statement accurately orders the negative-feedback mechanisms by their time to full activation and correctly identifies both the mechanism with the highest short-term gain and the one with infinite long-term gain?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capillary fluid shift (seconds) → Baroreceptors (minutes) → CNS ischemic response (hours) → Renal–blood volume control (days); baroreceptors provide the highest short-term gain (~11) while vasopressin provides infinite long-term gain."
+        },
+        {
+          "key": "B",
+          "text": "Baroreceptor reflex (seconds, carotid sinus > aortic arch, peak gain ~7) & CNS ischemic response (seconds–minutes, triggered at BP < 40 mm Hg with the highest short-term gain ~11) → Capillary fluid shift / tissue fluid reabsorption (minutes–hours) → Aldosterone & Renal–blood volume pressure control (hours–days, providing an essentially infinite long-term feedback gain $\\infty$)."
+        },
+        {
+          "key": "C",
+          "text": "Renal–blood volume pressure control (seconds, highest short-term gain ~11) → Chemoreceptor reflex (minutes) → Baroreceptor reflex (hours–days, infinite long-term gain $\\infty$)."
+        },
+        {
+          "key": "D",
+          "text": "Baroreceptor reflex (seconds, aortic arch > carotid sinus, peak gain ~11) → Aldosterone (minutes) → CNS ischemic response (hours–days, infinite long-term gain $\\infty$)."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 本題總整全系列失血負回饋代償的時間軸、強度比較與長期血壓控制原則（CV_lec_18 Slide 21；CV_lec_19 Slides 26–32、37）：(1) 秒至分鐘級神經機制：動脈感壓感受器（其中頸動脈竇緩衝效力遠大於主動脈弓，Slide 28）於數秒內達最大增益約 **7**（於 1–4 天內適應歸零）；周邊化學感受器於數秒至分鐘達增益約 **4**；由於本病人血壓曾短暫降至 **35 mmHg（< 40 mmHg 門檻，Slide 27）**，同時觸發**中樞神經缺血反應（CNS ischemic response）**，在 15–60 秒內迅速啟動並達所有短期機制中最高的回饋增益約 **11**；(2) 分鐘至小時級中期機制：血管應力鬆弛（stress relaxation）與微血管體液轉移／組織液再吸收（capillary fluid shift，使血漿容積於 18 小時擴張至 113%）；(3) 小時至數天級長期機制：醛固酮（aldosterone，增益 ~2.5–3）與**腎臟-血量血壓控制系統（renal–blood volume pressure control）**，透過體液攝入與排出平衡（CV_lec_18 Slide 21）提供趨近**無限大（$\\infty$）**的回饋增益，徹底決定長期動脈血壓恆定。\n\n**各選項解析：**\n- **(A)** 錯誤。微血管體液轉移需數分鐘至數小時（遠慢於感壓與 CNS 缺血反應）；短期最高增益約 11 為 CNS 缺血反應（非感壓 ~7），且無限大長期增益為腎臟-血量系統（非 vasopressin）。\n- **(B)** 正確。時間順序、觸發門檻（BP < 40 mmHg）、感受器效力排序（頸動脈竇 > 主動脈弓）與回饋增益（CNS ~11、Baro ~7、Renal $\\infty$）全部精準無誤。\n- **(C)** 錯誤。將最慢但具無限增益的腎臟-血量系統與最快的感壓感受器時間與增益完全顛倒。\n- **(D)** 錯誤。失血時頸動脈竇感壓緩衝效力大於主動脈弓（-14% vs. -38%），感壓增益約 7（非 11），且 CNS 缺血反應屬短期（秒至分）而非無限增益長期機制。\n\n**出處：** CV_lec_18 Slide 21；CV_lec_19 Slides 26–32、37",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
