@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T17:42:27.537Z",
+  "updatedAt": "2026-12-13T18:10:20.722Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -7835,6 +7835,531 @@
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_17-Vascular system 阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-046",
+      "question": "比較血管平滑肌（vascular smooth muscle）與心肌細胞在興奮-收縮偶合（excitation-contraction coupling）上的關鍵差異，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "血管平滑肌依賴快速鈉離子通道（fast $Na^+$ channels）產生動作電位，並由 $Ca^{2+}$ 與 troponin C 結合啟動橫橋循環"
+        },
+        {
+          "key": "B",
+          "text": "血管平滑肌缺乏 troponin 與快速鈉離子通道；其收縮仰賴 $Ca^{2+}$-calmodulin 活化 MLCK，進而磷酸化肌凝蛋白輕鏈（myosin $LC_{20}$）以啟動橫橋循環"
+        },
+        {
+          "key": "C",
+          "text": "血管平滑肌僅具備電機械偶合（electromechanical coupling），無法經由 G 蛋白與 $IP_3$ 路徑誘發肌漿網釋放 $Ca^{2+}$"
+        },
+        {
+          "key": "D",
+          "text": "血管平滑肌缺乏肌漿網（SR）與細胞膜 $Na^+-Ca^{2+}$ 交換蛋白，所有收縮所需 $Ca^{2+}$ 皆須經由 $Na^+-K^+$ pump 直接運入"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據血管平滑肌興奮-收縮偶合機制圖（CV_lec_18 Slide 4），血管平滑肌同時具備「藥理機械偶合（pharmacomechanical coupling，化學刺激經 G-protein → PLC → $PIP_2$ → $IP_3$ + DG 促使肌漿網釋放 $Ca^{2+}$）」與「電機械偶合（electromechanical coupling，電刺激開啟膜上 $Ca^{2+}$ 通道使胞外 $Ca^{2+}$ 內流）」。其與骨骼肌及心肌最顯著的分子差異在於「缺乏 troponin 與快速鈉離子通道（lacks troponin and fast sodium channels）」；胞內升高的 $Ca^{2+}$ 係與 calmodulin 結合並活化肌凝蛋白輕鏈激酶（MLCK），磷酸化 myosin $LC_{20}$ 而啟動橫橋循環（cross-bridge cycling）。\n\n**各選項解析：**\n- **(A)** 錯誤。快速 $Na^+$ 通道與 troponin C 為心肌／骨骼肌的特徵，血管平滑肌明確缺乏這兩者。\n- **(B)** 正確。精準符合講義 Slide 4 關於血管平滑肌缺乏 troponin 與 fast $Na^+$ channels、經 $Ca^{2+}$-calmodulin → MLCK → myosin $LC_{20}$ 磷酸化啟動收縮的描述。\n- **(C)** 錯誤。血管平滑肌同時具備藥理機械偶合（G-p → PLC → $PIP_2$ → $IP_3$ 觸發 SR 釋鈣）與電機械偶合。\n- **(D)** 錯誤。Slide 4 清楚繪出血管平滑肌具備肌漿網（含 SR $Ca^{2+}$ pump）與細胞膜 $Na^+-Ca^{2+}$ exchanger（$3\\,Na^+/1\\,Ca^{2+}$）及 $Ca^{2+}$ pump。\n\n**出處：** Slide 4（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-047",
+      "question": "在 Berne 與 Rubio 研究血管床自動調節（autoregulation）的壓力-血流曲線實驗中，當灌流壓由基準平衡點（約 120 mmHg）被突然調整至低壓（例如 65 mmHg）或高壓（例如 200 mmHg）時，實心圓代表壓力剛改變「瞬間」測得的血流量，空心圓代表經過一段時間自動調節達「穩態」後的血流量。下列關於箭頭方向（由實心圓指向空心圓）與小動脈管徑變化的配對，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "低灌流壓（65 mmHg）時箭頭向上（穩態血流回升，小動脈舒張）；高灌流壓（200 mmHg）時箭頭向下（穩態血流回降，小動脈收縮）"
+        },
+        {
+          "key": "B",
+          "text": "低灌流壓（65 mmHg）時箭頭向下（小動脈收縮以維持壓力）；高灌流壓（200 mmHg）時箭頭向上（小動脈舒張以承納血流）"
+        },
+        {
+          "key": "C",
+          "text": "不論低灌流壓或高灌流壓，箭頭皆指向下方，顯示自動調節只負責降低血流量"
+        },
+        {
+          "key": "D",
+          "text": "穩態（空心圓）曲線的斜率比瞬間（實心圓）曲線更陡峭，代表血流量對壓力變化的敏感度提高"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據自動調節壓力-血流曲線圖（CV_lec_18 Slide 6），自動調節的生理目標為在廣大灌流壓變動範圍內使組織血流量維持相對恆定：(1) 當灌流壓突然降至低於基準平衡點（如 65 mmHg）時，血流量瞬間驟降（實心圓），隨後小動脈自動調節性「舒張」（阻力下降）使血流量回升至較高穩態（空心圓，故箭頭向上）；(2) 當灌流壓突然升至高於平衡點（如 200 mmHg）時，血流量瞬間暴增（實心圓），隨後小動脈自動調節性「收縮」（阻力上升）使血流量回降至較平緩的穩態曲線（空心圓，故箭頭向下）。\n\n**各選項解析：**\n- **(A)** 正確。精準對應講義 Slide 6 中低壓區紅箭頭向上（舒張回升血流）與高壓區紅箭頭向下（收縮抑低血流）之自動調節表現。\n- **(B)** 錯誤。方向完全相反；低壓收縮與高壓舒張會破壞而非維持血流恆定。\n- **(C)** 錯誤。低灌流壓區段穩態血流高於瞬間血流，箭頭明顯向上。\n- **(D)** 錯誤。自動調節穩態（空心圓）曲線在生理區間應比瞬間（實心圓）曲線更「平緩（斜率較小）」，表示血流量不隨灌流壓劇烈波動。\n\n**出處：** Slide 6（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-048",
+      "question": "In an isolated arteriole experiment investigating the myogenic response, transmural pressure is increased stepwise from 20 to 140 cm $H_2O$ across three conditions: (1) endothelium intact, (2) endothelium removed, and (3) passive vessel treated with nitroprusside. Normalized arteriolar diameter decreases similarly above 40 cm $H_2O$ in both endothelium-intact and endothelium-removed vessels, whereas it increases progressively in the nitroprusside-treated vessel. What do these three curves collectively demonstrate?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "The myogenic vasoconstriction requires intact endothelial cells to release endothelin-1 in response to transmural stretch."
+        },
+        {
+          "key": "B",
+          "text": "Nitroprusside directly stimulates vascular smooth muscle contraction, preventing passive dilation at high pressures."
+        },
+        {
+          "key": "C",
+          "text": "Arteriolar narrowing at high transmural pressure is merely a passive mechanical collapse of the vessel wall."
+        },
+        {
+          "key": "D",
+          "text": "Pressure-induced myogenic constriction is an intrinsic property of vascular smooth muscle independent of the endothelium, and removing active smooth muscle tone with nitroprusside unmasks passive pressure-driven distension."
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據肌源性反應實驗圖（CV_lec_18 Slide 7）：(1) 跨壁壓（transmural pressure）階梯式由 60 升至 140 cm $H_2O$ 時，小動脈管徑先短暫被動撐開隨即主動縮窄；(2) 右圖顯示「內皮完整（Endothelium intact）」與「去除內皮（Endothelium removed）」兩條曲線幾乎重疊（跨壁壓 > 40 cm $H_2O$ 後管徑皆主動縮小至 ~0.66），證明肌源性收縮完全不依賴內皮細胞，而是血管平滑肌的內源特性；(3) 給予硝普鹽（nitroprusside，外源性 NO 供應劑）徹底鬆弛平滑肌張力（Passive 組）後，管徑隨跨壁壓上升而持續被動擴張（0.88 → 1.06），既驗證平滑肌舒張功能完好，也證明沒有主動肌源收縮時血管僅會被壓力撐大。\n\n**各選項解析：**\n- **(A)** 錯誤。去除內皮組與內皮完整組呈現完全相同的收縮反應，證明肌源性反應不依賴內皮細胞。\n- **(B)** 錯誤。Nitroprusside 為外源性 NO 血管舒張劑，係「解除」平滑肌張力使血管呈現被動擴張，而非刺激收縮。\n- **(C)** 錯誤。提高腔內跨壁壓的純物理被動效應是將管壁「撐大」（如 nitroprusside 被動曲線所示），管徑縮小必為主動平滑肌收縮所致。\n- **(D)** 正確。完整且精準詮釋 Slide 7 三條實驗曲線的生理對照意義。\n\n**出處：** Slide 7（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-049",
+      "question": "在探討小動脈內皮媒介調控（endothelium-mediated regulation）的離體灌流實驗中，研究人員刻意將「跨壁壓（transmural pressure）」固定在約 65 cm $H_2O$ 不變，僅逐步提高「縱向壓力梯度（longitudinal pressure gradient，由 0 升至 50 cm $H_2O$）」以增加管腔血流剪力。比較「內皮完整（endothelium intact）」與「去除內皮（endothelium removed）」兩組之小動脈管徑變化，下列結果何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "兩組小動脈皆隨縱向壓力梯度上升而顯著收縮，證明血流剪力引發肌源性收縮"
+        },
+        {
+          "key": "B",
+          "text": "內皮完整組管徑維持不變，去除內皮組則因失去內皮素-1 而顯著擴張"
+        },
+        {
+          "key": "C",
+          "text": "內皮完整組隨縱向壓力梯度增加而顯著擴張（標準化管徑由約 0.73 升至 0.92），去除內皮組則完全無擴張反應（維持水平線於約 0.73）"
+        },
+        {
+          "key": "D",
+          "text": "兩組小動脈皆呈現相同幅度的擴張，顯示血流誘導舒張與內皮細胞無關"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據內皮媒介調控實驗圖（CV_lec_18 Slide 8）：實驗設計先將跨壁壓固定於常數（排除 Slide 7 的肌源性反應干擾），再階梯式增加縱向壓力梯度（增加管內流速與內皮剪力 shear stress）。在內皮完整（Endothelium intact）的小動脈中，內皮細胞感應剪力並釋放 NO，促使平滑肌舒張、管徑隨壓力梯度上升而明顯擴大（normalized diameter 由 ~0.73 升至 ~0.92），梯度歸零後管徑亦回復；但在去除內皮（Endothelium removed）的小動脈中，不論縱向壓力梯度增至 60 cm $H_2O$，管徑皆維持完全水平（~0.73），證明此流量／剪力誘發之血管舒張嚴格依賴完整的血管內皮細胞。\n\n**各選項解析：**\n- **(A)** 錯誤。縱向壓力梯度（血流剪力）引起的是血管「舒張」而非收縮，且本實驗已固定跨壁壓以排除肌源性收縮。\n- **(B)** 錯誤。剛好與實驗曲線相反：擴張的是內皮完整組，維持水平不變的是去除內皮組。\n- **(C)** 正確。精準吻合講義 Slide 8 左右兩圖之實驗數據與生理推論。\n- **(D)** 錯誤。去除內皮後擴張反應完全消失，證明此機制高度依賴內皮細胞。\n\n**出處：** Slide 8（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-050",
+      "question": "Both active hyperemia and flow autoregulation involve local arteriolar dilation within an organ. Which statement most accurately contrasts their initiating events, local vasodilatory signals, and final blood flow outcomes?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Active hyperemia is triggered by increased organ metabolic activity (producing ↓$O_2$ and ↑metabolites) and raises blood flow above baseline; flow autoregulation is triggered by reduced arterial pressure/flow (producing ↓$O_2$, ↑metabolites, and ↓vessel-wall stretch) and restores blood flow toward normal."
+        },
+        {
+          "key": "B",
+          "text": "Active hyperemia is triggered by decreased arterial perfusion pressure and restores flow to normal, whereas flow autoregulation is triggered by exercise and raises flow far above baseline."
+        },
+        {
+          "key": "C",
+          "text": "Active hyperemia relies exclusively on decreased vessel-wall stretch, whereas flow autoregulation relies exclusively on increased sympathetic vasodilator nerve activity."
+        },
+        {
+          "key": "D",
+          "text": "Both mechanisms are initiated by elevated arterial blood pressure and result in net arteriolar constriction to prevent edema."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據主動性充血與血流自動調節比較流程圖（CV_lec_18 Slide 9）：(1) 主動性充血（Active hyperemia）：起因於「器官代謝活性上升（↑ metabolic activity）」→ 組織間液 ↓$O_2$、↑代謝物 → 小動脈舒張 → 器官血流量「高於基礎值（↑ blood flow to organ）」；(2) 血流自動調節（Flow autoregulation）：起因於「器官動脈灌流壓下降（↓ arterial pressure）」→ 血流先下降 → 組織間液 ↓$O_2$、↑代謝物，並額外伴隨「血管壁牽張減少（↓ vessel-wall stretch，肌源性舒張）」→ 小動脈舒張 → 使血流量「回復趨近正常值（restoration of blood flow toward normal）」。\n\n**各選項解析：**\n- **(A)** 正確。精準比較兩者在起始誘因、局部訊號（含 ↓vessel-wall stretch 差異）與最終血流結果的異同。\n- **(B)** 錯誤。將主動性充血與血流自動調節的誘因與最終血流結果完全對調。\n- **(C)** 錯誤。主動性充血由代謝物累積與低 $O_2$ 驅動（非管壁牽張減少），而血流自動調節屬內源性調控而非交感神經調控。\n- **(D)** 錯誤。Slide 9 兩項流程皆導致「小動脈舒張（arteriolar dilation）」而非收縮。\n\n**出處：** Slide 9（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-051",
+      "question": "在股動脈（femoral artery）短暫阻斷再灌流的「反應性充血（reactive hyperemia）」實驗中，基準血流為 50 mL/min、基準股動脈壓約 115 mmHg。研究人員依序進行三次阻斷時間逐漸延長的股動脈夾閉（分別約 15 秒、30 秒與 60 秒）後再放開。關於放開阻斷後的股動脈血流變化，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "每次放開阻斷後血流皆立即精準回復至 50 mL/min，不會出現超過基準值的現象"
+        },
+        {
+          "key": "B",
+          "text": "阻斷時間越長，放開後血流超過 50 mL/min 的峰值越高、超額血流量（曲線下面積）越大，且回到基準血流所需的時間也越長"
+        },
+        {
+          "key": "C",
+          "text": "阻斷時間越長，因血管內皮受壓迫失能，放開後的血流峰值越低且恢復越快"
+        },
+        {
+          "key": "D",
+          "text": "放開阻斷後的血流上升係由動脈壓反彈升至 180 mmHg 所推動，小動脈管徑本身並未改變"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據反應性充血實驗紀錄圖（CV_lec_18 Slide 10）：夾閉股動脈期間，遠端動脈壓驟降至 ~20 mmHg、血流量降至接近 0 mL/min，局部組織持續代謝造成氧氣消耗與舒張血管代謝物不斷堆積，同時低跨壁壓引發肌源性舒張。阻斷時間越長，代謝負債與小動脈舒張程度越顯著；因此放開夾閉、股動脈壓瞬間回到原基準 115 mmHg 後，血流呈現更明顯的超調（peak overshoot 隨阻斷時間漸增，約由 62 → 68 → 75 mL/min）、超額血流量（粉紅陰影面積）越大，且需更長時間沖走代謝物方能回復 50 mL/min 基準線。\n\n**各選項解析：**\n- **(A)** 錯誤。反應性充血的定義即為解除缺血後出現顯著「超過基準值」的代償性充血（overshoot）。\n- **(B)** 正確。完整吻合講義 Slide 10 三次阻斷由短至長之血流峰值、陰影面積與回復時間變化。\n- **(C)** 錯誤。與圖形變化完全相反：阻斷越久，充血峰值越高、持續時間越長。\n- **(D)** 錯誤。從 Slide 10 上方股動脈壓曲線可見，每次解除阻斷後壓力皆僅回到原本 ~115 mmHg（並無升至 180 mmHg），超額血流純粹來自下游小動脈強烈舒張（阻力大幅降低）。\n\n**出處：** Slide 10（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-052",
+      "question": "在 Mellander 研究交感縮血管神經同時作用於「阻力血管（resistance vessels）」與「容量血管（capacitance vessels）」的經典實驗中，維持動脈壓恆定於約 118 mmHg，給予 2 分鐘局部交感神經電刺激。除了觀察到組織血流量驟降外，組織容積（change of tissue volume）呈現明顯的「雙相下降」：第一相在刺激開始 30 秒內由 0 mL 急遽降至約 -4 mL，第二相則由 -4 mL 緩慢線性下降至約 -5 mL。此第一相與第二相組織容積下降的主要原因分別為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一相：淋巴管大量阻塞；第二相：微血管大量濾出組織液"
+        },
+        {
+          "key": "B",
+          "text": "第一相：組織液大量被微血管吸收；第二相：小動脈收縮將血液擠入微血管"
+        },
+        {
+          "key": "C",
+          "text": "第一相：容量血管（靜脈）收縮快速將腔內儲血排離組織；第二相：前微血管阻力血管（小動脈）收縮降低微血管靜水壓，促使組織間液持續淨吸收回血液"
+        },
+        {
+          "key": "D",
+          "text": "第一相：動脈壓驟降導致血管塌陷；第二相：骨骼肌細胞脫水萎縮"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據 Mellander 交感神經刺激實驗圖（CV_lec_18 Slide 12）：在維持全身動脈壓恆定（頂端綠線水平）的前提下刺激局部交感縮血管神經：(1) 下方血流量驟降反映「阻力血管（小動脈）」收縮；(2) 中間組織容積（藍線）呈現兩階段下降：前 30 秒急遽下降（0 → -4 mL，箭頭前）主要源自「容量血管（靜脈）強烈收縮」將組織血管床內儲存的靜脈血迅速擠出；接著在 1.5–3 分鐘呈現較緩慢但持續的下降（-4 → -5 mL），係因上游小動脈收縮導致下游微血管靜水壓（$P_c$）下降，打破 Starling 平衡，使「組織間液不斷被吸收（reabsorption）進入微血管」並隨血流帶離組織。\n\n**各選項解析：**\n- **(A)** 錯誤。淋巴阻塞或微血管濾出皆會使組織容積「增加（水腫）」而非下降。\n- **(B)** 錯誤。將第一相（靜脈排血，速度極快）與第二相（跨微血管液體吸收，速度較慢且持續）順序顛倒。\n- **(C)** 正確。精準詮釋講義 Slide 12 組織容積雙相下降之容量血管排血（快速相）與跨微血管組織液吸收（緩慢相）雙重機轉。\n- **(D)** 錯誤。圖中上方動脈壓維持水平恆定於 ~118 mmHg，並未驟降。\n\n**出處：** Slide 12（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-053",
+      "question": "一名研究者分別以靜脈輸注「低濃度腎上腺素（epinephrine）」、「高濃度腎上腺素」及「電刺激支配骨骼肌的交感節後神經（釋放 norepinephrine）」三種方式，觀察骨骼肌阻力小動脈管徑的變化。三種處理預期引起的骨骼肌小動脈反應依序為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "收縮（α）；舒張（β）；舒張（β）"
+        },
+        {
+          "key": "B",
+          "text": "舒張（β）；舒張（β）；收縮（α）"
+        },
+        {
+          "key": "C",
+          "text": "收縮（α）；收縮（α）；收縮（α）"
+        },
+        {
+          "key": "D",
+          "text": "舒張（β）；收縮（α）；收縮（α）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據骨骼肌小動脈體液與神經調控講義（CV_lec_18 Slides 13–14）：(1) 骨骼肌小動脈平滑肌同時具 α 與 β 腎上腺素受器，其中 β 受器對血中腎上腺素（epinephrine）的親和力較高，故「低濃度」腎上腺素優先活化 β 受器產生血管舒張（vasodilation）；(2) 當血中腎上腺素達「高濃度」時，大量結合 α 受器而壓過 β 效應，轉為產生血管收縮（vasoconstriction）；(3) 交感節後神經末梢釋放的去甲腎上腺素（norepinephrine）則專一／主要作用於 α 受器，引起血管收縮（vasoconstriction）。\n\n**各選項解析：**\n- **(A)** 錯誤。低濃度與高濃度腎上腺素對骨骼肌小動脈的受器效應顛倒，且 NE 係作用於 α 受器引發收縮。\n- **(B)** 錯誤。高濃度腎上腺素在骨骼肌小動脈會透過 α 受器轉為引起「收縮」，而非維持舒張。\n- **(C)** 錯誤。忽略了低濃度腎上腺素在骨骼肌小動脈經由 β 受器引發的血管舒張效應。\n- **(D)** 正確。依序為低濃度 epinephrine 舒張（β）、高濃度 epinephrine 收縮（α）、交感節後 NE 收縮（α）。\n\n**出處：** Slides 13–14（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-054",
+      "question": "依據動脈感壓感受器與周邊化學感受器的解剖位置及傳入腦神經支配，下列哪一組配對完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "頸動脈竇（carotid sinus）與頸動脈體（carotid body）皆經由舌咽神經（CN IX）傳入延腦；主動脈弓感壓纖維與主動脈體（aortic bodies）皆經由迷走神經（CN X）傳入延腦"
+        },
+        {
+          "key": "B",
+          "text": "頸動脈竇經由迷走神經（CN X）傳入；主動脈弓感壓纖維經由舌咽神經（CN IX）傳入"
+        },
+        {
+          "key": "C",
+          "text": "頸動脈竇為化學感受器、頸動脈體為感壓感受器，兩者分別由 CN IX 與 CN X 支配"
+        },
+        {
+          "key": "D",
+          "text": "主動脈體與頸動脈體皆屬於交感神經節，其傳入訊號經由上頸神經節直接進入胸髓 IML"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據頸動脈分叉處與主動脈弓神經解剖圖（CV_lec_18 Slides 15–18、23）：(1) 位於總頸動脈分叉處之頸動脈竇（carotid sinus，感壓感受器）與頸動脈體（carotid body，化學感受器）的傳入纖維匯入竇神經（sinus nerve），並併入「第 IX 對腦神經（舌咽神經 glossopharyngeal nerve）」傳至延腦孤束核（NTS）；(2) 位於主動脈弓與頭臂／左鎖骨下動脈近端之主動脈弓感壓纖維及主動脈體（aortic bodies，化學感受器）則經由「第 X 對腦神經（迷走神經 vagus nerve）」傳入延腦。\n\n**各選項解析：**\n- **(A)** 正確。完整且精確對應頸動脈區（CN IX）與主動脈區（CN X）之感壓／化學感受器傳入神經路徑。\n- **(B)** 錯誤。將 CN IX 與 CN X 支配的解剖區域完全顛倒。\n- **(C)** 錯誤。頸動脈「竇（sinus）」是感壓感受器，頸動脈「體（body）」才是化學感受器，且兩者皆經 CN IX 傳入。\n- **(D)** 錯誤。頸動脈體與主動脈體為周邊化學感受器而非交感神經節，訊號先經腦神經 IX、X 傳至延腦中樞整合，而非直接進入胸髓 IML。\n\n**出處：** Slides 15–18、23（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-055",
+      "question": "依據延腦血壓調控基本神經迴路圖（Figure 31-7：NTS → CVLM/IVLM → RVLM → 胸髓 IML），當平均動脈壓突然升高導致感壓感受器傳入放電增加時，延腦內哪一個神經核團會透過釋放「抑制性神經傳導物質」來降低交感血管運動神經元的活性？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "孤束核（NTS）直接釋放 GABA 抑制胸髓中間外側灰質柱（IML）"
+        },
+        {
+          "key": "B",
+          "text": "尾端／中間腹外側延腦（CVLM/IVLM）受 NTS 的 glutamate 興奮後，釋放 GABA 抑制頭端腹外側延腦（RVLM），進而減少 RVLM 經由 glutamate 球脊髓路徑（bulbospinal pathway）對胸髓 IML 的興奮"
+        },
+        {
+          "key": "C",
+          "text": "頭端腹外側延腦（RVLM）受感壓感受器直接抑制後，減少釋放 acetylcholine 至胸髓 IML"
+        },
+        {
+          "key": "D",
+          "text": "孤束核（NTS）釋放 norepinephrine 興奮 RVLM，再由 RVLM 釋放 GABA 抑制腎上腺髓質"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據延腦血壓調控迴路與推定神經傳導物質圖（CV_lec_18 Slide 18, Figure 31-7）：1. 感壓感受器傳入纖維（CN IX、X）釋放 **Glutamate (Glu)** 興奮延腦 **NTS**；2. **NTS** 釋放 **Glutamate (Glu)** 興奮 **CVLM/IVLM**（caudal/intermediate ventrolateral medulla）；3. **CVLM/IVLM** 釋放抑制性神經傳導物質 **GABA** 至 **RVLM**（rostral ventrolateral medulla）將其抑制；4. **RVLM** 經由興奮性球脊髓路徑（bulbospinal pathway，釋放 **Glu**）投射至胸髓 **IML**（intermediolateral gray column）的活性因而下降；5. 進而減少交感節前神經元（釋放 **ACh**）對交感節後神經元（釋放 **NE** 至心臟、小動脈、小靜脈）及腎上腺髓質的刺激，使血壓回降。\n\n**各選項解析：**\n- **(A)** 錯誤。NTS 係釋放興奮性 Glu 至 CVLM/IVLM，並非直接釋放 GABA 至胸髓 IML。\n- **(B)** 正確。完整且精準串聯 NTS(Glu) → CVLM/IVLM(GABA) ⊣ RVLM(Glu) → IML 的每一個核團與神經傳導物質。\n- **(C)** 錯誤。感壓感受器先投射至 NTS 而非直接投射至 RVLM，且 RVLM 投射至 IML 的球脊髓路徑傳導物質為 Glu（非 ACh；ACh 為 IML 節前神經元釋放至神經節／腎上腺髓質）。\n- **(D)** 錯誤。NTS 並不以 NE 興奮 RVLM，RVLM 亦不直接以 GABA 抑制腎上腺髓質。\n\n**出處：** Slide 18（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-056",
+      "question": "Single-fiber recordings from an arterial baroreceptor afferent nerve are obtained as mean arterial pressure (MAP) is elevated across 50, 75, 100, 125, and 200 mm Hg with a constant phasic aortic pressure wave. Which firing pattern accurately describes the baroreceptor discharge across these pressure levels?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "At 50 mm Hg, firing is maximal and continuous throughout the cardiac cycle; as MAP rises to 200 mm Hg, firing progressively ceases."
+        },
+        {
+          "key": "B",
+          "text": "Baroreceptor fibers fire exclusively during diastole at 100 mm Hg and become silent during systolic upstrokes."
+        },
+        {
+          "key": "C",
+          "text": "At 50 mm Hg, only isolated single spikes occur during peak systolic upstroke; as MAP rises through 75–125 mm Hg, bursts become denser and extend further into diastole; by 200 mm Hg, discharge becomes continuous throughout the entire cardiac cycle."
+        },
+        {
+          "key": "D",
+          "text": "Action potential amplitude doubles at 200 mm Hg compared with 75 mm Hg while firing frequency remains constant."
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據不同平均動脈壓下感壓感受器單纖維放電紀錄圖（CV_lec_18 Slide 19）：隨著平均動脈壓逐步升高（50 → 75 → 100 → 125 → 200 mmHg）：(1) 在 50 mmHg 低壓時，僅於每次收縮期主動脈壓急劇上升瞬間出現單發稀疏動作電位；(2) 在 75、100、125 mmHg 時，每次心搏的放電串（burst）頻率漸密且持續時間由收縮期逐步延伸至舒張期；(3) 當平均動脈壓達 200 mmHg 時，感壓感受器幾乎達飽和狀態，在整個收縮期與舒張期皆呈現不間斷的高頻連續放電（動作電位振幅不變，改變的是「放電頻率」）。\n\n**各選項解析：**\n- **(A)** 錯誤。與圖示完全相反：50 mmHg 放電最稀疏，200 mmHg 才達高頻連續放電。\n- **(B)** 錯誤。感壓感受器於「收縮期壓力上升波」時放電最密集，於舒張期壓力下降時放電變稀或暫停（除非 MAP 極高如 200 mmHg）。\n- **(C)** 正確。精準描述講義 Slide 19 由 50 mmHg 至 200 mmHg 的放電密度與心動週期時相演變。\n- **(D)** 錯誤。神經動作電位遵守全有全無律（振幅固定），壓力訊號係以「放電頻率」編碼而非振幅加倍。\n\n**出處：** Slide 19（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-057",
+      "question": "在頸動脈竇阻尼脈壓（damped pulse pressure）實驗中，頸動脈竇灌流壓原本於 80–120 mmHg 之間正常脈動（平均壓為 100 mmHg）；實驗人員隨即消除其脈動波動，使頸動脈竇維持在「完全平穩、無脈動」的 100 mmHg 恆壓（平均壓完全未變）。預期竇神經（sinus nerve）放電頻率與全身平均動脈壓將出現何種變化？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "竇神經放電頻率明顯下降，導致反射性交感興奮，使全身平均動脈壓上升（例如由 ~90 升至 ~115 mmHg）"
+        },
+        {
+          "key": "B",
+          "text": "因平均頸動脈竇壓維持在 100 mmHg 不變，竇神經放電頻率與全身平均動脈壓皆完全不變"
+        },
+        {
+          "key": "C",
+          "text": "竇神經放電頻率大幅上升，導致反射性迷走活化，使全身平均動脈壓下降"
+        },
+        {
+          "key": "D",
+          "text": "竇神經放電頻率完全歸零，使全身平均動脈壓迅速崩跌至 60 mmHg 以下"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據阻尼脈壓實驗圖（CV_lec_18 Slide 20），動脈感壓感受器不僅對「平均壓」敏感，對「脈壓波動（壓力變化速率 $dP/dt$）」亦極為敏感。當頸動脈竇脈動被阻尼為平坦的 100 mmHg（damped pulse pressure）時，儘管平均灌流壓仍維持 100 mmHg，但因失去每次心跳收縮期的動態拉扯刺激，竇神經放電頻率顯著降低（中圖線條變稀疏）；延腦中樞將傳入放電減少解讀為血壓下降，遂減少對交感中樞的抑制，引發反射性「全身平均動脈壓升高」（下圖由 ~90 mmHg 升至 ~115 mmHg），待恢復脈動後即回降。\n\n**各選項解析：**\n- **(A)** 正確。精準對應講義 Slide 20 三組同步紀錄（阻尼脈壓 → 竇神經放電變稀 → 全身平均動脈壓上升）。\n- **(B)** 錯誤。此為忽略感壓感受器動態速率敏感性（脈壓效應）的典型誤區。\n- **(C)** 錯誤。消除脈動使牽張變化減少，竇神經放電係「下降」而非上升，且全身血壓係上升而非下降。\n- **(D)** 錯誤。竇神經放電並未完全歸零（仍保留較低頻率放電），且減少竇神經放電會引發升壓反射而非血壓崩跌。\n\n**出處：** Slide 20（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-058",
+      "question": "在分離灌流頸動脈體化學感受器（isolated perfused carotid body chemoreceptor）的實驗中，研究人員於箭頭處將灌流液由正常動脈血切換為嚴重缺氧、高碳酸與酸血症血液（$PO_2: 140.4 \\to 31.1\\text{ mmHg}$；$PCO_2: 42.1 \\to 84.9\\text{ mmHg}$；$\\text{pH}: 7.33 \\to 7.242$），同時允許實驗動物自由呼吸。依據實驗紀錄（潮氣容積 $V_T$、心跳間期 pulse interval $PI$ 與平均血壓 $\\overline{BP}$），最符合紀錄的動態變化為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "潮氣容積（$V_T$）驟降，心跳間期（$PI$）持續縮短代表嚴重心搏過速，平均血壓驟降"
+        },
+        {
+          "key": "B",
+          "text": "潮氣容積（$V_T$）大幅上升，而心跳間期（$PI$）在整個刺激期間永久停留在 900 msec（持續嚴重心搏過緩）"
+        },
+        {
+          "key": "C",
+          "text": "平均血壓與潮氣容積皆無明顯變化，僅心跳間期立即縮短至 200 msec"
+        },
+        {
+          "key": "D",
+          "text": "潮氣容積（$V_T$）顯著增加；心跳間期（$PI$）先短暫急劇拉長（由 ~400 跳升至 ~900 msec，反映化學感受器主要效應引起的短暫心搏過緩），隨即因呼吸加深加速的次要效應壓過而迅速回復至接近基準值，且平均血壓略為上升"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據分離灌流頸動脈體化學感受器實驗紀錄圖（CV_lec_18 Slide 22）：當頸動脈體受到低 $PO_2$（31.1 mmHg）、高 $PCO_2$（84.9 mmHg）與低 pH（7.242）聯合刺激時：(1) 下方潮氣容積（$V_T$）顯著擴大（過度換氣）；(2) 中間心跳間期（pulse interval, $PI$，即心率的倒數）先瞬間由 ~400 msec 劇增至 ~900 msec（短暫明顯的心搏過緩，反映化學感受器刺激迷走中樞之 primary/direct effect），隨後在持續的深大呼吸（肺牽張受器與次要效應）啟動後迅速壓過主要效應，使 $PI$ 快速回落至接近 400 msec 基準線；(3) 上方平均血壓（$\\overline{BP}$）亦伴隨延腦血管運動區興奮而短暫輕度上升。\n\n**各選項解析：**\n- **(A)** 錯誤。頸動脈體受缺氧／高碳酸／酸血症刺激會劇烈「增加」而非降低潮氣容積 $V_T$，且 $PI$ 初始是拉長（心率下降）而非縮短。\n- **(B)** 錯誤。從 Slide 22 中間曲線可見 $PI$ 升至 ~900 msec 僅維持短暫時間便迅速掉回 ~400 msec，並未永久停留在 900 msec（唯有不能自主呼吸時才會持續心搏過緩）。\n- **(C)** 錯誤。$V_T$ 明顯倍增且 $PI$ 係先大幅「拉長」至 900 msec，並非縮短至 200 msec。\n- **(D)** 正確。完整且精準重現講義 Slide 22 三條同步軌跡及主要／次要效應交替之機轉。\n\n**出處：** Slides 22–23（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-059",
+      "question": "比較動脈血壓的「短期調控」與「長期調控（數天至數週）」，下列敘述何者最符合生理學原則？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "動脈感壓感受器負責長達數週的血壓基準值設定，而體液進出平衡僅處理數秒內的姿勢性血壓變化"
+        },
+        {
+          "key": "B",
+          "text": "動脈感壓感受器主要負責因應血量、心輸出量或周邊阻力驟變的短期血壓調整；長期血壓調控（數天至數週）則取決於個體的體液平衡（即水分攝取與排出之間的平衡）"
+        },
+        {
+          "key": "C",
+          "text": "只要動脈感壓感受器神經路徑完整，即使腎臟完全喪失排水排鈉能力，長期平均動脈壓仍能維持正常"
+        },
+        {
+          "key": "D",
+          "text": "周邊化學感受器是維持數週以上長期平均動脈壓恆定的最主要機制"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據動脈血壓短期與長期調控核心原則（CV_lec_18 Slide 21）：「The arterial baroreceptors play a key role in short-term adjustments of blood pressure in response to relatively abrupt changes in blood volume, cardiac output, or peripheral resistance. However, long-term control of blood pressure—that is, over days or weeks—is determined by the fluid balance of the individual, namely, the balance between fluid intake and fluid output.」感壓感受器會隨時間適應（reset），無法單獨決定數週以上的長期血壓水平，長期血壓必須仰賴腎臟與體液進出平衡。\n\n**各選項解析：**\n- **(A)** 錯誤。將感壓感受器（短期）與體液進出平衡（長期）的角色完全顛倒。\n- **(B)** 正確。精準對應講義 Slide 21 原文核心概念。\n- **(C)** 錯誤。長期血壓由體液攝取與排出平衡決定，若腎臟喪失排水排鈉能力導致體液持續滯留，感壓感受器會適應重設，無法阻止長期高血壓發生。\n- **(D)** 錯誤。周邊化學感受器亦屬短期快速反射機制，非數週以上長期血壓調控主軸。\n\n**出處：** Slide 21（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-060",
+      "question": "In the integrated summary of dynamic changes in mean arterial pressure ($MAP = CO \\times TPR$), total peripheral resistance (TPR) is governed by both arteriolar radius and blood viscosity. Which combination lists ONLY factors that directly cause arteriolar vasodilation (increasing arteriolar radius) and correctly identifies the primary determinant of blood viscosity?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vasodilators: Endothelin-1, bradykinin, adenosine; Blood viscosity determinant: Plasma glucose"
+        },
+        {
+          "key": "B",
+          "text": "Vasodilators: Angiotensin II, vasopressin, increased osmolarity; Blood viscosity determinant: Hematocrit"
+        },
+        {
+          "key": "C",
+          "text": "Vasodilators: Atrial natriuretic peptide (ANP), bradykinin, adenosine, increased local osmolarity, nitric oxide; Blood viscosity determinant: Hematocrit"
+        },
+        {
+          "key": "D",
+          "text": "Vasodilators: Myogenic response, $K^+$, $H^+$, eicosanoids; Blood viscosity determinant: Venous compliance"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據小動脈平滑肌調控與平均動脈壓整合總覽圖（CV_lec_18 Slides 24–25）：(1) 小動脈血管舒張因子（Vasodilators）包含：神經性（釋放 NO 之神經元）、荷爾蒙性（epinephrine 經 β 受器、心房利尿鈉肽 ANP）、局部性（↓ $O_2$、$K^+$、$CO_2$、$H^+$、滲透壓 osmolarity 上升、adenosine、eicosanoids、bradykinin、受傷時釋放物質、NO）；(2) 小動脈血管收縮因子（Vasoconstrictors）則為：交感神經、epinephrine（α 受器）、angiotensin II、vasopressin、myogenic response 與 endothelin-1；(3) 在總覽圖右側，決定周邊總阻力（TPR）的兩大分支為「小動脈半徑」與「血液黏滯度（blood viscosity）」，而血液黏滯度的主要決定因子明確標示為「血比容（hematocrit）」。\n\n**各選項解析：**\n- **(A)** 錯誤。Endothelin-1 為強烈血管「收縮」因子，且血液黏滯度主要決定因子為血比容而非血糖。\n- **(B)** 錯誤。Angiotensin II 與 vasopressin 皆為血管「收縮」荷爾蒙。\n- **(C)** 正確。所列五項全數屬於講義 Slides 24–25 之小動脈舒張因子，且準確指認血比容（hematocrit）為血液黏滯度之決定因子。\n- **(D)** 錯誤。肌源性反應（myogenic response）列於局部「血管收縮（vasoconstrictors）」欄位，且靜脈順應性並非血液黏滯度的決定因子。\n\n**出處：** Slides 24–25（CV_lec_18-Regulation of arterial pressure-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
