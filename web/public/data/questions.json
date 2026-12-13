@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T18:41:59.689Z",
+  "updatedAt": "2026-12-13T18:52:01.359Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -9410,6 +9410,582 @@
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_14–19 跨講高難度整合題-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-001",
+      "question": "All of the following are major functions of the cardiovascular system, EXCEPT _______.",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "carries oxygen, nutrients, hormones, and cell wastes"
+        },
+        {
+          "key": "B",
+          "text": "maintains body temperature, fluid pH, and water content of cells"
+        },
+        {
+          "key": "C",
+          "text": "produces red and white blood cells"
+        },
+        {
+          "key": "D",
+          "text": "delivers clotting factors and platelets to defend the body"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心血管系統（cardiovascular system）的四大主要功能為幫浦（pump）、運輸（transportation）、保護（protection）與調節（regulation）。紅血球與白血球的製造屬於造血作用（hematopoiesis），主要由骨髓（bone marrow）負責，並非心血管系統本身的功能。\n\n**各選項解析：**\n- **(A)** 錯誤。攜帶氧氣、養分、荷爾蒙及細胞代謝廢物往返全身細胞以維持恆定，屬於心血管系統的運輸（transportation）功能。\n- **(B)** 錯誤。透過血管舒張與收縮調節體溫、體液酸鹼值（pH）及細胞水分含量，屬於心血管系統的調節（regulation）功能。\n- **(C)** 正確。紅血球與白血球是由骨髓中的造血幹細胞分化製造，心血管系統僅負責「運輸」血球而非「製造」血球。\n- **(D)** 錯誤。運送白血球、抗體、補體蛋白、凝血因子與血小板以執行免疫防禦與止血，屬於心血管系統的保護（protection）功能。\n\n**出處：** 116 級組織學考古題 [116-1]（共筆 p. 14、17；對應講義 Slide 4）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-002",
+      "question": "Regarding the Purkinje fibers, which one of the following statements is correct?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Purkinje fiber cells are less resistant to hypoxia than ventricular muscle cells."
+        },
+        {
+          "key": "B",
+          "text": "Their myofibrils are located at the periphery of the Purkinje fiber cells."
+        },
+        {
+          "key": "C",
+          "text": "Intercalated disks are not present in Purkinje fibers."
+        },
+        {
+          "key": "D",
+          "text": "The cells that form the Purkinje fibers are smaller than ventricular muscle cells."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）為特化的心肌細胞，位於心內膜下層（subendocardial layer）的疏鬆結締組織中。其肌原纖維（myofibrils）較稀疏且主要分布於細胞邊緣（periphery），細胞中央則堆積大量肝醣（glycogen），因此在 H&E 染色下細胞質呈現淡染。\n\n**各選項解析：**\n- **(A)** 錯誤。由於蒲金氏纖維細胞內儲存大量肝醣，其耐受缺氧（hypoxia）的能力比一般心室心肌細胞更強（more resistant），而非較差。\n- **(B)** 正確。蒲金氏纖維的肌原纖維位於細胞周緣，此為其辨識特徵之一。\n- **(C)** 錯誤。蒲金氏纖維具有心間盤（intercalated discs）以利電訊號快速傳導；缺乏典型心間盤者為竇房結（SA node）與房室結（AV node）細胞。\n- **(D)** 錯誤。構成蒲金氏纖維的細胞體積比周圍心室心肌細胞更大（larger）；比周圍心肌細胞小的是 SA node 與 AV node 細胞。\n\n**出處：** 116 級組織學考古題 [116-2]（共筆 p. 14、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-003",
+      "question": "Regarding the Purkinje fibers, which one of the following statements is NOT correct?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cells that form the Purkinje fibers are larger than ventricular muscle cells."
+        },
+        {
+          "key": "B",
+          "text": "Purkinje fiber cells are less resistant to hypoxia than ventricular muscle cells."
+        },
+        {
+          "key": "C",
+          "text": "Their myofibrils are located at the periphery of the Purkinje fiber cells."
+        },
+        {
+          "key": "D",
+          "text": "Intercalated disks are present in Purkinje fibers."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）細胞質內富含儲存的肝醣（glycogen），在缺血或低氧環境下較能進行無氧代謝維持功能，因此其對缺氧（hypoxia）的耐受度高於一般心室心肌細胞（more resistant to hypoxia）。本題要求選出錯誤敘述，故選 (B)。\n\n**各選項解析：**\n- **(A)** 錯誤。敘述本身正確，蒲金氏纖維細胞的直徑與體積皆大於周圍的心室心肌細胞。\n- **(B)** 正確。敘述為非，蒲金氏纖維因富含肝醣，抗缺氧能力比心室心肌細胞更強而非更弱。\n- **(C)** 錯誤。敘述本身正確，其稀疏的肌原纖維主要分布在細胞周緣。\n- **(D)** 錯誤。敘述本身正確，蒲金氏纖維具有心間盤（intercalated discs），但缺乏橫小管（T-tubules）。\n\n**出處：** 115 級組織學考古題 [115-2]（共筆 p. 14、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-004",
+      "question": "下列有關 Purkinje fibers 的敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "屬於 cardiac skeleton 的一部分"
+        },
+        {
+          "key": "B",
+          "text": "其分佈位置在 epicardium 之中"
+        },
+        {
+          "key": "C",
+          "text": "與 cardiomyocytes 相比，Purkinje fibers 抗缺氧的能力較差"
+        },
+        {
+          "key": "D",
+          "text": "具 intercalated disk"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）屬於心臟傳導系統（conducting system）的特化心肌細胞，具有心間盤（intercalated discs）及豐富的間隙連接（gap junctions）以快速傳遞動作電位至心室心肌，但不具橫小管（transverse tubules）。\n\n**各選項解析：**\n- **(A)** 錯誤。蒲金氏纖維屬於心臟傳導系統，心臟纖維骨架（cardiac skeleton）則由緻密不規則結締組織構成（包含纖維環、纖維三角與膜狀中隔）。\n- **(B)** 錯誤。蒲金氏纖維主要分布於心內膜（endocardium）最深層的心內膜下層（subendocardial layer），而非心外膜（epicardium）。\n- **(C)** 錯誤。蒲金氏纖維含有大量肝醣（glycogen），其抗缺氧能力較一般心室心肌細胞更佳。\n- **(D)** 正確。蒲金氏纖維具有心間盤（intercalated discs），可與相鄰細胞進行電性與機械性偶聯。\n\n**出處：** 113 級組織學考古題 [113-5]（共筆 p. 14、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-005",
+      "question": "Purkinje fibers 是由下列那一種細胞特化而來？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Endothelial cells"
+        },
+        {
+          "key": "B",
+          "text": "Cardiomyocytes"
+        },
+        {
+          "key": "C",
+          "text": "Sinoatrial node cells"
+        },
+        {
+          "key": "D",
+          "text": "Fibroblasts"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心臟傳導系統中的竇房結（SA node）、房室結（AV node）、房室束（bundle of His）與蒲金氏纖維（Purkinje fibers），皆是由心肌細胞（cardiomyocytes）特化（modified cardiac muscle cells）而來，而非神經組織或結締組織。\n\n**各選項解析：**\n- **(A)** 錯誤。內皮細胞（endothelial cells）為覆蓋心內膜最內層及血管內腔的單層鱗狀上皮，不會特化為蒲金氏纖維。\n- **(B)** 正確。蒲金氏纖維係由心肌細胞（cardiomyocytes）特化形成，專司高速傳導去極化波至心室肌。\n- **(C)** 錯誤。竇房結細胞與蒲金氏纖維同屬心肌細胞特化而成的不同傳導系統元件，兩者為平行分支而非由竇房結細胞進一步特化為蒲金氏纖維。\n- **(D)** 錯誤。纖維母細胞（fibroblasts）主要負責合成結締組織基質與膠原纖維，與蒲金氏纖維來源無關。\n\n**出處：** 112 級組織學考古題 [112-5]（共筆 p. 14、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-006",
+      "question": "下列何者不屬於 cardiac skeleton？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fibrous rings of atrioventricular valves"
+        },
+        {
+          "key": "B",
+          "text": "Fibrous trigone"
+        },
+        {
+          "key": "C",
+          "text": "Papillary muscle"
+        },
+        {
+          "key": "D",
+          "text": "Membranous part of interventricular septum"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心臟纖維骨架（cardiac fibrous skeleton）主要由緻密不規則結締組織（dense irregular connective tissue）構成，包含三大構造：纖維環（fibrous rings）、纖維三角（fibrous trigones）以及中隔的膜狀部（membranous parts）。乳頭肌（papillary muscle）則是突入心室腔的心肌層（myocardium）構造，負責拉住腱索防止房室瓣外翻，不屬於心臟纖維骨架。\n\n**各選項解析：**\n- **(A)** 錯誤。房室瓣周圍的纖維環（fibrous rings）為心臟骨架的組成之一，負責固定與支撐瓣膜基部。\n- **(B)** 錯誤。左右纖維三角（fibrous trigones）位於纖維環之間，用於強化骨架結構支撐，屬於心臟骨架。\n- **(C)** 正確。乳頭肌由心肌組織構成，屬於心肌層而非結締組織構成的心臟纖維骨架。\n- **(D)** 錯誤。心室中隔膜狀部（membranous part of interventricular septum）為心臟骨架三大主要構造之一。\n\n**出處：** 111 級組織學考古題 [111-8]（共筆 p. 15、17；對應講義 Slide 15）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-007",
+      "question": "Purkinje fibers 在心臟中分佈的位置是在？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epicardium"
+        },
+        {
+          "key": "B",
+          "text": "Myocardium"
+        },
+        {
+          "key": "C",
+          "text": "Subendothelial layer"
+        },
+        {
+          "key": "D",
+          "text": "Subendocardial layer"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心內膜（endocardium）由內至外分為三層：內皮層（endothelium）、內皮下層（subendothelial layer）與最深層的心內膜下層（subendocardial layer）。心內膜下層由疏鬆結締組織構成並與心肌相鄰，內含小血管、神經以及蒲金氏纖維（Purkinje fibers）。\n\n**各選項解析：**\n- **(A)** 錯誤。心外膜（epicardium）由間皮細胞與心外膜下層（subepicardium）組成，內含冠狀血管、神經與脂肪組織，不含蒲金氏纖維。\n- **(B)** 錯誤。蒲金氏纖維雖會向心肌層延伸並與心室心肌細胞形成聯繫，但其主要走行與組織學經典分布位置位於心內膜下層。\n- **(C)** 錯誤。內皮下層（subendothelial layer）為心內膜中間層，含緻密結締組織、纖維母細胞與少量平滑肌，並非蒲金氏纖維所在處。\n- **(D)** 正確。心內膜下層（subendocardial layer）為蒲金氏纖維在心臟壁中的主要分布層。\n\n**出處：** 111 級組織學考古題 [111-9]（共筆 p. 15、17；對應講義 Slide 13、19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-008",
+      "question": "下列各種細胞，何者不具有 intercalated disc？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrial cardiomyocytes"
+        },
+        {
+          "key": "B",
+          "text": "Ventricular cardiomyocytes"
+        },
+        {
+          "key": "C",
+          "text": "SA node cells"
+        },
+        {
+          "key": "D",
+          "text": "Purkinje fibers"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 竇房結（SA node）與房室結（AV node）的節律心肌細胞（nodal cardiac muscle cells）體積比周圍心房心肌細胞小、肌原纖維較少，且缺乏典型心間盤（lack of typical intercalated discs），主要仰賴間隙連接（gap junctions）傳遞電化學刺激。\n\n**各選項解析：**\n- **(A)** 錯誤。心房心肌細胞屬於一般心肌細胞，具有典型心間盤（包含 fascia adherens、desmosomes 與 gap junctions）。\n- **(B)** 錯誤。心室心肌細胞具有發達的典型心間盤以傳遞強大的收縮張力與動作電位。\n- **(C)** 正確。竇房結細胞（SA node cells）缺乏典型心間盤，此為其與一般心肌細胞及蒲金氏纖維的重要區別。\n- **(D)** 錯誤。蒲金氏纖維雖缺乏橫小管（T-tubules），但仍具有心間盤（intercalated discs）。\n\n**出處：** 110 級組織學考古題 [110-8]（共筆 p. 15、17；對應講義 Slide 18、19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-009",
+      "question": "Purkinje fibers 主要的分布位置是在？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Epicardium"
+        },
+        {
+          "key": "B",
+          "text": "Myocardium"
+        },
+        {
+          "key": "C",
+          "text": "Endocardium"
+        },
+        {
+          "key": "D",
+          "text": "Pericardium"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）主要分布於心內膜下層（subendocardial layer），而心內膜下層屬於心臟壁三層結構中的心內膜（endocardium）最深層。\n\n**各選項解析：**\n- **(A)** 錯誤。心外膜（epicardium）位於心臟壁最外層（即漿膜心包膜臟層），不含蒲金氏纖維。\n- **(B)** 錯誤。心肌層（myocardium）主要由收縮性心肌細胞構成；蒲金氏纖維主要走行於心內膜下層，再將電訊號傳入心肌。\n- **(C)** 正確。蒲金氏纖維位於心內膜（endocardium）的心內膜下層疏鬆結締組織內。\n- **(D)** 錯誤。心包膜（pericardium）為包覆心臟外圍的雙層纖維漿液囊，與蒲金氏纖維分布無關。\n\n**出處：** 109 級組織學考古題 [109-11]（共筆 p. 15、17；對應講義 Slide 13、19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-010",
+      "question": "下列細胞構造或胞器，何者是 Purkinje fibers 所沒有？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gap junction"
+        },
+        {
+          "key": "B",
+          "text": "T-tubules"
+        },
+        {
+          "key": "C",
+          "text": "Glycogen particles"
+        },
+        {
+          "key": "D",
+          "text": "Myofibrils"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）特化以高速傳導動作電位為主而非產生強力收縮，因此在構造上缺乏橫小管（transverse tubules / T-tubules）；相對地，其保有心間盤、間隙連接、豐富肝醣顆粒與分布於邊緣的少量肌原纖維。\n\n**各選項解析：**\n- **(A)** 錯誤。蒲金氏纖維具有豐富的間隙連接（gap junctions），可使動作電位在細胞間迅速傳播。\n- **(B)** 正確。蒲金氏纖維缺乏橫小管（T-tubules），此為組織學與考試高頻考點。\n- **(C)** 錯誤。蒲金氏纖維細胞質富含肝醣顆粒（glycogen particles），使其染色較淡且耐缺氧。\n- **(D)** 錯誤。蒲金氏纖維仍具有肌原纖維（myofibrils），只是數量較少且偏位分布於細胞周緣。\n\n**出處：** 108 級組織學考古題 [108s-5]（共筆 p. 15、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-011",
+      "question": "Which of the following features distinguishes Purkinje fibers from regular cardiac muscle cells?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater number of mitochondria"
+        },
+        {
+          "key": "B",
+          "text": "Absence of intercalated discs"
+        },
+        {
+          "key": "C",
+          "text": "Abundant gap junctions but fewer desmosomes"
+        },
+        {
+          "key": "D",
+          "text": "Large diameter and sparse myofibrils"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 與一般心室心肌細胞相比，蒲金氏纖維（Purkinje fibers）在組織切片上最顯著的鑑別特徵為細胞直徑較大（large diameter）、肌原纖維稀疏且退至細胞周緣（sparse peripheral myofibrils），以及中央富含肝醣導致細胞質淡染。\n\n**各選項解析：**\n- **(A)** 錯誤。一般收縮性心肌細胞因需持續高度耗能收縮而富含大量粒線體，較多粒線體並非用來區分蒲金氏纖維的特徵。\n- **(B)** 錯誤。蒲金氏纖維具有心間盤（intercalated discs）；缺乏典型心間盤者為 SA node 與 AV node 細胞。\n- **(C)** 錯誤。蒲金氏纖維與一般心肌細胞皆具發達的間隙連接與橋粒（desmosomes），此敘述非正確鑑別點。\n- **(D)** 正確。細胞體積／直徑較大且肌原纖維稀疏偏於周緣，為蒲金氏纖維區別於一般心肌細胞的核心形態學特徵。\n\n**出處：** 117 級組織學考古題 [117A-3]（共筆 p. 16、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-012",
+      "question": "Regarding the Purkinje fibers, which of the following features is NOT true?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Larger cell size than cardiomyocytes"
+        },
+        {
+          "key": "B",
+          "text": "Abundant glycogen"
+        },
+        {
+          "key": "C",
+          "text": "Lack of transverse tubules"
+        },
+        {
+          "key": "D",
+          "text": "Absence of intercalated discs"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 蒲金氏纖維（Purkinje fibers）保有心間盤（intercalated discs），可於顯微鏡下觀察到；缺乏典型心間盤屬於竇房結（SA node）與房室結（AV node）細胞的特徵。本題詢問何者為非，故選 (D)。\n\n**各選項解析：**\n- **(A)** 錯誤。此為正確特徵，蒲金氏纖維細胞較周圍一般心室心肌細胞大。\n- **(B)** 錯誤。此為正確特徵，蒲金氏纖維富含肝醣（glycogen），故染色較淡且耐缺氧。\n- **(C)** 錯誤。此為正確特徵，蒲金氏纖維缺乏橫小管（transverse tubules）。\n- **(D)** 正確。敘述為非，蒲金氏纖維具有心間盤（exhibit intercalated discs），並非缺乏。\n\n**出處：** 118 級組織學考古題 [118-22]（共筆 p. 16、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-013",
+      "question": "下列何者與心臟纖維骨架（fibrous skeleton）的功能，最不相關？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "提供瓣膜附著處"
+        },
+        {
+          "key": "B",
+          "text": "使心房心室不同時收縮"
+        },
+        {
+          "key": "C",
+          "text": "冠狀動脈供血區域之分界線"
+        },
+        {
+          "key": "D",
+          "text": "使瓣膜出口不會隨血流量改變而過分擴張"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心臟纖維骨架（cardiac fibrous skeleton）由緻密不規則結締組織構成，三大生理功能包括：(1) 錨定與支撐心臟瓣膜並維持瓣膜口徑不致過度擴張；(2) 提供心房與心室心肌穩固的附著處；(3) 作為心房與心室間的電絕緣體（electrical insulation），確保電衝動僅能經由房室束傳導，避免心房心室同時收縮。其與冠狀動脈在心臟表面的供血區域分界無關。\n\n**各選項解析：**\n- **(A)** 錯誤。纖維環圍繞主動脈、肺動脈及房室孔基部，提供心臟瓣膜附著與支撐，為心臟纖維骨架核心功能之一。\n- **(B)** 錯誤。心臟纖維骨架具電絕緣作用，協調心跳節律使心房先收縮、心室後收縮。\n- **(C)** 正確。心臟纖維骨架位於心臟內部深處（心內膜層延伸），而冠狀動脈走行於心外膜（心臟表面），骨架並非冠狀動脈供血區域的分界線。\n- **(D)** 錯誤。緻密纖維環能穩固支撐瓣膜開口，避免因血流量或壓力變化而過度擴張造成逆流。\n\n**出處：** 109 醫師國考題（共筆 p. 16、17；對應講義 Slide 15）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-014",
+      "question": "下列何種構造之主成分不是由膠原組織（collagenous tissues）組成？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "動脈瓣（aortic valves）"
+        },
+        {
+          "key": "B",
+          "text": "中型靜脈瓣膜（valves of medium-sized vein）"
+        },
+        {
+          "key": "C",
+          "text": "腱索（chordae tendineae）"
+        },
+        {
+          "key": "D",
+          "text": "蒲金氏纖維（Purkinje fibers）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心臟瓣膜（含主動脈瓣）、靜脈瓣膜與腱索皆以結締組織（尤其是緻密膠原纖維）為主要支撐主體；唯獨蒲金氏纖維（Purkinje fibers）是由特化的心肌細胞（modified cardiomyocytes）構成，屬於肌肉組織而非膠原結締組織。\n\n**各選項解析：**\n- **(A)** 錯誤。主動脈瓣（aortic valves）的核心纖維層（fibrosa）由緻密不規則結締組織（富含膠原纖維）構成，提供機械強度。\n- **(B)** 錯誤。中型靜脈瓣膜（valves of medium-sized vein）是以結締組織（膠原與彈性纖維）為軸心、外覆內皮細胞形成的雙層皺摺。\n- **(C)** 錯誤。腱索（chordae tendineae）是房室瓣纖維層（fibrosa）的延續，主要由緻密規則排列的膠原纖維構成。\n- **(D)** 正確。蒲金氏纖維是由特化心肌細胞組成的傳導構造，主成分並非膠原組織。\n\n**出處：** 107 醫師國考題（共筆 p. 16、17；對應講義 Slide 14、19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-015",
+      "question": "心臟傳導系統的蒲金氏纖維（Purkinje fibers）為下列何者特化而成？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心肌細胞（cardiac muscle cell）"
+        },
+        {
+          "key": "B",
+          "text": "神經細胞（nerve cell）"
+        },
+        {
+          "key": "C",
+          "text": "纖維母細胞（fibroblast）"
+        },
+        {
+          "key": "D",
+          "text": "內皮細胞（endothelial cell）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 心臟的內在傳導系統（包含 SA node、AV node、bundle of His 及 Purkinje fibers）雖負責產生與傳遞電訊號，但在組織學起源上均為心肌細胞（cardiac muscle cells）特化而成，而非神經細胞。\n\n**各選項解析：**\n- **(A)** 正確。蒲金氏纖維係由心肌細胞特化而來，仍保留肌原纖維與心間盤等心肌細胞特徵。\n- **(B)** 錯誤。神經細胞僅負責心臟的外部自律神經調控（調節心率與收縮力），並非蒲金氏纖維的細胞來源。\n- **(C)** 錯誤。纖維母細胞為結締組織細胞，負責分泌膠原纖維與胞外基質，不會特化為蒲金氏纖維。\n- **(D)** 錯誤。內皮細胞為心內膜表層的單層鱗狀上皮，與蒲金氏纖維來源不同。\n\n**出處：** 106 醫師國考題（共筆 p. 16、17；對應講義 Slide 19）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-heart-vessels-016",
+      "question": "有關心血管系統，下列敘述何者錯誤？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "有些心房心肌細胞含有顆粒"
+        },
+        {
+          "key": "B",
+          "text": "心室間隔膜狀區（membranous portion）是由結締組織構成"
+        },
+        {
+          "key": "C",
+          "text": "心室間隔或心房間隔表層皆無內皮細胞"
+        },
+        {
+          "key": "D",
+          "text": "心室間隔的膜狀區內含有 A-V 束（A-V bundle）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心臟四個腔室的所有內表面——包含心房中隔（interatrial septum）與心室中隔（interventricular septum）的兩側表面——皆被心內膜（endocardium）完整覆蓋，而心內膜最內層即為單層鱗狀的內皮細胞（endothelial cells），可防止血液於腔室表面凝結。故 (C) 錯誤。\n\n**各選項解析：**\n- **(A)** 錯誤。敘述本身正確，部分心房心肌細胞含有心房顆粒（atrial granules），可分泌心房排鈉肽（ANP）調節血壓與體液容積。\n- **(B)** 錯誤。敘述本身正確，心室中隔膜狀區屬於心臟纖維骨架的一部分，由緻密不規則結締組織構成。\n- **(C)** 正確。敘述為非，心房間隔與心室間隔面向心腔的表層皆覆蓋有心內膜及其內皮細胞。\n- **(D)** 錯誤。敘述本身正確，房室束（A-V bundle / bundle of His）會穿過心臟纖維骨架與心室中隔膜狀區，再分支為左右束支。\n\n**出處：** 101 醫師國考題（共筆 p. 16、18；對應講義 Slide 13、15、16）",
+      "tags": [
+        "CV Block",
+        "Histology",
+        "The Heart & Blood vessels 蔣偉程",
+        "Past Exam"
+      ],
+      "sourceType": "past_exam",
+      "sourceLabel": "1111-組織-M12-內文",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
