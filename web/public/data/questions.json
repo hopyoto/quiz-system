@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T13:00:00.611Z",
+  "updatedAt": "2026-12-13T13:07:47.537Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -3766,6 +3766,531 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Heart & Blood Vessels (20261111)",
       "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-016",
+      "question": "在血管壁通則的組織切片比較中，大多數血管皆由內膜層（tunica intima）、中膜層（tunica media）與外膜層（tunica adventitia）三層構成。下列關於此三層典型構造與成分排列方向的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "內膜層（tunica intima）由外彈性膜（EEL）、單層立方上皮與緻密縱向膠原纖維構成"
+        },
+        {
+          "key": "B",
+          "text": "中膜層（tunica media）的平滑肌細胞呈縱向排列，且內含豐富的血管滋養管（vasa vasorum）與血管神經（nervi vasorum）貫穿內皮下方"
+        },
+        {
+          "key": "C",
+          "text": "外膜層（tunica adventitia）主要由環狀排列的平滑肌細胞構成，並以內彈性膜（IEL）作為與周圍結締組織的分界"
+        },
+        {
+          "key": "D",
+          "text": "內膜層包含單層扁平內皮、內皮下層與內彈性膜（IEL）；中膜層具環狀排列的平滑肌細胞與外彈性膜（EEL）；外膜層則具縱向排列的膠原組織，於大型血管中含血管滋養管與血管神經"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 大多數血管壁由內至外分為三層：1. 內膜層（tunica intima）：單層扁平內皮細胞、內皮下層（偶見平滑肌細胞）及內彈性膜（IEL）；2. 中膜層（tunica media）：環狀排列（circumferential）的平滑肌細胞、結締組織（彈性蛋白、網狀纖維與蛋白聚醣）及外彈性膜（EEL）；3. 外膜層（tunica adventitia）：縱向排列（longitudinally arranged）的膠原組織與少量彈性纖維，於大血管中可見血管滋養管（vasa vasorum）與血管神經（nervi vasorum）。\n\n**各選項解析：**\n- **(A)** 錯誤。內膜層覆蓋的是單層扁平上皮（內皮），邊界為內彈性膜（IEL）而非外彈性膜（EEL），且縱向膠原纖維屬於外膜層。\n- **(B)** 錯誤。中膜層的平滑肌細胞呈「環狀（circumferential）」而非縱向排列，且血管滋養管與血管神經主要分布於外膜層（大血管外層），不貫穿內皮下方。\n- **(C)** 錯誤。環狀平滑肌位於中膜層，外膜層主要為縱向膠原纖維，且內彈性膜位於內膜與中膜之間。\n- **(D)** 正確。完整且精確呈現三層血管壁之細胞、纖維排列方向與邊界構造。\n\n**出處：** Slide 22",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-017",
+      "question": "一名 68 歲高血壓男性因主動脈夾層接受手術，病理切片顯示該處為管徑大於 10 mm 的彈性動脈（elastic artery，又稱傳導型動脈）。下列關於此類血管各層組織特徵的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "內膜層相較於肌性動脈更為薄弱，且具有極為明顯波浪狀的內彈性膜（IEL）"
+        },
+        {
+          "key": "B",
+          "text": "中膜層含多層平滑肌細胞與 40 至 70 層同心圓狀有孔彈性膜（concentric fenestrated elastic lamellae）交替排列且不含纖維母細胞；外膜層含血管滋養管與釋放正腎上腺素的無髓鞘交感神經纖維"
+        },
+        {
+          "key": "C",
+          "text": "中膜層富含大量纖維母細胞負責分泌膠原蛋白，並有一層極為厚實且清晰可辨的外彈性膜（EEL）"
+        },
+        {
+          "key": "D",
+          "text": "此類血管僅限於主動脈與肺動脈幹，並不包含頭臂動脈幹（brachiocephalic trunk）、總頸動脈或鎖骨下動脈"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 彈性動脈（管徑 >10 mm，如主動脈、肺動脈幹、頭臂動脈幹、腹腔動脈幹、總頸動脈、鎖骨下動脈與總髂動脈）的內膜層較肌性動脈厚且內彈性膜不明顯（inconspicuous）；中膜層由多層平滑肌細胞與 40–70 層同心圓狀有孔彈性膜（fenestrated elastin）構成，不含纖維母細胞（no fibroblasts），外彈性膜（EEL）亦難以辨識；外膜層主細胞為纖維母細胞與巨噬細胞，含供應外層的血管滋養管（vasa vasorum）與釋放血管收縮劑正腎上腺素（norepinephrine）的無髓鞘節後交感血管神經（nervi vasorum）。\n\n**各選項解析：**\n- **(A)** 錯誤。內膜層較薄且具顯著波浪狀 IEL 是「肌性動脈（muscular artery）」的特徵；彈性動脈的內膜層反而相對較厚且 IEL 不明顯。\n- **(B)** 正確。精確描述彈性動脈中膜層之多層有孔彈性膜、缺乏纖維母細胞，以及外膜層血管滋養管與交感血管神經特徵。\n- **(C)** 錯誤。彈性動脈中膜層不含纖維母細胞（平滑肌細胞負責合成胞外基質），且外彈性膜（EEL）難以辨識（difficult to discern）。\n- **(D)** 錯誤。頭臂動脈幹、腹腔動脈幹、總頸動脈、鎖骨下動脈與總髂動脈皆屬於彈性動脈。\n\n**出處：** Slide 23, Slide 24, Slide 29",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-018",
+      "question": "在組織學跑台考試中，顯微鏡視野呈現一條管徑約 5 mm、管腔圓整且內皮呈波浪狀皺褶的血管：其內膜層相對較薄並可見一條非常顯著、呈波浪起伏的內彈性膜（prominent undulating IEL）；中膜層由大量環狀平滑肌細胞（約 40 層）與膠原纖維組成、僅含少量彈性物質且不含纖維母細胞，外緣可見明顯的外彈性膜（EEL）；外膜層則相對厚實。此血管最可能屬於下列何者？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "彈性動脈（elastic artery）"
+        },
+        {
+          "key": "B",
+          "text": "微動脈（arteriole）"
+        },
+        {
+          "key": "C",
+          "text": "肌性動脈（muscular artery，分布型動脈）"
+        },
+        {
+          "key": "D",
+          "text": "中型靜脈（medium vein）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 肌性動脈（muscular arteries / distributing arteries，管徑約 2–10 mm，涵蓋體內多數具名動脈）最具辨識度的組織學標誌為：相對較薄的內膜層搭配極為明顯且呈波浪狀的內彈性膜（prominent undulating IEL）、由大量平滑肌細胞（約 40 層）與膠原纖維構成且不含纖維母細胞的中膜層、於較大肌性動脈中清晰可見的外彈性膜（EEL），以及相較於彈性動脈更為厚實的外膜層。\n\n**各選項解析：**\n- **(A)** 錯誤。彈性動脈管徑 >10 mm，中膜層充滿 40–70 層有孔彈性膜，且 IEL 與 EEL 皆不明顯。\n- **(B)** 錯誤。微動脈管徑僅 0.01–0.1 mm，中膜層僅 1–2 層平滑肌，且缺乏外彈性膜。\n- **(C)** 正確。管徑 2–10 mm、顯著波浪狀 IEL、厚平滑肌中膜且無纖維母細胞、有明顯 EEL 與相對厚實外膜，皆為肌性動脈經典特徵。\n- **(D)** 錯誤。中型靜脈通常管壁薄、管腔扁塌、缺乏明確的 IEL 與 EEL，且外膜層厚於中膜層。\n\n**出處：** Slide 23, Slide 25, Slide 29, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-019",
+      "question": "病理醫師在腸繫膜切片中同時看到兩條小型動脈分支：血管甲管徑約 45 μm，中膜層僅見 1 至 2 層平滑肌細胞，不具外彈性膜（EEL），外膜層僅為一層薄且界線模糊的結締組織鞘；血管乙管徑約 0.5 mm，具有明確的內彈性膜（IEM），且中膜層含有 8 層平滑肌細胞。下列對血管甲與血管乙的分類判斷，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "血管甲為微動脈（arteriole），血管乙為小動脈（small artery）"
+        },
+        {
+          "key": "B",
+          "text": "血管甲為微血管（capillary），血管乙為肌性小靜脈（muscular venule）"
+        },
+        {
+          "key": "C",
+          "text": "血管甲為微血管後靜脈（postcapillary venule），血管乙為微動脈（arteriole）"
+        },
+        {
+          "key": "D",
+          "text": "血管甲為肌性動脈（muscular artery），血管乙為彈性動脈（elastic artery）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 區分微動脈（arterioles）與小動脈（small arteries）的核心組織學標準為平滑肌層數、管徑與內彈性膜：微動脈管徑約 10–100 μm（0.01–0.1 mm），中膜層僅有 1–2 層平滑肌細胞，內彈性膜可能缺失，完全缺乏外彈性膜，外膜薄且界線模糊；小動脈管徑約 0.1–2 mm，具有內彈性膜（IEM），中膜層可達 8–10 層平滑肌細胞。\n\n**各選項解析：**\n- **(A)** 正確。血管甲（45 μm、1–2 層平滑肌、無 EEL、界線模糊外膜）符合微動脈；血管乙（0.5 mm、具 IEM、8 層平滑肌）符合小動脈。\n- **(B)** 錯誤。微血管管徑僅 4–10 μm 且完全沒有中膜層平滑肌；肌性小靜脈僅有 1–2 層平滑肌且無 IEM。\n- **(C)** 錯誤。微血管後靜脈沒有真正的中膜層平滑肌，而微動脈不會出現高達 8 層的平滑肌。\n- **(D)** 錯誤。肌性動脈管徑為 2–10 mm（約 40 層平滑肌），彈性動脈大於 10 mm，皆遠大於題幹尺寸。\n\n**出處：** Slide 23, Slide 26, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-020",
+      "question": "某組織處於低代謝需求狀態時，進入微循環床（microvascular bed）的血流會減少進入真微血管（true capillaries），轉而經由直通通道（thoroughfare channel）直接流向微血管後靜脈（postcapillary venule）。下列關於微循環床組成與此血流調控構造的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "微循環床的功能單位僅由真微血管與大靜脈組成，不含微動脈與微血管後靜脈"
+        },
+        {
+          "key": "B",
+          "text": "微血管前括約肌（precapillary sphincters）舒張時會大幅提高血管阻力，迫使血液繞過真微血管網"
+        },
+        {
+          "key": "C",
+          "text": "小動脈分支（metarterioles）具有厚實的內彈性膜與多達 8 層平滑肌細胞，藉以維持動脈收縮壓"
+        },
+        {
+          "key": "D",
+          "text": "微動脈分出的小動脈分支（metarterioles）作為微血管床血流調節器，其平滑肌構成微血管前括約肌，收縮時可增加阻力使血液繞過真微血管床"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 微循環床（microcirculatory / microvascular bed）由微動脈（arterioles）、相連的微血管網（capillary network）與微血管後靜脈（postcapillary venules）共同組成功能單位。微動脈分出較小的小動脈分支（metarterioles）作為血流調節器，其平滑肌細胞在真微血管入口處形成微血管前括約肌（precapillary sphincters）；當括約肌舒張時微血管床充分灌流，收縮時則增加血管阻力，使血液經由直通通道繞過真微血管床。\n\n**各選項解析：**\n- **(A)** 錯誤。微循環床功能單位包含微動脈、微血管網與微血管後靜脈。\n- **(B)** 錯誤。效應顛倒；括約肌「舒張」時微血管床灌流良好，「收縮」時才提高阻力使血液繞過微血管床。\n- **(C)** 錯誤。小動脈分支僅由內皮、基底膜與形成括約肌的平滑肌細胞及稀疏疏鬆結締組織構成，不含厚 IEL 或 8 層平滑肌。\n- **(D)** 正確。準確說明小動脈分支與微血管前括約肌收縮提高阻力、使血液繞過微血管床之調節機制。\n\n**出處：** Slide 27, Slide 29",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-021",
+      "question": "體內部分器官並非採取單純「動脈 → 單一微血管床 → 靜脈」的典型微循環路徑，而是演化出動靜脈吻合（AV shunts）或門脈系統（portal systems）以執行特殊生理功能。下列關於替代微血管路徑（alternative microvascular pathways）與其生理功能的配對，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "皮膚的動靜脈分流（AV shunt）開啟時，可大幅增加皮膚表層微血管血流以加速散熱；陰莖海綿體的 AV shunt 開啟時則誘發勃起反應"
+        },
+        {
+          "key": "B",
+          "text": "靜脈門脈系統（capillary bed → vein → capillary bed）見於腦下垂體前葉與肝臟，可將第一微血管床進入血液的分子迅速且高濃度送達第二微血管床；腎臟則具動脈門脈系統（入球微動脈 → 微血管 → 出球微動脈）"
+        },
+        {
+          "key": "C",
+          "text": "肝門靜脈系統屬於動脈門脈系統，透過兩段微動脈串聯將腸道吸收的養分直接送回下腔靜脈而不經過肝竇"
+        },
+        {
+          "key": "D",
+          "text": "腦下垂體後葉（posterior pituitary）仰賴靜脈門脈系統運送下視丘釋放激素，而腎臟腎絲球屬於靜脈門脈系統"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 替代微血管路徑包括三類：1. 動靜脈吻合／分流（AV anastomoses/shunts，動脈直連靜脈）：在皮膚「開啟」AV shunt 可減少皮膚微血管血流以保存體溫（conserving body heat）；在陰莖「關閉」AV shunt 則將血流導入陰莖海綿體（corpora cavernosa）引發勃起反應；2. 靜脈門脈系統（capillary bed → vein → capillary bed）：見於腦下垂體前葉（anterior pituitary）與肝臟（hepatic portal system），可快速、高濃度輸送荷爾蒙或養分至第二微血管床；3. 動脈門脈系統（afferent arteriole → capillaries → efferent arteriole）：見於腎臟。\n\n**各選項解析：**\n- **(A)** 錯誤。皮膚 AV shunt 開啟是「減少」表層微血管血流以「保存體溫」；勃起反應則是「關閉」AV shunt 將血流導入海綿體。\n- **(B)** 正確。精準配對靜脈門脈系統（腦下垂體前葉與肝臟）與動脈門脈系統（腎臟）之串聯構造與生理目的。\n- **(C)** 錯誤。肝門靜脈系統為靜脈門脈系統（腸胃微血管床 → 肝門靜脈 → 肝竇第二微血管床），並非動脈門脈系統。\n- **(D)** 錯誤。仰賴門脈系統的是腦下垂體「前葉」而非後葉；腎臟屬於「動脈」門脈系統而非靜脈門脈系統。\n\n**出處：** Slide 28",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-022",
+      "question": "電子顯微鏡下檢視取自大腦皮質與骨骼肌的微血管橫切面，其管徑約 6 μm，管壁僅由內膜層（單層內皮細胞與完整連續的基底膜）構成，內皮細胞間由緊密連接（tight junctions）接合、胞質內可見吞飲小泡（pinocytotic vesicles）且無孔洞，管壁外側包覆著具收縮特性的細胞。下列關於此類微血管與其周圍細胞的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "此為通透性微血管（fenestrated capillary），管壁外側包覆的細胞為缺乏分化能力的終末平滑肌細胞"
+        },
+        {
+          "key": "B",
+          "text": "此為連續性微血管（continuous capillary），在三類微血管中管徑最大，僅見於中樞神經系統而不存在於肺臟或皮膚"
+        },
+        {
+          "key": "C",
+          "text": "此為連續性微血管（continuous capillary），管徑最小且僅允許較小分子通過，廣泛分布於結締組織、三類肌組織、皮膚、肺臟與中樞神經系統；管外包覆的外被細胞（pericytes）具收縮力並屬未分化間葉幹細胞"
+        },
+        {
+          "key": "D",
+          "text": "此為連續性微血管（continuous capillary），具有完整的內膜層與 1 至 2 層平滑肌構成的中膜層以協助微調血壓"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 微血管管徑 4–10 μm，管壁僅存內膜層（單層內皮細胞與基底膜），無中膜與外膜層；周圍包繞的外被細胞（pericytes）具收縮能力可調節血流，且屬於未分化間葉幹細胞（undifferentiated mesenchymal stem cells）。其中連續性微血管（continuous capillaries）管徑最小，內皮細胞與基底膜皆無開口，以緊密連接（tight/occluding junctions）相連僅容許較小分子通過，常見於結締組織、心肌、骨骼肌、平滑肌、皮膚、肺臟與中樞神經系統。\n\n**各選項解析：**\n- **(A)** 錯誤。此無孔洞微血管為連續性微血管，且外被細胞（pericytes）是未分化間葉幹細胞，並非無分化能力的終末平滑肌。\n- **(B)** 錯誤。連續性微血管是三類微血管中管徑「最小」者（最大者為竇狀微血管），且同時分布於皮膚、肺臟、肌肉與結締組織。\n- **(C)** 正確。連續性微血管的結構、最小管徑、分布器官與外被細胞的收縮及間葉幹細胞特性皆完全吻合。\n- **(D)** 錯誤。微血管僅具內膜層（tunica intima），沒有中膜層（tunica media）或平滑肌層。\n\n**出處：** Slide 30, Slide 31, Slide 34, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-023",
+      "question": "研究人員以穿透式電子顯微鏡（TEM）觀察小腸絨毛與內分泌腺體的微血管，發現其內皮細胞質極薄處佈滿直徑約 70 至 80 nm 的孔洞（fenestrations），可讓血液與組織間液成分繞過內皮細胞進行快速交換，但在這些孔洞外側仍包覆著一層完整未中斷的基底膜（basal lamina）。下列關於此類微血管的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "屬於通透性微血管（fenestrated capillaries），具中等管徑與連續基底膜作為選擇性濾網，常見於腎臟、膽囊、胰臟、內分泌腺體與腸道"
+        },
+        {
+          "key": "B",
+          "text": "屬於不連續性微血管（discontinuous capillaries），因其具 70–80 nm 孔洞故紅血球與白血球可直接穿越內皮進入組織"
+        },
+        {
+          "key": "C",
+          "text": "屬於通透性微血管（fenestrated capillaries），因內皮細胞間完全缺乏緊密連接（tight junctions），且基底膜亦呈不連續狀"
+        },
+        {
+          "key": "D",
+          "text": "屬於連續性微血管（continuous capillaries），其 70–80 nm 孔洞實為吞飲小泡融合形成的短暫通道，主要分布於腦部與骨骼肌"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 通透性微血管（fenestrated capillaries）的特徵為內皮細胞體形成直徑 70–80 nm 的小孔洞（fenestrations），鄰近內皮細胞於邊緣皺褶仍形成緊密連接（tight junctions），外圍則包覆「連續的基底膜（continuous basal lamina）」作為選擇性過濾屏障；其管徑居中（intermediate diameter），主要分布於液體與代謝物吸收或激素分泌旺盛部位，如內分泌腺、腎臟、膽囊、胰臟與腸道。\n\n**各選項解析：**\n- **(A)** 正確。準確吻合通透性微血管的孔洞特徵、連續基底膜濾過功能、中等管徑與典型分布器官。\n- **(B)** 錯誤。允許完整血球細胞通過且基底膜不連續者為不連續性／竇狀微血管，並非具連續基底膜與 70–80 nm 孔洞的通透性微血管。\n- **(C)** 錯誤。通透性微血管內皮於邊緣皺褶仍具緊密連接（tight junctions），且其基底膜為「連續（continuous）」而非不連續。\n- **(D)** 錯誤。連續性微血管不具 fenestrations，此處 70–80 nm 孔洞為通透性微血管的典型構造。\n\n**出處：** Slide 32, Slide 34",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-024",
+      "question": "在骨髓與脾臟切片中，新生血球與大型血漿蛋白必須能直接進出血管管腔。此處執行物質與細胞進出交換的微血管在電子顯微鏡下應呈現下列何種結構組合？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "管徑最小、無孔洞、內皮由緊密連接封閉，並有連續基底膜"
+        },
+        {
+          "key": "B",
+          "text": "管徑中等、具 70 至 80 nm 小孔洞、無細胞間隙，並由完整連續基底膜包圍"
+        },
+        {
+          "key": "C",
+          "text": "管徑最大、具完整連續的厚實基底膜，但完全缺乏內皮孔洞與細胞間隙"
+        },
+        {
+          "key": "D",
+          "text": "屬於不連續性（竇狀）微血管（discontinuous / sinusoidal capillaries），管徑最大，具大型細胞間隙（large intercellular clefts）可供細胞通過、許多大型孔洞與不連續的基底膜"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 不連續性微血管（discontinuous capillaries，又稱竇狀微血管 sinusoidal capillaries / sinusoids）具有三類微血管中最大的管徑，內皮細胞間存在可供細胞（如血球）通過的大型細胞間隙（large intercellular clefts），同時具有許多大型孔洞（large fenestrations）與不連續／不完整的基底膜（discontinuous/incomplete basal lamina），典型見於肝臟、脾臟與骨髓（以及淋巴結與特定內分泌腺）。\n\n**各選項解析：**\n- **(A)** 錯誤。此為連續性微血管（continuous capillaries）的特徵，阻擋大分子與細胞自由進出。\n- **(B)** 錯誤。此為通透性微血管（fenestrated capillaries）的特徵，連續基底膜無法讓完整細胞直接穿越。\n- **(C)** 錯誤。竇狀微血管的基底膜呈「不連續（discontinuous）」且同時兼具大型孔洞與細胞間隙。\n- **(D)** 正確。完整列出竇狀微血管的最大管徑、大型細胞間隙、大孔洞與不連續基底膜四大特徵，對應肝、脾與骨髓需求。\n\n**出處：** Slide 33, Slide 34",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-025",
+      "question": "一名 22 歲女性遭蜜蜂叮咬後局部釋放大量組織胺（histamine）與血清素（serotonin），引起明顯微血管區滲液與水腫；另一側切片則檢視淋巴結內專門媒介淋巴球移出的高內皮靜脈（high endothelial venules, HEVs）。關於微血管後靜脈（postcapillary venules, PCV）與肌型小靜脈（muscular venules, MV）的組織學比較，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "微血管後靜脈（PCV）具有 1 至 2 層平滑肌構成的典型中膜層，但不含外被細胞（pericytes）"
+        },
+        {
+          "key": "B",
+          "text": "微血管後靜脈（PCV）對組織胺與血清素敏感、無真正中膜層且外被細胞比微血管更廣泛（HEVs 亦屬特化 PCV）；肌型小靜脈（MV）管徑約 0.1 mm，具 1 至 2 層平滑肌中膜與薄外膜，但已無外被細胞"
+        },
+        {
+          "key": "C",
+          "text": "肌型小靜脈（MV）因富含比微血管更密集的外被細胞而對組織胺最為敏感，且缺乏平滑肌中膜"
+        },
+        {
+          "key": "D",
+          "text": "微血管後靜脈（PCV）相較於伴行的微動脈（arteriole）管腔更狹窄、管壁更厚實，且具明顯的內彈性膜"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 小靜脈（venules）依序分為微血管後靜脈（PCV）、集合小靜脈（CV）與肌型小靜脈（MV）：PCV（10–50 μm）具內皮、基底膜與比微血管更廣泛分布的外被細胞（pericytes），無真正中膜層，對組織胺（histamine）與血清素（serotonin）敏感，高內皮靜脈（HEVs）即屬特化 PCV；進入 CV 時收縮細胞增加；到了 MV（約 0.1 mm／50–100 μm）則出現 1–2 層平滑肌構成的中膜層與薄外膜層，且不再具有外被細胞（no pericytes）。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述誤將肌型小靜脈（1–2 層平滑肌、無外被細胞）的特徵套用在 PCV 上。\n- **(B)** 正確。精準區分 PCV（對組織胺／血清素敏感、無真正中膜、外被細胞廣泛、含 HEVs）與 MV（約 0.1 mm、1–2 層平滑肌中膜、薄外膜、無外被細胞）。\n- **(C)** 錯誤。具廣泛外被細胞且對組織胺敏感者為 PCV；MV 具備平滑肌中膜且缺乏外被細胞。\n- **(D)** 錯誤。與微動脈相比，PCV 具有「較大管腔（large lumens）」與較薄管壁（僅單純內皮與偶見外被細胞），並無內彈性膜。\n\n**出處：** Slide 36, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-026",
+      "question": "在低倍光學顯微鏡下觀察神經血管束（neurovascular bundle）切片時，可見一條肌性動脈（MA）緊鄰一條伴行的中型靜脈（MV）。下列關於該中型靜脈（medium vein）與其伴行肌性動脈之組織學差異敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "中型靜脈的管腔通常呈規則圓形且管壁較厚，其內皮表面因強烈血管收縮而呈明顯波浪狀"
+        },
+        {
+          "key": "B",
+          "text": "中型靜脈具備清晰完整的外彈性膜（EEL），且其中膜層厚度明顯大於外膜層"
+        },
+        {
+          "key": "C",
+          "text": "中型靜脈常呈扁塌狀、管腔較大且管壁較薄，管腔內可見瓣膜皺褶（valve folds），內膜層常缺或僅具不連續薄內彈性膜、無外彈性膜，且外膜層厚於中膜層"
+        },
+        {
+          "key": "D",
+          "text": "靜脈瓣膜僅存在於大靜脈（large veins），於小型與中型靜脈中皆不存在"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 與典型中型（肌性）動脈相比，中型靜脈（1–10 mm）在切片中多呈扁平或塌陷狀（flattened/collapsed），具較薄管壁與較大管腔、內皮通常平滑、具有防止血液逆流的瓣膜（valves）；其內彈性膜通常缺失或薄且不連續，缺乏外彈性膜（no EEL），中膜層較薄（環狀平滑肌夾雜膠原與彈性纖維），外膜層明顯厚於中膜層（且外膜下可見縱向排列平滑肌與膠原彈性纖維網）。\n\n**各選項解析：**\n- **(A)** 錯誤。圓形小管腔、厚壁與波浪狀內皮為典型中型動脈（MA）的特徵，非中型靜脈。\n- **(B)** 錯誤。中型靜脈缺乏外彈性膜（no EEL），且其外膜層比中膜層厚。\n- **(C)** 正確。完整且精確呈現中型靜脈在管腔形狀、瓣膜、彈性膜缺失及外膜厚於中膜等方面的核心鑑別點。\n- **(D)** 錯誤。瓣膜存在於小型、中型與部分大型靜脈中（Slide 35、37、39）。\n\n**出處：** Slide 35, Slide 37, Slide 42, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-027",
+      "question": "一名醫學生在顯微鏡下觀察下腔靜脈（inferior vena cava）壁的橫切面，發現其三層構造中有一層厚度遠超其餘兩層，且該層內充滿大量「縱向成束排列的平滑肌細胞（longitudinal bundles of smooth muscle cells）」、膠原纖維與血管滋養管。下列關於大靜脈（large veins）各層結構與特化現象的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "該最厚層為外膜層（tunica adventitia）；大靜脈的中膜層相對較薄並含環狀平滑肌、膠原纖維與部分纖維母細胞；大靜脈進入心臟處之外膜更可見心肌細胞延伸（myocardial sleeves）"
+        },
+        {
+          "key": "B",
+          "text": "該最厚層為中膜層（tunica media），其縱向平滑肌束負責主動產生動脈樣搏動壓力將血液推回右心房"
+        },
+        {
+          "key": "C",
+          "text": "大靜脈的內膜層極為厚實且具明顯波浪狀內彈性膜，與中膜層之間有清晰可辨的邊界"
+        },
+        {
+          "key": "D",
+          "text": "大靜脈與彈性動脈相同，其中膜層完全不含纖維母細胞，且管壁內不具血管滋養管（vasa vasorum）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 大靜脈（large veins，管徑 >10 mm，如下腔靜脈）的三層特徵為：1. 內膜層（tunica intima）較薄（attenuated）且邊界不清，含內皮、基底膜、少量內皮下層與部分平滑肌細胞；2. 中膜層（tunica media）相對較薄，含環狀排列平滑肌細胞（2–15 層）、膠原纖維與部分纖維母細胞（some fibroblasts）；3. 外膜層（tunica adventitia）為「最厚的一層（the thickest layer）」，最大特色為含有顯著的縱向平滑肌細胞束（longitudinal bundles of SMCs）、膠原與彈性纖維、血管滋養管與血管神經，且於大靜脈匯入心臟處可見心肌細胞延伸（cardiac muscle extensions / myocardial sleeves）。\n\n**各選項解析：**\n- **(A)** 正確。大靜脈最厚層為含縱向平滑肌束之外膜層，中膜含環狀平滑肌與部分纖維母細胞，且近心端具心肌袖套延伸。\n- **(B)** 錯誤。含縱向平滑肌束且最厚的一層是「外膜層（tunica adventitia）」，中膜層在大靜脈中相對較薄且為環狀平滑肌。\n- **(C)** 錯誤。大靜脈內膜層很薄（attenuated）且與中膜邊界不清楚（the boundary is not clear），亦無明顯波浪狀 IEL。\n- **(D)** 錯誤。大靜脈中膜層「含有」部分纖維母細胞（unlike 彈性／肌性動脈中膜無纖維母細胞），且外膜層具有血管滋養管。\n\n**出處：** Slide 38, Slide 39, Slide 44",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-028",
+      "question": "血管內皮細胞（endothelial cells）不僅作為物理屏障，更是高度活躍的代謝與分泌器官，能同時維持抗血栓平衡、調節血管張力、控制細胞生長與維護胞外基質。下列關於內皮細胞生理特性與其對應活性分子（active molecules）的配對，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "分泌血管收縮物質：一氧化氮（NO / EDRF）與前列環素（prostacyclin, $PGI_2$）"
+        },
+        {
+          "key": "B",
+          "text": "分泌抗血栓（antithrombogenic）與抗凝血物質：組織凝血活酶（tissue thromboplastin）、溫韋伯氏因子（vWF）與纖溶酶原活化抑制劑（PAI）"
+        },
+        {
+          "key": "C",
+          "text": "分泌促進細胞生長因子（growth-stimulating factors）：肝素（heparin）與轉化生長因子-β（TGF-β）"
+        },
+        {
+          "key": "D",
+          "text": "分泌血管收縮物質為內皮素（endothelin）與血管張力素轉化酶（ACE）；分泌血管擴張物質為一氧化氮（EDRF/NO）與前列環素（$PGI_2$）；合成基底膜則仰賴第四型膠原蛋白（Type IV collagen）與層黏連蛋白（laminin）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 根據內皮細胞主要功能與活性分子對照：調節血流與阻力方面，血管收縮物質為內皮素（endothelin）與血管張力素轉化酶（ACE），血管擴張物質為內皮衍生舒張因子／一氧化氮（EDRF/NO）與前列環素（prostacyclin / $PGI_2$）；抗血栓屏障方面，抗凝／抗血栓物質包含血栓調節素（thrombomodulin）、$PGI_2$、組織型纖溶酶原活化劑（tPA）、抗凝血酶 III（antithrombin III）與肝素（heparin），促血栓物質則為組織凝血活酶、vWF 與 PAI；胞外基質維護方面，基底膜由第四型膠原蛋白（Type IV collagen）與層黏連蛋白（laminin）組成，醣萼（glycocalyx）則為蛋白聚醣（proteoglycans）。\n\n**各選項解析：**\n- **(A)** 錯誤。NO（EDRF）與前列環素（$PGI_2$）屬於「血管擴張劑（vasodilators）」而非血管收縮劑。\n- **(B)** 錯誤。組織凝血活酶、vWF 與 PAI 皆屬於「促血栓劑（prothrombogenic agents）」，非抗血栓物質。\n- **(C)** 錯誤。肝素（heparin）與 TGF-β 屬於「生長抑制因子（growth-inhibiting factors）」；生長促進因子應為 PDGF 與造血群落刺激因子（GM-CSF、G-CSF、M-CSF）。\n- **(D)** 正確。血管收縮劑（endothelin、ACE）、血管擴張劑（EDRF/NO、$PGI_2$）與基底膜合成成分（Type IV collagen、laminin）全數配對正確。\n\n**出處：** Slide 40",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-029",
+      "question": "一名 45 歲男性因局部皮膚撕裂傷併發急性發炎反應，受損微血管區與小靜脈的內皮細胞受到凝血酶（thrombin）與促發炎訊號刺激後，迅速將胞質內特有的桿狀包涵體（rod-like inclusions）分泌至管腔面，同時啟動血小板黏附止血與白血球跨內皮遷移（trans-endothelial migration）。下列關於此胞質包涵體及其內含關鍵分子功能的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "此構造為柏金氏小體（Purkinje bodies），內含肝素與組織型纖溶酶原活化劑以防止傷口形成血栓"
+        },
+        {
+          "key": "B",
+          "text": "此構造為韋伯－帕拉德小體（Weibel-Palade bodies），內含結合第八凝血因子並促進血小板黏附的溫韋伯氏因子（vWF），以及媒介小靜脈白血球辨識與跨內皮遷移的 P-選擇素（P-selectin）"
+        },
+        {
+          "key": "C",
+          "text": "此構造為韋伯－帕拉德小體（Weibel-Palade bodies），僅見於彈性動脈的平滑肌細胞中，內含專一性分解纖維蛋白的酵素"
+        },
+        {
+          "key": "D",
+          "text": "此構造為吞飲小泡（pinocytotic vesicles），內含的 P-選擇素主要結合第八凝血因子促進止血，而 vWF 則負責白血球辨識與發炎浸潤"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 內皮細胞胞質內具有特有的桿狀包涵體，稱為韋伯－帕拉德小體（Weibel-Palade bodies）。其儲存兩大核心功能蛋白：1. 溫韋伯氏因子（von Willebrand factor, vWF）：由心臟與血管內膜內皮細胞合成的醣蛋白，可結合第八凝血因子（factor VIII）並在內皮受損處促進血小板黏附（hemostasis / thrombosis）；2. P-選擇素（P-selectin）：一種細胞黏附分子，在小靜脈內皮參與白血球與內皮細胞的辨識，使白血球停滯並進行跨內皮遷移（trans-endothelial migration）至受傷或感染處（inflammation）。\n\n**各選項解析：**\n- **(A)** 錯誤。內皮細胞桿狀包涵體稱為 Weibel-Palade bodies，非 Purkinje bodies，且其於活化時釋放促血栓之 vWF 以止血。\n- **(B)** 正確。準確辨識 Weibel-Palade bodies 並正確配對 vWF（結合 factor VIII、血小板黏附）與 P-selectin（小靜脈白血球辨識與跨內皮遷移）。\n- **(C)** 錯誤。Weibel-Palade bodies 位於「內皮細胞」（而非平滑肌細胞），廣泛見於心臟及動脈／靜脈內皮。\n- **(D)** 錯誤。此包涵體為 Weibel-Palade bodies 而非吞飲小泡，且該選項將 vWF 與 P-selectin 的功能完全互換。\n\n**出處：** Slide 29, Slide 41",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-030",
+      "question": "綜合比較動脈（arteries）、微血管（capillaries）與靜脈（veins）的結構與功能適應（how structure fits function），下列哪一項配對敘述完全符合血管組織學與血流動力學原則？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "動脈因必須承受高壓脈動水流且防止血液逆流，故在全身肌性動脈管腔內皆配備雙葉瓣膜（valves）"
+        },
+        {
+          "key": "B",
+          "text": "微血管具有厚實的平滑肌層與寬大管腔，以承受心室射血之最高壓力波並加速紅血球成群並排通過"
+        },
+        {
+          "key": "C",
+          "text": "動脈具厚實且富含平滑肌與彈性纖維的管壁以承受高壓脈動並維持壓力波；微血管僅單層細胞厚且管腔狹窄剛好容紅血球通過，利於物質擴散與白血球擠出；靜脈管壁薄、管腔寬大降低血流阻力並以瓣膜防止低壓回流逆流"
+        },
+        {
+          "key": "D",
+          "text": "靜脈的寬大管腔會大幅提高血流阻力，因此需要比同名動脈更厚的中膜平滑肌層以維持高壓回流"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 各類血管之結構高度配合其功能：1. 動脈（高壓輸出）：管壁厚實強韌，含肌肉、彈性纖維與纖維組織，管腔較窄且隨心跳脈動變化，無瓣膜（心臟半月瓣除外），藉強度與彈性承受脈動、防止破裂並維持壓力波；2. 微血管（物質交換）：管壁極薄僅單層細胞厚、管腔極窄剛好供單一紅血球通過，無需厚壁（大部分血壓已耗損），使血液貼近組織利於擴散，亦容許白血球自管壁細胞間擠出，無瓣膜；3. 靜脈（低壓回心）：管壁薄（主要為纖維組織，肌肉與彈性組織遠少於動脈）、管腔寬大以降低血流阻力，並具瓣膜（+）防止血液逆流。\n\n**各選項解析：**\n- **(A)** 錯誤。動脈與微血管皆無瓣膜（(-)），瓣膜僅存在於靜脈（(+)）以防止低壓血液逆流。\n- **(B)** 錯誤。微血管無平滑肌層，管壁僅單細胞厚且管腔極窄，僅夠紅血球單行通過，並非寬大高壓血管。\n- **(C)** 正確。完整且精準統整動脈、微血管與靜脈的管壁結構、管腔特性、瓣膜有無與生理功能適應。\n- **(D)** 錯誤。靜脈寬大管腔的意義是「降低」血流阻力（offers less resistance），且其中膜平滑肌遠薄於動脈，回流屬低壓系統。\n\n**出處：** Slide 42, Slide 43",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Blood Vessels"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T13:00:00.000Z"
     }
   ]
 }
