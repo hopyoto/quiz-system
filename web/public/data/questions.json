@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T12:41:51.011Z",
+  "updatedAt": "2026-12-13T12:47:05.128Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -2556,6 +2556,516 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
       "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-016",
+      "question": "在胎兒循環（fetal circulation）中，因胎兒肺臟尚未具換氣功能，右心血液必須透過分流繞過肺循環。然而胎兒並未將 100% 的右心房血流全部經由卵圓孔直接分流至左心房，而是仍保留部分血流進入右心室再經由動脈導管（ductus arteriosus）分流至主動脈。此設計在胚胎發育與解剖生理上最關鍵的原因為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "若沒有血液流經右心室，右心室腔室將會無法正常發育（fail to develop），因此需保留部分血流進入右心室，再由肺動脈幹經動脈導管分流至主動脈"
+        },
+        {
+          "key": "B",
+          "text": "卵圓孔僅允許低氧血由左心房流向右心房，因此必須依賴右心室將高氧血經動脈導管送往降主動脈"
+        },
+        {
+          "key": "C",
+          "text": "右心室血流主要用來經由靜脈導管（ductus venosus）直接繞過肝臟竇狀隙，以維持下腔靜脈血壓"
+        },
+        {
+          "key": "D",
+          "text": "胎兒時期動脈導管於出生後 1 年左右才完成閉鎖，而卵圓孔於出生後 2–3 個月即先閉鎖，因此胎兒必須以動脈導管作為主要心房分流"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 胎兒肺臟尚未運作，右心血液雖需透過卵圓孔由右心房分流至左心房，但若完全沒有血液流經右心室，右心室將會發育不全（fail to develop）。因此仍有部分血液由右心房進入右心室並泵入肺動脈幹，接著再經由動脈導管（ductus arteriosus）分流至主動脈。\n\n**各選項解析：**\n- **(A)** 正確。直接對應胎兒循環保留右心室血流以促進其發育，並搭配動脈導管二次分流至主動脈的核心生理機制。\n- **(B)** 錯誤。胎兒時期卵圓孔的分流方向是由右心房流向左心房（right atrium → left atrium），並非左向右。\n- **(C)** 錯誤。靜脈導管（ductus venosus）是讓來自臍靜脈的血液繞過肝臟直接匯入下腔靜脈，位於入心之前，與右心室泵血無關。\n- **(D)** 錯誤。閉鎖時程正好相反：動脈導管約於出生後 2–3 個月閉鎖成為動脈韌帶，而卵圓孔約於出生後 1 年左右完成解剖關閉；且動脈導管連接的是肺動脈幹與主動脈，並非心房分流。\n\n**出處：** Slide 26, Slide 31, Slide 32",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-017",
+      "question": "一位醫學生在解剖學實驗中複習胚胎第 5 週三大對靜脈系統（卵黃靜脈、臍靜脈、主靜脈）的演變與出生後胎盤循環終止所遺留的纖維韌帶結構。下列胚胎血管與成體衍生物／閉鎖遺蹟之配對，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "左卵黃靜脈 → 門靜脈（portal vein）與上腸繫膜靜脈；臍動脈閉鎖 → 肝圓韌帶（ligamentum teres hepatis）"
+        },
+        {
+          "key": "B",
+          "text": "右卵黃靜脈 → 門靜脈與上腸繫膜靜脈；左臍靜脈閉鎖 → 肝圓韌帶（ligamentum teres hepatis）；靜脈導管閉鎖 → 靜脈韌帶（ligamentum venosum）"
+        },
+        {
+          "key": "C",
+          "text": "左臍靜脈閉鎖 → 臍內側韌帶（medial umbilical ligament）；靜脈導管閉鎖 → 肝圓韌帶（ligamentum teres hepatis）"
+        },
+        {
+          "key": "D",
+          "text": "主靜脈（cardinal veins）僅負責引流胎盤血至肝臟，出生後完全閉鎖為動脈韌帶（ligamentum arteriosum）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 第 5 週胚胎具三對主要靜脈：卵黃靜脈（vitelline veins，其中**右側卵黃靜脈**形成門靜脈與上腸繫膜靜脈）、臍靜脈（umbilical veins，**左臍靜脈**經靜脈導管連接右肝心通道以繞過肝竇狀隙）及主靜脈（cardinal veins，為胎兒身體主要靜脈引流）。出生後胎盤循環停止：**左臍靜脈閉鎖為肝圓韌帶（ligamentum teres hepatis）**、**靜脈導管閉鎖為靜脈韌帶（ligamentum venosum）**、**臍動脈閉鎖為臍內側韌帶**。\n\n**各選項解析：**\n- **(A)** 錯誤。門靜脈與上腸繫膜靜脈源自右側（非左側）卵黃靜脈；臍動脈閉鎖形成的是臍內側韌帶，肝圓韌帶源自左臍靜脈。\n- **(B)** 正確。三組胚胎血管與出生後衍生物／閉鎖韌帶之對應皆完全正確。\n- **(C)** 錯誤。將左臍靜脈（→ 肝圓韌帶）、臍動脈（→ 臍內側韌帶）與靜脈導管（→ 靜脈韌帶）的閉鎖遺蹟張冠李戴。\n- **(D)** 錯誤。主靜脈是胎兒軀體主要的靜脈引流系統，與胎盤引流及動脈韌帶（源自第 6 左主動脈弓遠端之動脈導管）無關。\n\n**出處：** Slide 27, Slide 28",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-018",
+      "question": "胚胎第 4 至第 5 週期間，咽弓（pharyngeal arches）發育出 6 對源自原始動脈幹並匯入背主動脈的主動脈弓（aortic arches），其中第 4 對與第 6 對主動脈弓呈現明顯的左右不對稱演化。關於各對主動脈弓之命運與衍生物，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 1 對主動脈弓背側段形成內頸動脈起始部，而第 2 對主動脈弓腹側段形成上頜動脈（maxillary artery）"
+        },
+        {
+          "key": "B",
+          "text": "第 4 對右側主動脈弓形成主動脈弓（arch of aorta）之一部分，而第 4 對左側主動脈弓形成右鎖骨下動脈近端"
+        },
+        {
+          "key": "C",
+          "text": "第 4 對左側主動脈弓形成主動脈弓之一部分，第 4 對右側形成右鎖骨下動脈近端；第 6 對左右近端形成肺動脈，且第 6 對左側遠端持續為動脈導管（ductus arteriosus）"
+        },
+        {
+          "key": "D",
+          "text": "第 5 對主動脈弓穩定發育為左右肺動脈遠端，第 6 對主動脈弓則在胚胎期有 50% 機率完全不發育"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 第 4 對主動脈弓呈不對稱分化：**左側形成部分主動脈弓（arch of aorta）**，**右側形成右鎖骨下動脈（right subclavian artery）近端**；第 6 對主動脈弓之**雙側近端形成肺動脈（pulmonary arteries）**，**左側遠端留存為動脈導管（ductus arteriosus）**，右側遠端則退化消失。\n\n**各選項解析：**\n- **(A)** 錯誤。上頜動脈由第 1 對主動脈弓小段腹側部形成；第 2 對背側部形成舌骨及鐙骨動脈（hyoid & stapedial arteries）；內頸動脈起始部源自第 3 對主動脈弓。\n- **(B)** 錯誤。將第 4 對主動脈弓的左右衍生物完全顛倒。\n- **(C)** 正確。精確描述第 4 對與第 6 對主動脈弓之左右不對稱衍生物。\n- **(D)** 錯誤。發育退化（50% 為退化痕跡 rudimentary，50% 從未發育）的是第 5 對主動脈弓，而非第 6 對。\n\n**出處：** Slide 29, Slide 30",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-019",
+      "question": "在子宮內胎兒時期，胎盤代為執行多項重要器官的生理功能，因此胎兒循環演化出靜脈導管、卵圓孔與動脈導管三個血管分流（vascular shunts）。若追蹤來自胎盤之高氧血沿主血流路徑（main flow）返回胎盤，其正確流經順序與主要繞過（bypass）的三個器官分別為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "胎盤 → 臍動脈 → 靜脈導管 → 上腔靜脈 → 右心房 → 卵圓孔 → 左心房 → 左心室 → 主動脈 → 臍靜脈 → 胎盤；繞過肺、肝與脾"
+        },
+        {
+          "key": "B",
+          "text": "胎盤 → 臍靜脈 → 門靜脈 → 下腔靜脈 → 右心房 → 右心室 → 肺動脈幹 → 卵圓孔 → 主動脈 → 臍動脈 → 胎盤；繞過肺、心與腎"
+        },
+        {
+          "key": "C",
+          "text": "胎盤 → 臍靜脈 → 動脈導管 → 下腔靜脈 → 右心房 → 卵圓孔 → 左心房 → 左心室 → 主動脈 → 臍動脈 → 胎盤；繞過肺、肝與腸道"
+        },
+        {
+          "key": "D",
+          "text": "胎盤 → 臍靜脈 → 靜脈導管 → 下腔靜脈 → 右心房 → 卵圓孔 → 左心房 → 左心室 → 主動脈 → 腹下動脈（hypogastric arteries）→ 臍動脈 → 胎盤；繞過肺、肝與腎"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 胎兒循環的主要血流路徑為：胎盤（Placenta）→ 臍靜脈（umbilical vein）→ 靜脈導管（ductus venosus）→ 下腔靜脈（IVC）→ 右心房（RA）→ 卵圓孔（foramen ovale）→ 左心房（LA）→ 左心室（LV）→ 主動脈（aorta）→ 腹下動脈（hypogastric arteries）→ 臍動脈（umbilical arteries）→ 胎盤。這三個血管分流讓胎兒血流得以繞過在子宮內由胎盤代行功能的**肺（lungs）、肝（liver）與腎（kidneys）**。\n\n**各選項解析：**\n- **(A)** 錯誤。高氧血是由臍靜脈（而非臍動脈）自胎盤帶回並經靜脈導管進入下腔靜脈（非上腔靜脈）；且三個繞過的器官為肺、肝、腎，並非脾臟。\n- **(B)** 錯誤。臍靜脈經由靜脈導管（非門靜脈）繞過肝臟進入下腔靜脈，且卵圓孔位於左右心房之間，並非連接肺動脈幹與主動脈。\n- **(C)** 錯誤。連接臍靜脈與下腔靜脈以繞過肝臟的是靜脈導管（ductus venosus），不是動脈導管（ductus arteriosus）。\n- **(D)** 正確。完整且精確還原 Slide 32 所列之胎兒主血流順序與三個被繞過之器官（肺、肝、腎）。\n\n**出處：** Slide 31, Slide 32",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-020",
+      "question": "一位研究人員利用分子細胞影像技術觀察早期胚胎血管網絡的建立（vasculogenesis）、分支重塑（angiogenesis）、淋巴管新生（lymphangiogenesis）以及微血管管腔形成（lumen formation）。依據血管發育機制，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "初始血管床由 vasculogenesis 建立；既有血管在 VEGF 調控下萌芽分支屬於 angiogenesis；淋巴內皮細胞（LEC）則是從靜脈萌芽（sprouting from the vein）形成淋巴囊與淋巴管"
+        },
+        {
+          "key": "B",
+          "text": "Vasculogenesis 是由既有動脈受 VEGF 刺激直接萌芽分支，而 angiogenesis 則是卵黃囊血島從無到有組裝成初始微血管叢"
+        },
+        {
+          "key": "C",
+          "text": "淋巴管系統（lymphatic system）源自背主動脈（dorsal aorta）的平滑肌細胞直接轉分化，不需靜脈內皮細胞萌芽參與"
+        },
+        {
+          "key": "D",
+          "text": "早期血管管腔形成（lumen formation）完全依賴血管平滑肌細胞收縮拉開細胞間隙，與細胞內空泡（intracellular vacuoles）融合無關"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 胚胎初始微血管叢（primary vascular bed / capillary plexus）由血管母細胞與血島透過 **vasculogenesis** 從頭建立；既有血管在 **VEGF** 調控下萌芽、分支與重塑則為 **angiogenesis**（伴隨周細胞 pericytes 與血管平滑肌細胞 vSMCs 招募）。**Lymphangiogenesis** 則是由靜脈萌芽出淋巴內皮細胞（LEC sprouting from the vein）形成淋巴囊（lymphatic sacs），再進一步發育為淋巴微血管與集合管。\n\n**各選項解析：**\n- **(A)** 正確。精確整合 vasculogenesis、VEGF 調控之 angiogenesis 與由靜脈萌芽的 lymphangiogenesis 機制。\n- **(B)** 錯誤。將 vasculogenesis（從頭建立初始血管床）與 angiogenesis（既有血管受 VEGF 調控萌芽分支）的定義完全顛倒。\n- **(C)** 錯誤。由 Slide 35 圖示可見，淋巴內皮細胞係從**靜脈**萌芽（LEC sprouting from the vein）形成淋巴囊，並非由背主動脈平滑肌細胞轉分化。\n- **(D)** 錯誤。Slide 35 右下圖明確顯示管腔形成機制為：細胞內形成空泡（intracellular formation of vacuoles）→ 空泡於細胞內融合 → 空泡與細胞間質膜融合 → 形成連續管腔（lumen formation）。\n\n**出處：** Slide 34, Slide 35",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-021",
+      "question": "在人類胚胎與胎兒發育過程中，造血（hematopoiesis）部位會隨週數與月數轉移且彼此存在時間重疊。關於第二代造血幹細胞的胚胎起源，以及各主要造血器官依時間先後登場的順序，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第二代造血幹細胞源自卵黃囊血島，並依序於第 4 週骨髓、第 6 週肝臟、第 4 個月脾臟進行造血"
+        },
+        {
+          "key": "B",
+          "text": "第二代造血幹細胞源自胚內中胚層的主動脈-性腺-中腎區（AGM region），先定殖於肝臟與脾臟（肝脾期）；造血時序依序為卵黃囊（第 4 週）→ 體部間質與血管（第 5 週）→ 肝臟（第 6 週）→ 脾、胸腺與淋巴腺（2–3 個月）→ 骨髓（第 4 個月）"
+        },
+        {
+          "key": "C",
+          "text": "第二代造血幹細胞源自胎盤絨毛膜外胚層，直接定殖於胸腺與骨髓，跳過肝臟與脾臟的造血階段"
+        },
+        {
+          "key": "D",
+          "text": "各造血器官採嚴格不重疊的接力模式運作：卵黃囊於第 4 週末完全停止造血後，肝臟才於第 2 個月接手，骨髓則至出生後才開始造血"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 胚胎第一代造血源自暫時性的血島（blood islands）；**第二代造血幹細胞**則源自胚內中胚層的**主動脈-性腺-中腎區（aorta-gonad-mesonephros, AGM region）**，隨後定殖肝臟與脾臟進入肝脾期（hepato-lienal period），最終定殖骨髓成為永久造血組織。依 Slide 37 時間軸（各處具重疊）：卵黃囊（第 4 週）→ 體部間質與血管（第 5 週）→ 肝臟（第 6 週）→ 脾臟、胸腺與淋巴腺（2–3 個月）→ 骨髓（第 4 個月）。\n\n**各選項解析：**\n- **(A)** 錯誤。血島為第一代暫時性造血來源，非第二代；且骨髓於第 4 個月才接手永久造血，不可能早於第 4 週。\n- **(B)** 正確。完整且精準對應第二代造血幹細胞之 AGM 起源、肝脾期定殖以及 Slide 37 的各部位出現時程。\n- **(C)** 錯誤。第二代造血幹細胞源自胚內中胚層的 AGM 區，且必經肝脾期（hepato-lienal period）後才定殖骨髓。\n- **(D)** 錯誤。Slide 37 明確強調各造血位置存在時間重疊（There is overlap in production sites），且肝臟自第 6 週、骨髓自第 4 個月即已啟動造血。\n\n**出處：** Slide 36, Slide 37",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-022",
+      "question": "在胚胎心臟壁分層（heart layers）發育的組織切片中，由內而外可見心內膜（endocardium）、心膠質（cardiac jelly）、心肌層（myocardium）與心外膜（epicardium）。關於這四層結構的胚胎來源與發育動態，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心膠質位於心肌層與心外膜之間，負責分泌平滑肌纖維以形成心包膜壁層"
+        },
+        {
+          "key": "B",
+          "text": "心肌層源自體壁中胚層，且一旦心管融合完成後，心管彎曲期間不會再有額外心肌細胞加入流出道"
+        },
+        {
+          "key": "C",
+          "text": "心外膜由源自靜脈竇（sinus venosus）的間皮細胞（mesothelial cells）向頭側擴散覆蓋於心肌層表面所形成；心膠質則為分隔心肌層與心管內皮的膠狀結締組織"
+        },
+        {
+          "key": "D",
+          "text": "心內膜由心外膜間皮細胞穿過心膠質向內遷移而形成，與原始心管內皮細胞無關"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心臟壁各層來源如下：(1) **心內膜（Endocardium）** 源自心管內皮（endothelium of the heart tube）；(2) **心膠質（Cardiac Jelly）** 為分隔心肌層與心管內皮之間的膠狀結締組織；(3) **心肌層（Myocardium）** 源自包圍心包體腔的臟壁中胚層（splanchnic mesoderm），並在心管彎曲期間有額外心肌細胞加入流出道；(4) **心外膜（Epicardium）** 源自**靜脈竇（sinus venosus）的間皮細胞（mesothelial cells）**，向頭側（cranially）擴散覆蓋於心肌層外表面。\n\n**各選項解析：**\n- **(A)** 錯誤。心膠質位於**心肌層與心管內皮（心內膜）之間**，並非心肌層與心外膜之間。\n- **(B)** 錯誤。心肌層源自**臟壁中胚層**（splanchnic mesoderm）而非體壁中胚層，且在心管彎曲期間明確會有額外心肌細胞加入流出道（outflow tract）。\n- **(C)** 正確。精確描述心外膜源自靜脈竇間皮細胞向頭側擴散，以及心膠質分隔心肌與內皮之解剖位置與性質。\n- **(D)** 錯誤。心內膜直接源自原始心管的內皮層，並非由心外膜細胞向內遷移形成。\n\n**出處：** Slide 39",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-023",
+      "question": "觀察第 23 至第 25 天人類胚胎心管彎曲（heart tube looping）之連續形態演變，心管由筆直管狀依序彎曲成 C 型與 S 型，藉此建立成人心臟各腔室的最終空間方位。關於此彎曲序列中各區段位移方向與時間點之敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第 23 天已形成完整 S 型心管；第 25 天則重新拉直使心房位於心室正下方"
+        },
+        {
+          "key": "B",
+          "text": "第 23 天為直心管，第 24 天彎曲為 C 型環，第 25 天轉為 S 型環；過程中原始心室固定不動，僅靜脈竇向尾側移至最低處"
+        },
+        {
+          "key": "C",
+          "text": "心管彎曲發生於胚胎第 6 週心室中隔閉合之後，且竇房結（SA node）早在第 2 週原條期即已可清楚辨識"
+        },
+        {
+          "key": "D",
+          "text": "心管由第 23 天的直心管（Straight）、第 24 天的 C 型環（C-shaped）演變至第 25 天的 S 型環（S-shaped）；過程中原始心房與靜脈竇向背側及頭側（上方）移位，心球與心室則向腹側／尾側彎折"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心管彎曲發生於第 4 週初期：依 Slide 41 圖示，**第 23 天為直心管（Straight Heart Tube）** → **第 24 天彎曲成 C 型環（C-Shaped Loop）** → **第 25 天進一步折疊成 S 型環（S-Shaped Loop）**。由色塊箭頭動態可見，原本位於尾端的原始心房（黃色）與靜脈竇（紅色）沿背側向頭側（上方）移動，而心球（藍色）與心室（綠色）向下／腹側彎曲，使心房最終就位於心室上方與背側。\n\n**各選項解析：**\n- **(A)** 錯誤。時間順序完全顛倒：第 23 天為直心管，第 25 天才形成 S 型環。\n- **(B)** 錯誤。過程中靜脈竇與原始心房是向**頭側（上方）**移位（對應成人心房在心室上方之位置），而非向尾側移至最低處。\n- **(C)** 錯誤。心管彎曲發生於第 4 週（早於第 5–6 週心腔分隔）；且依 Slide 47 時間軸，竇房結（SA node）係於第 4–5 週交界才可辨識，第 2 週僅見原條前心細胞與雙側心原區。\n- **(D)** 正確。精確符合第 23 → 24 → 25 天 Straight → C-shaped → S-shaped 演變與各心管區段位移方向。\n\n**出處：** Slide 38, Slide 41, Slide 47",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-024",
+      "question": "心臟中隔形成（formation of cardiac septa）約始於第 4 週中期並於第 8 週前完成，主要透過「組織生長（tissue growth）」與「過度生長（overgrowth）」兩種基本形態發生模式達成。下列關於這兩種模式機制的比較，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "組織生長（tissue growth）是指單一腔室周邊除了一條狹窄帶狀區停止生長外其餘各處皆向外擴張，因此必然留下連通兩腔室的小通道"
+        },
+        {
+          "key": "B",
+          "text": "過度生長（overgrowth）是指腔室幾乎所有區域持續向外生長，唯獨一條狹窄帶狀區不生長，藉此形成隆起隔板並留下連接兩腔室的小通道；而組織生長則是兩團以上主動增生的組織在同一平面相向生長並融合以分隔單一腔室"
+        },
+        {
+          "key": "C",
+          "text": "過度生長（overgrowth）可獨立將單一腔室完全密閉分隔而絕不殘留任何開口，因此不需要其他組織墊輔助封閉"
+        },
+        {
+          "key": "D",
+          "text": "組織生長（tissue growth）僅能靠細胞凋亡在實心心肌內挖出空腔，無法由兩團相向生長的組織融合形成中隔"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** Slide 43 將心臟中隔的形成歸納為兩種機制：(1) **組織生長（Tissue growth）**：兩團或以上主動增生的組織塊在同一平面彼此靠近並融合，將單一腔室分隔為二；(2) **過度生長（Overgrowth）**：腔室除了一條未能生長的狹窄帶狀區（narrow strip which fails to grow）外，其餘所有位置皆持續生長擴張，結果在兩腔室之間形成隔板但仍留下一條連通兩腔室的小通道（small canal）。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述實際上定義的是過度生長（overgrowth），而非組織生長（tissue growth）。\n- **(B)** 正確。完整且精確區分「過度生長（留有小通道）」與「組織生長（多團組織同平面相向融合）」兩種機制。\n- **(C)** 錯誤。過度生長的特徵正是因中間狹窄帶不生長而會**留下一條連接兩腔室的小通道**，無法單獨達成完全無孔的密閉分隔。\n- **(D)** 錯誤。組織生長的核心機制是兩團以上主動生長的組織塊（如心內膜墊或流出道嵴）相向靠近並融合，而非靠凋亡挖空。\n\n**出處：** Slide 43",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-025",
+      "question": "一位研究人員比較房室瓣（二尖瓣、三尖瓣）與半月瓣（主動脈瓣、肺動脈瓣）的胚胎發育過程。依據瓣膜形態演變圖示與發育時序，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "房室瓣依「心內膜墊 → 房室管 → 房室瓣」順序發育，心肌索（muscular cords）於第 5–6 週及第 7 週逐步雕空塑形，至約第 20 週形成腱索（chordae tendineae）與乳頭肌（papillary muscles）；半月瓣則由融合的心球嵴與瓣膜腫部（valve swellings）發育並於朝向主動脈／大動脈側凹陷塑形"
+        },
+        {
+          "key": "B",
+          "text": "半月瓣的瓣尖（semilunar cusps）係由心室心肌層向心室側雕空出腱索與乳頭肌牽引而形成，不涉及心球嵴（bulbar ridges）"
+        },
+        {
+          "key": "C",
+          "text": "房室瓣與半月瓣皆於第 4 週即完全由膠原纖維構成成熟的腱索與乳頭肌，第 7 週至第 20 週期間不再進行組織重塑"
+        },
+        {
+          "key": "D",
+          "text": "共同房室管僅靠外側心內膜墊（lateral cushions）在中線融合即分隔為左右房室管，上下心內膜墊則負責發育為主動脈半月瓣"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 房室瓣發育順序為「**心內膜墊（上、下心內膜墊融合分隔共同房室管，外側墊位於兩側）→ 房室管 → 房室瓣**」；隨後心室心肌於第 5–6 週與第 7 週逐步形成瓣葉與肌索（muscular cords），至第 20 週轉化為連接瓣葉的**腱索（chordae tendineae）**與心室壁的**乳頭肌（papillary muscles）**。半月瓣（主動脈瓣與肺動脈瓣）則由**融合的左右心球嵴（fused bulbar ridges）與瓣膜腫部（valve swellings）**形成，且其瓣葉囊袋係於**朝向主動脈／動脈流出道側**凹陷形成。\n\n**各選項解析：**\n- **(A)** 正確。完整且精確涵蓋房室瓣（心內膜墊→房室管→房室瓣，及第 20 週腱索與乳頭肌）與半月瓣（融合心球嵴＋瓣膜腫部、朝向主動脈側凹陷）的關鍵發育機制。\n- **(B)** 錯誤。腱索與乳頭肌屬於房室瓣（二尖瓣與三尖瓣）構造；半月瓣源自心球嵴與瓣膜腫部，無腱索或乳頭肌附著。\n- **(C)** 錯誤。第 5–6 週至第 7 週尚為心肌與肌索結構，至第 20 週才呈現清晰的腱索與乳頭肌，且半月瓣並不具備腱索與乳頭肌。\n- **(D)** 錯誤。分隔共同房室管為左右房室管的是**上、下（背、腹）心內膜墊**在中線融合，外側墊位於兩側；主動脈半月瓣則源自流出道的心球嵴與瓣膜腫部。\n\n**出處：** Slide 46",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-026",
+      "question": "一名 24 歲女性因輕度運動耐受度下降就診，心臟超音波診斷為最常見類型之心房中隔缺損（atrial septal defect, ASD）。關於 ASD 的流行病學特徵、胚胎致病機轉與血流動力學演變，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "ASD 佔先天性心臟病約 25% 且較常見於男性，出生初期即因右向左分流導致嚴重發紺"
+        },
+        {
+          "key": "B",
+          "text": "ASD 最常見類型為原孔型（ostium primum），其唯一成因是心室膜部中隔發育不全"
+        },
+        {
+          "key": "C",
+          "text": "ASD 佔先天性心臟病約 10%、女性較常見，最常見類型為第二孔型（ostium secundum）；典型表現為非發紺性左向右分流，但若演變為右向左分流（如 Eisenmenger 症候群）則可能出現發紺"
+        },
+        {
+          "key": "D",
+          "text": "ASD 的胚胎機轉與第一房間隔過度吸收或第二房間隔發育異常無關，單純是由動脈導管平滑肌未收縮所造成"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心房中隔缺損（ASD）約佔先天性心臟病的 **10%**，**女性較常見**（more common in females）；最常見異常為卵圓孔未閉，最常見分型為**第二孔型（ostium secundum）**（其餘包含 ostium primum、sinus venosus、common atrium）。成因包括第一房間隔吸收過多形成超大卵圓孔、第二房間隔發育異常使卵圓孔瓣未覆蓋，或卵圓孔瓣出現多個穿孔。典型為**左向右分流（非發紺性 acyanotic）**，但若日後進展為**右向左分流（如 Eisenmenger syndrome）**，則會出現發紺。\n\n**各選項解析：**\n- **(A)** 錯誤。佔 25% 且男性較常見的是心室中隔缺損（VSD）；ASD 佔 10%、女性較常見，且典型為非發紺性左向右分流。\n- **(B)** 錯誤。ASD 最常見分型為第二孔型（ostium secundum），並非原孔型；且心室膜部中隔發育不全造成的是 VSD 而非 ASD。\n- **(C)** 正確。流行病學、最常見分型、典型分流方向及 Eisenmenger 症候群引發發紺之機制皆完全正確。\n- **(D)** 錯誤。第一房間隔吸收過多、第二房間隔發育異常與卵圓孔瓣穿孔正是 ASD 的核心胚胎成因；動脈導管平滑肌未收縮則會導致 PDA。\n\n**出處：** Slide 50",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-027",
+      "question": "一名 3 個月大男嬰因餵食困難、呼吸急促（dyspnea）及心臟衰竭徵象入院，心臟超音波顯示大型心室中隔缺損（ventricular septal defect, VSD）。關於 VSD 的流行病學、胚胎成因與自然病程，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "VSD 佔先天性心臟病約 6–8%，女性發生率為男性的 2–3 倍，且幾乎不會自行閉合"
+        },
+        {
+          "key": "B",
+          "text": "室間隔膜部缺損（membranous VSD）源於膜性心室中隔或心內膜墊擴展不全導致心室間孔未閉；VSD 約佔先天性心臟病 25%、男性較多見，且約 30–50% 可自行閉合"
+        },
+        {
+          "key": "C",
+          "text": "室間隔肌部缺損（muscular VSD）是由主動脈肺動脈中隔偏向所致，因此必定合併肺動脈狹窄與右心室肥大"
+        },
+        {
+          "key": "D",
+          "text": "大型 VSD 因左心室壓力低於右心室，出生後立即造成大量去氧血由右心室進入左心室，成為新生兒最常見之發紺性心臟病"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心室中隔缺損（VSD）約佔先天性心臟病的 **25%**，**男性較多見**（more frequent in males）。其膜部缺損源自**膜性心室中隔（membranous IV septum）或心內膜墊（endocardial cushions）生長／擴展不全**，使心室間孔無法閉合；肌部缺損則源自肌部發育出現孔道。約 **30–50% 的 VSD 會自行閉合**，但大型 VSD 會在嬰兒期引發呼吸困難（dyspnoea）與心臟衰竭。\n\n**各選項解析：**\n- **(A)** 錯誤。佔 6–8% 且女性為男性 2–3 倍的是動脈導管閉鎖不全（PDA）；VSD 佔 25%、男性較多見，且 30–50% 可自行閉合。\n- **(B)** 正確。精確涵蓋 VSD 的流行病學、膜部缺損之胚胎成因（心內膜墊／膜性中隔發育不全）與 30–50% 自行閉合率。\n- **(C)** 錯誤。肌部缺損是肌部發育出現孔道；主動脈肺動脈中隔偏向合併肺動脈狹窄與右心室肥大屬於法洛氏四合症（Tetralogy of Fallot）。\n- **(D)** 錯誤。由 Slide 51 圖示可見單純 VSD 為左心室流向右心室之分流；新生兒最常見的發紺性心臟病則是大血管轉位（TGA）。\n\n**出處：** Slide 51",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-028",
+      "question": "一名嬰兒出現中心性發紺，心臟超音波診斷為法洛氏四合症（Tetralogy of Fallot, ToF），佔所有先天性心臟病約 9–14%。下列關於法洛氏四合症的四項典型結構異常、根本胚胎發育錯誤與發紺機制的敘述，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "四合畸形為肺動脈狹窄、心室中隔缺損、主動脈向右移位（dextroposition of aorta）與右心室肥大；其根源為主動脈肺動脈中隔偏向，因肺動脈出口狹窄阻撓血流且靜脈血經心室缺口逆流入左心室，導致動靜脈混合血循環全身而發紺"
+        },
+        {
+          "key": "B",
+          "text": "四合畸形為主動脈狹窄、心房中隔缺損、肺動脈向右移位與左心室肥大；其根源為心內膜墊未融合，導致高氧血大量灌入肺循環"
+        },
+        {
+          "key": "C",
+          "text": "四合畸形包含大血管完全轉位（主動脈起自右心室、肺動脈起自左心室）、心室中隔缺損、動脈導管未閉與肺靜脈異位回流"
+        },
+        {
+          "key": "D",
+          "text": "雖然法洛氏四合症具四項構造異常，但因主動脈跨騎於左心室上方，全身循環仍維持純充氧血，臨床上屬於典型非發紺性心臟病"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 法洛氏四合症（Tetralogy of Fallot）佔先天性心臟病 **9–14%**，胚胎學根源為**主動脈肺動脈中隔偏向（主A肺A隔偏向）**，導致四項經典畸形：(1) **肺動脈狹窄（pulmonary stenosis）**、(2) **心室中隔缺損（VSD）**、(3) **主動脈向右移位（dextroposition of aorta）**、(4) **右心室肥大（RV hypertrophy）**。由於肺動脈出口狹窄阻礙血液輸往肺部，加上未經氧合的靜脈血經由心室缺口逆流入左心室，使動、靜脈混合血進入全身循環而造成發紺（cyanosis）。\n\n**各選項解析：**\n- **(A)** 正確。完整涵蓋四項經典異常、主動脈肺動脈中隔偏向成因與右向左分流導致全身混合血發紺之機制。\n- **(B)** 錯誤。四項畸形全數寫錯（應為肺動脈狹窄、VSD、主動脈向右移位、右心室肥大），且非心內膜墊單純未融合所致。\n- **(C)** 錯誤。將大血管轉位（TGA）、PDA 與 PAPVD 混入法洛氏四合症之定義。\n- **(D)** 錯誤。法洛氏四合症因肺動脈狹窄與靜脈血經 VSD 逆流進入左心室／主動脈，明確會造成動靜脈混合血循環全身而表現為**發紺（cyanosis）**。\n\n**出處：** Slide 52",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-029",
+      "question": "一名出生後數小時內即出現嚴重發紺的新生兒，緊急心臟超音波確診為「新生兒時期最常見的發紺性先天性心臟病（most common cause of cyanotic heart disease in newborns）」。下列哪一項心臟解剖配置最符合此診斷？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "部分肺靜脈未連接左心房，改為開口匯入右心房或體靜脈"
+        },
+        {
+          "key": "B",
+          "text": "動脈導管平滑肌於出生後未能正常收縮，使主動脈血持續分流至肺動脈幹"
+        },
+        {
+          "key": "C",
+          "text": "主動脈起自右心室（RV），而肺動脈幹起自左心室（LV），屬大血管轉位（transposition of the great vessels），需以外科手術矯正"
+        },
+        {
+          "key": "D",
+          "text": "心房第二中隔發育不全導致卵圓孔未閉，使左心房高氧血分流至右心房"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 大血管轉位（Transposition of the Great Vessels, TGA）約佔先天性心臟病 **0–11%**，解剖特徵為**主動脈（aorta）起自右心室（RV）**、**肺動脈幹（pulmonary trunk）起自左心室（LV）**。它是**新生兒時期最常見的發紺性心臟病（most common cause of cyanotic heart disease in newborns）**，需經由外科手術矯正。\n\n**各選項解析：**\n- **(A)** 錯誤。此為部份肺靜脈回流異常（PAPVD），僅佔先天性心臟病 `< 4%`，並非新生兒最常見之發紺性心臟病。\n- **(B)** 錯誤。此為動脈導管閉鎖不全（PDA），主要為出生後動脈導管平滑肌未收縮造成主動脈至肺動脈分流，非新生兒最常見發紺性心臟病。\n- **(C)** 正確。直接對應大血管轉位（TGA）的定義、解剖異常（Aorta from RV, Pulmonary trunk from LV）與新生兒最常見發紺性心臟病之地位。\n- **(D)** 錯誤。此為心房中隔缺損（ASD），典型表現為非發紺性左向右分流。\n\n**出處：** Slide 53",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-030",
+      "question": "一位小兒心臟科醫師同時評估兩名女性先天性心臟病患嬰：甲嬰為早產兒，診斷為動脈導管閉鎖不全（PDA）；乙嬰則診斷為部份肺靜脈回流異常（PAPVD）。關於此二疾病的胚胎／生理機轉與臨床特徵比較，下列敘述何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲嬰（PDA）在男性發生率高於女性且罕見於早產兒，成因為第 4 對右側主動脈弓未能退化"
+        },
+        {
+          "key": "B",
+          "text": "乙嬰（PAPVD）係因肺靜脈全部或部分缺乏與右心房之連接，改而全部匯入左心室，因此臨床上絕不出現呼吸急促或發紺"
+        },
+        {
+          "key": "C",
+          "text": "甲嬰（PDA）與乙嬰（PAPVD）皆必然無法透過手術矯治，且兩者皆源自心房第一中隔過度吸收"
+        },
+        {
+          "key": "D",
+          "text": "甲嬰（PDA）常見於早產兒與女性（為男性 2–3 倍），機轉為出生後動脈導管平滑肌壁未能收縮，可自行或以外科閉合；乙嬰（PAPVD）佔比 < 4%、女性較常見，因肺靜脈全部或部分未連至左心房而開口於右心房及／或體靜脈，導致肺循環超載而出現發紺、呼吸急促與呼吸困難，治療為外科轉向重建（surgical redirection）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：**\n1. **動脈導管閉鎖不全（PDA）**：佔先天性心臟病 **6–8%**，**女性發生率為男性的 2–3 倍**，且**常見於早產新生兒（preterm newborns）**；其機轉為**出生後動脈導管平滑肌壁未能收縮（failure of contraction of the muscular wall of the DA）**，處理方式為自行閉合或外科手術閉合。\n2. **部份肺靜脈回流異常（PAPVD）**：佔先天性心臟病 **`< 4%`**，**女性較常見**；因**肺靜脈全部或部分缺乏與左心房（LA）之連接，改開口匯入右心房（RA）、任一體靜脈或兩者兼具**，造成肺循環負荷過重（overloaded pulmonary circuit），引發**發紺（cyanosis）、呼吸急促（tachypnoea）與呼吸困難（dyspnoea）**，治療方式為**外科轉向手術（surgical redirection）**。\n\n**各選項解析：**\n- **(A)** 錯誤。PDA 女性發生率為男性 2–3 倍且常見於早產兒；動脈導管源自第 6 對左側主動脈弓遠端，非第 4 對右側主動脈弓。\n- **(B)** 錯誤。PAPVD 是肺靜脈缺乏與**左心房（LA）**之連接而匯入右心房／體靜脈，會造成肺循環超載並引發發紺、呼吸急促與呼吸困難。\n- **(C)** 錯誤。PDA 可自行閉合或以外科手術閉合，PAPVD 則以外科轉向手術治療；且兩者成因皆非第一房間隔過度吸收（該項屬於 ASD）。\n- **(D)** 正確。完整且精確比對 PDA 與 PAPVD 的流行病學、病生理機轉、臨床表現與處置方式。\n\n**出處：** Slide 30, Slide 54, Slide 55",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-13T12:42:00.000Z"
     }
   ]
 }
