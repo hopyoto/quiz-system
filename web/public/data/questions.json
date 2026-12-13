@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T18:10:20.722Z",
+  "updatedAt": "2026-12-13T18:20:24.874Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -8360,6 +8360,531 @@
       ],
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_18-Regulation of arterial pressure-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-061",
+      "question": "在建立血管功能曲線的循環系統模型中，假設靜脈順應性與動脈順應性之比為 $C_v : C_a = 19 : 1$，周邊阻力固定為 $R = 20\\text{ mmHg/(L/min)}$。當心搏停止（$CO = 0$）達穩定狀態時，平均動脈壓與中央靜脈壓平衡於平均循環充盈壓 $P_a = P_v = P_{mc} = 7\\text{ mmHg}$。若隨後進行心臟復甦並維持恆定心輸出量 $CO = 2\\text{ L/min}$，當系統重新達到穩態平衡時，新的 $P_a$ 與 $P_v$（mmHg）應分別為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P_a = 26$；$P_v = 6$"
+        },
+        {
+          "key": "B",
+          "text": "$P_a = 45$；$P_v = 5$"
+        },
+        {
+          "key": "C",
+          "text": "$P_a = 47$；$P_v = 7$"
+        },
+        {
+          "key": "D",
+          "text": "$P_a = 64$；$P_v = 4$"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據循環順應性分配與穩態平衡模型（CV_lec_19 Slides 4–7）：穩態時流經周邊阻力的血流量須等於心輸出量（$Q_r = Q_h = 2\\text{ L/min}$），故動靜脈壓差須滿足 $P_a - P_v = Q_r \\times R = 2 \\times 20 = 40\\text{ mmHg}$。因心臟將等量血液由靜脈抽送至動脈（$\\Delta V_a = -\\Delta V_v$），且順應性 $C = \\Delta V / \\Delta P$，故壓力變化量與順應性成反比：$\\Delta P_a : (-\\Delta P_v) = C_v : C_a = 19 : 1$。設靜脈壓下降 $x$、動脈壓上升 $19x$，則 $(7 + 19x) - (7 - x) = 20x = 40$，解得 $x = 2\\text{ mmHg}$。因此新穩態壓力為 $P_v = 7 - 2 = 5\\text{ mmHg}$、$P_a = 7 + 19 \\times 2 = 45\\text{ mmHg}$（驗算：$45 - 5 = 40$，$40 / 20 = 2\\text{ L/min}$）。\n\n**各選項解析：**\n- **(A)** 錯誤。$P_a = 26\\text{ mmHg}$、$P_v = 6\\text{ mmHg}$ 對應的是 $CO = 1\\text{ L/min}$（壓差 $20\\text{ mmHg}$）時的穩態數值。\n- **(B)** 正確。依 $C_v : C_a = 19 : 1$ 與 $\\Delta P = 40\\text{ mmHg}$ 推得 $P_v$ 降 2 mmHg 至 5 mmHg、$P_a$ 升 38 mmHg 至 45 mmHg。\n- **(C)** 錯誤。心臟開始將血自靜脈抽至動脈時，靜脈血容積減少必使 $P_v$ 低於 7 mmHg，不可能仍停留在 $P_{mc} = 7\\text{ mmHg}$。\n- **(D)** 錯誤。$P_a = 64\\text{ mmHg}$、$P_v = 4\\text{ mmHg}$ 之壓差為 60 mmHg，對應的是 $CO = 3\\text{ L/min}$。\n\n**出處：** Slides 4–7（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-062",
+      "question": "在繪製血管功能曲線（vascular function curve，縱軸為中央靜脈壓 CVP、橫軸為心輸出量 CO）以及犬類右心繞道製備（canine right-heart bypass preparation）實驗中，關於心輸出量與中央靜脈壓的關係，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心輸出量增加會將血液由靜脈系統移轉至動脈系統，使中央靜脈壓呈線性下降；當中央靜脈壓降至 0 mmHg 以下時，胸腔大靜脈塌陷使心輸出量無法再隨負壓進一步增加（曲線呈現垂直下折）"
+        },
+        {
+          "key": "B",
+          "text": "心輸出量增加會使動脈血快速回灌靜脈，導致中央靜脈壓隨心輸出量呈線性上升"
+        },
+        {
+          "key": "C",
+          "text": "在右心繞道實驗中，當系統血流量（$Q_r$）被逐步調降時，平均動脈壓（$P_a$）與中央靜脈壓（$P_v$）會同步下降至零"
+        },
+        {
+          "key": "D",
+          "text": "中央靜脈壓降至 0 mmHg 以下後，心臟的負壓抽吸可無限倍增靜脈回流與心輸出量"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據血管功能曲線與犬類右心繞道實驗（CV_lec_19 Slides 8–9）：(1) 中央靜脈壓（CVP，即右心房與胸腔腔靜脈壓）與心輸出量呈負斜率線性關係：心臟抽血速率（CO）越高，血液越從高順應性靜脈轉移至動脈，故 CVP 越低（反之在 Slide 9 右心繞道實驗中，逐步降低 $Q_r$ 使 $P_a$ 下降而 $P_v$ 逐步上升）；(2) 當 CVP 降至 $0\\text{ mmHg}$（或略負壓）時，薄壁的胸腔大靜脈因跨壁壓變負而發生塌陷（vascular waterfall 效應），限制靜脈回流上限，故在血管功能曲線（Slide 8）上表現為於約 7 L/min 處垂直陡降（若改以 CVP 為橫軸則呈水平平台）。\n\n**各選項解析：**\n- **(A)** 正確。精準描述血管功能曲線的負相關線性區段及 $CVP \\le 0\\text{ mmHg}$ 處大靜脈塌陷限制最大 CO 之現象。\n- **(B)** 錯誤。在血管功能曲線上，心輸出量越高、中央靜脈壓越「低」（呈負相關，非正相關）；心臟功能曲線（Frank-Starling）才是正相關。\n- **(C)** 錯誤。Slide 9 紀錄清楚顯示當系統血流量 $Q_r$ 階梯式調降時，$P_a$ 下降但靜脈壓 $P_v$ 卻明顯「上升」（血液滯留回靜脈系統）。\n- **(D)** 錯誤。胸腔大靜脈壁薄且易塌陷，CVP 降至 0 mmHg 以下無法再進一步拉高靜脈回流與心輸出量。\n\n**出處：** Slides 8–9（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-063",
+      "question": "在以中央靜脈壓（CVP）為縱軸、心輸出量（CO）為橫軸的血管功能曲線中，比較「輸血／靜脈張力增加」與「周邊小動脈舒張（vasodilation）」對曲線形態的影響，並結合人體重要血液儲庫（blood reservoirs）的組成，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "輸血使曲線繞著固定 $P_{mc} = 7\\text{ mmHg}$ 向右旋轉；周邊小動脈舒張則使曲線向右上方平行移動"
+        },
+        {
+          "key": "B",
+          "text": "靜脈張力增加的效果與失血類似，使曲線向左下方平行移動；腦部與腎臟是人體最主要的靜脈收縮血液儲庫"
+        },
+        {
+          "key": "C",
+          "text": "輸血與靜脈張力增加（包含動員皮膚、肝臟、肺臟與脾臟等血液儲庫）皆使 $P_{mc}$ 升高且曲線向右上方平行移動；周邊小動脈舒張則維持 $P_{mc}$ 不變，使曲線以 $P_{mc}$ 為軸向右旋轉（斜率變緩、最大 CO 上升）"
+        },
+        {
+          "key": "D",
+          "text": "周邊小動脈收縮使 $P_{mc}$ 顯著上升，同時使曲線與橫軸（$CVP = 0$）交點向右移至 9 L/min"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據影響血管功能曲線之四大因子講義（CV_lec_19 Slides 10–13）：(1) 總血量（輸血）、靜脈張力（venomotor tone）增加與動員血液儲庫（blood reservoirs：皮膚 skin、肝臟 liver、肺臟 lung 與脾臟 spleen）皆會增加有效循環充盈量，使平均循環充盈壓 $P_{mc}$ 上升（如 7 → 9 mmHg），整條曲線「向右上方平行移動」（Slide 11–12）；(2) 周邊阻力改變（vasodilation vs. vasoconstriction）不影響靜止時的 $P_{mc}$（$CO = 0$ 時固定於 7 mmHg），僅使曲線以 $P_{mc}$ 為支點旋轉：小動脈舒張（vasodilation）降低阻力使曲線向右旋轉（$CVP = 0$ 時最大 CO 由 7 升至 9 L/min），小動脈收縮（vasoconstriction）則向左旋轉（最大 CO 降至 5 L/min，Slide 13）。\n\n**各選項解析：**\n- **(A)** 錯誤。將「平行移動（血量／靜脈張力）」與「繞固定 $P_{mc}$ 旋轉（周邊阻力）」的圖形變化完全顛倒。\n- **(B)** 錯誤。靜脈張力增加使曲線向「右上方」平行移動（效果類似輸血而非失血），且講義 Slide 12 明確列出之四大血液儲庫為皮膚、肝臟、肺臟與脾臟（不含腦部與腎臟）。\n- **(C)** 正確。精準整合 Slides 11–13 的曲線幾何變化及四大血液儲庫器官。\n- **(D)** 錯誤。小動脈收縮不改變 $P_{mc}$，且使橫軸交點向「左」移至 5 L/min 而非右移至 9 L/min。\n\n**出處：** Slides 10–13（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-064",
+      "question": "In the coupled cardiac function and vascular function diagram (x-axis: central venous pressure CVP; y-axis: cardiac output CO), suppose the system is initially at equilibrium (CVP ≈ 2 mm Hg, CO = 5 L/min), and an experimental perturbation transiently elevates CVP to ~3.2 mm Hg (Point A) without altering either curve. Following the transient step-by-step equilibration path (A → B → C → D → equilibrium), why does the system automatically return to the original intersection?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Elevated CVP at Point A immediately suppresses myocardial contractility, lowering CO below 5 L/min until CVP climbs further."
+        },
+        {
+          "key": "B",
+          "text": "At Point B, the heart pumps less blood than venous return, allowing CVP to rise permanently to a new steady state at 3.2 mm Hg."
+        },
+        {
+          "key": "C",
+          "text": "The vascular function curve shifts permanently rightward until its intersection passes through Point B."
+        },
+        {
+          "key": "D",
+          "text": "Elevated CVP at Point A raises CO to ~6.7 L/min along the cardiac function curve (Point B), which exceeds venous return at that CVP; the excess pumping drains the venous reservoir, progressively lowering CVP and CO in damped steps (B → C → D) back to the intersection."
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據心臟功能曲線與血管功能曲線偶合動態平衡圖（CV_lec_19 Slide 14）：兩條曲線的交點代表穩定平衡點（$CO = \\text{venous return} = 5\\text{ L/min}$、$CVP \\approx 2\\text{ mmHg}$）。若外力暫時將 CVP 推高至約 3.2 mmHg（A 點）：(1) 依據 Frank-Starling 心臟功能曲線，較高的前負荷使心臟立即將 CO 提高至約 6.7 L/min（垂直移至 B 點）；(2) 在 B 點的心輸出量（6.7 L/min）遠超過當下血管功能曲線所對應的靜脈回流量（若要維持 6.7 L/min 的血管狀態，CVP 須一路降至 $C^1$ 點接近 0 mmHg）；(3) 因此心臟多抽出的血量迅速耗減中央靜脈容積，使 CVP 向左下降（B → C），接著較低的 CVP 使心臟 CO 隨之下降（C → D），如此呈階梯狀收斂（damped steps）自動回到原本的穩定交點。\n\n**各選項解析：**\n- **(A)** 錯誤。CVP 上升（前負荷增加）依 Frank-Starling 曲線係「提高」而非抑制心輸出量（A → B 向上移動）。\n- **(B)** 錯誤。在 B 點心臟打出的血量（CO ≈ 6.7 L/min）「大於」靜脈回流，故會拉低而非升高 CVP。\n- **(C)** 錯誤。本例僅為暫時性 CVP 擾動，並未改變總血量、靜脈張力或周邊阻力，故血管功能曲線本身不會位移。\n- **(D)** 正確。完整闡明講義 Slide 14 中 A → B → C → D 階梯收斂回交點的負回饋物理機轉。\n\n**出處：** Slide 14（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-065",
+      "question": "在選擇性電刺激「心臟交感神經纖維（如左側星狀神經節 left stellate ganglion）」，但不直接刺激周邊血管交感神經的動物實驗中，依據心臟-血管偶合曲線（equilibrium shift A → D）與 Sarnoff 實測紀錄（$P_{LA}$、$P_{RA}$ 與主動脈血流量），系統達到新平衡時會呈現下列哪一種血流動力學組合？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心輸出量（主動脈血流）顯著上升，同時中央靜脈壓（右心房壓 $P_{RA}$）與左心房壓（$P_{LA}$）皆顯著下降（平衡點向左上方移至 D 點）"
+        },
+        {
+          "key": "B",
+          "text": "心輸出量（主動脈血流）顯著上升，同時右心房壓（$P_{RA}$）與左心房壓（$P_{LA}$）皆同步大幅上升（平衡點向右上方移動）"
+        },
+        {
+          "key": "C",
+          "text": "中央靜脈壓維持完全不變，僅心輸出量沿垂直線由 A 點永久停留在 B 點"
+        },
+        {
+          "key": "D",
+          "text": "主動脈血流先降後升，左心房壓顯著升高而右心房壓維持不變"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據單純心臟交感神經刺激之偶合曲線與左側星狀神經節電刺激實測圖（CV_lec_19 Slides 15–16）：選擇性刺激心臟交感神經增強心肌收縮力，僅使「心臟功能曲線」向左上方移位，而「血管功能曲線」維持不變。瞬間 CO 由 A 點跳升至新曲線的 B 點（約 8 L/min），但因心臟抽血速度超過原本靜脈回流，靜脈儲血被加速轉移至動脈，導致中央靜脈壓逐步下降，系統沿新心臟曲線往左下方階梯收斂至新交點 **D 點**（相較於原點 A 位於「左上方」：CO 由 5 升至 ~6.3 L/min，但 CVP 由 ~1.8 降至 ~0.5 mmHg）。Slide 16 的 Sarnoff 動物實測亦直接印證：刺激左側星狀神經節 1–3.7 分鐘期間，主動脈血流（aortic flow）驟增，而左心房壓（$P_{LA}$）與右心房壓（$P_{RA}$）皆同步大幅下降。\n\n**各選項解析：**\n- **(A)** 正確。精準符合 Slide 15（平衡點 A → D 往左上移動：CO ↑、CVP ↓）與 Slide 16（$P_{LA}$ ↓、$P_{RA}$ ↓、aortic flow ↑）。\n- **(B)** 錯誤。平衡點往右上方移動（CO ↑ 且 CVP ↑）係「輸血／血量增加（Slide 17）」之結果，而非單純刺激心臟交感神經。\n- **(C)** 錯誤。B 點僅為交感剛啟動瞬間的暫態點，因血管無法在 CVP = 1.8 mmHg 時提供 8 L/min 靜脈回流，必迅速回落收斂至 D 點。\n- **(D)** 錯誤。Slide 16 顯示主動脈血流立即大幅上升，且 $P_{LA}$ 與 $P_{RA}$ 皆明顯「下降」。\n\n**出處：** Slides 15–16（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-066",
+      "question": "依據高血容量症（hypervolemia）與不同嚴重度心臟衰竭（Normal、Moderate heart failure、Serious heart failure）之偶合曲線圖（點 A、B、C 位於正常血量曲線；點 D、E 位於高血容量曲線），當一位「嚴重心臟衰竭（serious heart failure）」患者（原本在 C 點）發生體液滯留而進展至高血容量狀態（移至 E 點）時，與正常心臟受試者增加相同血量相比，下列敘述何者最符合圖中變化與臨床治療原則？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "從 C 點移至 E 點會使心輸出量大幅倍增且中央靜脈壓幾乎不升，故臨床上應積極輸液以維持高血容量"
+        },
+        {
+          "key": "B",
+          "text": "從 C 點移至 E 點會使中央靜脈壓下降且心輸出量同步下降"
+        },
+        {
+          "key": "C",
+          "text": "因嚴重心臟衰竭之心臟功能曲線低平，從 C 點移至 E 點僅換得極微幅的心輸出量增加，卻伴隨中央靜脈壓（充血壓力）大幅上升，易引發水腫與心臟過度負荷，故臨床常以利尿劑降低過多血量"
+        },
+        {
+          "key": "D",
+          "text": "高血容量症會使嚴重心臟衰竭之心臟功能曲線向上移回正常曲線位置"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據血量與心臟衰竭偶合曲線圖（CV_lec_19 Slide 18）：相較於正常心臟曲線（斜率陡峭），嚴重心臟衰竭（Serious heart failure）曲線顯著右下方偏移且斜率極為平緩（高前負荷區很快進入低平台）。當血量由正常血量（Normovolemia）增至高血容量（Hypervolemia，血管功能曲線右移）時：正常心臟（由 A 移往高血容量交點）能獲得較大 CO 增幅且 CVP 僅小幅上升；反之嚴重心臟衰竭患者由 C 點（CO ~3.3、CVP ~3.6）移至 E 點（CO ~4.1、CVP ~4.8）時，CO 增幅甚微卻付出 CVP 大幅飆升的代價（造成靜脈鬱血、水腫與心臟擴大負擔），因此臨床上須給予利尿劑避免過度體液滯留。\n\n**各選項解析：**\n- **(A)** 錯誤。嚴重心衰竭曲線平緩，增加血量僅小幅增加 CO 卻大幅推升 CVP，積極輸液反而惡化充血與水腫。\n- **(B)** 錯誤。血管功能曲線右移使交點往右上方移動（C → E），CVP 與 CO 皆上升（只是 CVP 升幅大、CO 升幅小），並非下降。\n- **(C)** 正確。精準詮釋 Slide 18 中 C → E 交點幾何特徵與臨床使用利尿劑減輕心臟負荷之生理依據。\n- **(D)** 錯誤。高血容量僅使「血管功能曲線」右移，無法改善心肌本身收縮力或上移「心臟功能曲線」。\n\n**出處：** Slide 18（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-067",
+      "question": "In the coupled cardiac and vascular function curves, an isolated increase in total peripheral resistance (arteriolar vasoconstriction) without changes in blood volume or myocardial contractility shifts the operating point from Control (Point A) to Point B. How do both curves shift, and how do cardiac output (CO) and central venous pressure (CVP) change at Point B?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only the vascular function curve shifts downward while the cardiac curve is unchanged, lowering CO and markedly raising CVP."
+        },
+        {
+          "key": "B",
+          "text": "Both curves shift downward (the cardiac curve drops due to elevated afterload, and the vascular curve rotates downward around the unchanged $P_{mc}$), causing CO to fall substantially (A → B) with minimal change in CVP."
+        },
+        {
+          "key": "C",
+          "text": "Both curves shift upward, causing CO to rise substantially while CVP drops to 0 mm Hg."
+        },
+        {
+          "key": "D",
+          "text": "Only the cardiac function curve shifts downward while the vascular curve shifts rightward in parallel, causing a marked rise in $P_{mc}$."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據周邊阻力增加對心臟與血管偶合曲線之影響圖（CV_lec_19 Slide 19）：當周邊小動脈收縮使周邊總阻力單獨增加時，會「同時」壓低兩條曲線：(1) 血管功能曲線（藍虛線）：因總血量不變，橫軸截距 $P_{mc}$（7 mmHg）固定不變，但較高的靜脈回流阻力使整條曲線繞著 $P_{mc}$ 向下／向左旋轉（水平平台由 7 降至 5 L/min）；(2) 心臟功能曲線（紅虛線）：因動脈壓／後負荷（afterload）上升使左心室更難射血，故心臟功能曲線亦向下移位。兩條虛線的新交點 **B 點** 幾乎位於原平衡點 A 點的「正下方」，表現為「心輸出量顯著下降（約由 5 降至 3.6 L/min），而中央靜脈壓幾乎維持不變（約 1.8 mmHg）」。\n\n**各選項解析：**\n- **(A)** 錯誤。周邊阻力升高會提高後負荷而「同時」下移心臟功能曲線，且若僅血管曲線下移，交點會往左下移動（CVP 應下降而非上升）。\n- **(B)** 正確。精準符合講義 Slide 19 兩條虛線同時下移、交點幾乎垂直由 A 降至 B 之變化。\n- **(C)** 錯誤。周邊阻力增加會抑制而非提升心輸出量，兩條曲線皆向下而非向上移位。\n- **(D)** 錯誤。周邊阻力改變不會改變 $P_{mc}$，亦不會使血管功能曲線平行右移。\n\n**出處：** Slide 19（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-068",
+      "question": "在以人工心房節律器（atrial pacing）單純將心率由 50 次/分逐步調高至 250 次/分（不伴隨運動性靜脈回流增加）的實驗中，心搏量（stroke volume）與心輸出量（cardiac output）隨心率變化的曲線形態最符合下列何者？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心搏量與心輸出量皆隨心率由 50 增至 250 次/分呈持續線性上升"
+        },
+        {
+          "key": "B",
+          "text": "心搏量在 50 至 250 次/分間維持恆定 100%，故心輸出量與心率成嚴格正比"
+        },
+        {
+          "key": "C",
+          "text": "心搏量先升後降（於 150 次/分達高峰），心輸出量則持續單調下降"
+        },
+        {
+          "key": "D",
+          "text": "心搏量隨心率升高而持續單調下降（由約 250% 降至約 50%）；心輸出量則呈倒 U 型（先升後降），約在 130–170 次/分達最高平台，超過後因舒張充血時間過短使心輸出量反而顯著下降"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據心率在心輸出量調控之角色實驗圖（CV_lec_19 Slide 20）：由 $CO = HR \\times SV$ 觀之，當僅以心房節律器逐步提高心率（50 → 250 次/分）時：(1) 上圖 A（Stroke volume）：由於心率加快主要大幅壓縮心室舒張期，使心室充血時間縮短、EDV 減少，因此「心搏量隨心率增加持續單調下降」（約由 250% 降至 50%）；(2) 下圖 B（Cardiac output）：在低至中度心率區間（50 → ~150 次/分），心率增加的幅度大於心搏量下降的幅度，故兩者乘積 CO 上升並於約 130–170 次/分達最高平台（100%）；但當心率超過約 170–200 次/分時，舒張充血時間嚴重不足導致 SV 暴跌，乘積 CO 隨之反轉急劇下降（呈現倒 U 型曲線）。\n\n**各選項解析：**\n- **(A)** 錯誤。單純提高心率並不會使心搏量上升，且心率過快（>170–200 次/分）時心輸出量反而下降。\n- **(B)** 錯誤。心搏量並非恆定，而是隨心率加快因充血時間縮短而明顯下降。\n- **(C)** 錯誤。將心搏量（單調下降）與心輸出量（倒 U 型先升後降）的曲線特徵完全對調。\n- **(D)** 正確。精準符合講義 Slide 20 上下兩圖之數據走勢與舒張充血受限機轉。\n\n**出處：** Slide 20（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-069",
+      "question": "依據人體由安靜狀態逐步增加肌肉運動負荷（Work: 0 → 300 → 600 → 900 kg-m/min）之多項心血管參數同步紀錄與器官血流分配圖，下列關於運動強度升高時各生理指標與血流分配之變化，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心率、心輸出量、收縮壓、耗氧量與動靜脈氧含量差（A-V $O_2$ difference）皆顯著上升，唯一明顯「下降」的參數為周邊總阻力（TPR）；新增之心輸出量絕大部分流向活動骨骼肌，而內臟（viscera）血流隨強度升高而減少"
+        },
+        {
+          "key": "B",
+          "text": "因交感神經全面活化，周邊總阻力（TPR）隨運動強度由 0 至 900 kg-m/min 持續顯著上升，同時舒張壓上升幅度遠大於收縮壓"
+        },
+        {
+          "key": "C",
+          "text": "動靜脈氧含量差隨運動強度升高而顯著下降，且內臟血流與骨骼肌血流按相同比例同步倍增"
+        },
+        {
+          "key": "D",
+          "text": "心輸出量於最大運動時可升至逾 20 L/min，其中超過一半的新增血流量被重新分配至腦部與內臟以維持中樞代謝"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據運動時心輸出量分配與七項生理參數紀錄圖（CV_lec_19 Slides 21–22）：(1) 七項生理參數隨運動作功（0 → 900 kg-m/min）的變化（Slide 22）：心率（60 → 170 次/分）、心輸出量（~6 → 16 L/min）、動脈收縮壓（125 → 185 mmHg，脈壓大幅變寬，舒張壓與平均壓僅溫和上升）、耗氧量及動靜脈氧含量差（~5 → 16 mL/dL，代表周邊組織萃氧率大幅提高）皆上升，心搏量小幅上升後趨穩（90 → 105 → 100 mL）；唯獨「周邊總阻力（total peripheral resistance）」由 0.015 顯著「下降」至 0.007 mmHg/(mL/min)（因龐大骨骼肌血管床劇烈代謝性舒張壓過內臟收縮）；(2) 器官血流分配（Slide 21）：CO 由 ~6 升至 ~23 L/min 時，絕大部分增幅供應骨骼肌（Muscle），內臟（Viscera）血流量明顯縮小，心與腦（Heart and brain）維持穩定略升（主要冠狀動脈增加、腦血流恆定）。\n\n**各選項解析：**\n- **(A)** 正確。完整且精準整合 Slides 21–22 的參數趨勢（特別點出唯一顯著下降的 TPR）與器官血流分配。\n- **(B)** 錯誤。運動時 TPR 係顯著「下降」，且收縮壓升幅遠大於舒張壓（脈壓顯著擴大）。\n- **(C)** 錯誤。動靜脈氧含量差因骨骼肌大幅萃取氧氣而明顯「上升」，且內臟血流隨運動強度升高而「減少」。\n- **(D)** 錯誤。新增心輸出量的絕大部分流向「活動骨骼肌」，並非腦部與內臟。\n\n**出處：** Slides 21–22（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-070",
+      "question": "在動態運動過程中，儘管平均動脈壓與收縮壓較休息時升高，但人體心率與心輸出量卻未被動脈感壓反射抑制下降；同時活動中的骨骼肌與發汗的皮膚仍能維持血管舒張。依據運動心血管整合調控流程圖，下列哪一組機轉最能完整解釋上述現象？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "大腦運動中樞將動脈感壓感受器的設定點向下調降（reset downward），並阻斷所有流向骨骼肌的交感縮血管神經"
+        },
+        {
+          "key": "B",
+          "text": "骨骼肌收縮時僅依賴副交感膽鹼性神經支配使肌肉與內臟小動脈同步舒張"
+        },
+        {
+          "key": "C",
+          "text": "大腦運動中樞將動脈感壓感受器向上重設（reset upward）並結合骨骼肌機械與化學感受器傳入訊號，使交感輸出增強（收縮內臟與非活動肌血管）、心臟副交感輸出下降；同時活動肌內局部代謝產物強效舒張小動脈（D++），且汗腺分泌促成 bradykinin 舒張皮膚血管（D+）"
+        },
+        {
+          "key": "D",
+          "text": "運動時腎上腺髓質停止分泌腎上腺素與去甲腎上腺素，避免造成任何內臟血管收縮"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據運動心血管調整機制圖（CV_lec_19 Slides 23–24）：(1) 中樞前饋與感壓重設：大腦運動中樞（brain \"exercise centers\"）直接將動脈感壓感受器「向上重設（reset upward）」，使較高血壓仍不致觸發降心率反射，並同步降低心臟副交感輸出、提高交感輸出至心臟、靜脈與腹腔內臟／腎臟小動脈；(2) 周邊傳入回饋：收縮中的骨骼肌刺激肌內機械感受器（mechanoreceptors）與化學感受器（chemoreceptors），將傳入訊號送至延腦心血管中樞強化交感反應；(3) 局部血管舒張：活動肌肉堆積的強烈局部代謝產物（Metabolites D++）壓過交感縮血管訊號（C+）使活動肌小動脈大幅舒張，而發汗（Sweat）引發局部 bradykinin 生成（D+）促進皮膚血管舒張散熱。\n\n**各選項解析：**\n- **(A)** 錯誤。感壓感受器係「向上重設（reset upward）」而非向下調降，且交感縮血管纖維仍傳送收縮訊號（C+）至活動肌，只是被局部代謝產物（D++）壓過。\n- **(B)** 錯誤。內臟與腎臟小動脈在運動時係受交感神經支配而「收縮（C+）」，並非舒張。\n- **(C)** 正確。完整且精準對應 Slides 23–24 每一關鍵節點。\n- **(D)** 錯誤。Slide 23 明確標示運動時腎上腺髓質受到交感促進（+），增加分泌 epinephrine 與 norepinephrine。\n\n**出處：** Slides 23–24（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-071",
+      "question": "In Shepherd and Edis's classic experiment evaluating baroreceptor buffering against an acute 8% blood loss in dogs, mean aortic pressure fell by 14% when only carotid sinus baroreceptors were intact, by 38% when only aortic arch baroreceptors were intact, and by 48% when all baroreflexes were eliminated. What physiological conclusion is best supported by these findings?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aortic arch baroreceptors are far more potent than carotid sinus baroreceptors in defending arterial pressure during mild hemorrhage."
+        },
+        {
+          "key": "B",
+          "text": "Carotid sinus baroreceptors exert a substantially stronger homeostatic buffering effect on mean arterial pressure during hemorrhage than aortic arch baroreceptors."
+        },
+        {
+          "key": "C",
+          "text": "Neither carotid nor aortic baroreceptors contribute meaningfully to defending blood pressure during an 8% blood loss."
+        },
+        {
+          "key": "D",
+          "text": "Eliminating all baroreflexes completely prevents any drop in mean aortic pressure after blood loss."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據狗 8% 失血之感壓反射比較實驗圖（CV_lec_19 Slide 28）：在無任何感壓反射保護下（No baroreflexes，圖 C），8% 失血即造成平均主動脈壓暴跌 **48%**；若僅保留主動脈弓感壓感受器（Aortic only，圖 B），血壓仍大幅下降 **38%**（僅減輕 10 個百分點）；但若僅保留頸動脈竇感壓感受器（Carotid only，圖 A），血壓降幅被大幅抑制至僅 **14%**。由此明確證實：在防禦失血引起的低血壓方面，**頸動脈竇感壓感受器的血壓緩衝與調控效力遠強於主動脈弓感壓感受器**。\n\n**各選項解析：**\n- **(A)** 錯誤。與實驗數據完全相反：僅留主動脈弓時血壓仍降 38%，遠不如僅留頸動脈竇（僅降 14%）。\n- **(B)** 正確。精準解讀 Slide 28 三組數據（14% vs. 38% vs. 48% 降幅）之核心結論。\n- **(C)** 錯誤。保留頸動脈竇將血壓降幅由 48% 大幅縮減至 14%，顯示其具備極強的血壓防禦貢獻。\n- **(D)** 錯誤。移除全部感壓反射造成最大幅度的血壓暴跌（48% decrease）。\n\n**出處：** Slide 28（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-072",
+      "question": "一位原本總血量 5000 mL（紅血球容積 2300 mL、血漿容積 2700 mL）的健康成人急性失血 20%（出血後立即各剩正常值的 80%）。若未接受輸血或靜脈點滴，於失血後 18 小時因負回饋機制「組織液再吸收（reabsorption of tissue fluids）」充分運作，下列關於其體內血量與血漿特性的變化（依據 Table 12-6 與 Zweifach 實驗），何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "總血量維持在 80%，但紅血球容積迅速再生回復至 98%，導致血漿膠體滲透壓大幅上升"
+        },
+        {
+          "key": "B",
+          "text": "總血量回復至 98%，且紅血球容積與血漿容積同步平均回復至正常值的 98%"
+        },
+        {
+          "key": "C",
+          "text": "血漿容積因持續微血管濾出而進一步降至 65%，血比容與血漿膠體滲透壓皆顯著上升"
+        },
+        {
+          "key": "D",
+          "text": "總血量回復至約正常值的 98%、血漿容積擴張至正常值的 113%，但紅血球容積仍停留在 80%，因此呈現血液稀釋（血比容與血漿膠體滲透壓均下降）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據失血後組織液再吸收實驗與體液轉移數據表（CV_lec_19 Slides 29–30, Table 12-6）：急性失血導致動脈壓下降與交感性小動脈收縮，使微血管靜水壓（$P_c$）大幅降低，淨過濾壓轉負而促使不含紅血球、蛋白質極低的「組織間液」大量被吸收進入微血管：(1) 失血 20% 立即（Immediately after hemorrhage）：總血量、紅血球容積與血漿容積皆降至正常值的 **80%**；(2) 失血後 18 小時（18 h after hemorrhage）：大量組織液進入血管補充容積，使總血量幾乎完全回升至正常值的 **98%**、血漿容積超額擴張至正常值的 **113%**，但骨髓造血緩慢故紅血球容積仍維持於 **80%**；(3) 由於補入的是低蛋白組織液，Slide 29 同步測得血漿膠體滲透壓（plasma colloid osmotic pressure）於失血後由 ~27 mmHg 明顯持續下降至 ~15 mmHg，且紅血球比例（血比容）亦隨之稀釋下降。\n\n**各選項解析：**\n- **(A)** 錯誤。紅血球生成需時數天至數週，18 小時內紅血球容積仍停留在 80%，且血漿膠體滲透壓係「下降」而非上升。\n- **(B)** 錯誤。補入微血管的是無細胞組織液，因此是血漿容積超量補足至 113%，紅血球容積並未回升至 98%。\n- **(C)** 錯誤。失血時微血管靜水壓降低促使淨「吸收」而非濾出，血漿容積係上升至 113% 而非降至 65%。\n- **(D)** 正確。精準吻合 Table 12-6 全部數據（Total 98%、Plasma 113%、RBC 80%）與 Slide 29 血漿膠體滲透壓下降現象。\n\n**出處：** Slides 29–30（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-073",
+      "question": "在失血誘發的內源性血管收縮物質與腎素-血管張力素-醛固酮系統（RAAS）負回饋反應中（依據講義數據圖與流程圖），下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "當失血量由 0 增至 30 mL/kg 時，血漿血管加壓素（vasopressin）濃度在失血超過 15 mL/kg 後呈非線性急劇飆升（高達 ~450 pg/mL）；同時腎臟低灌流刺激近腎絲球細胞分泌腎素，促使血管張力素 II 生成（收縮血管並降低 GFR）及腎上腺皮質分泌醛固酮以促進遠端腎小管再吸收鈉與水"
+        },
+        {
+          "key": "B",
+          "text": "在輕度失血（5 mL/kg）時血漿 vasopressin 即達最高峰 500 pg/mL，超過 20 mL/kg 後則因衰竭而驟降為零"
+        },
+        {
+          "key": "C",
+          "text": "腎臟分泌血管張力素原（angiotensinogen），肝臟分泌腎素（renin），兩者結合後由醛固酮直接轉化為血管張力素 II"
+        },
+        {
+          "key": "D",
+          "text": "血管張力素 II 主要功能為舒張腎臟小動脈以大幅提高腎絲球過濾率（GFR），並抑制腎上腺皮質分泌醛固酮"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據失血之內源性縮血管物質曲線與 RAAS 流程圖（CV_lec_19 Slides 31–32）：(1) Vasopressin（Slide 31）：在輕度失血（0–10 mL/kg）時動脈壓與血漿 vasopressin 濃度變動較緩；當失血量增至 15–30 mL/kg、動脈壓跌幅擴大（達 -55%）時，血漿 vasopressin 濃度呈指數樣急劇飆升至約 450 pg/mL，發揮強烈縮血管作用；(2) RAAS 路徑（Slide 32）：腎血壓過低刺激腎臟近腎絲球細胞（juxtaglomerular cells）分泌腎素（renin），將肝臟分泌的血管張力素原（angiotensinogen）轉為 angiotensin I，經血管張力素轉換酶（ACE）生成 angiotensin II；angiotensin II 本身為強效血管收縮劑（reduces GFR），並刺激腎上腺皮質分泌醛固酮（aldosterone），增加遠端腎小管對鈉與水的再吸收。\n\n**各選項解析：**\n- **(A)** 正確。完整且精準整合 Slides 31–32 之 vasopressin 曲線與 RAAS 各器官及生理效應。\n- **(B)** 錯誤。與 Slide 31 曲線完全相反：5 mL/kg 時 vasopressin 幾乎維持基線，20–30 mL/kg 才呈現最陡峭的指數飆升。\n- **(C)** 錯誤。器官來源完全顛倒：血管張力素原由「肝臟」分泌，腎素由「腎臟」分泌，轉化為 Ang II 係由 ACE 催化。\n- **(D)** 錯誤。講義 Slide 32 明確寫道 angiotensin II 為血管收縮劑（reduces GFR）且「促進（promotes）」醛固酮合成。\n\n**出處：** Slides 31–32（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-074",
+      "question": "在嚴重且持續未獲矯治的失血性休克（hemorrhagic shock）進展至不可逆階段時，會啟動多項「正回饋惡化機制（positive feedback mechanisms）」。依據 Crowell & Guyton 之左心室功能曲線追蹤（0 至 310 分鐘）、動脈血 pH 變化及講義所述之五大正回饋機制，下列敘述何者「錯誤」？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "隨著失血性休克時間由對照組（A）進展至 280、295、310 分鐘（D、E、F），心室功能曲線持續向右下方移位且斜率大幅變平，顯示進行性心臟衰竭（cardiac failure）"
+        },
+        {
+          "key": "B",
+          "text": "休克進展 3 小時期間，因組織缺氧、酸性代謝物累積與腎臟排酸功能下降，動脈血 pH 值由約 7.45 進行性下降至約 7.15（acidosis）"
+        },
+        {
+          "key": "C",
+          "text": "網狀內皮系統（reticuloendothelial system, RES）因調理蛋白（opsonic protein）大量增加而過度亢進，導致血液呈現單純且持久的抗凝血狀態"
+        },
+        {
+          "key": "D",
+          "text": "嚴重失血性休克可伴隨凝血機能異常（包括早期高凝狀態 hypercoagulability 與後續消耗性低凝狀態 hypocoagulability）及中樞神經抑制（CNS depression）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據失血性休克五大正回饋惡化機制與實驗曲線（CV_lec_19 Slides 33–35）：1. 心臟衰竭（Slide 34）：在 117 → 247 → 280 → 295 → 310 分鐘過程中，心室功能曲線（CO vs. 左心房壓）急劇向右下方塌陷（A → F），代表心肌收縮功能進行性衰竭；2. 酸血症（Slide 35）：因 $O_2 \\downarrow$、酸性代謝物 $\\uparrow$、腎功能 $\\downarrow$，動脈血 pH 於 3 小時內由 ~7.45 進行性降至 ~7.15，進一步抑制心肌收縮力；3. 中樞神經抑制（CNS depression）；4. 凝血異常（aberrations of blood clotting：同時包含高凝 hypercoagulability 與低凝 hypocoagulability）；5. 網狀內皮系統「抑制／衰退」（depression of RES）：由於調理蛋白（opsonic protein）減少／耗損，導致單核吞噬防衛功能受抑制，增加敗血症與內毒素休克風險，絕非 opsonic protein 增加或 RES 亢進。\n\n**各選項解析：**\n- **(A)** 錯誤。此敘述本身正確，完全符合 Slide 34 Crowell & Guyton 追蹤曲線 A → F。\n- **(B)** 錯誤。此敘述本身正確，完全符合 Slide 35 動脈 pH 由 7.45 降至 7.15 之數據與三項原因。\n- **(C)** 正確。此敘述為錯誤描述：失血性休克發生的是網狀內皮系統「衰退抑制（depression of RES）」與調理蛋白（opsonic protein）下降，而非亢進；且凝血異常兼具高凝與低凝兩相。\n- **(D)** 錯誤。此敘述本身正確，符合 Slide 33 所列正回饋項目 3 與項目 4。\n\n**出處：** Slides 33–35（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-075",
+      "question": "According to Guyton's classic diagram plotting maximum feedback gain against time (seconds, minutes, hours, days) after a sudden change in arterial blood pressure, which comparison accurately matches the time course and maximum feedback gain of the listed pressure-control mechanisms?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arterial baroreceptors have an infinite feedback gain ($\\infty$) that persists permanently for weeks, whereas the renal–blood volume pressure control mechanism adapts completely to zero gain within 2 days."
+        },
+        {
+          "key": "B",
+          "text": "Arterial baroreceptors react fastest (within seconds, peak gain ~7) and adapt over 1–4 days; the CNS ischemic response develops within ~15–60 seconds with the highest short-term feedback gain (~11, triggered when BP falls below ~40 mm Hg); and the renal–blood volume pressure control system acts slowly over hours to days with an essentially infinite feedback gain ($\\infty$)."
+        },
+        {
+          "key": "C",
+          "text": "Chemoreceptors achieve a higher maximum feedback gain (~11) than both arterial baroreceptors (~4) and the CNS ischemic response (~7)."
+        },
+        {
+          "key": "D",
+          "text": "Capillary fluid shift and aldosterone reach their maximum feedback gains within 15–30 seconds, faster than both baroreceptor and chemoreceptor reflexes."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據血壓驟變後各調控機制回饋增益（maximum feedback gain）隨時間演變之經典圖表（CV_lec_19 Slides 27、37）：(1) 最快速啟動（數秒內）：**動脈感壓感受器（Baroreceptors）**於數秒內即達最大增益約 **7**，但在 1–4 天內逐漸適應並歸零；**周邊化學感受器（Chemoreceptors）**亦於數秒至 1 分鐘內啟動，最大增益約 **4**；(2) 短期最強增益：**中樞神經缺血反應（CNS ischemic response）**於血壓低於 ~40 mmHg 時（Slide 27）在 15–60 秒內迅速啟動，於數分鐘內達到所有神經機制中最高的短期增益約 **11**；(3) 中期機制（數分鐘至數小時）：血管應力鬆弛（stress relaxation）與微血管體液轉移（capillary fluid shift）；(4) 長期終極機制（數小時至數天）：醛固酮（aldosterone，增益 ~2.5–3）與**腎臟-血量血壓控制系統（Renal-blood volume pressure control）**，雖需數小時至數日方完全發揮，卻擁有趨近**無限大（$\\infty$）**的回饋增益，決定長期血壓恆定。\n\n**各選項解析：**\n- **(A)** 錯誤。剛好將感壓感受器（數日內適應歸零）與腎臟-血量控制系統（無限大增益 $\\infty$）的特性完全顛倒。\n- **(B)** 正確。精準符合講義 Slide 37 各曲線之啟動時間、峰值增益排序（腎臟 $\\infty$ > CNS 缺血 ~11 > 感壓 ~7 > 化學 ~4）與適應特性。\n- **(C)** 錯誤。化學感受器峰值增益（~4）低於感壓感受器（~7）與 CNS 缺血反應（~11）。\n- **(D)** 錯誤。微血管體液轉移需數分鐘至數小時、醛固酮需數小時至數天，遠慢於在數秒內即啟動的感壓與化學感受器反射。\n\n**出處：** Slides 27、37（CV_lec_19-Integrative control of circulation-阮琪昌）",
+      "tags": [
+        "CV Block",
+        "Physiology",
+        "Heart and Vascular 阮琪昌"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_19-Integrative control of circulation-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
