@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T16:55:52.447Z",
+  "updatedAt": "2026-12-13T17:17:35.514Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -5996,6 +5996,531 @@
       ],
       "sourceType": "past_exam",
       "sourceLabel": "心血管生理學（阮琪昌）-考古題-1117-M23",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-001",
+      "question": "交感神經興奮分泌兒茶酚胺（catecholamines）作用於心肌細胞 β-腎上腺素受器後，透過 cAMP-dependent protein kinase（cAMP-PK）引發多項蛋白磷酸化，使心肌「收縮力增強」的同時，「收縮時間反而縮短」。下列哪一組分子機制最能直接解釋收縮時間縮短與加速舒張的現象？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "抑制細胞膜 Na+-K+ pump 使胞內 Na+ 累積，並促進細胞膜 L-type Ca2+ 通道開啟"
+        },
+        {
+          "key": "B",
+          "text": "磷酸化 phospholamban 活化肌漿網（SR）Ca2+ pump，並磷酸化 troponin I 降低 troponin C 對 Ca2+ 的親和力"
+        },
+        {
+          "key": "C",
+          "text": "磷酸化 troponin C 增強其與 Ca2+ 的結合力，並抑制肌漿網 Ca2+ pump 減少 ATP 消耗"
+        },
+        {
+          "key": "D",
+          "text": "促進細胞膜 Na+-Ca2+ exchanger 反向將 Ca2+ 運入細胞，並阻斷 T 小管去極化傳導"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 兒茶酚胺經由 cAMP-PK（PKA）在心肌細胞產生三條主要磷酸化路徑（CV_lec_14 Slide 5）：(1) 磷酸化肌膜 Ca2+ 通道增加 Ca2+ 內流以增強收縮力；(2) 磷酸化肌漿網上的 phospholamban 以活化 SR Ca2+ pump（SERCA），加速將胞質 Ca2+ 回收儲存至肌漿網；(3) 磷酸化 troponin I 以抑制 Ca2+ 與 troponin C 之結合（加速 Ca2+ 自肌絲解離）。後兩者共同縮短收縮期並加速心肌舒張，使高心率時仍能保留足夠的舒張充血時間。\n\n**各選項解析：**\n- **(A)** 錯誤。抑制 Na+-K+ pump 為強心苷（cardiac glycosides）之藥理機制，且開啟 L-type Ca2+ 通道係增加收縮力而非縮短收縮時間。\n- **(B)** 正確。磷酸化 phospholamban 加速肌漿網 Ca2+ 回收，加上磷酸化 troponin I 降低 troponin C 對 Ca2+ 的結合力，共同縮短收縮時間。\n- **(C)** 錯誤。cAMP-PK 係磷酸化 troponin I（降低而非增強 Ca2+ 與 troponin C 結合），且為活化而非抑制 SR Ca2+ pump。\n- **(D)** 錯誤。交感神經不會藉由阻斷 T 小管傳導或單靠 NCX 反向運鈣來縮短心肌收縮時間。\n\n**出處：** Slide 5（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-002",
+      "question": "在比較左心室壓力-時間曲線（left ventricular pressure vs. time）的動物實驗中，相較於安靜休息狀態（曲線 A），某一自主神經介入後記錄到曲線 B：左心室壓力峰值顯著升高、等容收縮期壓力上升最大斜率（Max dP/dt）明顯變陡、單次收縮總時間縮短，且舒張末期左心室壓略為下降。曲線 B 最可能代表下列何種狀態？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心臟交感神經活化（activation of sympathetic nerve）"
+        },
+        {
+          "key": "B",
+          "text": "心臟副交感神經活化（activation of parasympathetic nerve）"
+        },
+        {
+          "key": "C",
+          "text": "單純給予 propranolol 阻斷 β-腎上腺素受器"
+        },
+        {
+          "key": "D",
+          "text": "主動脈縮窄導致單純後負荷（afterload）急劇上升"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** Max dP/dt（左心室壓力對時間微分之最大值，即等容收縮期曲線最大斜率）為評估心肌收縮力（contractility）的重要指標（CV_lec_14 Slide 6）。交感神經活化使心肌細胞內 cAMP-PK 活化，同時提升收縮速率（Max dP/dt 變陡）與左心室收縮峰值壓力，並透過加速 Ca2+ 回收與解離使收縮時間明顯縮短、排空更完全（舒張末期壓略降）。\n\n**各選項解析：**\n- **(A)** 正確。交感神經活化對應講義 Slide 6 曲線 B，呈現較高 LVP 峰值、較陡 Max dP/dt 與較短收縮時間。\n- **(B)** 錯誤。副交感神經活化對應講義 Slide 6 曲線 C，呈現較低 LVP 峰值、較平緩的 Max dP/dt 與較長的收縮時間。\n- **(C)** 錯誤。Propranolol 阻斷交感 β 受器會降低收縮力與 Max dP/dt，方向與曲線 B 相反。\n- **(D)** 錯誤。單純後負荷急劇上升會延長等容收縮期與收縮總時間，且排空減少使舒張末期壓上升，不會呈現收縮時間縮短與 Max dP/dt 顯著增陡的正性肌力特徵。\n\n**出處：** Slide 6（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-003",
+      "question": "一位健康受試者的左心室壓力-容積環（pressure-volume loop）量測結果如下：二尖瓣開啟時左心室容積為 60 mL、壓力 10 mmHg；二尖瓣關閉時左心室容積為 150 mL、壓力 12 mmHg；主動脈瓣開啟時左心室壓為 80 mmHg；收縮期峰值壓力為 125 mmHg；主動脈瓣關閉時左心室壓為 105 mmHg。關於此心動週期的數值判讀，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心搏量（SV）為 60 mL，射出分率（EF）為 40%，等容舒張期壓力由 125 降至 10 mmHg"
+        },
+        {
+          "key": "B",
+          "text": "心搏量（SV）為 90 mL，射出分率（EF）為 60%，主動脈瓣於容積 150 mL 且壓力 12 mmHg 時開啟"
+        },
+        {
+          "key": "C",
+          "text": "心搏量（SV）為 90 mL，射出分率（EF）為 60%，等容收縮期容積維持 150 mL 且壓力由 12 升至 80 mmHg"
+        },
+        {
+          "key": "D",
+          "text": "心搏量（SV）為 150 mL，射出分率（EF）為 75%，等容舒張期容積維持 60 mL 且壓力由 105 降至 10 mmHg"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據左心室壓力-容積環定義（CV_lec_14 Slides 6、13）：二尖瓣關閉點即舒張末期容積 $EDV = 150\\text{ mL}$（壓力 12 mmHg），二尖瓣開啟點即收縮末期容積 $ESV = 60\\text{ mL}$（壓力 10 mmHg）。故心搏量 $SV = EDV - ESV = 150 - 60 = 90\\text{ mL}$；射出分率 $EF = SV / EDV = 90 / 150 = 60\\%$。等容收縮期介於二尖瓣關閉與主動脈瓣開啟之間，心室容積恆定於 $150\\text{ mL}$，壓力由 $12\\text{ mmHg}$ 垂直上升至 $80\\text{ mmHg}$。\n\n**各選項解析：**\n- **(A)** 錯誤。60 mL 為收縮末期容積（ESV）而非心搏量；且等容舒張期起始點為主動脈瓣關閉點（105 mmHg），而非收縮峰值（125 mmHg）。\n- **(B)** 錯誤。容積 150 mL、壓力 12 mmHg 為二尖瓣關閉點（等容收縮期起點）；主動脈瓣係於壓力升至 80 mmHg（等容收縮期終點）才開啟。\n- **(C)** 正確。$SV = 90\\text{ mL}$、$EF = 60\\%$，且等容收縮期容積固定於 150 mL、壓力自 12 mmHg 升至 80 mmHg。\n- **(D)** 錯誤。150 mL 為舒張末期容積（EDV）而非心搏量，射出分率亦應為 60% 而非 75%。\n\n**出處：** Slides 6、13（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-004",
+      "question": "一位 64 歲男性因慢性左心室衰竭就診，心音聽診時於第二心音（S2）之後、舒張早期聽到一個低強度、低頻率的額外心音（此心音在胸壁較薄的健康兒童有時亦可聽到）。關於此心音的產生時期與生理機轉，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "發生於等容舒張期，由主動脈內血液短暫逆流撞擊半月瓣所產生"
+        },
+        {
+          "key": "B",
+          "text": "發生於舒張末期心房收縮期，由心房收縮推血撞擊僵硬心室壁所產生"
+        },
+        {
+          "key": "C",
+          "text": "發生於等容收縮期，由心室壓驟升導致二尖瓣與三尖瓣關閉震動所產生"
+        },
+        {
+          "key": "D",
+          "text": "發生於心室快速充血期，由心室擴張驟停與進入心室之血流減速震動所產生"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 題幹描述的是第三心音（third heart sound, S3，CV_lec_14 Slide 12）：為低強度、低頻率震動，常見於胸壁薄的兒童或左心室衰竭患者，出現於 S2 之後的心室快速充血期（rapid ventricular filling），由心室擴張驟然中止（abrupt cessation of ventricular distension）及湧入心室的血液減速（deceleration of blood entering the ventricles）所引起。\n\n**各選項解析：**\n- **(A)** 錯誤。半月瓣（主動脈瓣與肺動脈瓣）關閉產生的是第二心音（S2），並非 S2 之後的額外心音。\n- **(B)** 錯誤。心房收縮期引起的血液與心腔震盪為第四心音（S4，atrial sound），發生於舒張末期、S1 之前。\n- **(C)** 錯誤。房室瓣關閉產生的是第一心音（S1），發生於收縮期開始時。\n- **(D)** 正確。第三心音發生於快速充血期，源自心室擴張驟停與入室血流減速所引發的低頻震動。\n\n**出處：** Slide 12（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-005",
+      "question": "In an experimental setup evaluating the relationship between afterload (aortic pressure) and left ventricular developed pressure at a fixed preload, how does left ventricular developed pressure change as aortic pressure is progressively increased from normal to extremely high levels?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "It rises nearly linearly with afterload until reaching a maximum plateau beyond which further increases in afterload cannot elevate developed pressure."
+        },
+        {
+          "key": "B",
+          "text": "It decreases linearly with afterload because higher aortic pressure immediately inhibits actin-myosin cross-bridge formation."
+        },
+        {
+          "key": "C",
+          "text": "It remains completely constant regardless of aortic pressure because developed pressure depends solely on heart rate."
+        },
+        {
+          "key": "D",
+          "text": "It rises exponentially without limit because cardiac muscle can always generate pressure exceeding any aortic pressure."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據左心室產生壓力與後負荷關係圖（CV_lec_14 Slide 10），在生理至高血壓範圍內，當後負荷（主動脈壓）上升時，左心室必須產生更高的心室壓方能推開主動脈瓣，故左心室發展壓力（LV developed pressure）隨主動脈壓呈近乎線性上升；然而受限於心肌細胞本身最大收縮張力與結構極限，當後負荷超過臨界值（圖中箭頭處）後，左心室發展壓力即達到高原期（plateau），無法再隨主動脈壓升高而繼續增加（此時心室呈現純等容收縮、無法有效射血）。\n\n**各選項解析：**\n- **(A)** 正確。左心室發展壓力隨後負荷先線性上升，到達最大極限後進入高原期（plateau）。\n- **(B)** 錯誤。後負荷上升會使「心搏量（SV）」下降，但左心室「發展壓力（developed pressure）」在達極限前是上升而非下降。\n- **(C)** 錯誤。左心室發展壓力明顯受後負荷（主動脈壓）影響，並非固定不變。\n- **(D)** 錯誤。心肌產生壓力的能力具有生理上限，不會無限制指數上升。\n\n**出處：** Slides 9–10（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-006",
+      "question": "在評估人類固有心率（intrinsic heart rate）的雙藥交叉實驗（crossover study）中，安靜受試者基礎心率約 62 次/分。實驗組一先給予藥物 X 使心率升至 116 次/分，隨後加給藥物 Y 使心率降至 100 次/分；實驗組二先給予藥物 Y 使心率降至 51 次/分，隨後加給藥物 X 使心率升至 100 次/分。關於此實驗之判讀，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "藥物 X 為 propranolol，藥物 Y 為 atropine，顯示休息時交感神經對心率的張力性抑制占優勢"
+        },
+        {
+          "key": "B",
+          "text": "兩曲線最終交會於 100 次/分代表副交感神經完全活化時的最低心率"
+        },
+        {
+          "key": "C",
+          "text": "藥物 X 為 atropine，藥物 Y 為 propranolol，100 次/分為不受自主神經影響的固有心率，且休息時副交感神經張力占優勢"
+        },
+        {
+          "key": "D",
+          "text": "兩組實驗給藥順序相反但結果不影響解讀，因此不具排除藥物遺留效應（carryover effect）的功能"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據 Katona 等人之固有心率經典實驗（CV_lec_14 Slide 16）：Atropine 為毒蕈鹼受器拮抗劑（阻斷副交感），單獨給予使心率自 ~64 次/分大幅飆升至 ~116 次/分；Propranolol 為 β-腎上腺素受器拮抗劑（阻斷交感），單獨給予使心率自 ~61 次/分僅微幅降至 ~51 次/分。當兩種藥物同時存在（完全自主神經阻斷）時，無論先後順序心率皆收斂於約 100 次/分，即為竇房結之固有心率（intrinsic heart rate）。因阻斷副交感引起的心率變動幅度遠大於阻斷交感，證明休息時副交感張力對心率具壓倒性主導地位。\n\n**各選項解析：**\n- **(A)** 錯誤。藥物 X 使心率上升故為阻斷副交感的 atropine，藥物 Y 使心率下降故為阻斷交感的 propranolol，且休息時為副交感占優勢。\n- **(B)** 錯誤。100 次/分為交感與副交感「同時被阻斷」後的固有心率，而非副交感完全活化之結果。\n- **(C)** 正確。準確辨識藥物 X（atropine）、藥物 Y（propranolol）、固有心率（~100 次/分）及休息時副交感主導之結論。\n- **(D)** 錯誤。交換兩藥給予順序正是交叉實驗（crossover design）用以排除前一種藥物遺留效應、確認各自淨效應與收斂點的核心設計。\n\n**出處：** Slide 16（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-007",
+      "question": "When comparing cardiac chronotropic responses to brief electrical stimulation of the vagus nerve versus the cardiac sympathetic nerve, the vagal response exhibits a much shorter latency of onset and a much faster return to baseline after stimulation stops. Which pair of mechanisms best explains these kinetic properties of the vagal response?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rapid activation of adenylyl cyclase and rapid neuronal reuptake of acetylcholine"
+        },
+        {
+          "key": "B",
+          "text": "Direct gating of L-type Ca2+ channels and slow enzymatic breakdown of norepinephrine"
+        },
+        {
+          "key": "C",
+          "text": "Activation of a cAMP-PKA cascade and high density of monoamine oxidase in the SA node"
+        },
+        {
+          "key": "D",
+          "text": "Direct acetylcholine regulation of K+ channels without a second messenger and abundant cholinesterase activity"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 迷走神經（副交感）調節心率具備兩大動力學特徵（CV_lec_14 Slides 17–18）：(1) 短潛伏期（brief latency）：乙醯膽鹼（ACh）結合節律細胞膜上毒蕈鹼受器後，直接開啟 ACh 調控型鉀離子通道（ACh-regulated K+ channels），不需經過緩慢的第二傳訊者（no 2nd messenger intermediated），故心率瞬間下降；(2) 快速衰退（rapid decay）：竇房結與房室結周邊富含膽鹼酯酶（cholinesterase-rich），刺激一停止即迅速水解 ACh，使心率迅速回升。相反地，交感神經因去甲腎上腺素釋放較慢且需經由腺苷酸環化酶（adenylyl cyclase）第二傳訊者系統，故啟動與恢復皆緩慢（Slide 19）。\n\n**各選項解析：**\n- **(A)** 錯誤。Adenylyl cyclase 為交感神經使用的第二傳訊者系統，且 ACh 迅速終止作用主要靠膽鹼酯酶水解，而非神經末梢直接回收完整 ACh。\n- **(B)** 錯誤。ACh 係直接調控 K+ 通道造成過極化，且去甲腎上腺素為交感神經傳導物質。\n- **(C)** 錯誤。cAMP-PKA 級聯反應屬於交感神經路徑，正因需要第二傳訊者才導致反應緩慢。\n- **(D)** 正確。直接開啟 ACh 調控型 K+ 通道（不經第二傳訊者）造成短潛伏期，富含膽鹼酯酶造成快速衰退。\n\n**出處：** Slides 17–19（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-008",
+      "question": "在探討心臟交感神經支配「左右不對稱性（bilateral asymmetry）」的動物實驗中，電刺激神經節甲 1 分鐘後，左心室收縮壓由 75 mmHg 驟升至 225 mmHg，但心率幾乎維持在 175 次/分不變；待恢復後電刺激對側神經節乙 1 分鐘，心率由 175 次/分顯著上升至 245 次/分，而左心室收縮壓僅升至約 165 mmHg。神經節甲與神經節乙分別最可能為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲：右側星狀神經節（right stellate ganglion）；乙：左側星狀神經節（left stellate ganglion）"
+        },
+        {
+          "key": "B",
+          "text": "甲：左側星狀神經節（left stellate ganglion）；乙：右側星狀神經節（right stellate ganglion）"
+        },
+        {
+          "key": "C",
+          "text": "甲：左側迷走神經節；乙：右側星狀神經節"
+        },
+        {
+          "key": "D",
+          "text": "甲：右側星狀神經節；乙：右側迷走神經節"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心臟交感神經具有顯著的左右不對稱支配（CV_lec_14 Slides 19–20）：左側星狀神經節（left stellate ganglion）主要支配左心室心肌，幾乎不支配竇房結（SA node），因此刺激左側星狀神經節會大幅提高左心室收縮壓（正性肌力效應極強）而心率幾乎不變；右側星狀神經節（right stellate ganglion）主要支配 SA node 與 AV node（及部分心室），因此刺激右側星狀神經節會大幅提高心率（正性變時效應顯著），但對左心室收縮壓的增幅小於左側。\n\n**各選項解析：**\n- **(A)** 錯誤。將左側與右側星狀神經節的功能顛倒。\n- **(B)** 正確。左側星狀神經節主導心室收縮力（LVP 暴增而 HR 幾乎不變）；右側星狀神經節主導 SA node 心率（HR 顯著上升）。\n- **(C)** 錯誤。迷走神經屬於副交感神經，刺激迷走神經不會使左心室收縮壓由 75 驟升至 225 mmHg。\n- **(D)** 錯誤。刺激右側迷走神經會使心率驟降，與神經節乙使心率升至 245 次/分的表現完全相反。\n\n**出處：** Slides 19–20（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-009",
+      "question": "Because cardiac parasympathetic innervation displays anatomical asymmetry, selective electrical stimulation of the left vagus nerve—as compared with the right vagus nerve—predominantly affects which cardiac structure?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atrioventricular (AV) node, causing pronounced slowing of AV conduction"
+        },
+        {
+          "key": "B",
+          "text": "Sinoatrial (SA) node, causing the greatest direct suppression of pacemaker firing rate"
+        },
+        {
+          "key": "C",
+          "text": "Left ventricular Purkinje fibers, causing a marked increase in ventricular contractility"
+        },
+        {
+          "key": "D",
+          "text": "Right ventricular free wall, causing rapid shortening of systolic duration"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 副交感迷走神經節細胞主要分布於 SA node 與 AV node 附近，並呈現明顯左右不對稱支配（CV_lec_14 Slide 17）：右側迷走神經（right vagus nerve）主要支配竇房結（SA node），對節律放電頻率影響最大；左側迷走神經（left vagus nerve）主要支配房室結（AV node），選擇性刺激左側迷走神經最顯著的效應為延緩房室傳導（甚至引發 AV block）。\n\n**各選項解析：**\n- **(A)** 正確。左側迷走神經主要支配 AV node，選擇性刺激會顯著減慢房室結傳導速度。\n- **(B)** 錯誤。主要支配 SA node 的是「右側」迷走神經，而非左側迷走神經。\n- **(C)** 錯誤。迷走神經對心室傳導系統與心室肌支配極少，且副交感作用為負性而非正性肌力效應。\n- **(D)** 錯誤。副交感神經活化會略為延長（而非縮短）收縮時間，且其主要支配部位為節律與傳導結點而非心室游離壁。\n\n**出處：** Slide 17（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-010",
+      "question": "在 Levy 與 Zieske 的交感與迷走神經同步刺激實驗中，當迷走神經刺激頻率為 0 Hz 時，將交感神經刺激由 0 Hz 提升至 4 Hz 可使心率上升約 +80 次/分；然而當迷走神經刺激頻率維持於 8 Hz 時，將交感神經刺激同樣由 0 Hz 提升至 4 Hz，心率變化量卻幾乎維持在 -70 至 -80 次/分且幾乎無法上升。此現象最主要說明下列何種心率調控特性？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "交感神經對心率的影響具有劑量飽和效應，超過 2 Hz 即失去促進作用"
+        },
+        {
+          "key": "B",
+          "text": "交感與副交感神經對心率的效應呈現單純線性加減（simple algebraic summation）"
+        },
+        {
+          "key": "C",
+          "text": "當兩者同時活化時，副交感神經對心率的抑制效應壓倒交感神經的促進效應（parasympathetic preponderance）"
+        },
+        {
+          "key": "D",
+          "text": "高頻迷走神經刺激會永久耗盡竇房結內的乙醯膽鹼而使交感神經失效"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 講義 Slide 21 呈現 Levy & Zieske 的經典實驗結果（Parasympathetic influences preponderate over sympathetic effects）：若兩系統僅為單純線性加減，在 Vag = 8 Hz 曲線中提高交感頻率應能使曲線平行上升 +80 次/分；但實際上隨著背景迷走刺激頻率升高（0 -> 4 -> 8 Hz），交感神經提升心率的斜率急劇變平甚至消失，展現顯著的非線性「強化拮抗／副交感壓倒優勢（parasympathetic preponderance）」。\n\n**各選項解析：**\n- **(A)** 錯誤。在 Vag = 0 Hz 曲線中，交感頻率由 2 Hz 增至 4 Hz 仍持續顯著推升心率（約 +60 升至 +80 次/分），並非 2 Hz 即失效。\n- **(B)** 錯誤。兩系統並非單純線性相加，而是具有顯著的交互拮抗作用（迷走神經可抑制交感神經末梢釋放 NE 並於細胞內透過 Gi 抑制 adenylyl cyclase）。\n- **(C)** 正確。同時活化時副交感對心率的抑制效應遠壓倒交感促進效應。\n- **(D)** 錯誤。Vag = 8 Hz 時心率仍維持 -70 至 -80 次/分的強烈抑制狀態，證明乙醯膽鹼作用極強而非耗盡。\n\n**出處：** Slide 21（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-011",
+      "question": "In an isolated carotid sinus preparation, sinus perfusion pressure is raised stepwise from 100 mm Hg to 180 mm Hg. Which pattern of cardiac autonomic efferent activity (expressed as % of maximum) and heart rate response is expected?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both vagal and sympathetic activities increase markedly, producing minimal net change in heart rate."
+        },
+        {
+          "key": "B",
+          "text": "Vagal activity rises steeply from near baseline toward ~80% of max, while sympathetic activity drops steeply from >90% toward ~30% of max, lowering heart rate."
+        },
+        {
+          "key": "C",
+          "text": "Sympathetic activity drops to 0% while vagal activity remains unchanged near baseline, lowering heart rate."
+        },
+        {
+          "key": "D",
+          "text": "Vagal activity drops steeply while sympathetic activity rises toward 100% of max, raising heart rate."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據頸動脈竇壓與自主神經活性之 S 型曲線（CV_lec_14 Slides 24–25）：在竇壓約 100 mmHg 以下時，迷走神經活性接近基線（<10% max）、交感活性接近飽和（>90% max）；當竇壓由 100 mmHg 升高至 180 mmHg（落於感壓反射最敏感的陡峭區間 120–180 mmHg），迷走神經活性急劇攀升至約 75–80% max，同時交感神經活性大幅下降至約 30% max（保留部分基礎活性而未降至 0%），兩者協同導致心率大幅下降。\n\n**各選項解析：**\n- **(A)** 錯誤。感壓反射對迷走與交感神經為「反向」調控（迷走升、交感降），絕非同步上升。\n- **(B)** 正確。完全符合講義 Slide 25 之 S 型曲線變化趨勢與 Slide 24 之反射性心率下降結果。\n- **(C)** 錯誤。竇壓升至 180 mmHg 時迷走活性會劇烈上升（非停留在基線），且交感活性降至約 30% max 平台而非完全歸零。\n- **(D)** 錯誤。迷走降、交感升與心率上升係發生於「低血壓（竇壓下降）」時，與本題高竇壓情境相反。\n\n**出處：** Slides 24–25（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-012",
+      "question": "在比較「體液流失（volume depletion，-30 mL/kg）」與「體液負荷（volume loading，+30 mL/kg）」對犬隻血流動力學影響的實驗中，體液流失與體液負荷兩者皆導致心率（HR）大幅上升約 +100% 以上；但在體液負荷時心輸出量（CO）上升約 +100% 而心搏量（SV）幾乎維持 0% 變化，在體液流失時 CO 下降約 50% 且 SV 劇降約 75%。關於這兩種情境下的反射拮抗機制，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "體液流失時由 Bainbridge 反射主導心率上升，體液負荷時則由感壓反射單獨主導心率上升"
+        },
+        {
+          "key": "B",
+          "text": "體液流失與體液負荷時 Bainbridge 反射與感壓反射皆呈現同向協同作用以推升心率"
+        },
+        {
+          "key": "C",
+          "text": "體液負荷時因感壓反射完全失活，故心搏量無法透過交感神經上升"
+        },
+        {
+          "key": "D",
+          "text": "體液流失時僅感壓反射作用（Bainbridge 反射不作用）使心率上升；體液負荷時兩反射互相拮抗，由 Bainbridge 反射主導心率上升，而感壓反射抑制作用使心搏量幾乎未見淨增"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 依據 Bainbridge 反射與感壓反射之拮抗圖（CV_lec_14 Slides 26–27）：(1) 體液流失（左半圖）：血量與動脈壓下降，右心房壓下降使僅感應「心房壓力上升」的 Bainbridge 反射完全不作用，僅由感壓感受器反射驅動強烈心搏過速（HR +110%）以部分代償劇降的 SV（-75%）與 CO（-50%）；(2) 體液負荷（右半圖）：靜脈輸液使右心房壓上升（啟動 Bainbridge 反射欲使 HR ↑），同時 CO 與動脈壓上升（啟動感壓反射欲使 HR ↓ 並抑制心臟交感活性），兩者產生拮抗效應（antagonistic effect）；結果 Bainbridge 反射對心率占上風（HR +105%、CO +100%），而感壓反射的抑制作用（加上高心率縮短充血期）使 SV 維持接近 0% 變化。\n\n**各選項解析：**\n- **(A)** 錯誤。將兩種情境的主導反射完全顛倒：Bainbridge 反射僅在右心房壓「上升（體液負荷）」時啟動，體液流失時由感壓反射主導心率上升。\n- **(B)** 錯誤。體液負荷時兩反射對心率為「拮抗」而非協同（Bainbridge 使 HR ↑，Baroreceptor 使 HR ↓）。\n- **(C)** 錯誤。體液負荷時動脈壓上升正是活化感壓反射的刺激，並非感壓反射失活。\n- **(D)** 正確。完整且精準對應講義 Slide 27 左右半圖的生理機制與拮抗效應。\n\n**出處：** Slides 26–27（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-013",
+      "question": "快速靜脈輸液使右心房壓力顯著上升並牽張心房壁受器時，除了透過神經反射（Bainbridge 反射）增加心率以加速排出過多回心血之外，心房同時會直接啟動下列哪一項體液荷爾蒙反應？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "分泌心房利尿鈉肽（ANP），產生血管舒張（vasodilator）效應"
+        },
+        {
+          "key": "B",
+          "text": "分泌腎素（renin），促進血管張力素 II 生成以收縮周邊小動脈"
+        },
+        {
+          "key": "C",
+          "text": "刺激腦下垂體後葉大量釋放血管加壓素（vasopressin），以保留體內水分"
+        },
+        {
+          "key": "D",
+          "text": "分泌內皮素-1（endothelin-1），提升周邊阻力以維持靜脈壓"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據靜脈輸液與心房反射流程圖（CV_lec_14 Slide 26），靜脈輸液使右心房壓力升高、心房受器受牽張刺激時，一方面經由 Bainbridge 反射增加心率，另一方面直接刺激心房肌細胞分泌心房利尿鈉肽（atrial natriuretic peptide, ANP），產生血管舒張效應（vasodilator effects）並促進腎臟排鈉排水，以減輕容積負荷與降低血壓。\n\n**各選項解析：**\n- **(A)** 正確。右心房壓上升直接刺激 ANP 釋放，發揮血管舒張效應。\n- **(B)** 錯誤。腎素由腎臟近腎絲球細胞於血壓或血量「下降」時分泌，容積負荷上升會抑制而非促進腎素分泌。\n- **(C)** 錯誤。心房牽張受器受刺激會抑制（而非刺激）血管加壓素（ADH）釋放以利排尿。\n- **(D)** 錯誤。Endothelin-1 由血管內皮細胞分泌並造成血管收縮，並非右心房牽張直接引發的降壓體液反應。\n\n**出處：** Slide 26（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-014",
+      "question": "During normal quiet breathing, simultaneous efferent nerve recordings show rhythmic bursts of phrenic nerve activity marking inspiration. Which combination correctly describes cardiac autonomic nerve firing during these inspiratory phrenic bursts and the primary neural mechanism driving respiratory sinus arrhythmia (RSA)?",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vagus nerve fires intensely while sympathetic nerve is silent; heart rate decreases during inspiration."
+        },
+        {
+          "key": "B",
+          "text": "Vagus nerve becomes silent while sympathetic nerve bursts; rapid beat-to-beat heart rate acceleration during inspiration is predominantly driven by withdrawal of medullary vagal output (including inhibition from lung stretch receptors)."
+        },
+        {
+          "key": "C",
+          "text": "Both vagus and sympathetic nerves fire intensely during inspiration; heart rate acceleration is predominantly driven by rapid sympathetic cAMP signaling."
+        },
+        {
+          "key": "D",
+          "text": "Both vagus and sympathetic nerves become silent during inspiration; heart rate acceleration occurs solely via the arterial baroreceptor reflex."
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依據呼吸性竇性心律不整（RSA）的傳出神經電生理紀錄與機制圖（CV_lec_14 Slides 28–30）：吸氣期膈神經（phrenic nerve）成串放電時，心臟迷走神經（vagus nerve）放電暫停（沉默）、心臟交感神經則與膈神經同步出現成串放電；然而交感神經具「作用慢、衰減慢」的特性，無法造成緊密跟隨每次呼吸週期的快速心率震盪，故吸氣心率上升、呼氣心率下降主要係由「延腦心搏迷走中樞（cardiac vagal center）活性撤除與恢復」所主導，其訊號來源包含延腦呼吸中樞直接交互作用、吸氣擴張肺部活化肺牽張受器（lung stretch receptors）抑制迷走中樞、以及回心血增加啟動 Bainbridge 反射。\n\n**各選項解析：**\n- **(A)** 錯誤。吸氣時迷走神經係暫停放電（呼氣時才密集放電），且吸氣時心率是上升而非下降。\n- **(B)** 正確。精準符合講義 Slide 29 神經放電時序圖與 Slide 30 延腦迷走中樞主導之機制。\n- **(C)** 錯誤。吸氣時迷走神經為沉默而非強烈放電，且交感 cAMP 系統反應太慢，並非 RSA 的主要驅動者。\n- **(D)** 錯誤。吸氣時交感神經係同步放電而非沉默，且感壓反射在心輸出量上升時偏向減慢心率，並非驅動吸氣心率上升的唯一機制。\n\n**出處：** Slides 28–30（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261214-cv-juan-015",
+      "question": "在頸動脈化學感受器（carotid chemoreceptor）的動物實驗中，研究人員刻意使動物雙側肺部塌陷（lungs collapsed）以阻斷換氣與肺部擴張，同時讓流經頸動脈體的血氧飽和度於 1 分鐘內由 98% 驟降至約 15%。預期該動物心率的變化與背後神經機制為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心率顯著上升，因低血氧直接興奮延腦迷走神經中樞而活化竇房結"
+        },
+        {
+          "key": "B",
+          "text": "心率顯著上升，因過度換氣導致低碳酸血症（hypocapnia）與肺牽張受器強烈抑制迷走中樞"
+        },
+        {
+          "key": "C",
+          "text": "心率顯著下降，因缺乏肺部擴張與低碳酸血症之次要效應（secondary effects），使化學感受器對延腦迷走神經中樞的直接興奮（primary effect）顯現"
+        },
+        {
+          "key": "D",
+          "text": "心率維持不變，因周邊化學感受器僅調節呼吸頻率而不與延腦心搏中樞相連"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 依據周邊化學感受器反射路徑圖與肺塌陷實驗數據（CV_lec_14 Slides 31–32）：低血氧刺激頸動脈體化學感受器具有兩條相反的心率效應：(1) 主要效應（primary effect）直接興奮（+）延腦迷走神經中樞 → 抑制（-）心率（bradycardia）；(2) 次要效應（secondary effects）經由促進呼吸活動產生低碳酸血症（hypocapnia）與肺牽張增加（increased lung stretch）→ 雙雙抑制（-）延腦迷走神經中樞 → 心率上升。當實驗刻意使肺部塌陷而無法換氣擴張時，次要效應被消除，主要效應得以顯現，故血氧飽和度驟降時心率由 ~130 次/分顯著下降至 ~85 次/分。\n\n**各選項解析：**\n- **(A)** 錯誤。興奮延腦迷走神經中樞會活化副交感神經而「降低」心率，絕非使心率上升。\n- **(B)** 錯誤。肺部已塌陷無法進行有效換氣與擴張，因此不會產生低碳酸血症與肺牽張增加的次要效應。\n- **(C)** 正確。次要效應消失後，頸動脈化學感受器對延腦迷走神經中樞的主要興奮效應被揭露，導致心率顯著下降。\n- **(D)** 錯誤。周邊化學感受器透過主要與次要兩條路徑強烈影響延腦迷走中樞與心率。\n\n**出處：** Slides 31–32（CV_lec_14-The Cardiac Pump Hemodynamics (1)）",
+      "tags": [
+        "Physiology",
+        "Cardiovascular",
+        "The Cardiac Pump"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "CV_lec_14-The Cardiac Pump Hemodynamics (1)-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
     }
   ]
