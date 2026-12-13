@@ -48,7 +48,7 @@
           },
           "tags": {
             "type": "array",
-            "description": "科目或章節標籤陣列",
+            "description": "一律回傳空陣列 []，禁止自行生成或推測標籤",
             "items": {
               "type": "string"
             }

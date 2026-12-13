@@ -923,3 +923,21 @@ textarea:focus {
   padding: 0.85rem;
   font-size: 0.85rem;
 }
+
+.batch-tag-panel .alert {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.batch-tag-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) minmax(150px, 0.9fr) minmax(220px, 1.6fr) auto;
+  gap: 0.65rem;
+  align-items: end;
+}
+
+@media (max-width: 820px) {
+  .batch-tag-controls {
+    grid-template-columns: 1fr;
+  }
+}

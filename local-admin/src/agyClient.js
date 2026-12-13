@@ -856,7 +856,17 @@ export function parseAgyOutput(
     throw err;
   }
 
-  return parsed.structured_output;
+  // Unconditionally discard any AI-generated tags; tags are strictly user-named only.
+  const sanitizedQuestions = parsed.structured_output.questions.map((item) =>
+    item && typeof item === 'object' && !Array.isArray(item)
+      ? { ...item, tags: [] }
+      : item
+  );
+
+  return {
+    ...parsed.structured_output,
+    questions: sanitizedQuestions,
+  };
 }
 
 async function execAgyOnce({
@@ -1190,17 +1200,6 @@ export function buildGeneratePrompt({
       ? `\n- 本次為分批出題第 ${batchIndex}/${totalBatches} 批，請精確產出 ${count} 題。`
       : '';
 
-  const safeTags = Array.isArray(tags)
-    ? tags
-        .map((t) => escapePromptDelimiters(t).replace(/[<>]/g, '').trim())
-        .filter(Boolean)
-    : [];
-
-  const tagHint =
-    safeTags.length > 0
-      ? `\n- 建議參考分類標籤：${safeTags.join('、')}（可視題目主題保留或補充精準標籤）。`
-      : '';
-
   const safeStyle = styleInstructions
     ? escapePromptDelimiters(styleInstructions).replace(/[<>]/g, '').trim()
     : '';
@@ -1261,10 +1260,11 @@ export function buildGeneratePrompt({
 - 題型要求：${typeMap[questionType] || typeMap.single}
 - 難度與鑑別度要求：${difficultyMap[difficulty] || difficultyMap.high_block}
 - 選項品質：每題提供 4 個具高度誘答力與學理鑑別度的選項（key 依序為 "A", "B", "C", "D"），選項長度、句構與語氣須相近，避免「絕對字眼（總是／絕不）」等猜題線索。
+- 分類標籤（tags）規則：不要自行生成或推測 tags，所有題目的 tags 欄位一律回傳空陣列 []（標籤將完全由使用者手動命名）。
 - 詳解（explanation）結構必須完整包含以下三部分：
   1. 【最佳正解解析】：說明為何正確選項成立（含核心病生理／藥理／診斷依據）。
   2. 【逐項誤選項排除】：針對其餘每一個錯誤選項（例如 A、C、D），逐一說明其為何錯誤及對應的混淆盲點。
-  3. 【教材出處頁碼】：於詳解結尾明確標註出處頁碼，格式例如「出處：Slide 12, 15」或「出處：Page 8」。${chunkHint}${batchHint}${tagHint}${styleHint}${visionRule}${refRule}${avoidRule}${visionBlock}${refBlock}${avoidBlock}
+  3. 【教材出處頁碼】：於詳解結尾明確標註出處頁碼，格式例如「出處：Slide 12, 15」或「出處：Page 8」。${chunkHint}${batchHint}${styleHint}${visionRule}${refRule}${avoidRule}${visionBlock}${refBlock}${avoidBlock}
 
 <SOURCE_MATERIAL>
 ${safeSourceText}
@@ -1290,17 +1290,6 @@ export function buildParsePastExamPrompt({
       ? `\n- 目前為第 ${chunkIndex}/${totalChunks} 段考古題文本，請僅解析本段中完整出現的題目。`
       : '';
 
-  const safeTags = Array.isArray(tags)
-    ? tags
-        .map((t) => escapePromptDelimiters(t).replace(/[<>]/g, '').trim())
-        .filter(Boolean)
-    : [];
-
-  const tagHint =
-    safeTags.length > 0
-      ? `\n- 若題目未帶標籤，請套用或參考以下標籤：${safeTags.join('、')}。`
-      : '';
-
   const safeSourceText = escapePromptDelimiters(sourceText);
 
   return `${MANDATORY_PROMPT_PREFIX}
@@ -1312,7 +1301,8 @@ export function buildParsePastExamPrompt({
 1. 嚴禁更動原題文字、選項內容與正確答案：必須忠實保留原始題幹、各選項文字（key 整理為 A、B、C、D...）以及原文標示的正確答案。
 2. 題型判斷：單選題設為 "single"；多選題或答案多於 1 個時設為 "multiple"。
 3. 詳解處理：${explainInstruction}
-4. 若某題缺少標準答案導致無法確定 answer，請先依原文標註輸出，若完全無答案線索請勿臆測。${chunkHint}${tagHint}
+4. 若某題缺少標準答案導致無法確定 answer，請先依原文標註輸出，若完全無答案線索請勿臆測。
+5. 分類標籤（tags）規則：不要自行生成或推測 tags，所有題目的 tags 欄位一律回傳空陣列 []（標籤將完全由使用者手動命名）。${chunkHint}
 
 <PAST_EXAM_RAW_TEXT>
 ${safeSourceText}

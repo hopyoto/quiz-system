@@ -25,6 +25,7 @@ import {
   createHttpError,
   normalizeCandidateQuestion,
   readQuestionBank,
+  sanitizeTagList,
   validateQuestion,
 } from './questionStore.js';
 import {
@@ -403,7 +404,7 @@ export async function createMaterialFromUpload({
     pptxVisionMode: doc.pptxVisionMode || normalizedPptxVisionMode,
     visionFallbackWarning: doc.visionFallbackWarning || null,
     sourceLabel: cleanSourceLabel,
-    tags: Array.isArray(tags) ? tags : [],
+    tags: sanitizeTagList(tags, { rejectDangerous: false }),
     difficulty: normalizedDifficulty,
     questionType: normalizedType,
     questionsPerBatch: normalizedCount,
@@ -636,12 +637,16 @@ async function executeLockedMaterialBatch({
     }
 
     for (const rawQ of structured.questions) {
-      const normalized = normalizeCandidateQuestion(rawQ, {
-        sourceType: 'ai_generated',
-        sourceLabel: material.sourceLabel,
-        tags: material.tags,
-      });
-      const check = validateQuestion(normalized);
+      const normalized = normalizeCandidateQuestion(
+        rawQ,
+        {
+          sourceType: 'ai_generated',
+          sourceLabel: material.sourceLabel,
+          tags: material.tags,
+        },
+        { ignoreRawTags: true }
+      );
+      const check = validateQuestion(normalized, { allowEmptyTags: true });
       if (check.valid) {
         validQuestions.push(normalized);
       } else {

@@ -15,6 +15,7 @@
     bankQuestions: [],
     allBankStems: [],
     availableTags: [],
+    tagCounts: [],
     pastExamTags: [],
     availableModels: [],
     modelsError: '',
@@ -849,6 +850,9 @@
       }));
     }
     state.availableTags = data.availableTags || [];
+    state.tagCounts = Array.isArray(data.tagCounts)
+      ? data.tagCounts
+      : state.availableTags.map((t) => ({ tag: t, count: 0 }));
     state.pastExamTags = data.pastExamTags || [];
     state.totalCount = data.totalCount || 0;
 
@@ -869,9 +873,118 @@
       tagSelect.value = prevTag;
     }
 
+    populateBatchTagSourceSelect();
+    updateBatchTagPanelUi();
     renderPastExamTagPickers();
     renderBulkTagSuggestions();
     renderManageList();
+  }
+
+  function parseClientTagsList(raw) {
+    const seen = new Set();
+    const out = [];
+    String(raw ?? '')
+      .split(/[,，|、]/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .forEach((t) => {
+        if (!seen.has(t)) {
+          seen.add(t);
+          out.push(t);
+        }
+      });
+    return out;
+  }
+
+  function populateBatchTagSourceSelect() {
+    const select = document.getElementById('bank-batch-source-tag');
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = '';
+
+    if (state.tagCounts.length === 0) {
+      const emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = '目前題庫尚無標籤';
+      select.appendChild(emptyOpt);
+      return;
+    }
+
+    const placeholderOpt = document.createElement('option');
+    placeholderOpt.value = '';
+    placeholderOpt.textContent = '請選擇來源 Tag...';
+    select.appendChild(placeholderOpt);
+
+    state.tagCounts.forEach(({ tag, count }) => {
+      const opt = document.createElement('option');
+      opt.value = tag;
+      opt.textContent = count > 0 ? `${tag} (${count} 題)` : tag;
+      select.appendChild(opt);
+    });
+
+    if (state.tagCounts.some((item) => item.tag === prev)) {
+      select.value = prev;
+    }
+  }
+
+  function updateBatchTagPanelUi() {
+    const sourceSelect = document.getElementById('bank-batch-source-tag');
+    const actionSelect = document.getElementById('bank-batch-action');
+    const targetWrap = document.getElementById('bank-batch-target-wrap');
+    const targetInput = document.getElementById('bank-batch-target-tags');
+    const applyBtn = document.getElementById('bank-batch-apply-btn');
+    const previewEl = document.getElementById('bank-batch-preview');
+    if (!sourceSelect || !actionSelect || !targetWrap || !targetInput || !applyBtn || !previewEl) {
+      return;
+    }
+
+    const sourceTag = sourceSelect.value;
+    const action = actionSelect.value || 'rename';
+    const isRemove = action === 'remove';
+
+    targetWrap.classList.toggle('hidden', isRemove);
+    if (!isRemove) {
+      targetInput.placeholder =
+        action === 'rename'
+          ? '輸入新 Tag（逗號分隔可一次替換／合併為多個 Tag）'
+          : '輸入要額外加掛的 Tag（逗號分隔，自動去重）';
+    }
+
+    const matchedEntry = state.tagCounts.find((item) => item.tag === sourceTag);
+    const matchedCount = matchedEntry ? matchedEntry.count : 0;
+    const parsedTargets = isRemove ? [] : parseClientTagsList(targetInput.value);
+
+    if (!sourceTag) {
+      previewEl.textContent =
+        state.tagCounts.length === 0
+          ? '目前題庫尚無任何標籤可進行批次修改。'
+          : '請先選擇要修改的來源 Tag。';
+      applyBtn.disabled = true;
+      return;
+    }
+
+    if (isRemove) {
+      previewEl.textContent = `將更新 ${matchedCount} 題：從所有含「${sourceTag}」的題目移除此 Tag（若移除後將導致任何題目變成 0 個 Tag，系統會自動阻擋並建議改用重新命名）。`;
+      applyBtn.disabled = matchedCount === 0;
+      return;
+    }
+
+    if (parsedTargets.length === 0) {
+      previewEl.textContent =
+        action === 'rename'
+          ? `已選取「${sourceTag}」（${matchedCount} 題），請輸入新的目標 Tag。`
+          : `已選取「${sourceTag}」（${matchedCount} 題），請輸入要額外加掛的 Tag。`;
+      applyBtn.disabled = true;
+      return;
+    }
+
+    const targetSummary = parsedTargets.map((t) => `「${t}」`).join('、');
+    if (action === 'rename') {
+      previewEl.textContent = `將更新 ${matchedCount} 題：把「${sourceTag}」改為 ${targetSummary}（若目標 Tag 已存在該題將自動去重合併）。`;
+    } else {
+      previewEl.textContent = `將更新 ${matchedCount} 題：保留「${sourceTag}」並額外加上 ${targetSummary}（自動去重）。`;
+    }
+    applyBtn.disabled = matchedCount === 0;
   }
 
   function renderManageList() {
@@ -985,8 +1098,9 @@
         </div>
 
         <div class="field">
-          <label>標籤（逗號分隔）</label>
-          <input type="text" class="ed-tags" value="${escapeHtml((q.tags || []).join(', '))}" />
+          <label>標籤（逗號分隔，至少須保留 1 個）</label>
+          <input type="text" class="ed-tags" value="${escapeHtml((q.tags || []).join(', '))}" placeholder="請手動命名至少 1 個 Tag（逗號分隔）" />
+          <p class="field-warning ed-empty-tag-hint${Array.isArray(q.tags) && q.tags.length > 0 ? ' hidden' : ''}">尚未命名 Tag：寫入題庫前必須手動命名至少 1 個 Tag</p>
         </div>
 
         <div class="field col-span-2">
@@ -1286,7 +1400,17 @@
       const sourceChip = entry.materialTitle
         ? `<span class="chip chip-ai">${escapeHtml(entry.materialTitle)}${entry.pageRange ? ` · ${escapeHtml(entry.pageRange)}` : ''}</span>`
         : '';
-      const confirmChipClass = entry.tagConfirmed ? 'chip chip-confirmed' : 'chip';
+      const hasTags = Array.isArray(q.tags) && q.tags.length > 0;
+      if (!hasTags && entry.tagConfirmed) {
+        entry.tagConfirmed = false;
+      }
+      const missingTagChip = `<span class="chip chip-warn review-missing-tag-chip${hasTags ? ' hidden' : ''}">⚠️ 待手動命名 Tag</span>`;
+      const confirmChipClass = hasTags && entry.tagConfirmed ? 'chip chip-confirmed' : 'chip';
+      const confirmBtnLabel = !hasTags
+        ? '待手動命名 Tag'
+        : entry.tagConfirmed
+          ? '✓ Tag 已確認'
+          : '待確認 Tag';
 
       card.innerHTML = `
         <div class="q-card-top">
@@ -1297,8 +1421,9 @@
             </label>
             ${sourceChip}
             ${visionChip}
+            ${missingTagChip}
             <button type="button" class="btn btn-sm ${confirmChipClass} review-toggle-tag-btn">
-              ${entry.tagConfirmed ? '✓ Tag 已確認' : '待確認 Tag'}
+              ${confirmBtnLabel}
             </button>
           </div>
           <button type="button" class="btn btn-danger btn-sm review-remove-btn">刪除此題</button>
@@ -1314,6 +1439,12 @@
       });
 
       card.querySelector('.review-toggle-tag-btn').addEventListener('click', async () => {
+        const currentHasTags =
+          Array.isArray(entry.question?.tags) && entry.question.tags.length > 0;
+        if (!currentHasTags) {
+          showToast('此題尚未命名任何分類 Tag，請先於下方「標籤」欄位手動命名後再確認');
+          return;
+        }
         entry.tagConfirmed = !entry.tagConfirmed;
         try {
           await apiFetch(`/api/review-queue/${encodeURIComponent(entry.reviewId)}`, {
@@ -1331,6 +1462,31 @@
       const bodyEl = card.querySelector('.review-editor-body');
       bindEditorInteractions(bodyEl, () => {
         entry.question = readEditorElementValues(bodyEl, entry.question);
+        const nextHasTags =
+          Array.isArray(entry.question?.tags) && entry.question.tags.length > 0;
+        if (!nextHasTags && entry.tagConfirmed) {
+          entry.tagConfirmed = false;
+        }
+        const missingChipEl = card.querySelector('.review-missing-tag-chip');
+        if (missingChipEl) {
+          missingChipEl.classList.toggle('hidden', nextHasTags);
+        }
+        const emptyHintEl = bodyEl.querySelector('.ed-empty-tag-hint');
+        if (emptyHintEl) {
+          emptyHintEl.classList.toggle('hidden', nextHasTags);
+        }
+        const toggleBtn = card.querySelector('.review-toggle-tag-btn');
+        if (toggleBtn) {
+          toggleBtn.className = `btn btn-sm ${
+            nextHasTags && entry.tagConfirmed ? 'chip chip-confirmed' : 'chip'
+          } review-toggle-tag-btn`;
+          toggleBtn.textContent = !nextHasTags
+            ? '待手動命名 Tag'
+            : entry.tagConfirmed
+              ? '✓ Tag 已確認'
+              : '待確認 Tag';
+        }
+        updateReviewSelectionSummary();
         refreshReviewDuplicateIndicators();
         scheduleReviewItemSave(entry.reviewId);
       });
@@ -1586,6 +1742,10 @@
 
     body.querySelector('.ed-save-bank').addEventListener('click', async () => {
       const updated = readEditorElementValues(body, questionObj);
+      if (!Array.isArray(updated.tags) || updated.tags.length === 0) {
+        showToast('寫入阻擋：題庫中的題目至少須保留 1 個非空 Tag，請先手動命名 Tag');
+        return;
+      }
       try {
         await apiFetch(`/api/questions/${encodeURIComponent(questionObj.id)}`, {
           method: 'PUT',
@@ -2137,6 +2297,10 @@
       const mode = document.getElementById('bulk-tag-mode').value;
       const tags = document.getElementById('bulk-tags-input').value;
       const markTagConfirmed = document.getElementById('bulk-mark-confirmed').checked;
+      if (mode === 'replace' && parseClientTagsList(tags).length === 0 && markTagConfirmed) {
+        showToast('無法將標籤清空並同時標記為「已確認 Tag」，請先輸入至少 1 個分類標籤');
+        return;
+      }
 
       try {
         const res = await apiFetch('/api/review-queue/bulk-tags', {
@@ -2165,6 +2329,21 @@
     });
 
     async function commitReviewItems({ onlyTagConfirmed }) {
+      const targetItems = onlyTagConfirmed
+        ? state.reviewQueue.filter((i) => i.tagConfirmed)
+        : state.reviewQueue.filter((i) => state.selectedReviewIds.has(i.reviewId));
+
+      const missingTagItems = targetItems.filter(
+        (i) => !Array.isArray(i.question?.tags) || i.question.tags.length === 0
+      );
+      if (missingTagItems.length > 0) {
+        showToast(
+          `寫入阻擋：共有 ${missingTagItems.length} 題尚未命名 Tag，請先於「標籤」欄位手動命名至少 1 個 Tag 後再寫入題庫！`
+        );
+        updateReviewSelectionSummary();
+        return;
+      }
+
       const payload = onlyTagConfirmed
         ? { onlyTagConfirmed: true }
         : { reviewIds: Array.from(state.selectedReviewIds) };
@@ -2228,6 +2407,91 @@
     document.getElementById('manage-refresh-btn').addEventListener('click', () => {
       loadBankQuestions().catch((err) => showToast(err.message));
     });
+
+    const batchSourceSelect = document.getElementById('bank-batch-source-tag');
+    const batchActionSelect = document.getElementById('bank-batch-action');
+    const batchTargetInput = document.getElementById('bank-batch-target-tags');
+    const batchApplyBtn = document.getElementById('bank-batch-apply-btn');
+    if (batchSourceSelect && batchActionSelect && batchTargetInput && batchApplyBtn) {
+      batchSourceSelect.addEventListener('change', () => updateBatchTagPanelUi());
+      batchActionSelect.addEventListener('change', () => updateBatchTagPanelUi());
+      batchTargetInput.addEventListener('input', () => updateBatchTagPanelUi());
+      batchApplyBtn.addEventListener('click', async () => {
+        const errBox = document.getElementById('bank-batch-error-box');
+        const resultBox = document.getElementById('bank-batch-result-box');
+        renderErrorBox(errBox, '');
+        if (resultBox) {
+          resultBox.classList.add('hidden');
+          resultBox.textContent = '';
+        }
+
+        const sourceTag = batchSourceSelect.value;
+        const action = batchActionSelect.value;
+        const rawTargetTags = batchTargetInput.value;
+        const parsedTargets = parseClientTagsList(rawTargetTags);
+        const matchedEntry = state.tagCounts.find((item) => item.tag === sourceTag);
+        const matchedCount = matchedEntry ? matchedEntry.count : 0;
+
+        if (!sourceTag) {
+          showToast('請先選擇要修改的來源 Tag');
+          return;
+        }
+        if (action !== 'remove' && parsedTargets.length === 0) {
+          showToast('請至少輸入 1 個目標 Tag');
+          return;
+        }
+
+        const actionConfirmText =
+          action === 'rename'
+            ? `把「${sourceTag}」重新命名／合併為「${parsedTargets.join('、')}」`
+            : action === 'add'
+              ? `為所有含「${sourceTag}」的題目額外加上「${parsedTargets.join('、')}」`
+              : `從所有含「${sourceTag}」的題目移除「${sourceTag}」`;
+
+        if (
+          !confirm(
+            `確定要對目前題庫中符合條件的 ${matchedCount} 題執行批次修改嗎？\n\n` +
+              `• 操作內容：${actionConfirmText}\n` +
+              `• 本操作只修改 tags 陣列，100% 保留每題 ID 與個人作答紀錄。`
+          )
+        ) {
+          return;
+        }
+
+        batchApplyBtn.disabled = true;
+        try {
+          const res = await apiFetch('/api/questions/batch-tags', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action,
+              sourceTag,
+              targetTags: action === 'remove' ? [] : parsedTargets,
+            }),
+          });
+
+          if (action !== 'remove') {
+            batchTargetInput.value = '';
+          }
+          await Promise.all([loadBankQuestions(), loadPublishStatus()]);
+
+          const tagSummary =
+            Array.isArray(res.updatedTags) && res.updatedTags.length > 0
+              ? res.updatedTags.join('、')
+              : '（無）';
+          const successMsg = `批次修改完成：符合 ${res.matchedCount} 題，實際更新 ${res.updatedCount} 題（結果標籤摘要：${tagSummary}）。修改已寫入 questions.json，您現在可直接點擊上方「一鍵推上 GitHub Pages」發布至公開網站。`;
+          if (resultBox) {
+            resultBox.textContent = successMsg;
+            resultBox.classList.remove('hidden');
+          }
+          showToast(`已批次更新 ${res.updatedCount} 題 Tag，可直接點擊「一鍵推上 GitHub Pages」發布`);
+        } catch (err) {
+          renderErrorBox(errBox, '批次修改 Tag 失敗', err.message);
+          showToast(`批次修改失敗：${err.message}`);
+          updateBatchTagPanelUi();
+        }
+      });
+    }
 
     document.getElementById('manage-list').addEventListener('click', async (e) => {
       const editBtn = e.target.closest('.btn-edit-bank');

@@ -206,6 +206,7 @@ export function parseStructuredPastExam({
   text,
   fallbackSourceLabel = '考古題匯入',
   fallbackTags = [],
+  allowEmptyTags = false,
 }) {
   const normalizedFormat = String(format ?? '')
     .trim()
@@ -280,7 +281,7 @@ export function parseStructuredPastExam({
       sourceLabel: candidateSourceLabel || fallbackSourceLabel,
       tags: fallbackTags,
     });
-    const check = validateQuestion(normalized);
+    const check = validateQuestion(normalized, { allowEmptyTags });
     if (check.valid) {
       validQuestions.push(normalized);
     } else {

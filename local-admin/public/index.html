@@ -186,12 +186,12 @@
             </div>
 
             <div class="field col-span-2">
-              <label for="gen-tags">自訂分類標籤（tags，請以半形或全形逗號分隔）</label>
+              <label for="gen-tags">手動命名分類標籤（tags，選填；逗號分隔）</label>
               <input
                 id="gen-tags"
                 name="tags"
                 type="text"
-                placeholder="例如：腎臟區段, 生理學"
+                placeholder="留空將暫存為「待手動命名 Tag」，系統與 AI 不會自動生成"
               />
             </div>
 
@@ -364,8 +364,8 @@
               </div>
 
               <div class="field">
-                <label for="mat-tags">預設分類標籤（逗號分隔）</label>
-                <input id="mat-tags" name="tags" type="text" placeholder="例如：心臟內科, 臨床醫學" />
+                <label for="mat-tags">手動命名分類標籤（選填，逗號分隔）</label>
+                <input id="mat-tags" name="tags" type="text" placeholder="留空則產出後手動命名，不會自動帶入檔名或預設標籤" />
               </div>
 
               <div class="field">
@@ -542,12 +542,12 @@
               </div>
 
               <div class="field">
-                <label for="struct-tags">補充分類標籤（逗號分隔，選填）</label>
+                <label for="struct-tags">手動額外附加分類標籤（逗號分隔，選填）</label>
                 <input
                   id="struct-tags"
                   name="tags"
                   type="text"
-                  placeholder="例如：考古題, 生理學"
+                  placeholder="選填，僅附加您輸入的標籤；不會自動補預設標籤"
                 />
               </div>
 
@@ -647,12 +647,12 @@
               </div>
 
               <div class="field">
-                <label for="exam-tags">分類標籤（逗號分隔，選填）</label>
+                <label for="exam-tags">手動命名分類標籤（逗號分隔，選填）</label>
                 <input
                   id="exam-tags"
                   name="tags"
                   type="text"
-                  placeholder="例如：考古題, 解剖學"
+                  placeholder="留空將暫存為「待手動命名 Tag」，系統與 AI 不會自動生成"
                 />
               </div>
 
@@ -711,6 +711,47 @@
             <select id="filter-tag">
               <option value="">全部標籤</option>
             </select>
+          </div>
+
+          <div id="bank-batch-tag-panel" class="bulk-tag-bar batch-tag-panel">
+            <div class="row-between">
+              <div>
+                <strong>依 Tag 批次管理</strong>
+                <span class="help-text">（一次修改題庫中所有包含指定來源 Tag 的題目，100% 保留題目 ID 與作答紀錄）</span>
+              </div>
+            </div>
+            <div class="batch-tag-controls">
+              <div class="field">
+                <label for="bank-batch-source-tag">選擇要修改的來源 Tag</label>
+                <select id="bank-batch-source-tag">
+                  <option value="">目前題庫尚無標籤</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bank-batch-action">操作模式</label>
+                <select id="bank-batch-action">
+                  <option value="rename">重新命名／合併</option>
+                  <option value="add">額外加上 Tag</option>
+                  <option value="remove">移除此 Tag</option>
+                </select>
+              </div>
+              <div id="bank-batch-target-wrap" class="field batch-tag-target-field">
+                <label for="bank-batch-target-tags">目標 Tag（逗號分隔）</label>
+                <input
+                  id="bank-batch-target-tags"
+                  type="text"
+                  placeholder="輸入新 Tag（逗號分隔可一次替換／合併為多個 Tag）"
+                />
+              </div>
+              <div class="field batch-tag-submit-field">
+                <button id="bank-batch-apply-btn" type="button" class="btn btn-primary btn-sm" disabled>
+                  執行批次修改
+                </button>
+              </div>
+            </div>
+            <p id="bank-batch-preview" class="field-hint">請先選擇要修改的來源 Tag。</p>
+            <div id="bank-batch-error-box" class="alert alert-danger hidden"></div>
+            <div id="bank-batch-result-box" class="alert alert-info hidden"></div>
           </div>
 
           <div id="manage-list" class="question-list"></div>

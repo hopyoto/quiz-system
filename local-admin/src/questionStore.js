@@ -1,16 +1,74 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { MAX_TAG_LENGTH, MAX_TAGS_COUNT } from './config.js';
 
 const VALID_QUESTION_TYPES = new Set(['single', 'multiple']);
 const VALID_SOURCE_TYPES = new Set(['ai_generated', 'past_exam']);
-const DANGEROUS_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+export const DANGEROUS_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const HIGH_SIMILARITY_THRESHOLD = 0.82;
 
 let writeQueue = Promise.resolve();
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function stripTagControlChars(value) {
+  return String(value ?? '').replace(/[\x00-\x1F\x7F]/g, '').trim();
+}
+
+/**
+ * Sanitize and deduplicate a tag list (array or delimiter-separated string),
+ * removing blank entries, stripping control characters, and guarding against prototype-key injection.
+ * @param {unknown} raw
+ * @param {{ rejectDangerous?: boolean, maxCount?: number, maxLength?: number }} [options]
+ * @returns {string[]}
+ */
+export function sanitizeTagList(
+  raw,
+  {
+    rejectDangerous = false,
+    maxCount = MAX_TAGS_COUNT,
+    maxLength = MAX_TAG_LENGTH,
+  } = {}
+) {
+  let rawItems = [];
+  if (Array.isArray(raw)) {
+    rawItems = raw.map((t) => stripTagControlChars(t)).filter(Boolean);
+  } else if (typeof raw === 'string') {
+    rawItems = stripTagControlChars(raw)
+      .split(/[,，|、]/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+  }
+
+  const deduped = [];
+  const seen = new Set();
+  for (const item of rawItems) {
+    if (DANGEROUS_OBJECT_KEYS.has(item)) {
+      if (rejectDangerous) {
+        throw createHttpError(`不允許的標籤名稱：「${item}」`, 400);
+      }
+      continue;
+    }
+    const bounded = item.length > maxLength ? item.slice(0, maxLength).trim() : item;
+    if (!bounded || DANGEROUS_OBJECT_KEYS.has(bounded)) {
+      if (rejectDangerous && bounded) {
+        throw createHttpError(`不允許的標籤名稱：「${bounded}」`, 400);
+      }
+      continue;
+    }
+    if (seen.has(bounded)) continue;
+    seen.add(bounded);
+    deduped.push(bounded);
+  }
+
+  if (deduped.length > maxCount) {
+    throw createHttpError(`分類標籤數量不可超過 ${maxCount} 個`, 400);
+  }
+
+  return deduped;
 }
 
 /**
@@ -198,16 +256,19 @@ export function generateQuestionId(prefix = 'q') {
 
 /**
  * Normalize a raw candidate question into the canonical 10-field schema.
- * @param {object} raw
- * @param {object} defaults
+ * @param {object} rawInput
+ * @param {object} defaultsInput
+ * @param {{ ignoreRawTags?: boolean }} [options]
  */
-export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}) {
+export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}, options = {}) {
   const raw =
     rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput) ? rawInput : {};
   const defaults =
     defaultsInput && typeof defaultsInput === 'object' && !Array.isArray(defaultsInput)
       ? defaultsInput
       : {};
+  const { ignoreRawTags = false } =
+    options && typeof options === 'object' ? options : {};
 
   const options = Array.isArray(raw.options)
     ? raw.options
@@ -247,15 +308,15 @@ export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}) {
   }
   const answer = type === 'single' ? dedupedAnswers.slice(0, 1) : dedupedAnswers;
 
-  const defaultTags = Array.isArray(defaults.tags) ? defaults.tags : [];
-  const rawTags = Array.isArray(raw.tags) ? raw.tags : [];
+  const defaultTags = sanitizeTagList(defaults.tags, { rejectDangerous: false });
+  const rawTags = ignoreRawTags ? [] : sanitizeTagList(raw.tags, { rejectDangerous: false });
   const mergedTags = [];
   const seenTags = new Set();
   for (const tag of [...defaultTags, ...rawTags]) {
-    const cleaned = String(tag ?? '').trim();
-    if (!cleaned || seenTags.has(cleaned)) continue;
-    seenTags.add(cleaned);
-    mergedTags.push(cleaned);
+    if (!tag || seenTags.has(tag)) continue;
+    seenTags.add(tag);
+    mergedTags.push(tag);
+    if (mergedTags.length >= MAX_TAGS_COUNT) break;
   }
 
   const sourceType = VALID_SOURCE_TYPES.has(defaults.sourceType)
@@ -304,9 +365,12 @@ export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}) {
 /**
  * Validate a single question object against the standard quiz schema.
  * @param {unknown} q
+ * @param {{ allowEmptyTags?: boolean }} [options]
  * @returns {{ valid: boolean, errors: string[] }}
  */
-export function validateQuestion(q) {
+export function validateQuestion(q, options = {}) {
+  const { allowEmptyTags = false } =
+    options && typeof options === 'object' ? options : {};
   const errors = [];
 
   if (!q || typeof q !== 'object' || Array.isArray(q)) {
@@ -370,8 +434,13 @@ export function validateQuestion(q) {
     errors.push('explanation 必須為字串（若無詳解可為空字串）');
   }
 
-  if (!Array.isArray(q.tags) || q.tags.some((t) => !isNonEmptyString(t))) {
-    errors.push('tags 必須為非空字串所組成的陣列');
+  if (
+    !Array.isArray(q.tags) ||
+    q.tags.some((t) => !isNonEmptyString(t) || DANGEROUS_OBJECT_KEYS.has(t.trim()))
+  ) {
+    errors.push('tags 必須為有效非空字串所組成的陣列');
+  } else if (!allowEmptyTags && q.tags.length === 0) {
+    errors.push('tags 至少須包含 1 個非空分類標籤（請先手動命名 Tag）');
   }
 
   if (!VALID_SOURCE_TYPES.has(q.sourceType)) {
@@ -627,6 +696,165 @@ export function deleteQuestion(id, filePath) {
       deletedId: id,
       total: updatedBank.questions.length,
       updatedAt: updatedBank.updatedAt,
+    };
+  });
+}
+
+/**
+ * Batch update tags across all questions in the question bank matching `sourceTag`.
+ * Supports `rename`, `add`, and `remove` while strictly preserving `id` and all other fields.
+ * Rejects `remove` if any matched question would become tag-less (violating validateQuestionBank).
+ * @param {{ action: 'rename' | 'add' | 'remove', sourceTag: string, targetTags?: string[] | string }} params
+ * @param {string} filePath
+ */
+export function batchUpdateQuestionTags({ action, sourceTag, targetTags = [] }, filePath) {
+  const validActions = new Set(['rename', 'add', 'remove']);
+  if (!validActions.has(action)) {
+    return Promise.reject(
+      createHttpError('無效的批次操作模式（僅支援 rename、add 或 remove）', 400)
+    );
+  }
+
+  if (typeof sourceTag !== 'string') {
+    return Promise.reject(createHttpError('請選擇或輸入有效的來源 Tag', 400));
+  }
+  const cleanSourceTag = stripTagControlChars(sourceTag);
+  if (!cleanSourceTag) {
+    return Promise.reject(createHttpError('來源 Tag 不可為空', 400));
+  }
+  if (DANGEROUS_OBJECT_KEYS.has(cleanSourceTag)) {
+    return Promise.reject(
+      createHttpError(`不允許的來源標籤名稱：「${cleanSourceTag}」`, 400)
+    );
+  }
+
+  let cleanTargetTags = [];
+  if (action === 'rename' || action === 'add') {
+    try {
+      cleanTargetTags = sanitizeTagList(targetTags, { rejectDangerous: true });
+    } catch (err) {
+      return Promise.reject(err);
+    }
+    if (cleanTargetTags.length === 0) {
+      return Promise.reject(createHttpError('請至少輸入 1 個有效的目標 Tag', 400));
+    }
+  }
+
+  return enqueueMutation(async () => {
+    const bank = await readQuestionBank(filePath);
+    let matchedCount = 0;
+    let updatedCount = 0;
+    let emptyTagAffectedCount = 0;
+    const updatedTagSummary = new Set();
+
+    const nextQuestions = bank.questions.map((q) => {
+      const prevTags = Array.isArray(q.tags) ? q.tags : [];
+      if (!prevTags.includes(cleanSourceTag)) {
+        return q;
+      }
+
+      matchedCount += 1;
+      const expanded = [];
+
+      if (action === 'rename') {
+        for (const existingTag of prevTags) {
+          if (existingTag === cleanSourceTag) {
+            expanded.push(...cleanTargetTags);
+          } else {
+            expanded.push(existingTag);
+          }
+        }
+      } else if (action === 'add') {
+        expanded.push(...prevTags, ...cleanTargetTags);
+      } else {
+        for (const existingTag of prevTags) {
+          if (existingTag !== cleanSourceTag) {
+            expanded.push(existingTag);
+          }
+        }
+      }
+
+      const nextTags = [];
+      const seen = new Set();
+      for (const t of expanded) {
+        if (!t || seen.has(t)) continue;
+        seen.add(t);
+        nextTags.push(t);
+      }
+
+      if (nextTags.length > MAX_TAGS_COUNT) {
+        throw createHttpError(
+          `題目 ${q.id} 合併後標籤數量（${nextTags.length} 個）超過上限（${MAX_TAGS_COUNT} 個）`,
+          400
+        );
+      }
+
+      if (nextTags.length === 0) {
+        emptyTagAffectedCount += 1;
+      }
+
+      nextTags.forEach((t) => updatedTagSummary.add(t));
+
+      const changed =
+        nextTags.length !== prevTags.length ||
+        nextTags.some((t, idx) => t !== prevTags[idx]);
+      if (changed) {
+        updatedCount += 1;
+        return {
+          ...q,
+          tags: nextTags,
+        };
+      }
+      return q;
+    });
+
+    if (matchedCount === 0) {
+      throw createHttpError(`題庫中找不到包含標籤「${cleanSourceTag}」的題目`, 404);
+    }
+
+    if (action === 'remove' && emptyTagAffectedCount > 0) {
+      throw createHttpError(
+        `無法移除標籤「${cleanSourceTag}」：將導致 ${emptyTagAffectedCount} 題變成 0 個 Tag 而違反題庫驗證規則（每題至少須保留 1 個非空 Tag），請改用「重新命名／合併」功能。`,
+        400
+      );
+    }
+
+    const candidateBank = {
+      ...bank,
+      questions: nextQuestions,
+    };
+
+    const validation = validateQuestionBank(candidateBank);
+    if (!validation.valid) {
+      throw createHttpError(
+        `批次修改後題庫驗證失敗：\n${validation.errors.join('\n')}`,
+        400
+      );
+    }
+
+    if (updatedCount === 0) {
+      return {
+        action,
+        sourceTag: cleanSourceTag,
+        targetTags: cleanTargetTags,
+        matchedCount,
+        updatedCount: 0,
+        updatedTags: Array.from(updatedTagSummary),
+        total: bank.questions.length,
+        updatedAt: bank.updatedAt,
+      };
+    }
+
+    const savedBank = await writeQuestionBank(candidateBank, filePath);
+    return {
+      action,
+      sourceTag: cleanSourceTag,
+      targetTags: cleanTargetTags,
+      matchedCount,
+      updatedCount,
+      updatedTags: Array.from(updatedTagSummary),
+      total: savedBank.questions.length,
+      updatedAt: savedBank.updatedAt,
     };
   });
 }

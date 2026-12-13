@@ -57,7 +57,9 @@
   - 超過 `15,000` 字元自動結構化分段處理（單段控制在 `12,000` 字元與 `85,000` UTF-8 bytes 以內，單次上手動／排程出題最多每批 `6` 張圖）。
 - [x] **嚴格輸出、持久化待審核／Tag 工作流與原子化寫入規則**：
   - `stdout` 強制設定 `10 MB` 累積上限（超過立即終止行程），支援單行與末尾多行 JSON 解析，驗證 `status === "SUCCESS"`、`denied_actions` 為空且無異常／越界工具呼叫，**僅讀取 `structured_output` 欄位**。
+  - **僅限使用者手動命名 Tag 規則**：徹底停用系統預設與 AI 自定義 Tag。`question-schema.json` 與 AI 提示詞明確要求 `tags` 一律回傳 `[]`；`parseAgyOutput` 與正規化函式無條件丟棄任何 AI 回傳之 `tags`，僅保留使用者明確輸入的 Tag（未填則以 `tags: []` 暫存於待審核佇列並標示「待手動命名 Tag」且維持未確認狀態）；所有表單、排程與匯入流程皆不以檔名或預設字填充 Tag。寫入 `web/public/data/questions.json` 前，前後端皆強制執行 `validateQuestionBank`／`validateQuestion` 驗證（每題至少須包含 1 個非空 Tag），缺 Tag 時明確阻擋並提示手動命名。
   - **持久化待審核佇列與 Tag 確認工作流（`stateStore.js`）**：手動生成（功能 A）、AI 解析（功能 B）、結構化匯入與背景排程產出之候選題一律原子寫入 `local-admin/.state/review-queue.json`（含 `materialId`、`materialTitle`、`pageRange`、`visionUsed`、`imageCount`、`tagConfirmed`），支援單題編修、批次增刪／覆蓋 Tag、標記 Tag 已確認，並可選擇寫入「全部」或「僅 Tag 已確認」題目至 `/web/public/data/questions.json`，重開後端不遺失。
+  - **題庫依 Tag 批次修改（功能 C）**：提供 `POST /api/questions/batch-tags` 與管理介面「依 Tag 批次管理」面板，支援對符合來源 Tag 的題目批次執行 `rename`（重新命名／自動去重合併）、`add`（額外加上）或 `remove`（移除，若會造成任何題目變成 0 個 Tag 而違反 `validateQuestionBank` 則回傳 HTTP 400 阻擋並建議改用重新命名），100% 保留每題 `id` 與其餘欄位並以鎖機制與原子寫入落盤。
   - **題幹重複與高度相似偵測**：忽略空白與標點進行 NFKC 正規化與字元二元組（2-gram Dice `>= 0.82`）相似度比對，於待審核預覽區即時標記重複／相似卡片，並在寫入題庫前二次攔截確認（`HTTP 409`，需顯式確認 `allowDuplicates` 才允許寫入）。
   - `questionStore.js` 與 `stateStore.js` 寫入 JSON 與教材檔皆採用寫入佇列串行化、`fs.open` + `fh.sync()`（`fsync`）後再 `rename` 原子替換，並於 `finally` 區塊清理未完成之 `.tmp` 暫存檔。
 - [x] **後台受控「一鍵發布題庫（Git Publish）」安全護欄（`gitPublisher.js`）**：
@@ -193,8 +195,9 @@ quiz-system/
 | `GET /api/health` | 檢查伺服器、本機 `agy`、`gs`/`soffice` 工具與排程器狀態（支援 `?refresh=1` 重新偵測） |
 | `GET /api/models` | 執行本機 `agy models` 解析可用模型清單與切換提示（支援 `?refresh=1`，失敗時安全回退空陣列） |
 | `GET /api/usage` | 解析本機 `agy usage` 各模型群組之 `group`、`window`（`5-hour` / `weekly`）、`remainingPercent` 與 `resetAt`（無敏感金鑰） |
-| `GET /api/questions` | 讀取並篩選題庫（支援 `q` 關鍵字、`tag`、`sourceType`、`type`） |
+| `GET /api/questions` | 讀取並篩選題庫（支援 `q` 關鍵字、`tag`、`sourceType`、`type`，並回傳 `availableTags` 與 `tagCounts` 題數統計） |
 | `POST /api/questions/batch` | 批次驗證並附加寫入題目至 `/web/public/data/questions.json` |
+| `POST /api/questions/batch-tags` | 依來源 Tag 批次執行 `rename`（重新命名／去重合併）、`add`（加掛）或 `remove`（含空 Tag 防呆阻擋），100% 保留題目 `id` 與其他欄位 |
 | `PUT /api/questions/:id` | 編輯並更新指定題目 |
 | `DELETE /api/questions/:id` | 刪除指定題目 |
 | `GET /api/templates/past-exam.csv` | 下載標準考古題 CSV 範本（UTF-8 BOM） |

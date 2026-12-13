@@ -56,11 +56,14 @@ import {
 } from './inboxManager.js';
 import {
   appendQuestions,
+  batchUpdateQuestionTags,
   createHttpError,
+  DANGEROUS_OBJECT_KEYS,
   deleteQuestion,
   findDuplicateQuestions,
   normalizeCandidateQuestion,
   readQuestionBank,
+  sanitizeTagList,
   updateQuestion,
   validateQuestion,
 } from './questionStore.js';
@@ -245,19 +248,11 @@ app.use(express.json({ limit: '5mb' }));
 app.use(express.static(PUBLIC_DIR));
 
 function parseTagsInput(raw) {
-  let items = [];
-  if (Array.isArray(raw)) {
-    items = raw.map((t) => stripControlChars(t).trim()).filter(Boolean);
-  } else if (typeof raw === 'string') {
-    items = stripControlChars(raw)
-      .split(/[,，|、]/)
-      .map((t) => t.trim())
-      .filter(Boolean);
-  }
-  if (items.length > MAX_TAGS_COUNT) {
-    throw createHttpError(`分類標籤數量不可超過 ${MAX_TAGS_COUNT} 個`, 400);
-  }
-  return items.map((t) => (t.length > MAX_TAG_LENGTH ? t.slice(0, MAX_TAG_LENGTH) : t));
+  return sanitizeTagList(raw, {
+    rejectDangerous: false,
+    maxCount: MAX_TAGS_COUNT,
+    maxLength: MAX_TAG_LENGTH,
+  });
 }
 
 function sanitizeSourceLabel(raw, fallback) {
@@ -556,14 +551,18 @@ app.get('/api/questions', async (req, res, next) => {
 
     const tagSet = new Set();
     const pastExamTagSet = new Set();
+    const tagCountMap = new Map();
     for (const item of bank.questions) {
       if (Array.isArray(item.tags)) {
-        item.tags.forEach((t) => {
-          if (t && t.trim()) {
-            tagSet.add(t.trim());
-            if (item.sourceType === 'past_exam') {
-              pastExamTagSet.add(t.trim());
-            }
+        const seenOnItem = new Set();
+        item.tags.forEach((rawTag) => {
+          const trimmed = typeof rawTag === 'string' ? rawTag.trim() : '';
+          if (!trimmed || seenOnItem.has(trimmed)) return;
+          seenOnItem.add(trimmed);
+          tagSet.add(trimmed);
+          tagCountMap.set(trimmed, (tagCountMap.get(trimmed) || 0) + 1);
+          if (item.sourceType === 'past_exam') {
+            pastExamTagSet.add(trimmed);
           }
         });
       }
@@ -595,6 +594,9 @@ app.get('/api/questions', async (req, res, next) => {
       totalCount: bank.questions.length,
       filteredCount: filtered.length,
       availableTags: Array.from(tagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      tagCounts: Array.from(tagCountMap.entries())
+        .map(([tagName, count]) => ({ tag: tagName, count }))
+        .sort((a, b) => a.tag.localeCompare(b.tag, 'zh-Hant')),
       pastExamTags: Array.from(pastExamTagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
       allQuestionStems: bank.questions.map((item) => ({
         id: item.id,
@@ -632,6 +634,32 @@ app.post('/api/questions/batch', async (req, res, next) => {
       updatedAt: result.bank.updatedAt,
       questions: result.questions,
     });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.post('/api/questions/batch-tags', async (req, res, next) => {
+  try {
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      throw createHttpError('無效的請求格式', 400);
+    }
+    for (const key of Object.keys(body)) {
+      if (DANGEROUS_OBJECT_KEYS.has(key)) {
+        throw createHttpError(`拒絕不安全的請求欄位：「${key}」`, 400);
+      }
+    }
+
+    const action = typeof body.action === 'string' ? body.action.trim() : '';
+    const sourceTag = body.sourceTag;
+    const targetTags = body.targetTags ?? body.newTags ?? body.tags ?? [];
+
+    const result = await batchUpdateQuestionTags(
+      { action, sourceTag, targetTags },
+      QUESTIONS_FILE_PATH
+    );
+    return res.json(result);
   } catch (err) {
     return next(err);
   }
@@ -770,6 +798,7 @@ app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
       text: stripControlChars(rawText),
       fallbackSourceLabel,
       fallbackTags,
+      allowEmptyTags: !commit,
     });
 
     const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
@@ -1095,12 +1124,16 @@ app.post('/api/ai/generate', uploadSingleFile, async (req, res, next) => {
 
             const batchValid = [];
             for (const rawQ of structured.questions) {
-              const normalized = normalizeCandidateQuestion(rawQ, {
-                sourceType: 'ai_generated',
-                sourceLabel,
-                tags,
-              });
-              const check = validateQuestion(normalized);
+              const normalized = normalizeCandidateQuestion(
+                rawQ,
+                {
+                  sourceType: 'ai_generated',
+                  sourceLabel,
+                  tags,
+                },
+                { ignoreRawTags: true }
+              );
+              const check = validateQuestion(normalized, { allowEmptyTags: true });
               if (check.valid) {
                 normalizedQuestions.push(normalized);
                 batchValid.push(normalized);
@@ -1307,12 +1340,16 @@ app.post('/api/ai/parse-past-exam', uploadSingleFile, async (req, res, next) => 
             }
 
             for (const rawQ of structured.questions) {
-              const normalized = normalizeCandidateQuestion(rawQ, {
-                sourceType: 'past_exam',
-                sourceLabel,
-                tags,
-              });
-              const check = validateQuestion(normalized);
+              const normalized = normalizeCandidateQuestion(
+                rawQ,
+                {
+                  sourceType: 'past_exam',
+                  sourceLabel,
+                  tags,
+                },
+                { ignoreRawTags: true }
+              );
+              const check = validateQuestion(normalized, { allowEmptyTags: true });
               if (check.valid) {
                 normalizedQuestions.push(normalized);
               } else {
@@ -1452,15 +1489,24 @@ app.put('/api/review-queue/:reviewId', async (req, res, next) => {
             sourceLabel: existing.question.sourceLabel,
           }
         );
-        const check = validateQuestion(merged);
+        const check = validateQuestion(merged, { allowEmptyTags: true });
         if (!check.valid) {
           throw createHttpError(`題目格式驗證失敗：${check.errors.join('；')}`, 400);
         }
         nextQuestion = merged;
       }
 
-      const nextTagConfirmed =
-        typeof req.body?.tagConfirmed === 'boolean'
+      const hasTags = Array.isArray(nextQuestion.tags) && nextQuestion.tags.length > 0;
+      if (req.body?.tagConfirmed === true && !hasTags) {
+        throw createHttpError(
+          '此題尚未命名任何分類 Tag，請先手動命名至少 1 個 Tag 後再標記確認',
+          400
+        );
+      }
+
+      const nextTagConfirmed = !hasTags
+        ? false
+        : typeof req.body?.tagConfirmed === 'boolean'
           ? req.body.tagConfirmed
           : existing.tagConfirmed;
 
@@ -1486,12 +1532,22 @@ app.post('/api/review-queue/bulk-tags', async (req, res, next) => {
     const mode = ['add', 'replace', 'remove'].includes(req.body?.mode)
       ? req.body.mode
       : 'add';
-    const tags = parseTagsInput(req.body?.tags);
+    const tags = sanitizeTagList(req.body?.tags, {
+      rejectDangerous: true,
+      maxCount: MAX_TAGS_COUNT,
+      maxLength: MAX_TAG_LENGTH,
+    });
     const markTagConfirmed =
       typeof req.body?.markTagConfirmed === 'boolean' ? req.body.markTagConfirmed : null;
 
     if (reviewIds.length === 0) {
       throw createHttpError('請至少勾選 1 題待審核題目', 400);
+    }
+    if (mode === 'replace' && tags.length === 0 && markTagConfirmed === true) {
+      throw createHttpError(
+        '無法將標籤清空並同時標記為「已確認 Tag」，請先輸入至少 1 個分類標籤',
+        400
+      );
     }
 
     const idSet = new Set(reviewIds);
@@ -1527,7 +1583,9 @@ app.post('/api/review-queue/bulk-tags', async (req, res, next) => {
           ...item.question,
           tags: nextTags,
         };
-        if (markTagConfirmed !== null) {
+        if (nextTags.length === 0) {
+          item.tagConfirmed = false;
+        } else if (markTagConfirmed !== null) {
           item.tagConfirmed = markTagConfirmed;
         }
         touched.push(item);
@@ -1605,16 +1663,31 @@ app.post('/api/review-queue/commit', async (req, res, next) => {
     }
 
     const candidateQuestions = [];
+    const emptyTagIndices = [];
     for (let i = 0; i < targetItems.length; i += 1) {
       const normalized = normalizeCandidateQuestion(targetItems[i].question);
-      const check = validateQuestion(normalized);
+      if (!Array.isArray(normalized.tags) || normalized.tags.length === 0) {
+        emptyTagIndices.push(i + 1);
+      }
+      candidateQuestions.push(normalized);
+    }
+
+    if (emptyTagIndices.length > 0) {
+      const preview = emptyTagIndices.slice(0, 5).map((n) => `#${n}`).join('、');
+      throw createHttpError(
+        `寫入阻擋：共有 ${emptyTagIndices.length} 題尚未命名分類 Tag（待寫入項目 ${preview}${emptyTagIndices.length > 5 ? ' 等' : ''}），請先於待審核區手動命名至少 1 個 Tag 後再寫入題庫。`,
+        400
+      );
+    }
+
+    for (let i = 0; i < candidateQuestions.length; i += 1) {
+      const check = validateQuestion(candidateQuestions[i]);
       if (!check.valid) {
         throw createHttpError(
           `待審核題目 #${i + 1} 格式驗證失敗：${check.errors.join('；')}`,
           400
         );
       }
-      candidateQuestions.push(normalized);
     }
 
     const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
