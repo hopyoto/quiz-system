@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T17:33:53.923Z",
+  "updatedAt": "2026-12-13T17:38:16.117Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -7047,6 +7047,181 @@
       "sourceType": "ai_generated",
       "sourceLabel": "CV_lec_15-The Cardiac Pump Hemodynamics (2+3)-阮琪昌",
       "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "q-ai-20261213-ae621a",
+      "question": "針對顳骨與中耳周邊構造的胚胎來源敘述，下列何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鎚骨、砧骨與鐙骨三塊聽小骨在圖譜中皆標記為粉紅色，代表三者共同源自第二咽弓軟骨"
+        },
+        {
+          "key": "B",
+          "text": "鎚骨前韌帶與岩鼓裂在圖譜中皆標記為淺藍色，與鎚骨及砧骨同樣源自第一咽弓的發育區域"
+        },
+        {
+          "key": "C",
+          "text": "鼓室環與莖突在圖譜中皆標記為粉紅色，顯示外耳道周圍骨環與莖突均源自第二咽弓軟骨"
+        },
+        {
+          "key": "D",
+          "text": "顳骨鱗部與顴突在圖譜中皆標記為紫色，代表顱側壁與顴弓後方構造主要由第三咽弓間葉形成"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "1. 【最佳正解解析】：依據 Page 20「Summary of Arch 1 to 6」右側局部放大圖譜的顏色標記，第一咽弓（Arch 1，淺藍色）衍生的顳骨與中耳周邊構造包含：岩鼓裂（petrotympanic fissure）、鎚骨前韌帶（anterior ligament of malleus）、鎚骨（malleus）、砧骨（incus）及顳骨鱗部（squamous portion of temporal bone）；而第二咽弓（Arch 2，粉紅色）則衍生鐙骨（stapes）與莖突（styloid process）。因此，鎚骨前韌帶與岩鼓裂皆屬於第一咽弓衍生物，為本題唯一完全正確之敘述。\n2. 【逐項誤選項排除】：\n   - A 錯誤：依圖譜標記，鎚骨（malleus）與砧骨（incus）均為淺藍色（第一咽弓），僅鐙骨（stapes）為粉紅色（第二咽弓），並非三塊聽小骨皆源自第二咽弓。\n   - C 錯誤：圖譜中鼓室環（tympanic ring）與耳囊（otic capsule）並未標記為任何咽弓顏色（非第一或第二咽弓軟骨衍生），且莖突（styloid process）為粉紅色（第二咽弓），並非第一咽弓。\n   - D 錯誤：圖譜中顳骨鱗部（squamous portion of temporal bone）與顴突（zygomatic process）皆標記為淺藍色（第一咽弓），而非第三咽弓（紫色，僅標記舌骨大角及體部下半部）。\n3. 【教材出處頁碼】：出處：Page 20",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-13T16:29:10.640Z"
+    },
+    {
+      "id": "q-ai-20261213-63d1df",
+      "question": "一名新生兒因先天性中耳與耳咽管連接處發育狹窄而反覆發生中耳積液。關於耳咽管鼓室隱窩（tubotympanic recess）各部位及鄰近咽裂的正常發育對應，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "耳咽管鼓室隱窩的近端部分發育為外耳聽道，遠端部分則延伸形成耳咽管連接鼻咽部"
+        },
+        {
+          "key": "B",
+          "text": "耳咽管鼓室隱窩的近端部分膨大為原始鼓室腔，遠端部分則狹窄化成為聽管與鼓膜相連"
+        },
+        {
+          "key": "C",
+          "text": "耳咽管鼓室隱窩的近端部分形成聽管（歐氏管），遠端部分形成原始鼓室腔並參與鼓膜組成"
+        },
+        {
+          "key": "D",
+          "text": "第一咽囊向外側與第一咽裂接觸之交界處將直接退化消失，並在咽部中線處留下盲孔構造"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "1. 【最佳正解解析】：依據 Page 21 文字與圖 B 所示，第一咽囊（1st pharyngeal pouch）向側面延伸形成柄狀憩室（stalk-like diverticulum），稱為耳咽管鼓室隱窩（tubotympanic recess）。其中「近端部分（proximal part）」分化為聽管（auditory tube，即歐氏管 Eustachian tube / pharyngotympanic tube），連接咽部與鼓室；「遠端部分（distal part）」膨大形成原始鼓室腔（primitive tympanic cavity，中耳腔）與鼓膜（tympanic membrane）；同時與第一咽裂（1st pharyngeal cleft）接觸，後者將發育為外耳聽道（external auditory meatus）。\n2. 【逐項誤選項排除】：\n   - A 錯誤：外耳聽道（external auditory meatus）源自第一咽裂（pharyngeal cleft，外胚層凹陷），而非第一咽囊的近端部分。\n   - B 錯誤：原始鼓室腔由耳咽管鼓室隱窩的「遠端部分」形成，而非近端部分；且聽管（auditory tube）才是「近端部分」的衍生物。\n   - D 錯誤：第一咽囊與第一咽裂接觸處形成的是鼓膜（tympanic membrane）結構，而盲孔（foramen cecum）位於咽部腹側中線（圖 A、B 中央標示），與甲狀腺發育有關，並非第一咽囊與第一咽裂接觸所形成。\n3. 【教材出處頁碼】：出處：Page 21",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-13T16:29:10.640Z"
+    },
+    {
+      "id": "q-ai-20261213-2a561b",
+      "question": "根據第二咽囊（2nd Pharyngeal Pouches）的發育，下列關於腭扁桃體（palatine tonsils）形成過程、時間軸與成人殘留構造的敘述，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "其上皮襯裡增生形成芽體穿透周圍間葉並受中胚層侵入，第 3 至 5 個月由淋巴組織浸潤，成人殘留為扁桃窩"
+        },
+        {
+          "key": "B",
+          "text": "其上皮芽體由神經脊細胞直接轉化為淋巴組織，並於胚胎第 5 週完成淋巴浸潤，成人殘留為咽隱窩構造"
+        },
+        {
+          "key": "C",
+          "text": "其遠端膨大形成腺體實質後於胎兒晚期完全閉鎖，成人期該咽囊並無任何殘留凹陷，僅於外側形成頸竇"
+        },
+        {
+          "key": "D",
+          "text": "其背側翼上皮向腹側遷移至第二與第三咽弓之間，受內胚層組織侵入後形成腭扁桃體與舌扁桃體的原基"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "1. 【最佳正解解析】：依據 Page 22 內容與圖 B 標示，第二咽囊（2nd pharyngeal pouch）的上皮襯裡增生並形成芽體（buds）穿透至周圍間葉組織，接著該芽體被中胚層組織（mesodermal tissue）侵入形成腭扁桃體（palatine tonsils）的原基。在胎兒第 3 至第 5 個月（3–5th months）期間，扁桃體會被淋巴組織（lymphatic tissue）浸潤；到了成人期，該咽囊仍有部分殘留成為扁桃窩（tonsillar fossa）。\n2. 【逐項誤選項排除】：\n   - B 錯誤：腭扁桃體原基是受「中胚層組織（mesodermal tissue）」侵入而非神經脊細胞直接形成腺體，且淋巴組織浸潤發生於「第 3 至第 5 個月」，並非第 5 週。\n   - C 錯誤：成人期第二咽囊的殘留構造為「扁桃窩（tonsillar fossa）」，而頸竇（cervical sinus）在圖 B 中位於較下方（與第 2–4 咽裂覆蓋有關），並非第二咽囊的成人扁桃體殘留腔室。\n   - D 錯誤：顎扁桃體源自「第二咽囊」上皮與周圍間葉交互作用，而非第三咽囊（第三咽囊分化為下副甲狀腺與胸腺）。\n3. 【教材出處頁碼】：出處：Page 22",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-13T16:29:10.640Z"
+    },
+    {
+      "id": "q-ai-20261213-03787d",
+      "question": "一名兒童因先天性免疫功能低下接受影像檢查，發現胸腺未於前縱膈腔正常融合，且合併副甲狀腺位置異常。檢視第三咽囊（3rd Pharyngeal Pouches）分化與遷移，關於第三咽囊背側與腹側翼的分化命運及遷移路徑，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第三咽囊背側區分化為上副甲狀腺，隨後被腹側區的胸腺朝頭側與外側方向牽引至甲狀腺上極背側"
+        },
+        {
+          "key": "B",
+          "text": "第三咽囊腹側區於第 5 週分化為下副甲狀腺，背側區形成胸腺，兩者維持與咽壁的連接並各自獨立下降"
+        },
+        {
+          "key": "C",
+          "text": "第三咽囊形成的兩側胸腺原基在遷移後維持左右分離不融合，並將下副甲狀腺帶往甲狀腺腹側表面固定"
+        },
+        {
+          "key": "D",
+          "text": "第三咽囊背側區分化為下副甲狀腺，腹側區形成胸腺並朝尾側與內側遷移，同時將下副甲狀腺向下牽引至甲狀腺背側"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "1. 【最佳正解解析】：依據 Page 23–24 的文字與圖譜（Page 24 遷移示意圖），第三咽囊具背側翼與腹側翼。第 5 週時，第三咽囊背側區上皮分化為下副甲狀腺（inferior parathyroid gland），腹側區則形成胸腺（thymus）。隨後兩者原基與咽壁失去連接並開始遷移：胸腺朝尾側與內側（caudal and medial direction）遷移，同時將相連的下副甲狀腺一併向下牽引（pulling inferior parathyroid gland with it）。胸腺最終在中線與對側胸腺融合，而下副甲狀腺則停留在甲狀腺背側表面（且位置低於源自第四咽囊的上副甲狀腺）。\n2. 【逐項誤選項排除】：\n   - A 錯誤：第三咽囊分化為「下副甲狀腺」與「胸腺」，而非「上副甲狀腺」（上副甲狀腺源自第四咽囊背側區）；且胸腺遷移方向為朝「尾側與內側」，而非頭側與外側。\n   - B 錯誤：下副甲狀腺源自第三咽囊「背側區（dorsal region）」，胸腺源自「腹側區（ventral region）」，選項將兩者的背腹起源完全顛倒。\n   - C 錯誤：兩側胸腺原基最終會在中線「相互融合（fuse with its counterpart from the opposite side in the middle）」，而副甲狀腺組織則停留在甲狀腺的「背側表面（dorsal surface）」，並非腹側表面。\n3. 【教材出處頁碼】：出處：Page 23, 24",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-13T16:29:10.640Z"
+    },
+    {
+      "id": "q-ai-20261213-123d57",
+      "question": "檢視第四咽囊（4th Pharyngeal Pouches）分化與後鰓體遷移，關於第四咽囊背腹兩區衍生物及甲狀腺濾泡旁細胞（parafollicular / C cells）胚胎起源的敘述，下列何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第四咽囊背側區形成後鰓體並併入甲狀腺，腹側區則分化為下副甲狀腺並維持於甲狀腺下極背側"
+        },
+        {
+          "key": "B",
+          "text": "第四咽囊腹側區形成後鰓體並併入甲狀腺，其內源自咽弓神經脊細胞的成分將分化為濾泡旁細胞（C 細胞）"
+        },
+        {
+          "key": "C",
+          "text": "第四咽囊背側區形成上副甲狀腺並併入甲狀腺實質內，最終分化為分泌甲狀腺素的甲狀腺濾泡上皮細胞"
+        },
+        {
+          "key": "D",
+          "text": "第四咽囊腹側區形成上副甲狀腺附著於甲狀腺背側，而濾泡旁細胞（C 細胞）則直接由甲狀腺中胚層分化而來"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "1. 【最佳正解解析】：依據 Page 25 文字與右側遷移圖譜，第四咽囊（4th pharyngeal pouch）背側區（dorsal region）上皮形成上副甲狀腺（superior parathyroid gland），並附著於遷移中甲狀腺的背側表面；第四咽囊腹側區（ventral region）則形成後鰓體（ultimobranchial body），隨後併入甲狀腺（incorporates into the thyroid gland）。後鰓體內的細胞會分化為濾泡旁細胞（parafollicular cells 或稱 C cells），教材明確指出這些細胞源自神經脊細胞（neural crest cells）自咽弓遷移進入第四咽囊。\n2. 【逐項誤選項排除】：\n   - A 錯誤：後鰓體源自第四咽囊「腹側區」，而非背側區；且第四咽囊背側區形成的是「上副甲狀腺」，並非下副甲狀腺（下副甲狀腺源自第三咽囊）。\n   - C 錯誤：上副甲狀腺由第四咽囊「背側區上皮」分化並附著於甲狀腺背側表面，而非併入甲狀腺實質內形成甲狀腺濾泡細胞（且圖譜中盲孔下方虛線箭頭顯示甲狀腺本身的遷移路徑，不同於後鰓體）。\n   - D 錯誤：濾泡旁細胞（C cells）是由「神經脊細胞」自咽弓遷移至第四咽囊後鰓體衍生而來，而非由第一咽囊外胚層或甲狀腺本身的中胚層間葉直接分化。\n3. 【教材出處頁碼】：出處：Page 25",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-13T16:29:10.640Z"
     }
   ]
 }
