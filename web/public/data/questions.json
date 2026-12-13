@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13T12:58:25.910Z",
+  "updatedAt": "2026-12-13T13:00:00.611Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -3241,6 +3241,531 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Head and Neck 2026",
       "createdAt": "2026-12-12T18:19:32.108Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-001",
+      "question": "一名 62 歲男性因急性心包膜積液（pericardial effusion）導致心包腔（pericardial cavity）液體遠超過正常生理量（15 至 50 mL），醫師進行心包膜穿刺引流。若穿刺針由外向內穿過心包膜（pericardium）進入心包腔並緊貼心臟外表面，下列關於各層組織構造與功能的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "由外至內依序為纖維心包膜（fibrous pericardium）、漿膜心包膜壁層（parietal layer）、含心包膜液的心包腔，以及即為心外膜（epicardium）的漿膜心包膜臟層（visceral layer）"
+        },
+        {
+          "key": "B",
+          "text": "心外膜（epicardium）相當於漿膜心包膜的壁層（parietal layer），而纖維心包膜直接與心肌層相接以限制心臟過度擴張"
+        },
+        {
+          "key": "C",
+          "text": "心包腔內具潤滑作用的心包膜液（pericardial fluid），主要由心內膜（endocardium）的內皮細胞分泌並經滲透進入心包腔"
+        },
+        {
+          "key": "D",
+          "text": "心包腔（pericardial cavity）位於纖維心包膜與漿膜心包膜壁層之間，正常生理容積約為 15 至 50 mL"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 心包膜為雙層纖維漿液囊（fibroserous sac），由外向內依序為纖維心包膜（fibrous pericardium）與漿膜心包膜（serous pericardium）；其中漿膜心包膜再分為壁層（parietal layer）與臟層（visceral layer，即心外膜 epicardium），兩者之間為含 15 至 50 mL 心包膜液的心包腔（pericardial cavity），可限制心臟過度移動並提供潤滑。\n\n**各選項解析：**\n- **(A)** 正確。完整且準確描述由外向內之心包膜層次，並點出漿膜心包膜臟層即為心外膜（epicardium）。\n- **(B)** 錯誤。心外膜對應的是漿膜心包膜的「臟層（visceral layer）」而非壁層，且纖維心包膜位於最外層，並不直接接觸心肌。\n- **(C)** 錯誤。心包膜液是由心外膜最外層的間皮細胞（mesothelium，單層扁平上皮）所分泌，而非心內膜的內皮細胞。\n- **(D)** 錯誤。心包腔位於漿膜心包膜的壁層與臟層之間，而非纖維心包膜與漿膜壁層之間。\n\n**出處：** Slide 8, Slide 9, Slide 10",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-002",
+      "question": "在心臟壁全層 H&E 組織切片中，醫學生於心肌層（myocardium）外側觀察到一層覆蓋於游離面的單層扁平上皮（simple squamous epithelium），其下方為富含脂肪細胞（adipocytes）、神經束（nerves）與血管分支的疏鬆結締組織。此處最可能對應下列何種構造？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心內膜（endocardium）之內皮下層（subendothelial layer）"
+        },
+        {
+          "key": "B",
+          "text": "心內膜（endocardium）之心內膜下層（subendocardial layer）"
+        },
+        {
+          "key": "C",
+          "text": "心外膜（epicardium）及其心外膜下層（subepicardium）"
+        },
+        {
+          "key": "D",
+          "text": "纖維心包膜（fibrous pericardium）之緻密纖維層（dense fibrous layer）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心外膜（epicardium，又稱臟層漿膜心包膜）覆蓋於心臟外表面，由最外層分泌心包膜液的間皮細胞（mesothelium，單層扁平上皮）及下方的心外膜下層（subepicardium）構成；心外膜下層為疏鬆結締組織，內含神經、血管與大量脂肪細胞，緊鄰心肌層外側。\n\n**各選項解析：**\n- **(A)** 錯誤。心內膜的內皮下層位於心臟內側，由緻密結締組織（膠原與彈性纖維）、纖維母細胞及平滑肌細胞組成，非脂肪豐富的疏鬆結締組織。\n- **(B)** 錯誤。心內膜下層位於心臟腔室側與心肌之間，特徵為含有小血管、神經與柏金氏纖維（Purkinje fibers），且不在心肌層外側。\n- **(C)** 正確。單層扁平間皮細胞加上富含脂肪細胞、神經與血管的心外膜下疏鬆結締組織，為心外膜典型組織學特徵。\n- **(D)** 錯誤。纖維心包膜為緻密纖維層（dense fibrous layer），不含緊覆心肌的脂肪性心外膜下層。\n\n**出處：** Slide 10, Slide 13",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-003",
+      "question": "病理醫師比對取自同一顆正常成人心臟的兩張組織切片，發現標本甲的心肌層（myocardium）為四個腔室中最厚實者，標本乙的心肌層則最為薄弱。在標本甲的高倍縱切面中，可見具橫紋、彼此分支相連且富含粒線體的心肌細胞（cardiomyocytes）。下列關於標本甲、乙的來源與此類細胞構造特徵的組合，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "標本甲取自右心室、標本乙取自左心房；細胞具多個位於周邊的細胞核"
+        },
+        {
+          "key": "B",
+          "text": "標本甲取自左心室、標本乙取自右心房；細胞具單一（偶爾兩個）位於中央的細胞核與大型橫小管（transverse tubules）"
+        },
+        {
+          "key": "C",
+          "text": "標本甲取自左心室、標本乙取自右心室；心肌細胞彼此間以緻密不規則結締組織分隔且缺乏橫小管"
+        },
+        {
+          "key": "D",
+          "text": "標本甲取自左心房、標本乙取自右心房；細胞呈非分支長柱狀且缺乏心間盤"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心肌層是心臟壁最厚的一層，四個腔室中以左心室（left ventricle）最厚、右心房（right atrium）最薄。心肌細胞由疏鬆結締組織分隔，具有 1 個（偶爾 2 個）位於細胞中央的細胞核、分支相連的網狀結構、大量粒線體、大型橫小管（T-tubules）與心間盤（intercalated discs）。\n\n**各選項解析：**\n- **(A)** 錯誤。心肌層最厚處為左心室、最薄處為右心房；且多核位於周邊是骨骼肌特徵，非心肌細胞特徵。\n- **(B)** 正確。左心室心肌最厚、右心房心肌最薄，且心肌細胞具 1–2 個中央細胞核及大型橫小管。\n- **(C)** 錯誤。最薄的心肌層在右心房而非右心室；心肌細胞間以疏鬆結締組織分隔，且具有大型橫小管（缺乏橫小管者為柏金氏纖維）。\n- **(D)** 錯誤。左心房心肌遠薄於左心室；心肌細胞具分支連結與心間盤，並非非分支長柱狀。\n\n**出處：** Slide 11, Slide 12",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-004",
+      "question": "一名 32 歲男性因遺傳性心肌病變接受心肌切片之電子顯微鏡檢查，發現相鄰心肌細胞交界處之心間盤（intercalated discs）發生結構缺損，導致心室收縮時細胞間無法穩固結合並傳遞機械性收縮力量（force of contraction），然而動作電位（action potentials）在相鄰心肌細胞間的快速傳播仍相對保留。此病變最主要受損的構造為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "間隙連接（gap junctions）"
+        },
+        {
+          "key": "B",
+          "text": "橋粒（desmosomes）"
+        },
+        {
+          "key": "C",
+          "text": "橫小管（transverse tubules）"
+        },
+        {
+          "key": "D",
+          "text": "肌漿網（sarcoplasmic reticulum）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心間盤（intercalated discs）為連結相鄰心肌細胞的特化複合構造，包含黏著帶（fascia adherens）互相連結、橋粒（desmosomes）負責穩固固定並傳遞收縮力量（convey the force of contraction），以及間隙連接（gap junctions）負責傳播動作電位（propagate action potentials）。題幹指出機械性收縮力量傳遞受損而電訊號傳導保留，故最主要受損構造為橋粒。\n\n**各選項解析：**\n- **(A)** 錯誤。間隙連接的功能是讓離子流通以傳播動作電位，若主要受損會以電氣傳導障礙為主。\n- **(B)** 正確。橋粒位於心間盤，專門提供機械性錨定以承受並傳遞心肌收縮力量。\n- **(C)** 錯誤。橫小管為肌膜向內凹陷的管狀構造，並非心間盤用來傳遞相鄰細胞間機械張力的連接構造。\n- **(D)** 錯誤。肌漿網位於心肌細胞質內負責鈣離子儲存與釋放，不屬於細胞間的心間盤連接構造。\n\n**出處：** Slide 12",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-005",
+      "question": "在心室壁內側的高倍顯微切片中，由心臟腔室面往心肌層方向檢視心內膜（endocardium）的三層組織：最內層為單層扁平上皮與基底膜，中間層含有緻密結締組織（膠原與彈性纖維）、纖維母細胞及平滑肌細胞，最深層則為疏鬆結締組織且含有小血管、神經與柏金氏纖維（Purkinje fibers）並直接接觸心肌。此「中間層」與「最深層」依序對應下列何者？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "內皮層（endothelium）與內皮下層（subendothelial layer）"
+        },
+        {
+          "key": "B",
+          "text": "心外膜下層（subepicardial layer）與心肌層（myocardium）"
+        },
+        {
+          "key": "C",
+          "text": "心內膜下層（subendocardial layer）與內皮下層（subendothelial layer）"
+        },
+        {
+          "key": "D",
+          "text": "內皮下層（subendothelial layer）與心內膜下層（subendocardial layer）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心內膜（endocardium）為心臟最內層，由內（腔室側）而外（心肌側）依序分為三層：1. 內皮層（endothelium，單層扁平上皮與基底膜）；2. 內皮下層（subendothelial layer，中間層，含平滑肌細胞、纖維母細胞及含膠原與彈性纖維的緻密結締組織）；3. 心內膜下層（subendocardial layer，最深層，為疏鬆結締組織，與心肌相接並含小血管、神經與柏金氏纖維）。\n\n**各選項解析：**\n- **(A)** 錯誤。內皮層為最內層（第一層），並非含有緻密結締組織與平滑肌的中間層。\n- **(B)** 錯誤。心外膜下層位於心臟最外側的心外膜內，與心內膜層次無關。\n- **(C)** 錯誤。兩者順序顛倒；緻密結締組織與平滑肌位於內皮下層，柏金氏纖維則位於更深層的心內膜下層。\n- **(D)** 正確。中間層為內皮下層（subendothelial layer），最深層接觸心肌且含柏金氏纖維者為心內膜下層（subendocardial layer）。\n\n**出處：** Slide 13",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-006",
+      "question": "一名 72 歲男性因嚴重主動脈瓣（aortic valve）狹窄接受瓣膜置換手術，病理醫師檢視切除的半月瓣（semilunar valve）組織縱切面。若由「朝向主動脈管腔的動脈面（arterial surface）」依序觀察至「朝向左心室的心室面（ventricular surface）」，瓣膜內部三層結締組織構造的正確順序與主要成分為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "纖維層（fibrosa，緻密不規則結締組織）→ 海綿層（spongiosa，疏鬆結締組織）→ 心室層（ventricularis，富含彈性與膠原纖維之緻密結締組織）"
+        },
+        {
+          "key": "B",
+          "text": "心室層（ventricularis，富含彈性纖維）→ 海綿層（spongiosa，疏鬆結締組織）→ 纖維層（fibrosa，緻密不規則結締組織）"
+        },
+        {
+          "key": "C",
+          "text": "纖維層（fibrosa，疏鬆結締組織）→ 心房層（atrialis，緻密不規則結締組織）→ 海綿層（spongiosa，富含彈性纖維）"
+        },
+        {
+          "key": "D",
+          "text": "海綿層（spongiosa，富含蛋白聚醣與糖胺聚醣）→ 纖維層（fibrosa，緻密不規則結締組織）→ 心室層（ventricularis，單層扁平間皮細胞）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 心臟瓣膜表面覆蓋薄層內皮，內部由三層結締組織構成：提供機械強度的纖維層（fibrosa，緻密不規則結締組織）在房室瓣位於心室面，但在半月瓣（主動脈瓣、肺動脈瓣）位於「動脈面（arterial surface）」；中間為具吸震功能的海綿層（spongiosa，含蛋白聚醣與糖胺聚醣的疏鬆結締組織）；負責彈性伸展與回彈的房室層在半月瓣稱為心室層（ventricularis），位於「心室面（ventricular surface）」。\n\n**各選項解析：**\n- **(A)** 正確。半月瓣由動脈面至心室面依序為纖維層（fibrosa）→ 海綿層（spongiosa）→ 心室層（ventricularis），且各層組織成分完全符合。\n- **(B)** 錯誤。方向完全顛倒，將動脈面與心室面的構造對調。\n- **(C)** 錯誤。半月瓣不含心房層（atrialis 僅見於房室瓣之心房面），且纖維層與海綿層的位置及成分皆錯誤。\n- **(D)** 錯誤。海綿層位於瓣膜中央而非動脈面表層，且瓣膜表面為內皮（endothelium）而非間皮細胞，心室層亦非上皮層。\n\n**出處：** Slide 14",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-007",
+      "question": "一名醫學生同時比對二尖瓣（mitral valve）的巨觀解剖標本與組織切片，觀察瓣葉如何承受左心室高壓收縮並連接乳頭肌（papillary muscle）。下列關於房室瓣（atrioventricular valve）各層組織的功能與解剖延續性之敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心房層（atrialis）位於房室瓣之心室面，並直接向下延續構成腱索（chordae tendineae）"
+        },
+        {
+          "key": "B",
+          "text": "海綿層（spongiosa）由緻密不規則結締組織構成，主要提供瓣膜抗張與抵抗高壓的機械強度"
+        },
+        {
+          "key": "C",
+          "text": "纖維層（fibrosa）由心臟纖維環延伸而來，位於房室瓣之心室面並延續進入腱索；海綿層位於中央並富含蛋白聚醣（proteoglycans）與糖胺聚醣（GAGs）以吸收衝擊"
+        },
+        {
+          "key": "D",
+          "text": "房室瓣表面覆蓋間皮細胞（mesothelium），並由海綿層的大量彈性纖維負責瓣膜開合時的伸展與回彈"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 在房室瓣（如二尖瓣）中，纖維層（fibrosa）由緻密不規則結締組織構成，為心臟纖維環（skeletal rings）的延伸，位於房室瓣的心室面（ventricular surface）並延續至腱索（chordae tendineae），提供主要機械強度；海綿層（spongiosa）位於中央，為富含蛋白聚醣與糖胺聚醣的疏鬆結締組織，負責吸收衝擊（shock-absorbing）。\n\n**各選項解析：**\n- **(A)** 錯誤。心房層位於房室瓣的「心房面（atrial surface）」，且延續成腱索的是纖維層而非心房層。\n- **(B)** 錯誤。海綿層由疏鬆結締組織構成，負責吸震；由緻密不規則結締組織提供機械強度者為纖維層。\n- **(C)** 正確。準確指出房室瓣纖維層的位置（心室面）與延續性（纖維環→纖維層→腱索），以及海綿層的吸震成分。\n- **(D)** 錯誤。瓣膜表面覆蓋薄層內皮（endothelium）而非間皮細胞，且負責彈性伸展與回彈者為心房層（atrialis）而非海綿層。\n\n**出處：** Slide 14",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-008",
+      "question": "正常心動週期中，心房與心室能依序收縮而不致同時去極化，仰賴兩者間具電氣絕緣（electrical insulation）作用的心臟纖維骨架（cardiac fibrous skeleton），迫使電衝動經由特定通道傳入心室。關於心臟纖維骨架的組織類型、組成構造與功能，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "主要由位於心外膜的彈性軟骨構成，由纖維環、纖維三角與乳頭肌三部分組成"
+        },
+        {
+          "key": "B",
+          "text": "主要由疏鬆結締組織構成，僅包圍主動脈瓣與肺動脈瓣基部，未延伸至房室瓣口周圍"
+        },
+        {
+          "key": "C",
+          "text": "主要由平滑肌與彈性纖維構成，透過主動釋放抑制性訊號以協調心房與心室的搏動節律"
+        },
+        {
+          "key": "D",
+          "text": "主要由位於心內膜的緻密不規則結締組織構成，包含纖維環（fibrous rings）、纖維三角（fibrous trigones）與隔膜部（membranous parts），兼具錨定瓣膜、心肌附著與電氣絕緣功能"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 心臟纖維骨架（cardiac fibrous skeleton）主要由位於心內膜的緻密不規則結締組織（dense irregular connective tissue）組成，包含三大構造：包圍主動脈、肺動脈及房室瓣口的纖維環（fibrous rings）、鄰近纖維環的左右纖維三角（fibrous trigones），以及構成心室中膈、心房中膈或房室中膈部分的隔膜部（membranous parts）。其三大功能為錨定與支撐心臟瓣膜、提供心肌穩固附著點，以及作為心房與心室間的電氣絕緣體。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟纖維骨架由位於心內膜的緻密不規則結締組織構成，非彈性軟骨，且乳頭肌為心肌而非纖維骨架成分。\n- **(B)** 錯誤。成分為緻密不規則結締組織而非疏鬆結締組織，且纖維環同時包圍大血管口及左右房室瓣口（atrioventricular orifices）。\n- **(C)** 錯誤。心臟纖維骨架不含平滑肌，係以被動結締組織屏障達成電氣絕緣，而非主動釋放化學抑制訊號。\n- **(D)** 正確。完整涵蓋心臟纖維骨架的組織類型、三大構造與三大生理功能。\n\n**出處：** Slide 15",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-009",
+      "question": "心臟電生理醫師執行導管電燒術治療心律不整時，必須精準辨識竇房結（SA node）與房室結（AV node）的解剖位置以避免造成完全房室傳導阻滯。關於心臟傳導系統各主要節點與解剖標誌的敘述，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "竇房結位於心房中膈上的柯氏三角（Triangle of Koch）內，緊鄰冠狀竇（coronary sinus）開口"
+        },
+        {
+          "key": "B",
+          "text": "房室結位於心房中膈上的柯氏三角（Triangle of Koch）內且鄰近冠狀竇，該三角周界與托達羅肌腱（Tendon of Todaro）及三尖瓣環／中膈瓣葉相關"
+        },
+        {
+          "key": "C",
+          "text": "房室結位於右心房與上腔靜脈（superior vena cava）交界處，屬於心臟的主要節律點且不受自律神經影響"
+        },
+        {
+          "key": "D",
+          "text": "房室束（bundle of His）自竇房結發出後沿左心房外側心外膜行進，直接分枝進入左右心室游離壁"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 竇房結（SA node）為心臟節律點，位於右心房與上腔靜脈（SVC）交界處並受自律神經調控；房室結（AV node）則位於心房中膈的柯氏三角（Triangle of Koch）內、鄰近冠狀竇（coronary sinus），柯氏三角的解剖標誌包含托達羅肌腱（Tendon of Todaro）、三尖瓣環／中膈瓣葉（septal tricuspid leaflet）及冠狀竇區域，其頂點鄰近中央纖維體與希氏束（His bundle）。\n\n**各選項解析：**\n- **(A)** 錯誤。位於柯氏三角內且鄰近冠狀竇者為房室結（AV node），而非竇房結。\n- **(B)** 正確。精確描述房室結於心房中膈柯氏三角的定位與周圍解剖標誌。\n- **(C)** 錯誤。右心房與上腔靜脈交界處為竇房結（SA node）所在，且竇房結明確受自律神經影響。\n- **(D)** 錯誤。房室束（bundle of His）承接房室結而非竇房結，並進入心室中膈（interventricular septum）內分枝。\n\n**出處：** Slide 16",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-010",
+      "question": "心電圖顯示心房完成去極化後，電訊號在進入心室中膈前出現生理性延遲，確保心房將血液充分排入心室，隨後電衝動迅速遍布左右心室心肌引發同步收縮。關於心臟傳導系統（conducting system）衝動傳遞的順序與機制，下列何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "竇房結產生衝動後直接經由房室束（bundle of His）傳至心房肌與左心室，不需經過節間徑"
+        },
+        {
+          "key": "B",
+          "text": "房室結細胞會大幅加速電衝動通過速度，藉以縮短心房與心室收縮之間的時間差"
+        },
+        {
+          "key": "C",
+          "text": "衝動自竇房結經節間徑（internodal pathway）傳至房室結並在此延遲，再經房室束進入心室中膈分為左右束支，最後經由柏金氏纖維自心內膜下層穿入心室心肌"
+        },
+        {
+          "key": "D",
+          "text": "柏金氏纖維（Purkinje fibers）位於心外膜下層，負責將衝動自心室基部向內匯聚至心室中膈的房室束"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 心臟電衝動的五步驟傳導路徑為：1. 竇房結（SA node）產生衝動並遍布心房，經節間徑（internodal pathway）抵達房室結；2. 房室結（AV node）細胞延遲衝動傳向房室束；3. 房室束（bundle of His）將衝動導入心室中膈；4. 於心室中膈內分出左、右束支（bundle branches）；5. 衝動交予兩側心室的柏金氏纖維（Purkinje fibers），自心內膜下層穿入並分布於心室心肌。\n\n**各選項解析：**\n- **(A)** 錯誤。衝動須先經節間徑至房室結，再進入房室束，並非由竇房結直接傳給房室束。\n- **(B)** 錯誤。房室結細胞的功能是「延遲（delay）」而非加速衝動傳導。\n- **(C)** 正確。完整且精準符合講義所示五階段傳導順序及柏金氏纖維由心內膜下層穿入心肌的走向。\n- **(D)** 錯誤。柏金氏纖維位於心內膜下層（subendocardium）而非心外膜下層，且為接收束支訊號後向外分布至心室心肌。\n\n**出處：** Slide 16, Slide 17",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-011",
+      "question": "研究人員於光學與電子顯微鏡下分析竇房結（SA node）與房室結（AV node）切片，比較結節心肌細胞（nodal cardiac muscle cells）與鄰近一般心房心肌細胞（atrial myocardium）的組織學差異。下列哪一組特徵最能準確描述結節心肌細胞？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "細胞體積較鄰近心房心肌細胞小、肌原纖維（myofibrils）較少、缺乏典型心間盤（intercalated discs），但具間隙連接（gap junctions）且包埋於緻密膠原組織中"
+        },
+        {
+          "key": "B",
+          "text": "細胞體積較鄰近心肌細胞明顯龐大、細胞質富含肝醣呈淡染，且具典型心間盤但缺乏橫小管"
+        },
+        {
+          "key": "C",
+          "text": "細胞體積較小、肌原纖維較一般心肌細胞更加密集且具明顯心間盤，周圍由疏鬆脂肪組織包繞"
+        },
+        {
+          "key": "D",
+          "text": "屬於無髓鞘自主神經元胞體而非心肌細胞，缺乏間隙連接，須靠化學突觸將衝動傳予心房肌"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 竇房結與房室結由特化的結節心肌細胞（modified cardiac muscle fibers）構成，其組織學特徵為：體積比周圍心房心肌細胞小、肌原纖維數量較少、缺乏典型心間盤（lack of typical intercalated discs）、透過間隙連接（gap junctions）傳遞電化學刺激，並包埋於緻密膠原結締組織（dense collagenous tissues）之中。\n\n**各選項解析：**\n- **(A)** 正確。完全符合竇房結與房室結心肌細胞的五大核心組織學特徵。\n- **(B)** 錯誤。體積較大、肝醣淡染、具心間盤且缺橫小管係柏金氏纖維（Purkinje fibers）之特徵，非結節心肌細胞。\n- **(C)** 錯誤。結節心肌細胞的肌原纖維較少、缺乏典型心間盤，且包埋於緻密膠原組織而非脂肪組織。\n- **(D)** 錯誤。竇房結與房室結細胞屬於特化心肌細胞（modified cardiac muscle fibers），並非神經元，且明確透過間隙連接傳遞電化學訊號。\n\n**出處：** Slide 18",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-012",
+      "question": "一名 64 歲男性發生急性冠狀動脈阻塞導致心室壁缺血，但組織學檢查顯示位於心室心內膜下結締組織（subendocardial connective tissue）中的柏金氏纖維（Purkinje fibers）相較於周圍心室心肌細胞更能耐受缺氧（hypoxia）。下列關於柏金氏纖維顯微特徵與其耐缺氧原因的敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "細胞體積較周圍心室心肌細胞小，因富含大量肌紅蛋白與粒線體而呈現深紅嗜酸性染色"
+        },
+        {
+          "key": "B",
+          "text": "完全缺乏心間盤（intercalated discs），但擁有極發達的大型橫小管（T-tubules）以維持缺血期傳導"
+        },
+        {
+          "key": "C",
+          "text": "肌原纖維密布於細胞核心區，細胞質周邊則堆積大量中性脂肪滴以提供缺氧期能量"
+        },
+        {
+          "key": "D",
+          "text": "細胞體積較周圍心室心肌細胞大，細胞質因儲存大量肝醣（glycogen）呈淡染而較耐缺氧，肌原纖維位於細胞周邊，具心間盤但缺乏橫小管"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 柏金氏纖維（Purkinje fibers）為位於心內膜下結締組織的特化心肌細胞，其體積較周圍心室心肌細胞大，因細胞質儲存大量肝醣（glycogen）而呈現淡染（light cytoplasmic staining），也因此較心室心肌細胞更能耐受缺氧；其肌原纖維（myofibrils）分布於細胞周邊，具備心間盤（intercalated discs），但缺乏橫小管（transverse tubules）。\n\n**各選項解析：**\n- **(A)** 錯誤。柏金氏纖維體積比周圍心室心肌細胞「大」而非小，且因富含肝醣而呈淡染而非深紅染色。\n- **(B)** 錯誤。柏金氏纖維「具有」心間盤但「缺乏」橫小管，此選項恰好顛倒。\n- **(C)** 錯誤。肌原纖維位於細胞「周邊」而非中央核心，且細胞內儲存供能以抵抗缺氧的物質是肝醣（glycogen）而非脂肪滴。\n- **(D)** 正確。完整且精確對應柏金氏纖維的體積、肝醣淡染與耐缺氧機制、周邊肌原纖維、有心間盤與缺橫小管等特徵。\n\n**出處：** Slide 19",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-013",
+      "question": "一名醫學生檢視心導管檢查之血流紀錄，追蹤血液經肺循環（pulmonary circulation）進行氣體交換再轉入體循環（systemic circulation）的完整路徑。下列關於各段血管含氧狀態、心臟瓣膜分類與腔室心肌厚度的配對敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "左、右肺動脈攜帶缺氧血自右心室經半月瓣（semilunar valve）流出至肺部氣血屏障（blood-air barrier），氣體交換後由肺靜脈將含氧血送回左心房"
+        },
+        {
+          "key": "B",
+          "text": "肺靜脈攜帶缺氧血返回左心房，隨後經由三尖瓣（tricuspid valve）進入心肌層最厚的左心室"
+        },
+        {
+          "key": "C",
+          "text": "右心房接收來自體循環的含氧血，其心肌層為四個腔室中最厚者，以利推送血液進入肺循環"
+        },
+        {
+          "key": "D",
+          "text": "二尖瓣（mitral valve）與主動脈瓣（aortic valve）皆歸類為房室瓣（atrioventricular valves），位於心房與心室之間"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 在肺循環中，右心室將缺氧血（deoxygenated blood）經肺動脈瓣（屬於半月瓣）泵入左、右肺動脈前往肺臟，於氣血屏障（blood-air barrier）完成氣體交換後，由肺靜脈將含氧血（oxygenated blood）送回左心房；隨後進入體循環，由心肌層最厚的左心室泵出含氧血至全身，再將缺氧血送回心肌層最薄的右心房。\n\n**各選項解析：**\n- **(A)** 正確。肺動脈攜帶缺氧血、肺動脈瓣屬半月瓣、肺臟於氣血屏障進行氣體交換、肺靜脈帶含氧血回左心房，敘述完全正確。\n- **(B)** 錯誤。肺靜脈攜帶的是「含氧血」，且左心房與左心室之間為二尖瓣（mitral/bicuspid valve）而非三尖瓣。\n- **(C)** 錯誤。右心房接收的是來自體循環的「缺氧血」，且右心房心肌層為四個腔室中「最薄」者。\n- **(D)** 錯誤。二尖瓣（僧帽瓣）與三尖瓣為房室瓣，主動脈瓣與肺動脈瓣則為心室與大血管之間的半月瓣（semilunar valves）。\n\n**出處：** Slide 5, Slide 7, Slide 11",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-014",
+      "question": "一名 26 歲短跑選手在聽見起跑槍聲瞬間心跳速率劇增且心搏量（stroke volume）上升，完賽休息後心跳則明顯減緩。關於中樞神經透過外在自律神經支配（extrinsic innervation）調控心臟功能的路徑與效應，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心跳加速中樞（cardioacceleratory center）透過迷走神經（vagus nerve, CN X）發出副交感纖維，使心跳速率與收縮力上升"
+        },
+        {
+          "key": "B",
+          "text": "心跳抑制中樞（cardioinhibitory center）經由胸段脊髓與交感神經幹神經節發出心臟神經，降低心跳速率與心搏量"
+        },
+        {
+          "key": "C",
+          "text": "延腦的心跳加速中樞經由胸段脊髓與交感神經幹之交感心臟神經增加心跳速率與心搏量；延腦的心跳抑制中樞（迷走神經背側運動核）則經副交感迷走神經（CN X）降低心跳速率"
+        },
+        {
+          "key": "D",
+          "text": "迷走神經背側運動核（dorsal motor nucleus of vagus）透過舌咽神經（CN IX）支配竇房結與房室結，抑制心肌收縮"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 延腦（medulla oblongata）內含兩大心血管自律調節中樞：心跳加速中樞（cardioacceleratory center）調控交感神經動作電位頻率，經胸段脊髓與交感神經幹神經節延伸出交感心臟神經（sympathetic cardiac nerves），增加心跳速率（heart rate）與心搏量／收縮力（stroke volume / force of contraction）；心跳抑制中樞（cardioinhibitory center，迷走神經背側運動核）則經副交感迷走神經（CN X）支配竇房結與房室結，降低心跳速率。\n\n**各選項解析：**\n- **(A)** 錯誤。迷走神經屬副交感神經且由心跳抑制中樞支配，效應為降低心跳速率。\n- **(B)** 錯誤。胸段脊髓與交感神經幹屬於交感神經路徑，受心跳加速中樞調控而非心跳抑制中樞。\n- **(C)** 正確。準確配對延腦兩大中樞、傳出神經路徑（交感心臟神經 vs. 副交感迷走神經 CN X）與生理效應。\n- **(D)** 錯誤。迷走神經背側運動核發出的傳出纖維為迷走神經（CN X），並非舌咽神經（CN IX）。\n\n**出處：** Slide 20",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
+    },
+    {
+      "id": "q-20261213-heart-vessels-015",
+      "question": "一名 58 歲男性因嚴重外傷失血導致動脈血壓驟降、中心靜脈壓（central venous pressure）下降並合併血氧改變，體內多組心血管特化感覺神經受器（specialized sensory nerve receptors）隨即向延腦孤立核（solitary nucleus）回傳訊號以啟動代償反射。關於各類受器的位置、偵測刺激與傳入腦神經配對，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "頸動脈體（carotid body）屬於高壓感壓受器（baroreceptor），位於總頸動脈分叉處，並經由迷走神經（CN X）將血壓訊號傳入延腦"
+        },
+        {
+          "key": "B",
+          "text": "頸動脈竇（carotid sinus）與主動脈弓（aortic arch）之感壓受器分別經舌咽神經（CN IX）與迷走神經（CN X）傳入動脈血壓訊號；容積受器（volume receptors）則位於心房與大靜脈壁內以偵測中心靜脈壓與心臟擴張"
+        },
+        {
+          "key": "C",
+          "text": "化學受器（chemoreceptors）位於心房與大靜脈交界處，屬於低壓受器，專門偵測血液中 $O_2$、$CO_2$ 與 pH 值變化"
+        },
+        {
+          "key": "D",
+          "text": "主動脈體（aortic body）與主動脈感壓受器皆透過舌咽神經（CN IX）將訊號傳入孤立核，再直接由舌咽神經發出傳出纖維調節竇房結"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 心血管系統的三大特化感覺受器為：1. 化學受器（chemoreceptors，頸動脈體位於總頸動脈分叉處、主動脈體位於主動脈弓），偵測 $O_2$、$CO_2$ 與 pH 變化；2. 感壓受器（baroreceptors，高壓受器，位於頸動脈竇與主動脈弓），偵測動脈血壓；3. 容積受器（volume receptors，低壓受器，位於心房與大靜脈壁內），偵測中心靜脈壓與心臟擴張。在傳入神經路徑上，頸動脈竇／頸動脈體經舌咽神經（CN IX）、主動脈弓感壓／化學受器經迷走神經（CN X）傳入延腦孤立核（solitary nucleus）。\n\n**各選項解析：**\n- **(A)** 錯誤。頸動脈體（carotid body）是偵測 $O_2$、$CO_2$ 與 pH 的化學受器（非感壓受器），且其傳入神經為舌咽神經（CN IX）而非迷走神經。\n- **(B)** 正確。感壓受器位置（頸動脈竇／主動脈弓）、對應傳入腦神經（CN IX／CN X）及容積受器定位與功能（心房與大靜脈壁內、偵測中心靜脈壓與心臟擴張）皆完全正確。\n- **(C)** 錯誤。位於心房與大靜脈壁內的是低壓容積受器（volume receptors），而化學受器位於總頸動脈分叉處（頸動脈體）與主動脈弓（主動脈體）。\n- **(D)** 錯誤。主動脈弓之化學與感壓受器皆由迷走神經（CN X）傳入而非舌咽神經（CN IX），且傳出調節竇房結的神經亦非舌咽神經。\n\n**出處：** Slide 21",
+      "tags": [
+        "Histology",
+        "Cardiovascular System",
+        "Heart"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Heart & Blood Vessels (20261111)",
+      "createdAt": "2026-12-13T12:55:00.000Z"
     }
   ]
 }
