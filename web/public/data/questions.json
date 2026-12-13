@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-09T15:17:26.352Z",
+  "updatedAt": "2026-12-13T12:41:51.011Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -1591,6 +1591,971 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Head and Neck 2026",
       "createdAt": "2026-12-09T15:08:08.499Z"
+    },
+    {
+      "id": "q-ai-20261210-6e6206",
+      "question": "胚胎頭頸部的間葉細胞（mesenchymal cells）源自多種胚胎組織。依據頭頸部骨骼與軟骨的組織起源分布圖，下列關於構造與其胚胎來源的配對敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "額骨（frontal）與頂骨（parietal）皆源自軸旁中胚層，並共同參與腦顱（neurocranium）的形成"
+        },
+        {
+          "key": "B",
+          "text": "顳骨岩部（petrous part of temporal bone）與枕骨（occipitals）皆源自軸旁中胚層，屬於腦顱（neurocranium）的組成"
+        },
+        {
+          "key": "C",
+          "text": "蝶骨（sphenoid）與甲狀軟骨（thyroid cartilage）皆源自神經嵴細胞，共同參與咽顱與頸部軟骨的發育"
+        },
+        {
+          "key": "D",
+          "text": "顳骨鱗部（squamous part of temporal bone）與環狀軟骨（cricoid cartilage）皆源自側板中胚層，負責構成顱底與喉部支撐"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n根據頭頸部組織起源（Tissue Origin）分布圖，紅色標示區域代表源自軸旁中胚層（paraxial mesoderm，包含體節 somites 與體節原 somitomeres）的構造，在頭骨部分包含頂骨（parietal）、顳骨岩部（petrous part of temporal bone，圖中標示為 Pet. temp.）及枕骨（occipitals），這些構造屬於腦顱（neurocranium）的一部分。因此選項 (B) 的配對完全正確。\n\n【逐項誤選項排除】\n- (A) 錯誤：在組織起源分布圖中，頂骨（parietal）標示為紅色（源自軸旁中胚層），但額骨（frontal）標示為藍色，係源自神經嵴（neural crest），構成部分的腦顱（neurocranium），並非源自軸旁中胚層。\n- (C) 錯誤：蝶骨（sphenoid，圖中標示為 Sphen）標示為藍色（源自神經嵴），但甲狀軟骨（thyroid cartilage）屬於喉軟骨（laryngeals，圖中標示為黃色，包含杓狀軟骨 arytenoid、甲狀軟骨 thyroid、角狀軟骨 corniculate 與環狀軟骨 cricoid），其胚胎來源為側板中胚層（lateral plate mesoderm），而非神經嵴。\n- (D) 錯誤：環狀軟骨（cricoid cartilage）確實為黃色標示的喉軟骨，源自側板中胚層；但顳骨鱗部（squamous part of temporal bone，圖中標示為 Sq. temp.）在圖中標示為藍色，其胚胎來源為神經嵴（neural crest），而非側板中胚層。\n\n【教材出處頁碼】\n出處：Page 3, 4, 5",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:03:38.345Z"
+    },
+    {
+      "id": "q-ai-20261210-00e005",
+      "question": "在胚胎頭頸部發育過程中，第一對咽弓（1st pharyngeal arch）參與圍繞原口（stomodeum）並分化為上頜突與下頜突。依據第一咽弓發育圖譜與骨骼分化機制，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "下頜突內的米克爾軟骨（Meckel's cartilage）會經由軟骨內骨化直接轉變為下頜骨（mandible）主體，其背側端則隨發育退化消失。"
+        },
+        {
+          "key": "B",
+          "text": "下頜突內的米克爾軟骨（Meckel's cartilage）大多會退化消失，僅保留背側部分形成鎚骨與砧骨，下頜骨則由神經嵴間葉經膜內骨化形成。"
+        },
+        {
+          "key": "C",
+          "text": "上頜突（maxillary process）屬於第一咽弓的腹側部並位於原口尾側，其神經嵴間葉組織經膜內骨化形成上頜骨、顴骨與部分顳骨。"
+        },
+        {
+          "key": "D",
+          "text": "依據第一咽弓衍生構造分布圖，中耳的三塊聽小骨（鎚骨、砧骨、鐙骨）與莖突（styloid process）共同衍生自第一咽弓的米克爾軟骨。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n在第一對咽弓（1st pharyngeal arch）的骨骼分化中，腹側的下頜突（mandibular process）內部包含米克爾軟骨（Meckel's cartilage）。此軟骨在後續發育中大部分會退化消失，僅有兩個小型的背側部分保留下來，並形成中耳的鎚骨（malleus）與砧骨（incus）。至於下頜骨（mandible），並非由米克爾軟骨直接骨化轉變，而是由下頜突的神經嵴間葉組織（neural crest mesenchyme）透過膜內骨化（membranous ossification）形成。\n\n【逐項誤選項排除】\n- (A) 錯誤：米克爾軟骨並不直接經由軟骨內骨化形成下頜骨主體，且保留下來形成鎚骨與砧骨的是其「背側」部分，而非退化消失。下頜骨是由下頜突的神經嵴間葉經膜內骨化形成。\n- (C) 錯誤：上頜突（maxillary process）屬於第一咽弓的「背側部（dorsal portion）」，在顏面發育時位於原口（stomodeum）的「外側（lateral）」；位於原口尾側（caudal）且屬於腹側部（ventral portion）的是下頜突（mandibular prominence/process）。\n- (D) 錯誤：依據 Page 12–13 的衍生構造著色圖譜，第一咽弓（紅色標示）僅衍生出鎚骨（malleus）與砧骨（incus）；鐙骨（stapes）與莖突（styloid process）在圖中以藍色標示，屬於第二咽弓（hyoid arch）的衍生構造，並非源自米克爾軟骨。\n\n出處：Page 11, 12, 13",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:04:06.631Z"
+    },
+    {
+      "id": "q-ai-20261210-3afbcd",
+      "question": "在頭頸部胚胎發育過程中，各對咽弓（pharyngeal arches）會分別衍生出特定的軟骨、肌肉與支配神經，且部分構造（如舌骨、二腹肌及喉部）由多對咽弓共同參與形成。依據第 14 至 19 頁咽弓衍生物色塊圖譜與文字說明，下列關於咽弓衍生物與神經支配的敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第四與第六咽弓軟骨融合形成甲狀軟骨與環狀軟骨等喉部軟骨，其中環甲肌（cricothyroid）由迷走神經上喉支支配，喉內肌則由迷走神經返喉支支配。"
+        },
+        {
+          "key": "B",
+          "text": "二腹肌（digastric muscle）的前腹與後腹皆源自第一咽弓，並共同受三叉神經下頜支（V3）支配，與嚼肌同屬第一咽弓肌肉群。"
+        },
+        {
+          "key": "C",
+          "text": "舌骨的小角（lesser horn）與舌骨體下半源自第二咽弓的賴歇特軟骨（Reichert's cartilage），大角與舌骨體上半則源自第三咽弓軟骨。"
+        },
+        {
+          "key": "D",
+          "text": "莖突舌骨肌（stylohyoid）與莖突咽肌（stylopharyngeus）皆源自第三咽弓，並共同受第三咽弓神經——舌咽神經（glossopharyngeal nerve）支配。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 19 文字與右側剖面圖譜，第四與第六咽弓軟骨融合形成喉部的甲狀軟骨（thyroid cartilage）、環狀軟骨（cricoid cartilage）、杓狀軟骨（arytenoid）、角狀軟骨（corniculate）與楔形軟骨（cuneiform）；圖中亦以紅色與綠色色塊標示位於舌骨下方、氣管軟骨環（tracheal rings）上方的甲狀軟骨與環狀軟骨。在肌肉與神經支配方面，第四咽弓衍生的肌肉包含環甲肌（cricothyroid）、提腭肌（levator palatine）與咽下縮肌（constrictors of the pharynx），由第四咽弓神經——迷走神經的上喉支（superior laryngeal branch of the vagus）支配；而喉內肌（intrinsic muscles of the larynx）則由第六咽弓神經——迷走神經的返喉支（recurrent laryngeal branch of the vagus）支配。因此選項 A 最為正確。\n\n【逐項誤選項排除】\n- B 錯誤：由 Page 14 與 Page 17 的肌肉分布圖譜（圖 B）可見，二腹肌（digastric muscle）具有雙重咽弓來源：前腹（anterior belly）以黃色標示，源自第一咽弓，與嚼肌（temporalis、masseter、pterygoids）、下頜舌骨肌（mylohyoid）、張鼓膜肌（tensor tympani）及張顎肌（tensor palatine）同受三叉神經下頜支（V3）支配（Page 14–15）；但後腹（posterior belly）以粉紅色標示，源自第二咽弓，受第二咽弓神經——顏面神經（facial nerve）支配（Page 17）。\n- C 錯誤：依據 Page 16、Page 18 與 Page 19 的軟骨衍生物圖譜，第二咽弓軟骨（hyoid arch / Reichert's cartilage）形成鐙骨（stapes）、顳骨莖突（styloid process of the temporal bone）、莖突舌骨韌帶（stylohyoid ligament），以及舌骨小角（lesser horn）與「舌骨體上半（upper part of the body of hyoid bone）」；而第三咽弓軟骨則形成「舌骨體下半（lower part of the body）」與舌骨大角（greater horn）。本選項將舌骨體上半與下半的來源互換，故為錯誤敘述。\n- D 錯誤：由 Page 17 與 Page 18 文字及 Page 14/17 肌肉圖譜（圖 B）可知，莖突舌骨肌（stylohyoid，圖中以粉紅色標示）源自第二咽弓，與鐙骨肌（stapedius）、二腹肌後腹、耳肌（auricular）及顏面表情肌同受顏面神經（facial nerve）支配；僅有莖突咽肌（stylopharyngeus，圖中以藍色標示）源自第三咽弓並受舌咽神經（glossopharyngeal nerve）支配。\n\n【教材出處頁碼】\n出處：Page 14, 15, 16, 17, 18, 19",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:04:39.480Z"
+    },
+    {
+      "id": "q-ai-20261210-c381cf",
+      "question": "根據頭頸部胚胎發育的組織起源圖譜（以不同顏色區分顱骨與喉部結構的胚胎來源），若某新生兒因「神經脊細胞（neural crest cells）」遷移異常導致藍色標記區域的骨骼發育受損，下列哪一組顱骨構造最可能受到直接影響，而紅色標記的體節旁中胚層（paraxial mesoderm）衍生骨骼仍可維持正常？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "額骨（frontal bone）、顳骨鱗部（squamous temporal bone）與下頷骨（mandible）"
+        },
+        {
+          "key": "B",
+          "text": "頂骨（parietal bone）、枕骨（occipitals）與蝶骨（sphenoid bone）"
+        },
+        {
+          "key": "C",
+          "text": "額骨（frontal bone）、頂骨（parietal bone）與顴骨（zygomatic bone）"
+        },
+        {
+          "key": "D",
+          "text": "上頷骨（maxilla）、顳骨岩部（petrous temporal bone）與舌骨（hyoids）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：由頭頸部組織起源示意圖可知，神經脊細胞（neural crest cells，圖中藍色部分）衍生自前腦、中腦與後腦區域的神經外胚層（neuroectoderm），遷移至咽弓與顏面區後，會形成全部的咽顱（viscerocranium）以及部分的腦顱（neurocranium）。圖中藍色標記的骨骼包含額骨（Frontal）、鼻骨（Nasal）、淚骨（Lacrimal）、顴骨（Zygomatic）、上頷骨（Maxilla）、門齒骨（Incisive）、下頷骨（Mandible）、蝶骨（Sphen）、顳骨鱗部（Sq. temp.）以及舌骨（Hyoids），因此選項 A 的三個構造皆源自神經脊細胞。\n\n【逐項誤選項排除】：\n- B 錯誤：頂骨（Parietal）與枕骨（Occipitals）在圖中為紅色標記，源自體節旁中胚層（paraxial mesoderm），僅蝶骨（Sphen）源自神經脊細胞。\n- C 錯誤：頂骨（Parietal）為紅色標記的體節旁中胚層衍生物，並非神經脊細胞形成。\n- D 錯誤：顳骨岩部（Pet. temp.）為紅色標記的體節旁中胚層衍生物，與顳骨鱗部（Sq. temp.）的胚胎來源不同。\n\n出處：Page 3, 5",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:09:11.624Z"
+    },
+    {
+      "id": "q-ai-20261210-ac7a3d",
+      "question": "一名胎兒在頭頸部發育過程中，其側板中胚層（lateral plate mesoderm）分化出現障礙，而體節旁中胚層（paraxial mesoderm）與神經脊細胞（neural crest cells）功能正常。依據教材所述之組織起源分類，下列哪一項頭頸部構造的發育最不可能受到影響？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "環狀軟骨（cricoid cartilage）與相關結締組織"
+        },
+        {
+          "key": "B",
+          "text": "甲狀軟骨（thyroid cartilage）與杓狀軟骨（arytenoid cartilage）"
+        },
+        {
+          "key": "C",
+          "text": "頭顱顏面區隨意肌（voluntary muscles）與頭部背側真皮（dermis）"
+        },
+        {
+          "key": "D",
+          "text": "角狀軟骨（corniculate cartilage）與喉部結締組織"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】：根據組織起源分類，頭顱顏面區的所有隨意肌（all voluntary muscles of craniofacial region）以及頭部背側區域的真皮與結締組織（dermis and connective tissues in dorsal region of the head）皆源自體節旁中胚層（paraxial mesoderm），而非側板中胚層，因此側板中胚層異常時此類構造最不受影響。\n\n【逐項誤選項排除】：\n- A 錯誤：環狀軟骨（cricoid cartilage）屬於喉軟骨之一，與喉部結締組織皆由側板中胚層（圖中黃色部分）發育而來，會受到影響。\n- B 錯誤：甲狀軟骨（thyroid cartilage）與杓狀軟骨（arytenoid cartilage）均源自側板中胚層，屬於會受影響的喉軟骨構造。\n- D 錯誤：角狀軟骨（corniculate cartilage）亦屬於側板中胚層衍生的喉軟骨，因此會受發育障礙影響。\n\n出處：Page 3, 4",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:09:11.624Z"
+    },
+    {
+      "id": "q-ai-20261210-a1aaec",
+      "question": "關於頭頸部間葉細胞（mesenchymal cells）衍生構造與骨化（ossification）機制的敘述，下列何者最符合教材內容？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "體節旁中胚層（paraxial mesoderm）僅透過軟骨骨化（cartilaginous ossification）形成腦顱（neurocranium）"
+        },
+        {
+          "key": "B",
+          "text": "前腦（prosencephalon）尾側的腦膜（meninges）源自體節旁中胚層，而軟腦膜與蜘蛛膜（pia and arachnoid）可由神經脊細胞形成"
+        },
+        {
+          "key": "C",
+          "text": "神經脊細胞（neural crest）僅參與咽顱（viscerocranium）形成，且僅透過膜內骨化（intramembranous ossification）生成骨骼"
+        },
+        {
+          "key": "D",
+          "text": "牙本質（dentin）、肌腱（tendon）與頭顱顏面區隨意肌（voluntary muscles）皆為神經脊細胞的衍生組織"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據教材內容，體節旁中胚層（paraxial mesoderm）會形成前腦尾側的腦膜（meninges caudal to the prosencephalon），而神經脊細胞（neural crest cells）則可分化形成軟腦膜與蜘蛛膜（pia and arachnoid），兩者共同參與頭顱腦膜的組成。\n\n【逐項誤選項排除】：\n- A 錯誤：體節旁中胚層形成腦顱（neurocranium）骨骼的方式為膜內骨化（intramembranous ossification），而非軟骨骨化。\n- C 錯誤：神經脊細胞除了形成全部的咽顱（viscerocranium）外，亦形成部分的腦顱（neurocranium），且其成骨方式同時包含軟骨骨化（cartilaginous ossification）與膜內骨化（intramembranous ossification）。\n- D 錯誤：牙本質（dentin）與肌腱（tendon）確實源自神經脊細胞，但頭顱顏面區的所有隨意肌（voluntary muscles）係源自體節旁中胚層，而非神經脊細胞。\n\n出處：Page 3, 5",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:09:11.624Z"
+    },
+    {
+      "id": "q-ai-20261210-6b6900",
+      "question": "檢視外胚層基板（ectodermal placodes）與神經脊細胞遷移示意圖，圖中標示為 V、VII、IX、X 的咽上基板（epipharyngeal placodes）分別位於對應咽弓（pharyngeal arches）上方。關於此構造在頭頸部發育的角色，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "咽上基板單獨分化即可形成第 5、7、9、10 對腦神經的運動神經節，不需神經脊細胞參與"
+        },
+        {
+          "key": "B",
+          "text": "標示 VII 的咽上基板位於第 1 咽弓上方，並與側板中胚層共同形成顏面神經感覺神經節"
+        },
+        {
+          "key": "C",
+          "text": "咽上基板與形成神經元的神經脊細胞（neural crest cells）共同構成第 5、7、9、10 對腦神經感覺神經節"
+        },
+        {
+          "key": "D",
+          "text": "標示 IX 與 X 的咽上基板位於第 2 咽弓上方，負責形成全部咽顱（viscerocranium）的結締組織"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】：外胚層基板（ectodermal placodes）又稱為咽上基板（epipharyngeal placodes）。根據教材文字與示意圖，咽上基板會與形成神經元的神經脊細胞（neural crest cells）共同合作，形成第 5、7、9、10 對腦神經的感覺神經節（cranial sensory ganglia）。\n\n【逐項誤選項排除】：\n- A 錯誤：咽上基板必須與神經脊細胞共同參與，且形成的是「感覺神經節（sensory ganglia）」，而非運動神經節。\n- B 錯誤：由示意圖可見，標示 VII 的咽上基板位於第 2 咽弓上方（第 1 咽弓上方為 V），且其合作對象為神經脊細胞，而非側板中胚層。\n- D 錯誤：由示意圖可見，標示 IX 的基板位於第 3 咽弓上方、X 位於第 4–6 咽弓上方（第 2 咽弓上方為 VII），且全部咽顱是由遷移進入咽弓與顏面區的神經脊細胞所形成。\n\n出處：Page 5, 6",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:09:11.624Z"
+    },
+    {
+      "id": "q-ai-20261210-71e3a8",
+      "question": "依據胚胎第 25 天、第 28 天與第 5 週（A、B、C 三期）之咽弓與咽裂發育圖譜，關於各時期可見之胚胎特徵與時間順序，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "咽弓（pharyngeal arches）於胚胎第 4 週與第 5 週出現，在第 25 天（A 圖）即可觀察到第 1 與第 2 咽弓以及尚未閉合的顱神經孔（cranial neuropore）"
+        },
+        {
+          "key": "B",
+          "text": "咽弓之間由深溝隔開形成咽裂（pharyngeal clefts），而水晶體基板（lens placode）與聽基板（otic placode）最早僅於第 5 週（C 圖）才出現"
+        },
+        {
+          "key": "C",
+          "text": "咽弓主要僅參與頸部形成而與顏面發育無關，且在第 28 天（B 圖）即可清楚見到肢芽（limb bud）與心包膜腫大（pericardial swelling）"
+        },
+        {
+          "key": "D",
+          "text": "第 25 天（A 圖）之胚胎已出現臍帶（umbilical cord）與咽裂（pharyngeal clefts），並完全取代卵黃管（vitelline duct）與連接柄（connecting stalk）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：根據第 7 頁文字與發育圖譜，咽弓（pharyngeal arches）出現於胚胎第 4 週與第 5 週；在標示為 25 days 的 A 圖（屬於第 4 週）中，已可清楚看到第 1 與第 2 咽弓（1st and 2nd pharyngeal arches）以及頭端的顱神經孔（cranial neuropore）與尾端的尾神經孔（caudal neuropore）。\n\n【逐項誤選項排除】：\n- B 錯誤：由 28 days 的 B 圖即可觀察到聽基板（otic placode）與水晶體基板（lens placode），並非等到第 5 週（C 圖）才出現。\n- C 錯誤：咽弓除了參與頸部形成外，在顏面發育（face formation）中也扮演重要角色；此外，肢芽（limb bud）與心包膜腫大（pericardial swelling）係標示於第 5 週的 C 圖，第 28 天的 B 圖標示的是心臟隆起（heart bulge）與臍帶（umbilical cord）。\n- D 錯誤：在 25 days 的 A 圖中仍可見到卵黃管（vitelline duct）與連接柄（connecting stalk），而臍帶（umbilical cord）標示於 28 days 的 B 圖，咽裂（pharyngeal clefts）則標示於第 5 週的 C 圖。\n\n出處：Page 7",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-10T05:09:11.624Z"
+    },
+    {
+      "id": "q-ai-20261212-344022",
+      "question": "根據咽囊（pharyngeal pouches）發育與前腸頭端解剖關係圖譜（Page 8），關於咽囊及其鄰近胚胎構造的敘述，下列何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "咽囊沿前腸頭端側壁發育，且甲狀腺原基位於喉口（laryngeal opening）正下方"
+        },
+        {
+          "key": "B",
+          "text": "咽囊由內胚層襯裡並穿入周圍間葉組織，但不會與外部咽裂形成開放性相通"
+        },
+        {
+          "key": "C",
+          "text": "咽囊由外胚層向內凹陷形成，並於發育過程中與對側氣管肺芽直接相通"
+        },
+        {
+          "key": "D",
+          "text": "咽囊穿透間葉組織後會與外部咽裂融合破裂，使動脈與神經可直接暴露於咽腔"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 8 投影片內容與圖示，咽囊（pharyngeal pouches）沿著咽部（前腸頭端，the cranial part of the foregut）的側壁出現，向周圍間葉組織（mesenchyme）穿入，但並不會與外部的咽裂（external clefts）形成開放相通的通道（do not establish an open communication with the external clefts）。從右側橫切圖可見，咽囊內側由內胚層（endoderm，黃色標示）襯裡，外側咽裂則由外胚層（ectoderm，藍色標示）覆蓋，兩者之間仍受組織分隔。\n\n【逐項誤選項排除】\n- A：左側矢狀圖明確標示甲狀腺原基（thyroid primordium）位於盲孔下方（under foramen cecum），而非位於喉口（laryngeal opening）下方；位於喉口下方的是氣管與肺芽（trachea and lung bud）。\n- C：咽囊源自咽部側壁（前腸頭端）並由內胚層（endoderm）襯裡，外胚層（ectoderm）則覆蓋於外部表面與咽裂（pharyngeal cleft），兩者位置不可混淆。\n- D：圖中各咽弓（pharyngeal arches）的核心為間葉組織，內部包含動脈（artery）、神經（nerve）與軟骨（cartilage），而非由咽囊直接穿通形成開放性管腔連通體外。\n\n【教材出處頁碼】\n出處：Page 8",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:13:54.678Z"
+    },
+    {
+      "id": "q-ai-20261212-b5b570",
+      "question": "一名新生兒因特定咽弓的肌肉前驅細胞發育異常，導致顏面表情肌無力。依據咽弓組織來源與神經支配的發育原則，下列關於該肌群起源與神經支配的敘述，何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "顏面肌肉源自遷移進入咽弓的神經脊細胞，並受咽弓內動脈成分誘導而分化"
+        },
+        {
+          "key": "B",
+          "text": "顏面肌肉由咽弓最外側的表面外胚層向內增生形成，與核心間葉組織無關"
+        },
+        {
+          "key": "C",
+          "text": "顏面肌肉源自咽弓的中胚層核心，且肌肉細胞遷移時會攜帶其專屬腦神經一同移動"
+        },
+        {
+          "key": "D",
+          "text": "顏面肌肉由內胚層上皮分化而成，且在遷移完成後才重新獲得局部腦神經的支配"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 9 投影片所述，咽弓（pharyngeal arches）的結構由外至內依序為表面外胚層（surface ectoderm）、核心間葉組織（mesenchymal tissue / mesoderm）與內側內胚層上皮（endodermal epithelium）。其中，中胚層（mesoderm）發育為頭頸部肌肉（musculature of the face and neck）；每個咽弓皆有其專屬的肌肉成分與對應的腦神經（cranial nerve），且當肌肉細胞遷移（migrate）至最終位置時，會攜帶其原本所屬咽弓的神經成分一同移動。\n\n【逐項誤選項排除】\n- A：神經脊細胞（neural crest cells）遷移進入咽弓後，主要參與形成顏面部的骨骼成分（skeletal components of the face），而非頭頸部肌肉組織。\n- B：表面外胚層（surface ectoderm）構成咽弓的最外層覆蓋，並非形成顏面肌肉的核心組織；顏面與頸部肌肉係由中胚層（mesoderm）衍生。\n- D：咽弓肌肉細胞在遷移過程中會攜帶其原本所屬的腦神經成分一同移動，而非遷移至目標位置後才由當地鄰近的內胚層上皮誘導產生新的腦神經支配。\n\n【教材出處頁碼】\n出處：Page 9",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:13:54.678Z"
+    },
+    {
+      "id": "q-ai-20261212-e25151",
+      "question": "檢視咽弓血管發育示意圖（Page 10），若追蹤第 1 至第 4 咽弓動脈（pharyngeal arch arteries）在早期胚胎的正常血液供應路徑，下列關於其起點與走向的敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "由原始心臟的動脈幹發出，繞過原始咽部後進入背大動脈"
+        },
+        {
+          "key": "B",
+          "text": "由背大動脈發出，穿過食道腹側後匯入原始心臟的動脈幹"
+        },
+        {
+          "key": "C",
+          "text": "由呼吸芽的血管叢發出，繞過第 1 咽膜後終止於甲狀腺憩室"
+        },
+        {
+          "key": "D",
+          "text": "由第 1 咽膜內的間葉組織發出，經咽囊內側後進入食道壁血管網"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 10 投影片文字與左上角矢狀血管發育圖示，供應咽弓的動脈血源自原始心臟（primordial heart）的動脈幹（truncus arteriosus），該動脈幹為心臟發出的共同動脈主幹；咽弓動脈（pharyngeal arch arteries）由此發出後，會繞過原始咽部（primordial pharynx）行進，最終匯入背大動脈（dorsal aorta）。\n\n【逐項誤選項排除】\n- B：血流方向恰好相反；咽弓動脈係由原始心臟的動脈幹（truncus arteriosus）發出並進入背大動脈（dorsal aorta），而非由背大動脈發出再流回動脈幹。\n- C：甲狀腺憩室（thyroid diverticulum）為甲狀腺原基，呼吸芽（respiratory bud）則位於咽部腹側下方；咽弓動脈並非由呼吸芽發出，亦非終止於咽膜或甲狀腺原基。\n- D：根據左下角切面圖（section B），各咽弓內部包含軟骨、神經、肌肉與動脈，第 1 咽膜（1st pharyngeal membrane）位於第 1 咽囊與外部咽裂交界處，並非動脈的起點；且咽弓動脈最終匯入背大動脈，而非食道壁微血管網。\n\n【教材出處頁碼】\n出處：Page 10",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:13:54.678Z"
+    },
+    {
+      "id": "q-ai-20261212-c08b68",
+      "question": "比較胚胎第 24 天、第 30 天、第 35 天及第 42 天顏面發育圖譜，關於原口（stomodeum）周圍構造與時間序列的敘述，下列何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "約第 24 天時鼻基板已明顯形成，而口咽膜則遲至第 35 天左右才開啟"
+        },
+        {
+          "key": "B",
+          "text": "第 42 天胚胎於原口周圍形成 3 個間葉隆起，其中上頜隆起位於原口尾側"
+        },
+        {
+          "key": "C",
+          "text": "額鼻隆起源自第 1 咽弓的背側部，並於第 30 天時位於心臟隆起的尾側"
+        },
+        {
+          "key": "D",
+          "text": "口咽膜約於第 26 天開啟，且第 42 天原口周圍具有 1 個額鼻隆起與成對的上下頜隆起"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 11 投影片文字與三階段發育圖譜，第 4 週結束時顏面中央由原口（stomodeum）形成，周圍由第一對咽弓包圍；至第 42 天胚胎時，原口周圍共有 5 個間葉隆起（mesenchymal prominences），分別為：位於原口頭側（cranial）的 1 個額鼻隆起（frontonasal prominence）、位於原口兩側（lateral）的 2 個上頜隆起（maxillary prominences，源自第 1 咽弓背側部），以及位於原口尾側（caudal）的 2 個下頜隆起（mandibular prominences，源自第 1 咽弓）。此外，約 24 天圖示標明口咽膜（oropharyngeal membrane）約於第 26 天開啟，而約 30 天圖示則顯示鼻基板（nasal placode）出現於額鼻隆起上。\n\n【逐項誤選項排除】\n- A：口咽膜（oropharyngeal membrane）於圖示中明確標註約在第 26 天開啟（opens around day 26），而非遲至第 35 天才開啟；且第 35 天圖示主要顯示咽裂（pharyngeal clefts）、肢芽（limb bud）與心包腫大（pericardial swelling）。\n- B：第 42 天胚胎共有 5 個而非 3 個間葉隆起；且上頜隆起（2 個）位於原口兩側（lateral），並非尾側，下頜隆起（2 個）才位於原口尾側（caudal）。\n- C：額鼻隆起位於原口頭側（cranial），並非源自第 1 咽弓；源自第 1 咽弓的是兩側的上頜隆起（背側部）與尾側的下頜隆起。\n\n【教材出處頁碼】\n出處：Page 11",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:13:54.678Z"
+    },
+    {
+      "id": "q-ai-20261212-9b1681",
+      "question": "一名罹患第一咽弓發育異常的新生兒同時出現下頜骨發育不全、顴骨扁平與傳導性聽力障礙。根據第 1 咽弓骨骼與軟骨的發育命運（Pages 12–13），下列配對何者最符合教材內容？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "整個米克爾軟骨經軟骨內骨化直接形成下頜骨，其背側端則發育為砧骨與鐙骨"
+        },
+        {
+          "key": "B",
+          "text": "上頜突神經脊細胞經軟骨內骨化形成顴骨與部分顳骨，腹側端則形成莖突"
+        },
+        {
+          "key": "C",
+          "text": "上頜骨與下頜骨皆由神經脊間葉細胞經膜內骨化形成，而米克爾軟骨背側端保留為鎚骨與砧骨"
+        },
+        {
+          "key": "D",
+          "text": "下頜骨源自第 2 咽弓中胚層的膜內骨化，而米克爾軟骨於發育後期會全部消失不留任何構造"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 12 與 Page 13 投影片文字及彩色標記胎兒頭顱圖示，第 1 咽弓分為背側的上頜突（maxillary process）與腹側的下頜突（mandibular process）。下頜突內的米克爾軟骨（Meckel's cartilage）日後大多消失，僅其背側兩個小部分保留並發育為中耳的鎚骨（malleus）與砧骨（incus）。另一方面，上頜突的神經脊間葉細胞經膜內骨化（membranous ossification）形成前上頜骨（premaxillary）、上頜骨（maxillary）、顴骨（zygomatic bone）及部分顳骨（temporal bone）；下頜突的神經脊間葉細胞亦經膜內骨化形成下頜骨（mandible）。\n\n【逐項誤選項排除】\n- A：米克爾軟骨並非透過軟骨內骨化直接變成整個下頜骨；下頜骨係由下頜突的神經脊間葉細胞經膜內骨化（membranous ossification）形成，且鐙骨（stapes）在圖示中為藍色標記（源自第 2 咽弓／舌骨弓），而非源自米克爾軟骨。\n- B：前上頜骨、上頜骨、顴骨與部分顳骨是透過膜內骨化（membranous ossification）形成，而非軟骨內骨化；且莖突（styloid process）與莖突舌骨韌帶（stylohyoid ligament）在圖中為藍色標記（屬第 2 咽弓衍生物），並非第 1 咽弓產物。\n- D：米克爾軟骨並未不留任何構造；其背側兩個小部分保留形成鎚骨（malleus）與砧骨（incus）；此外，下頜骨為第 1 咽弓下頜突神經脊間葉細胞形成，而非源自第 2 咽弓（hyoid arch）中胚層。\n\n【教材出處頁碼】\n出處：Page 12, 13",
+      "tags": [
+        "Development of head and neck 王先逸",
+        "CV block",
+        "Embryology"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Head and Neck 2026",
+      "createdAt": "2026-12-12T18:13:54.678Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-001",
+      "question": "某胚胎學研究團隊欲比較不同溫度與母體營養介入對早期脊椎動物心臟發育動態之影響，同時需要標準化的形態分級作為跨實驗室比對基準。依據胚胎學分期方式之特性，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carnegie 階段主要依據基因表現譜建立，因此能完整呈現胚胎內部的分子與生物學過程"
+        },
+        {
+          "key": "B",
+          "text": "發育時鐘分期基於胚胎發育時間而能反映動態過程，但容易受到溫度與營養狀況等外部因素干擾"
+        },
+        {
+          "key": "C",
+          "text": "組織和器官分期能提供最全面的整體胚胎發育描述，特別適合取代 Carnegie 階段進行全胚胎跨物種統一比對"
+        },
+        {
+          "key": "D",
+          "text": "基因表達分期僅需傳統形態觀察設備即可完成，但無法揭示胚胎發育的分子調控機制"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 發育時鐘分期（developmental clock staging）以發育時間為基準，優點是能較佳反映發育的動態進程，但其核心限制正是容易受到溫度、營養狀況等外部環境因素影響而產生偏差。\n\n**各選項解析：**\n- **(A)** 錯誤。Carnegie 階段提供結構化的形態描述、利於統一與比較，但其缺點正是主要著重於形態特徵，可能無法完全描述胚胎內部的生物學過程。\n- **(B)** 正確。完全符合發育時鐘分期的優點（反映動態過程）與缺點（受溫度與營養狀況等外部因素影響）。\n- **(C)** 錯誤。組織和器官分期專注於特定組織或器官的發育，優點是適用於專門研究，但缺點正是無法提供全面的胚胎發育描述。\n- **(D)** 錯誤。基因表達分期的優點恰為能揭示基因與分子機制，而其缺點則是需要較為複雜的技術與設備。\n\n**出處：** Slide 2",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-002",
+      "question": "在人類早期胚胎發育中，心血管系統是最早開始運作的功能系統。關於原始心管（primitive heart tube）的起源、融合與早期功能建立，下列敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "成對的心內膜心管源自體壁中胚層（somatic mesoderm），並在胚胎第 5 週開始首次收縮跳動"
+        },
+        {
+          "key": "B",
+          "text": "隨著胚胎側摺（lateral folding），兩條心內膜心管融合成單一原始心管並發育為心肌層，心內膜則源自外胚層"
+        },
+        {
+          "key": "C",
+          "text": "心臟最初形成於脊索前板區之臟壁中胚層（splanchnic mesoderm），隨胚胎生長與摺疊移向腹側下方，約於第 22–23 天開始跳動"
+        },
+        {
+          "key": "D",
+          "text": "原始心管在第 4 週才開始與胚外血管連接，血液循環須待第 5 週心室中隔開始形成後才啟動"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 人類心臟最初形成於脊索前板區（prechordal plate region）的心原區（cardiogenic region）之臟壁中胚層（splanchnic mesoderm）；隨著胚胎生長與摺疊，心臟被帶往腹側下方進入解剖位置，並於第 22–23 天（第 3 週）開始跳動，成為體內最早具功能的系統。\n\n**各選項解析：**\n- **(A)** 錯誤。心臟起源於臟壁中胚層（splanchnic mesoderm）而非體壁中胚層，且人類心臟於第 22–23 天（第 3 週）即開始跳動，並非第 5 週。\n- **(B)** 錯誤。側摺後融合的原始心管發育為心內膜（endocardium），而心肌層（myocardium）與心外膜（epicardium）則由包圍原始心管的中胚層發育而來，與外胚層無關。\n- **(C)** 正確。精確描述心臟的起源胚層、摺疊後的解剖移位方向與第 22–23 天開始跳動的時程。\n- **(D)** 錯誤。心血管系統在第 3 週末即建立血液循環以滿足快速生長胚胎的養分需求，早於第 5 週的心腔分隔。\n\n**出處：** Slide 4, Slide 12, Slide 13, Slide 16",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-003",
+      "question": "研究人員回顧近年心肌梗塞後心臟再生（cardiac repair）的重大實驗與文獻爭議（包含 Gabisonia 等人 2019 年於《Nature》發表的豬隻研究，以及 Piero Anversa 團隊研究撤稿事件）。關於大型動物心肌再生的機制與研究進展，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "魚類與蠑螈的心臟再生主要依賴骨髓來源的 Lin⁻ c-kit⁺ 幹細胞遷移至壞死區並直接分化為成熟心肌細胞"
+        },
+        {
+          "key": "B",
+          "text": "NHLBI 於 2018 年暫停 CONCERT-HF 臨床試驗的主因是該試驗本身爆發嚴重受試者急性死亡安全事件，而非上游基礎論文撤稿爭議"
+        },
+        {
+          "key": "C",
+          "text": "microRNA-199a 療法的核心機制是將外源性心臟原生細胞（progenitor cells）分化為心肌細胞，因而成功取代 CONCERT-HF 臨床試驗"
+        },
+        {
+          "key": "D",
+          "text": "在豬隻心肌梗塞模型中，透過腺相關病毒（AAV）載體輸送 microRNA-199a 可誘導既有心肌細胞自行去分化與增殖，於 1 個月後顯著恢復心臟功能，但也出現不受控的心臟修復"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 自然界中魚與蠑螈的新生心肌細胞並非來自原生細胞或幹細胞，而是由心肌細胞自行再生。Gabisonia 與 Mauro Giacca 團隊（《Nature》2019）在豬心肌梗塞後，以腺相關病毒載體輸送 microRNA-199a，誘導既有心肌細胞自行去分化（dedifferentiation）與增殖（proliferation），使豬心臟功能在 1 個月後幾乎完全恢復，惟該篇研究亦指出其刺激了不受控的心臟修復（uncontrolled cardiac repair）。\n\n**各選項解析：**\n- **(A)** 錯誤。魚類與蠑螈的心臟再生是由心肌細胞自行再生而非由幹細胞轉化；Lin⁻ c-kit⁺ 成人心臟幹細胞與骨髓細胞再生心肌之學說屬於 Piero Anversa 團隊引發 31 篇建議撤稿爭議之研究。\n- **(B)** 錯誤。NHLBI 聲明指出，DSMB 並未在試驗中發現受試者安全疑慮（did not have any participant safety concerns），暫停 CONCERT-HF 是因相關細胞治療基礎文獻遭到建議撤稿而對其科學基礎產生疑慮，基於審慎原則進行審查。\n- **(C)** 錯誤。Mauro Giacca 教授明確指出 microRNA 方法並非施打去分化外部細胞，而是誘導既有心肌細胞自行去分化與增殖。\n- **(D)** 正確。準確結合了 microRNA-199a 透過 AAV 載體誘導心肌細胞去分化增殖、1 個月功能恢復以及「uncontrolled cardiac repair」的關鍵發現。\n\n**出處：** Slide 6, Slide 7",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-004",
+      "question": "在胚胎第 3 週觀察卵黃囊壁（wall of yolk sac）與絨毛膜間質（chorionic mesenchyme）時，可見成群聚集的血管母細胞（angioblasts）形成血島（blood islands）。在血島演變為原始血管的過程中，其外圍與中央細胞的分化命運分別為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "外圍細胞形成原始血球（primitive blood cells），中央細胞扁平化形成血管內皮細胞（endothelial cells）"
+        },
+        {
+          "key": "B",
+          "text": "外圍細胞扁平化形成內皮細胞並圍出原始血管腔，中央細胞分化為原始血球"
+        },
+        {
+          "key": "C",
+          "text": "外圍細胞直接發育為血管平滑肌細胞，中央細胞則凋亡以空出管腔而不產生血球"
+        },
+        {
+          "key": "D",
+          "text": "血島僅在胚內主靜脈（cardinal veins）處形成，不會出現在卵黃囊或臍帶血管叢"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 來自臟壁中胚層、絨毛膜間質、卵黃囊與臍帶的間質細胞分化並聚集為血管母細胞（angioblasts），形成血島（blood islands）。隨著腔隙化進行，血島外層細胞扁平化成為內皮細胞（endothelial cells）並彼此融合形成原始血管管腔，內部細胞則分化為原始血球（primitive blood cells）。\n\n**各選項解析：**\n- **(A)** 錯誤。將內外層細胞的命運顛倒；內皮細胞由血島外圍細胞扁平化形成，原始血球位於中央管腔內。\n- **(B)** 正確。符合血島演變為原始血管（A → B → C 圖示）的細胞分化順序。\n- **(C)** 錯誤。血島兼具造血與形成早期血管內皮的雙重功能，中央細胞分化為原始血球而非僅靠凋亡清空。\n- **(D)** 錯誤。血島明確起源於卵黃囊（yolk sac）等胚外中胚層與間質結構，並與胚內主動脈及主靜脈的血管叢相連。\n\n**出處：** Slide 12, Slide 13",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-005",
+      "question": "一位研究人員在顯微鏡下檢視人類第 22 天尚未完成彎曲的單一原始心管（primitive heart tube），欲由頭側（動脈端，superior）往尾側（靜脈端，inferior）依序標記其五個主要膨大節段（sacculations）。下列排序何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Truncus arteriosus → Bulbus cordis → Primitive ventricle → Primitive atrium → Sinus venosus"
+        },
+        {
+          "key": "B",
+          "text": "Sinus venosus → Primitive atrium → Primitive ventricle → Bulbus cordis → Truncus arteriosus"
+        },
+        {
+          "key": "C",
+          "text": "Truncus arteriosus → Primitive ventricle → Bulbus cordis → Primitive atrium → Sinus venosus"
+        },
+        {
+          "key": "D",
+          "text": "Bulbus cordis → Truncus arteriosus → Primitive ventricle → Sinus venosus → Primitive atrium"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 原始心管最初為第一對主動脈弓（first aortic arches）向尾側的延續，融合後縱向伸長並由頭側至尾側（S → I，即動脈端至靜脈端）依序形成五個膨大節段：動脈幹（Truncus arteriosus）→ 心球（Bulbus cordis）→ 原始心室（Primitive ventricle）→ 原始心房（Primitive atrium）→ 靜脈竇（Sinus venosus）。\n\n**各選項解析：**\n- **(A)** 正確。完全符合第 22 天原始心管自頭側（動脈端）向尾側（靜脈端）之解剖排列。\n- **(B)** 錯誤。此為由尾側（靜脈端）往頭側（動脈端）的血流方向，與題幹所問之頭側往尾側（S → I）順序相反。\n- **(C)** 錯誤。將 Bulbus cordis 與 Primitive ventricle 的相對位置顛倒；Bulbus cordis 位於 Truncus arteriosus 下方與 Primitive ventricle 上方之間。\n- **(D)** 錯誤。Truncus arteriosus 位於最頭側（直接連接第一主動脈弓），且 Sinus venosus 位於最尾側（Primitive atrium 下方）。\n\n**出處：** Slide 14, Slide 15, Slide 16",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-006",
+      "question": "在胚胎第 26 天時，單一管路扭曲的心臟已出現初步的區域分塊並持續推動血液流動。若追蹤一顆紅血球從靜脈竇（sinus venosus）進入心臟直到離開主動脈囊（aortic sac），其流經心腔與流出道的正確順序為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "靜脈竇 → 心房原基 → 將來的右心室 → 將來的左心室 → 心球 → 動脈幹 → 主動脈囊"
+        },
+        {
+          "key": "B",
+          "text": "靜脈竇 → 心房原基 → 將來的左心室 → 將來的右心室 → 心球 → 動脈幹 → 主動脈囊"
+        },
+        {
+          "key": "C",
+          "text": "靜脈竇 → 心房原基 → 心球 → 將來的左心室 → 將來的右心室 → 動脈幹 → 主動脈囊"
+        },
+        {
+          "key": "D",
+          "text": "靜脈竇 → 心房原基 → 將來的左心室 → 動脈幹 → 心球 → 將來的右心室 → 主動脈囊"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 第 26 天胚胎心臟尚未完成分隔，仍為串聯式單管流路。原始心室發育為未來的左心室，而心球近端發育為未來的右心室，因此血液依序流經：靜脈竇（Sinus venosus）→ 心房原基（Primitive atrium）→ 將來的左心室（Future left ventricle）→ 將來的右心室（Future right ventricle）→ 心球（Conus cordis）→ 動脈幹（Truncus arteriosus）→ 主動脈囊（Aortic sac）。\n\n**各選項解析：**\n- **(A)** 錯誤。這是典型考試陷阱：在胚胎第 26 天單管串聯流路中，血液會先經過「將來的左心室」，才進入「將來的右心室」，而非先右後左。\n- **(B)** 正確。與教材第 23 頁紅字標註的第 26 天胚胎心臟血流順序完全一致。\n- **(C)** 錯誤。心球（Conus cordis）屬於流出道結構，位於心室之後、動脈幹之前，不可能位於心房與心室之間。\n- **(D)** 錯誤。動脈幹（Truncus arteriosus）位於心球（Conus cordis）之後、緊接主動脈囊，順序錯亂。\n\n**出處：** Slide 23",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-007",
+      "question": "在胚胎第 4 週至第 5 週初期的心臟中隔發育中，共同房室管（common atrioventricular canal）會被分隔為左、右房室管，同時協同關閉心房原孔（ostium primum）。下列哪一項結構的正常發育與融合對此二過程皆最為關鍵？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "背側與腹側心內膜墊（dorsal and ventral endocardial cushions）"
+        },
+        {
+          "key": "B",
+          "text": "動脈幹嵴與心球嵴（truncal ridges and bulbar ridges）"
+        },
+        {
+          "key": "C",
+          "text": "心房第二中隔（septum secundum）與靜脈竇瓣（valve of sinus venosus）"
+        },
+        {
+          "key": "D",
+          "text": "心室底部肌性嵴（primordial muscular ridge）與心肉柱（trabeculae carneae）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 第 4 週至第 5 週初期，房室管背側與腹側壁細胞增生突起，形成背側與腹側心內膜墊（dorsal and ventral endocardial cushions）。兩者相向生長並融合，將共同房室管分隔為左、右房室管；同時心內膜墊的生長亦負責封閉第一中隔（septum primum）與心內膜墊之間的原孔（ostium primum）。\n\n**各選項解析：**\n- **(A)** 正確。心內膜墊同時主導左、右房室管的分隔以及原孔（ostium primum）的關閉。\n- **(B)** 錯誤。動脈幹嵴與心球嵴位於流出道（bulbus cordis 與 truncus arteriosus），負責螺旋融合形成主動脈肺動脈中隔，不分隔房室管。\n- **(C)** 錯誤。第二中隔位於第一中隔右側並形成卵圓孔，出現於原孔縮小及第二孔形成之後，不負責分隔共同房室管。\n- **(D)** 錯誤。心室底部肌性嵴參與形成肌性心室中隔，心肉柱為心室內壁肌性小樑結構，均不負責分隔房室管或關閉原孔。\n\n**出處：** Slide 17, Slide 18, Slide 19",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-008",
+      "question": "一位研究人員檢視第 5 至第 6 週人類胚胎心房中隔（atrial septation）之冠狀切面標本，欲辨認兩膈（septa）與兩孔（foramina）及卵圓孔（foramen ovale）的相對解剖位置與出現順序。下列描述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "原孔（foramen primum）完全閉合並消失後，第二中隔（septum secundum）才在第一中隔（septum primum）的左側長出"
+        },
+        {
+          "key": "B",
+          "text": "第二中隔（septum secundum）會向下與融合的心內膜墊完全癒合，使胎兒時期左右心房之間完全不互通"
+        },
+        {
+          "key": "C",
+          "text": "卵圓孔（foramen ovale）是由第一中隔（septum primum）上方穿孔所形成，而第二孔（foramen secundum）則是第二中隔（septum secundum）中央的開口"
+        },
+        {
+          "key": "D",
+          "text": "第一中隔自共同心房頂部向心內膜墊生長；當原孔逐漸縮小時，第一中隔上方出現第二孔（foramen secundum），隨後第二中隔於第一中隔右側發育並形成卵圓孔"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 第 4 週末起，新月形的原膈（septum primum）自共同心房頂部向心內膜墊生長，其下方空隙為原孔（foramen/ostium primum）。隨著原孔逐漸縮小並由心內膜墊生長而關閉前，第一中隔上方出現次孔（foramen/ostium secundum）維持血流通道。第 5 週時，次膈（septum secundum）在第一中隔的**右側**發育，中央留下開口即為卵圓孔（foramen ovale），與次孔形成交錯通路。\n\n**各選項解析：**\n- **(A)** 錯誤。第二中隔發育於第一中隔的**右側**（right of the septum primum），而非左側；且第二孔在原孔縮小時即已形成以維持右向左分流。\n- **(B)** 錯誤。胎兒時期心房中隔必須透過卵圓孔與第二孔保持開放（直到第 37–38 週出生後因壓力差關閉留下卵圓窩 fossa ovalis），第二中隔不會與心內膜墊完全密合。\n- **(C)** 錯誤。將兩孔歸屬顛倒：原孔與第二孔皆屬於第一中隔（septum primum）上的開口，而卵圓孔（foramen ovale）則屬於第二中隔（septum secundum）上的開口。\n- **(D)** 正確。完整且精確呈現第一中隔、原孔、第二孔、第二中隔（位於第一中隔右側）及卵圓孔的時序與空間位置。\n\n**出處：** Slide 4, Slide 17, Slide 19, Slide 20, Slide 21",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-009",
+      "question": "在胚胎第 5 至第 6 週心臟腹面切面圖中，除了心房分隔外，亦可觀察到心室分隔與心房靜脈入口的解剖配置。下列關於此時期結構對應之敘述，何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "四條肺靜脈（four pulmonary veins）的入口位於右心房內側，緊鄰靜脈竇瓣（valve of the sinus venosus）"
+        },
+        {
+          "key": "B",
+          "text": "心室中隔完全由心室底部的肌性中隔（muscular interventricular septum）單獨構成，不含膜部結構"
+        },
+        {
+          "key": "C",
+          "text": "隨著左、右心室向外擴張生長，兩者的內側壁（medial walls）融合形成肌性心室中隔，其上方另由膜性心室中隔（membranous interventricular septum）構成完整分隔"
+        },
+        {
+          "key": "D",
+          "text": "第 6 週心室內壁呈現完全平滑的內膜表面，心肉柱（trabeculae carneae）須至出生後壓力變化才開始形成"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 第 5–6 週時，心室底部存在原始肌性嵴；隨著左、右心室持續生長，其內側（中線）壁融合形成肌性心室中隔（muscular interventricular septum），並與上方的膜性心室中隔（membranous interventricular septum）共同構成心室中隔。同時，第 6 週心室內壁已可見明顯的肌性小樑——心肉柱（trabeculae carneae）。\n\n**各選項解析：**\n- **(A)** 錯誤。由第 20 頁切面圖可見，靜脈竇瓣位於右心房（septum secundum 右側），而四條肺靜脈的入口位於左心房（foramen secundum 左側）。\n- **(B)** 錯誤。第 21 頁切面圖以紅線特別標註心室中隔由上方的「Membranous interventricular septum」與下方的「Muscular interventricular septum」兩部分組成。\n- **(C)** 正確。準確說明肌性心室中隔的形成機制（左右心室內側壁隨生長融合）以及膜性心室中隔的存在。\n- **(D)** 錯誤。第 21 頁第 6 週切面圖已清楚標示心室內壁的小樑／心肉柱（trabeculae carneae），並非出生後才出現。\n\n**出處：** Slide 20, Slide 21",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-010",
+      "question": "在胚胎第 5 週初期，心臟流出道（outflow tract）由近端至遠端連續發育出兩組嵴狀突起，並沿著流出道進行螺旋式融合。若觀察心球動脈幹（conotruncus）由遠端（層面 1）往近端（層面 3）的三個橫切面，下列關於其分隔機制的敘述何者正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "心球嵴（bulbar ridges）與動脈幹嵴（truncal ridges）在三個橫切面維持完全相同的水平方向融合，形成筆直的主動脈肺動脈中隔"
+        },
+        {
+          "key": "B",
+          "text": "心球嵴與動脈幹嵴連續延伸並呈現螺旋式上升融合，形成主動脈肺動脈中隔（aorticopulmonary septum），將原始流出道分隔為主動脈與肺動脈幹"
+        },
+        {
+          "key": "C",
+          "text": "動脈幹嵴位於近端心室出口處，而心球嵴位於最遠端主動脈弓分支處，兩者各自獨立形成瓣膜而不融合"
+        },
+        {
+          "key": "D",
+          "text": "主動脈肺動脈中隔係由背側與腹側房室心內膜墊向上延伸至主動脈囊所單獨形成"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 第 5 週起，構成流出道的心球（bulbus cordis）與動脈幹（truncus arteriosus）內部分別發育出連續的心球嵴（bulbar ridges）與動脈幹嵴（truncal ridges）。從第 24 頁三個連續橫切面（1、2、3）可見，嵴突方向由水平轉為垂直再轉回水平，呈「螺旋式上升」融合為主動脈肺動脈中隔（aorticopulmonary septum），藉此將單一流出道分隔為主動脈（aorta）與肺動脈幹（pulmonary trunk）。\n\n**各選項解析：**\n- **(A)** 錯誤。橫切面 1、2、3 明確顯示嵴突方向發生螺旋旋轉（水平 → 垂直 → 水平），形成螺旋狀中隔而非筆直中隔。\n- **(B)** 正確。精確描述心球嵴與動脈幹嵴連續螺旋融合形成主動脈肺動脈中隔並分隔兩大動脈的過程。\n- **(C)** 錯誤。位置敘述相反：動脈幹嵴（truncal ridges）位於較遠端的動脈幹，心球嵴（bulbar ridges）位於較近端的心球，且兩者連續並融合。\n- **(D)** 錯誤。背側與腹側房室心內膜墊負責分隔房室管與關閉原孔，流出道的螺旋分隔主要由動脈幹嵴與心球嵴融合完成。\n\n**出處：** Slide 22, Slide 23, Slide 24",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-011",
+      "question": "某動物胚胎實驗在第 5 週時，選擇性阻斷神經管（neural tube）下方一群特定細胞沿著主動脈弓動脈（第 3、4、6 對主動脈弓）向心臟區域遷移。此操作最直接會破壞下列哪一個心臟發育構造的正常形成？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "卵黃囊血島與原始內皮心管融合"
+        },
+        {
+          "key": "B",
+          "text": "心房第二中隔（septum secundum）與卵圓孔形成"
+        },
+        {
+          "key": "C",
+          "text": "心球動脈幹（conotruncus）之流出道分隔與主動脈肺動脈中隔形成"
+        },
+        {
+          "key": "D",
+          "text": "心室底部肌性中隔與心肉柱（trabeculae carneae）增生"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 第 5 週時，位於神經管下方的心臟神經脊細胞（cardiac neural crest cells）會開始遷移，經由發育中的主動脈弓動脈（圖示標註第 3、4、6 弓）進入心球動脈幹（conotruncus），直接參與流出道（outflow tract）與主動脈肺動脈中隔的分隔，將其劃分為發育中的主動脈與肺動脈幹。\n\n**各選項解析：**\n- **(A)** 錯誤。血島與成對心內膜心管融合發生於第 3 週，源自中胚層與血管母細胞，早於第 5 週神經脊遷移。\n- **(B)** 錯誤。第二中隔發育源自心房壁本身向右側生長，非心臟神經脊細胞經主動脈弓遷移進入的主要標的。\n- **(C)** 正確。阻斷心臟神經脊遷移至心球動脈幹，最直接影響流出道（主動脈與肺動脈幹）之分隔。\n- **(D)** 錯誤。肌性心室中隔與心肉柱源自心室心肌壁之擴張與融合，不依賴心臟神經脊經主動脈弓遷移進入心球動脈幹。\n\n**出處：** Slide 24",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-012",
+      "question": "在早期胚胎誘導臟壁中胚層分化為心原中胚層（cardiogenic mesoderm）並將雙側心管導向中線融合的分子調控中，不同胚層分泌的訊號扮演相反或互補角色。下列敘述何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "外胚層訊號促進心原中胚層形成，而內胚層分泌的 BMP2 與 FGF8 則抑制心肌分化"
+        },
+        {
+          "key": "B",
+          "text": "在囊胚期（blastula）需要 BMP 與 Wnt 拮抗劑共同啟動分化，而原腸胚期（gastrula）則改由 BMP 拮抗劑主導"
+        },
+        {
+          "key": "C",
+          "text": "外胚層訊號抑制心原中胚層形成；內胚層來源的 BMP2、FGF8、Shh/Ihh 與 Crescent 促進臟壁中胚層形成心原中胚層，並由內胚層因子與中胚層 mil 基因共同引導心管移向中線"
+        },
+        {
+          "key": "D",
+          "text": "心管向中線遷移融合僅需外胚層分泌之 Wnt 訊號活化，無須內胚層因子或中胚層基因參與"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 分子調控圖示明確指出：外胚層訊號（ectodermal signals）會**抑制**心原中胚層形成；相反地，內胚層衍生的訊號（**BMP2、FGF8、Shh/Ihh 與 Crescent**）會**促進**臟壁中胚層內形成心原中胚層。此外，內胚層因子搭配中胚層的 **`mil` 基因**共同引導兩側心管移向中線融合。\n\n**各選項解析：**\n- **(A)** 錯誤。外胚層與內胚層的調控方向完全寫反：外胚層為抑制，內胚層（BMP2、FGF8、Shh/Ihh、Crescent）為促進。\n- **(B)** 錯誤。時期與拮抗劑對應顛倒：囊胚期（blastula stage）為 Nodal、FGF8、**BMP-antagonists**；原腸胚期（gastrula stage）才轉為 BMP、FGF、**Wnt-antagonists**。\n- **(C)** 正確。完整且精確呈現外胚層抑制、內胚層促進因子群，以及內胚層因子與中胚層 `mil` 基因導引心管至中線的機制。\n- **(D)** 錯誤。原腸胚期為 Wnt-antagonists 作用，且心管移向中線明確需要內胚層因子與中胚層 `mil` 基因，而非外胚層 Wnt 活化。\n\n**出處：** Slide 25",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-013",
+      "question": "心臟左右不對稱性（left/right asymmetry）最初在原腸胚期（gastrula stage）的 Hensen's node 建立。若一項基因編輯實驗將胚胎**右側**的 `cSNR` 基因剔除，預期在右側最直接會觀察到哪一個轉錄因子的抑制解除？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pitx2"
+        },
+        {
+          "key": "B",
+          "text": "Tbx5"
+        },
+        {
+          "key": "C",
+          "text": "Hand1"
+        },
+        {
+          "key": "D",
+          "text": "COUP TF-II"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 在原腸胚期 Hensen's node 建立左右不對稱性時，左側表現 `Shh`、`CFC`、`Nodal`、`Lefty`、`BMP2`、`Nkx2.5`、`Nkx2.3` 與 **`Pitx2`**；右側則表現 `BMP4`、`FGF8`、`BMP2`、`Nkx2.5` 以及 **`cSNR`**，其中 `cSNR` 的關鍵功能正是**抑制右側的 `Pitx2`**（cSNR inhibits Pitx2）。因此剔除右側 `cSNR` 會直接解除對 `Pitx2` 的抑制。\n\n**各選項解析：**\n- **(A)** 正確。Slide 25 明確標註右側訊息路徑為 `cSNR (inhibits Pitx2)`，而左側表現 `Pitx2`。\n- **(B)** 錯誤。`Tbx5` 參與心管彎曲形態發生（looping morphogenesis，與 `BMP4` 共同調控）及心房／心室發育，並非右側 `cSNR` 直接抑制的標誌基因。\n- **(C)** 錯誤。`Hand1` 標示於心室發育階段（與 `Tbx20`、`Tbx2`、`Nkx2.5`、`Tbx5`、`Bmp10`、`Irx4` 並列），並非 Hensen's node 左右軸中受 `cSNR` 抑制的分子。\n- **(D)** 錯誤。`COUP TF-II` 標示於心房發育因子群（與 `Tbx5`、`Gata4`、`Nkx2.5` 並列），與 Hensen's node 的 `cSNR` 抑制路徑無直接對應。\n\n**出處：** Slide 25",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-014",
+      "question": "某基因剔除小鼠模型出現嚴重的房室心內膜墊（endocardial cushions）發育不全以及二尖瓣與三尖瓣（mitral and tricuspid valves）畸形，組織學顯示內皮上皮細胞無法正常轉化為間質細胞（EMT 失敗）。此表型最符合下列哪一組分子訊號通路受損？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "BMP（啟動上皮 EMT）與 TGFβ（協助形成心內膜墊及二尖瓣、三尖瓣）"
+        },
+        {
+          "key": "B",
+          "text": "Tbx5 與 BMP4（單獨調控心管彎曲形態發生）"
+        },
+        {
+          "key": "C",
+          "text": "Nodal、Lefty 與 CFC（Hensen's node 左側軸向訊號）"
+        },
+        {
+          "key": "D",
+          "text": "Foxc1/c2、Tbx1 與 Fgf10（流出道分隔調控因子）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** Slide 25 中特別以紅圈標出核心重點：**`BMP` 啟動上皮-間質轉化（epithelial EMT）**，而 **`TGFβ` 協助形成心內膜墊（endocardial cushions）以及二尖瓣與三尖瓣（mitral and tricuspid valves）**。兩者缺損會直接導致 EMT 失敗與房室瓣膜及心內膜墊發育異常。\n\n**各選項解析：**\n- **(A)** 正確。直接對應教材中以紅圈強調的心內膜墊與房室瓣（二尖瓣、三尖瓣）發育分子機制。\n- **(B)** 錯誤。`Tbx5` 與 `BMP4` 在圖中標示為調控心管彎曲形態發生（looping morphogenesis）的關鍵組合，而非專司房室管 EMT 與二尖瓣／三尖瓣形成。\n- **(C)** 錯誤。`Nodal`、`Lefty` 與 `CFC` 為原腸胚期左側軸向不對稱性訊號。\n- **(D)** 錯誤。`Foxc1/c2`、`Tbx1`、`Fgf10`（搭配 `BMP2`、`Shh`、`Nkx2.5`、`Pitx2`、`Fgf8`）標示於心臟流出道（outflow tract）發育階段，與房室瓣膜 EMT 路徑不同。\n\n**出處：** Slide 25",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
+    },
+    {
+      "id": "q-20261213-cv-emb-015",
+      "question": "轉錄因子 `Nkx2.5` 貫穿心臟發育的多個關鍵時期（包含左右不對稱建立、心房、心室與流出道發育）。依據分子調控機制的特異性需求，若 `Nkx2.5` 功能缺失，下列哪一個心臟腔室的發育會受到最特別且具專一性的阻礙？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "右心房（Right atrium）與靜脈竇角"
+        },
+        {
+          "key": "B",
+          "text": "卵黃囊血島（Yolk sac blood islands）"
+        },
+        {
+          "key": "C",
+          "text": "原始主動脈囊（Aortic sac）"
+        },
+        {
+          "key": "D",
+          "text": "左心室（Left ventricular chamber）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** Slide 25 以醒目紅字與紅圈多次強調：**`Nkx2.5` is specifically/particularly required for left ventricular (LV) chamber development**。在心室發育因子群（`Tbx20`、`Tbx2`、`Nkx2.5`、`Tbx5`、`Bmp10`、`Hand1`、`Irx4`）中，`Nkx2.5` 對左心室腔室發育具有關鍵且不可替代的專一需求。\n\n**各選項解析：**\n- **(A)** 錯誤。雖然 `Nkx2.5` 亦與 `Tbx5`、`Gata4`、`COUP TF-II` 共同參與心房發育，但教材明確強調其具「專一／特別需求（specifically/particularly required）」的腔室是左心室而非右心房。\n- **(B)** 錯誤。卵黃囊血島為早期胚外血管母細胞聚集結構，不屬於 `Nkx2.5` 專一調控之心臟腔室。\n- **(C)** 錯誤。流出道階段雖有 `Nkx2.5` 與 `BMP2`、`Shh`、`Foxc1/c2`、`Tbx1`、`Pitx2`、`Fgf8`、`Fgf10` 參與，但並非 `Nkx2.5` 最具腔室專一性需求的結構。\n- **(D)** 正確。直接對應 Slide 25 紅字標示「Nkx2.5 is specifically required for left ventricular chamber development !!!」以及心室標註「Nkx2.5 (particularly required for LV development)」。\n\n**出處：** Slide 25",
+      "tags": [
+        "Embryology",
+        "Cardiovascular Development"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Development of the cardiovascular system-2026 (M2D3-update)",
+      "createdAt": "2026-12-12T18:16:00.000Z"
     }
   ]
 }
