@@ -5,6 +5,7 @@
   const DEFAULT_CHUNK_BYTES = 5 * 1024 * 1024;
   const DEFAULT_MAX_CHUNK_BYTES = 8 * 1024 * 1024;
   const HIGH_SIMILARITY_THRESHOLD = 0.82;
+  const MAX_TAG_LENGTH = 40;
   let maxDirectChars = DEFAULT_MAX_DIRECT_CHARS;
 
   const state = {
@@ -37,6 +38,7 @@
   };
 
   const reviewSaveTimers = new Map();
+  const reviewSaveInFlight = new Map();
 
   function escapeHtml(value) {
     return String(value ?? '')
@@ -814,10 +816,7 @@
       btn.textContent = `+ ${tag}`;
       btn.addEventListener('click', () => {
         const input = document.getElementById('bulk-tags-input');
-        const current = input.value
-          .split(/[,，|、]/)
-          .map((t) => t.trim())
-          .filter(Boolean);
+        const current = parseClientTagsList(input.value);
         if (!current.includes(tag)) {
           current.push(tag);
           input.value = current.join(', ');
@@ -978,6 +977,13 @@
       return;
     }
 
+    const oversizedTags = parsedTargets.filter((t) => t.length > MAX_TAG_LENGTH);
+    if (oversizedTags.length > 0) {
+      previewEl.textContent = `標籤「${oversizedTags[0].slice(0, 20)}…」長度為 ${oversizedTags[0].length} 字元，超過上限（單一標籤最多 ${MAX_TAG_LENGTH} 字元），請縮短後再執行。`;
+      applyBtn.disabled = true;
+      return;
+    }
+
     const targetSummary = parsedTargets.map((t) => `「${t}」`).join('、');
     if (action === 'rename') {
       previewEl.textContent = `將更新 ${matchedCount} 題：把「${sourceTag}」改為 ${targetSummary}（若目標 Tag 已存在該題將自動去重合併）。`;
@@ -1134,11 +1140,7 @@
     const sourceType = containerEl.querySelector('.ed-source-type').value;
     const sourceLabel = containerEl.querySelector('.ed-source-label').value.trim();
     const explanation = containerEl.querySelector('.ed-explanation').value.trim();
-    const tags = containerEl
-      .querySelector('.ed-tags')
-      .value.split(/[,，|、]/)
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const tags = parseClientTagsList(containerEl.querySelector('.ed-tags').value);
 
     const options = [];
     const answer = [];
@@ -1269,27 +1271,68 @@
     clearBtn.disabled = state.reviewQueue.length === 0;
   }
 
-  function scheduleReviewItemSave(reviewId) {
-    const prev = reviewSaveTimers.get(reviewId);
-    if (prev) clearTimeout(prev);
-    const timer = setTimeout(async () => {
+  function persistReviewItemNow(reviewId) {
+    const prevTimer = reviewSaveTimers.get(reviewId);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
       reviewSaveTimers.delete(reviewId);
-      const item = state.reviewQueue.find((i) => i.reviewId === reviewId);
-      if (!item) return;
-      try {
+    }
+    const item = state.reviewQueue.find((i) => i.reviewId === reviewId);
+    if (!item) return Promise.resolve();
+
+    const previousInFlight = reviewSaveInFlight.get(reviewId) || Promise.resolve();
+    const run = previousInFlight
+      .catch(() => {})
+      .then(async () => {
+        const latest = state.reviewQueue.find((i) => i.reviewId === reviewId);
+        if (!latest) return;
         await apiFetch(`/api/review-queue/${encodeURIComponent(reviewId)}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            question: item.question,
-            tagConfirmed: item.tagConfirmed,
+            question: latest.question,
+            tagConfirmed: latest.tagConfirmed,
           }),
         });
-      } catch {
-        // Silent background save; user can still commit or retry.
+      });
+
+    const tracked = run.finally(() => {
+      if (reviewSaveInFlight.get(reviewId) === tracked) {
+        reviewSaveInFlight.delete(reviewId);
       }
+    });
+    reviewSaveInFlight.set(reviewId, tracked);
+    return tracked;
+  }
+
+  function scheduleReviewItemSave(reviewId) {
+    const prev = reviewSaveTimers.get(reviewId);
+    if (prev) clearTimeout(prev);
+    const timer = setTimeout(() => {
+      reviewSaveTimers.delete(reviewId);
+      persistReviewItemNow(reviewId).catch(() => {
+        // Silent background save; explicit flush before confirm/commit will retry or surface errors.
+      });
     }, 450);
     reviewSaveTimers.set(reviewId, timer);
+  }
+
+  async function flushReviewItemSaves(reviewIds = null) {
+    const targetIds = Array.isArray(reviewIds)
+      ? Array.from(new Set(reviewIds.filter(Boolean)))
+      : Array.from(new Set([...reviewSaveTimers.keys(), ...reviewSaveInFlight.keys()]));
+
+    const tasks = [];
+    for (const id of targetIds) {
+      if (reviewSaveTimers.has(id)) {
+        tasks.push(persistReviewItemNow(id));
+      } else if (reviewSaveInFlight.has(id)) {
+        tasks.push(reviewSaveInFlight.get(id));
+      }
+    }
+    if (tasks.length > 0) {
+      await Promise.all(tasks);
+    }
   }
 
   function populateReviewMaterialFilter() {
@@ -1445,16 +1488,21 @@
           showToast('此題尚未命名任何分類 Tag，請先於下方「標籤」欄位手動命名後再確認');
           return;
         }
-        entry.tagConfirmed = !entry.tagConfirmed;
+        const prevConfirmed = entry.tagConfirmed;
         try {
+          await flushReviewItemSaves([entry.reviewId]);
+          entry.tagConfirmed = !prevConfirmed;
           await apiFetch(`/api/review-queue/${encodeURIComponent(entry.reviewId)}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ tagConfirmed: entry.tagConfirmed }),
+            body: JSON.stringify({
+              question: entry.question,
+              tagConfirmed: entry.tagConfirmed,
+            }),
           });
           renderReviewQueue();
         } catch (err) {
-          entry.tagConfirmed = !entry.tagConfirmed;
+          entry.tagConfirmed = prevConfirmed;
           showToast(`更新確認狀態失敗：${err.message}`);
         }
       });
@@ -1492,6 +1540,11 @@
       });
 
       card.querySelector('.review-remove-btn').addEventListener('click', async () => {
+        const pendingTimer = reviewSaveTimers.get(entry.reviewId);
+        if (pendingTimer) {
+          clearTimeout(pendingTimer);
+          reviewSaveTimers.delete(entry.reviewId);
+        }
         try {
           await apiFetch(`/api/review-queue/${encodeURIComponent(entry.reviewId)}`, {
             method: 'DELETE',
@@ -2303,6 +2356,7 @@
       }
 
       try {
+        await flushReviewItemSaves(reviewIds);
         const res = await apiFetch('/api/review-queue/bulk-tags', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -2354,6 +2408,7 @@
       btn.disabled = true;
 
       try {
+        await flushReviewItemSaves(targetItems.map((i) => i.reviewId));
         let res;
         try {
           res = await apiFetch('/api/review-queue/commit', {
@@ -2439,6 +2494,15 @@
         if (action !== 'remove' && parsedTargets.length === 0) {
           showToast('請至少輸入 1 個目標 Tag');
           return;
+        }
+        if (action !== 'remove') {
+          const oversized = parsedTargets.find((t) => t.length > MAX_TAG_LENGTH);
+          if (oversized) {
+            const msg = `標籤「${oversized.slice(0, 20)}…」長度為 ${oversized.length} 字元，超過上限（單一標籤最多 ${MAX_TAG_LENGTH} 字元）`;
+            renderErrorBox(errBox, '目標 Tag 長度超過上限', msg);
+            showToast(msg);
+            return;
+          }
         }
 
         const actionConfirmText =

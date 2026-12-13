@@ -96,11 +96,11 @@ function validateQuestionItem(item: unknown, index: number): Question {
  * Skips individual malformed entries with warnings rather than taking down the entire site.
  */
 export async function loadQuestionBank(): Promise<QuestionBank> {
-  const url = `${import.meta.env.BASE_URL}data/questions.json?v=${Date.now()}`;
+  const url = `${import.meta.env.BASE_URL}data/questions.json`;
 
   let response: Response;
   try {
-    response = await fetch(url, { cache: 'no-store' });
+    response = await fetch(url, { cache: 'no-cache' });
   } catch (err) {
     throw new Error(
       `網路連線異常，無法讀取題庫檔案：${err instanceof Error ? err.message : String(err)}`

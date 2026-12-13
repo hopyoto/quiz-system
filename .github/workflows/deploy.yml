@@ -56,6 +56,50 @@ jobs:
             console.log(`Validated ${bank.questions.length} questions in web/dist/data/questions.json.`);
           '
 
+      - name: Verify web/dist has zero admin or secret leaks
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+
+            const targets = ["web/dist/index.html"];
+            const assetsDir = "web/dist/assets";
+            if (fs.existsSync(assetsDir)) {
+              for (const entry of fs.readdirSync(assetsDir, { withFileTypes: true })) {
+                if (entry.isFile() && /\.(?:js|mjs|css|html|json|txt)$/i.test(entry.name)) {
+                  targets.push(path.join(assetsDir, entry.name));
+                }
+              }
+            }
+
+            const forbiddenPatterns = [
+              { label: "local-admin", regex: /local-admin/i },
+              { label: "LOCAL_ADMIN_EXTRA_ORIGINS", regex: /LOCAL_ADMIN_EXTRA_ORIGINS/ },
+              { label: "agyClient", regex: /agyClient/ },
+              { label: ".state/", regex: /\.state\// },
+              { label: "AI_API_KEY", regex: /AI_API_KEY/ },
+              { label: "/home/", regex: /\/home\// },
+              { label: "127.0.0.1:3001", regex: /127\.0\.0\.1:3001/ },
+              { label: "VITE_ secret", regex: /VITE_[A-Z0-9_]*(?:KEY|SECRET|TOKEN)/i },
+            ];
+
+            const findings = [];
+            for (const filePath of targets) {
+              const content = fs.readFileSync(filePath, "utf8");
+              for (const { label, regex } of forbiddenPatterns) {
+                if (regex.test(content)) {
+                  findings.push(`${filePath}: matched forbidden pattern "${label}"`);
+                }
+              }
+            }
+
+            if (findings.length > 0) {
+              console.error("Zero-leak check failed:\n" + findings.join("\n"));
+              process.exit(1);
+            }
+            console.log(`Zero-leak check passed across ${targets.length} build artifact file(s).`);
+          '
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0 (Node 24)
         with:

@@ -7,6 +7,7 @@ import {
   CHUNK_UPLOAD_SWITCH_BYTES,
   DEFAULT_UPLOAD_CHUNK_BYTES,
   formatBytesAsMbLabel,
+  MAX_STRUCTURED_IMPORT_BYTES,
   MAX_UPLOAD_CHUNK_BYTES,
   MAX_UPLOAD_FILE_BYTES,
   MAX_UPLOAD_TOTAL_CHUNKS,
@@ -250,6 +251,10 @@ export async function initChunkedUpload({
   await cleanupOrphanTmpUploads(orphanMaxAgeMs);
 
   const normalizedPurpose = purpose === 'structured' ? 'structured' : 'document';
+  const effectiveMaxFileBytes =
+    normalizedPurpose === 'structured'
+      ? Math.min(maxFileBytes, MAX_STRUCTURED_IMPORT_BYTES)
+      : maxFileBytes;
   const { decodedName, ext } = sanitizeSafeExt(filename, normalizedPurpose);
 
   const parsedTotalChunks = Number(totalChunks);
@@ -284,9 +289,9 @@ export async function initChunkedUpload({
     if (!Number.isFinite(parsedTotalSize) || parsedTotalSize <= 0) {
       throw createHttpError('上傳檔案大小必須大於 0 bytes', 400, 'EMPTY_FILE');
     }
-    if (parsedTotalSize > maxFileBytes) {
+    if (parsedTotalSize > effectiveMaxFileBytes) {
       throw createHttpError(
-        `單檔大小超過 ${formatBytesAsMbLabel(maxFileBytes)} 上限，請壓縮或拆分檔案後再上傳`,
+        `單檔大小超過 ${formatBytesAsMbLabel(effectiveMaxFileBytes)} 上限，請壓縮或拆分檔案後再上傳`,
         413,
         'FILE_TOO_LARGE'
       );
@@ -328,8 +333,8 @@ export async function initChunkedUpload({
     uploadId,
     filename: decodedName,
     totalChunks: parsedTotalChunks,
-    maxFileBytes,
-    maxUploadMb: Math.round((maxFileBytes / (1024 * 1024)) * 10) / 10,
+    maxFileBytes: effectiveMaxFileBytes,
+    maxUploadMb: Math.round((effectiveMaxFileBytes / (1024 * 1024)) * 10) / 10,
     maxChunkBytes,
     recommendedChunkBytes: Math.min(DEFAULT_UPLOAD_CHUNK_BYTES, maxChunkBytes),
     switchThresholdBytes: CHUNK_UPLOAD_SWITCH_BYTES,
@@ -417,14 +422,19 @@ export async function writeUploadChunkStream({
       );
     }
 
+    const effectiveMaxFileBytes =
+      session.purpose === 'structured'
+        ? Math.min(maxFileBytes, MAX_STRUCTURED_IMPORT_BYTES)
+        : maxFileBytes;
+
     if (
       Number.isFinite(declaredChunkLength) &&
-      session.receivedBytes + declaredChunkLength > maxFileBytes
+      session.receivedBytes + declaredChunkLength > effectiveMaxFileBytes
     ) {
       await destroyUploadSession(uploadId);
       await drainRemainingRequestStreamBounded(reqStream);
       throw createHttpError(
-        `單檔累計大小超過 ${formatBytesAsMbLabel(maxFileBytes)} 上限，已中止並清除暫存`,
+        `單檔累計大小超過 ${formatBytesAsMbLabel(effectiveMaxFileBytes)} 上限，已中止並清除暫存`,
         413,
         'FILE_TOO_LARGE'
       );
@@ -456,13 +466,13 @@ export async function writeUploadChunkStream({
           );
         }
 
-        if (startOffset + chunkBytes > maxFileBytes) {
+        if (startOffset + chunkBytes > effectiveMaxFileBytes) {
           await fh.close().catch(() => {});
           fh = null;
           await destroyUploadSession(uploadId);
           await drainRemainingRequestStreamBounded(reqStream);
           throw createHttpError(
-            `單檔實際累計大小超過 ${formatBytesAsMbLabel(maxFileBytes)} 上限，已立即中止並清除暫存`,
+            `單檔實際累計大小超過 ${formatBytesAsMbLabel(effectiveMaxFileBytes)} 上限，已立即中止並清除暫存`,
             413,
             'FILE_TOO_LARGE'
           );
@@ -576,12 +586,17 @@ export async function completeChunkedUpload({
         await fh.close();
       }
 
+      const effectiveMaxFileBytes =
+        session.purpose === 'structured'
+          ? Math.min(maxFileBytes, MAX_STRUCTURED_IMPORT_BYTES)
+          : maxFileBytes;
+
       if (stat.size !== session.receivedBytes || stat.size <= 0) {
         throw createHttpError('重組檔案位元組長度校驗失敗', 400, 'CORRUPT_UPLOAD');
       }
-      if (stat.size > maxFileBytes) {
+      if (stat.size > effectiveMaxFileBytes) {
         throw createHttpError(
-          `單檔實際總大小超過 ${formatBytesAsMbLabel(maxFileBytes)} 上限`,
+          `單檔實際總大小超過 ${formatBytesAsMbLabel(effectiveMaxFileBytes)} 上限`,
           413,
           'FILE_TOO_LARGE'
         );
@@ -592,7 +607,7 @@ export async function completeChunkedUpload({
         originalname: session.filename,
         mimetype: session.mimeType,
         purpose: session.purpose,
-        maxFileBytes,
+        maxFileBytes: effectiveMaxFileBytes,
       });
 
       session.status = 'completed';
@@ -751,6 +766,9 @@ export function createSingleDiskUploadMiddleware({
     uploader(req, res, (err) => {
       res.off('close', unlinkTrackedIfBeforeRoute);
       if (err) {
+        if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
+          err.maxFileBytes = maxFileBytes;
+        }
         Promise.all([
           cleanupRequestTempFiles(req),
           drainRemainingRequestStreamBounded(req),

@@ -22,13 +22,14 @@ function stripTagControlChars(value) {
  * Sanitize and deduplicate a tag list (array or delimiter-separated string),
  * removing blank entries, stripping control characters, and guarding against prototype-key injection.
  * @param {unknown} raw
- * @param {{ rejectDangerous?: boolean, maxCount?: number, maxLength?: number }} [options]
+ * @param {{ rejectDangerous?: boolean, rejectOversized?: boolean, maxCount?: number, maxLength?: number }} [options]
  * @returns {string[]}
  */
 export function sanitizeTagList(
   raw,
   {
     rejectDangerous = false,
+    rejectOversized = false,
     maxCount = MAX_TAGS_COUNT,
     maxLength = MAX_TAG_LENGTH,
   } = {}
@@ -51,6 +52,14 @@ export function sanitizeTagList(
         throw createHttpError(`不允許的標籤名稱：「${item}」`, 400);
       }
       continue;
+    }
+    if (item.length > maxLength) {
+      if (rejectOversized) {
+        throw createHttpError(
+          `標籤「${item.slice(0, 20)}…」長度為 ${item.length} 字元，超過上限（單一標籤最多 ${maxLength} 字元）`,
+          400
+        );
+      }
     }
     const bounded = item.length > maxLength ? item.slice(0, maxLength).trim() : item;
     if (!bounded || DANGEROUS_OBJECT_KEYS.has(bounded)) {
@@ -258,9 +267,9 @@ export function generateQuestionId(prefix = 'q') {
  * Normalize a raw candidate question into the canonical 10-field schema.
  * @param {object} rawInput
  * @param {object} defaultsInput
- * @param {{ ignoreRawTags?: boolean }} [options]
+ * @param {{ ignoreRawTags?: boolean }} [opts]
  */
-export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}, options = {}) {
+export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}, opts = {}) {
   const raw =
     rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput) ? rawInput : {};
   const defaults =
@@ -268,7 +277,7 @@ export function normalizeCandidateQuestion(rawInput = {}, defaultsInput = {}, op
       ? defaultsInput
       : {};
   const { ignoreRawTags = false } =
-    options && typeof options === 'object' ? options : {};
+    opts && typeof opts === 'object' ? opts : {};
 
   const options = Array.isArray(raw.options)
     ? raw.options
@@ -564,11 +573,29 @@ function enqueueMutation(fn) {
 }
 
 /**
+ * Serialize critical sections against all question-bank mutations (e.g. git add/commit).
+ * Callers MUST NOT re-enter `enqueueMutation` / `withQuestionBankLock` inside `fn`.
+ * @template T
+ * @param {() => Promise<T>} fn
+ * @returns {Promise<T>}
+ */
+export function withQuestionBankLock(fn) {
+  return enqueueMutation(fn);
+}
+
+/**
  * Validate and append new questions to the bank atomically.
+ * Duplicate stem detection runs inside the bank write lock when `allowDuplicates` is false,
+ * throwing HTTP 409 with `err.duplicates` preserved for UI confirmation workflows.
  * @param {object[]} newQuestions
  * @param {string} filePath
+ * @param {{ allowDuplicates?: boolean, duplicateMessage?: string }} [options]
  */
-export function appendQuestions(newQuestions, filePath) {
+export function appendQuestions(
+  newQuestions,
+  filePath,
+  { allowDuplicates = true, duplicateMessage = '' } = {}
+) {
   if (!Array.isArray(newQuestions) || newQuestions.length === 0) {
     return Promise.reject(createHttpError('請至少提供 1 筆欲寫入的題目', 400));
   }
@@ -597,6 +624,16 @@ export function appendQuestions(newQuestions, filePath) {
       prepared.push(normalized);
     }
 
+    const duplicates = findDuplicateQuestions(prepared, bank.questions);
+    if (duplicates.length > 0 && !allowDuplicates) {
+      const msg =
+        duplicateMessage ||
+        `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，請確認後再決定是否強制寫入。`;
+      const dupErr = createHttpError(msg, 409, 'DUPLICATE_QUESTIONS');
+      dupErr.duplicates = duplicates;
+      throw dupErr;
+    }
+
     const updatedBank = await writeQuestionBank(
       {
         ...bank,
@@ -609,6 +646,7 @@ export function appendQuestions(newQuestions, filePath) {
       added: prepared.length,
       total: updatedBank.questions.length,
       questions: prepared,
+      duplicates,
       bank: updatedBank,
     };
   });
@@ -731,7 +769,10 @@ export function batchUpdateQuestionTags({ action, sourceTag, targetTags = [] }, 
   let cleanTargetTags = [];
   if (action === 'rename' || action === 'add') {
     try {
-      cleanTargetTags = sanitizeTagList(targetTags, { rejectDangerous: true });
+      cleanTargetTags = sanitizeTagList(targetTags, {
+        rejectDangerous: true,
+        rejectOversized: true,
+      });
     } catch (err) {
       return Promise.reject(err);
     }

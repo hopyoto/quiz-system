@@ -407,6 +407,73 @@ function escapeInfoZipEntryArg(entryName = '') {
 const ZIPINFO_ENTRY_LINE_REGEX =
   /^([\-dlbcps?]\S{6,9})\s+\d+\.\d+\s+\S+\s+(\d+)\s+(\S+)\s+(\d+)\s+\S+\s+\d{8}\.\d{6}\s+(.+)$/;
 
+const ZIPINFO_KNOWN_META_LINE_PATTERNS = [
+  /^Archive:\s+/i,
+  /^Zip file size:\s*\d+\s+bytes,\s*number of entries:\s*\d+/i,
+  /^\d+\s+files?,\s*\d+\s+bytes\s+uncompressed,\s*\d+\s+bytes\s+compressed:\s*[-+]?\d+(?:\.\d+)?%$/i,
+  /^\d+\s+entries?,\s*\d+\s+bytes\s+uncompressed,\s*\d+\s+bytes\s+compressed:\s*[-+]?\d+(?:\.\d+)?%$/i,
+];
+
+function isKnownZipinfoMetaLine(rawLine) {
+  const trimmed = String(rawLine ?? '').trim();
+  if (!trimmed) return true;
+  return ZIPINFO_KNOWN_META_LINE_PATTERNS.some((re) => re.test(trimmed));
+}
+
+async function verifyExtractedDirectoryTree(extractDir, maxTotalBytes = MAX_PPTX_ARCHIVE_TOTAL_BYTES) {
+  const realRoot = await fsp.realpath(extractDir);
+  let totalBytes = 0;
+
+  const walk = async (currentDir) => {
+    const names = await fsp.readdir(currentDir);
+    for (const name of names) {
+      const fullPath = path.join(currentDir, name);
+      const lstat = await fsp.lstat(fullPath);
+
+      if (lstat.isSymbolicLink()) {
+        throw createHttpError(
+          `PPTX 解壓後偵測到不安全的符號連結項目：「${stripControlChars(name).slice(0, 80)}」`,
+          400,
+          'UNSAFE_ZIP_PATH'
+        );
+      }
+
+      if (!lstat.isFile() && !lstat.isDirectory()) {
+        throw createHttpError(
+          `PPTX 解壓後偵測到非一般檔案或目錄項目：「${stripControlChars(name).slice(0, 80)}」`,
+          400,
+          'UNSAFE_ZIP_PATH'
+        );
+      }
+
+      const realEntry = await fsp.realpath(fullPath);
+      if (realEntry !== realRoot && !realEntry.startsWith(`${realRoot}${path.sep}`)) {
+        throw createHttpError(
+          `PPTX 解壓項目超出安全暫存目錄：「${stripControlChars(name).slice(0, 80)}」`,
+          400,
+          'UNSAFE_ZIP_PATH'
+        );
+      }
+
+      if (lstat.isDirectory()) {
+        await walk(fullPath);
+      } else {
+        totalBytes += lstat.size;
+        if (totalBytes > maxTotalBytes) {
+          throw createHttpError(
+            `PPTX 解壓／內容超過安全限制：實際解壓總容量超過 ${formatBytesAsMbLabel(maxTotalBytes)} 安全上限`,
+            413,
+            'CONTENT_SAFETY_LIMIT_EXCEEDED'
+          );
+        }
+      }
+    }
+  };
+
+  await walk(extractDir);
+  return { totalBytes };
+}
+
 function runTrackedToolProcess(
   binPath,
   args,
@@ -878,7 +945,16 @@ export async function extractPptxFromDisk(
 
   for (const rawLine of listResult.stdout.split(/\r?\n/)) {
     const match = rawLine.match(ZIPINFO_ENTRY_LINE_REGEX);
-    if (!match) continue;
+    if (!match) {
+      if (isKnownZipinfoMetaLine(rawLine)) {
+        continue;
+      }
+      throw createHttpError(
+        `PPTX 目錄結構異常（zipinfo 含有無法辨識的項目行）：${stripControlChars(rawLine.trim()).slice(0, 120)}`,
+        400,
+        'CORRUPT_ARCHIVE'
+      );
+    }
 
     const mode = match[1];
     const uncompressedSize = Number(match[2]);
@@ -1166,6 +1242,10 @@ async function createMediaStrippedPptxForSoffice(
       return null;
     }
 
+    // Secondary defense-in-depth scan: strictly reject any symlink, non-regular entry,
+    // realpath escape outside extractDir, or actual uncompressed size > MAX_PPTX_ARCHIVE_TOTAL_BYTES.
+    await verifyExtractedDirectoryTree(extractDir, MAX_PPTX_ARCHIVE_TOTAL_BYTES);
+
     const zipRes = await runTrackedToolProcess(
       tools.zip.path,
       ['-qq', '-0', '-r', strippedPptxPath, '.'],
@@ -1185,7 +1265,13 @@ async function createMediaStrippedPptxForSoffice(
     return { strippedPptxPath, cleanup };
   } catch (err) {
     await cleanup();
-    if (err?.isAborted || err?.isTimeout) {
+    if (
+      err?.isAborted ||
+      err?.isTimeout ||
+      err?.errorCode === 'UNSAFE_ZIP_PATH' ||
+      err?.errorCode === 'CONTENT_SAFETY_LIMIT_EXCEEDED' ||
+      err?.errorCode === 'CORRUPT_ARCHIVE'
+    ) {
       throw err;
     }
     return null;
@@ -1426,14 +1512,16 @@ export function terminateAllActiveExtractorProcesses({ immediate = false } = {})
 }
 
 /**
- * Convert a .ppt or .pptx presentation (disk file path or Buffer) to PDF via local LibreOffice (soffice)
- * inside an isolated temp working directory (including an isolated UserInstallation profile).
- * When given a disk file path with matching extension, soffice reads the disk file directly without
- * duplicating 250 MB in Node RAM.
+ * Convert a .ppt or .pptx presentation (disk file path or Buffer) to a temporary PDF file on disk via
+ * local LibreOffice (soffice) inside an isolated temp working directory (including an isolated
+ * UserInstallation profile). Keeps the converted PDF on disk so Ghostscript can read it directly
+ * without retaining large PDF buffers in Node RAM.
+ * Caller MUST invoke the returned `cleanup()` in a `finally` block.
  * @param {Buffer | string} presSource
  * @param {{ ext?: '.ppt' | '.pptx', signal?: AbortSignal | null, timeoutMs?: number }} options
+ * @returns {Promise<{ pdfPath: string, cleanup: () => Promise<void> }>}
  */
-async function convertPresentationToPdfBuffer(
+async function convertPresentationToPdfFile(
   presSource,
   { ext = '.ppt', signal = null, timeoutMs = SOFFICE_CONVERT_TIMEOUT_MS } = {}
 ) {
@@ -1453,6 +1541,12 @@ async function convertPresentationToPdfBuffer(
   let outPdfPath = path.join(workDir, 'input.pdf');
   const profileDir = path.join(workDir, 'lo-profile');
   const profileUrl = `file://${profileDir}`;
+  let cleaned = false;
+  const cleanup = async () => {
+    if (cleaned) return;
+    cleaned = true;
+    await fsp.rm(workDir, { recursive: true, force: true }).catch(() => {});
+  };
 
   try {
     if (typeof presSource === 'string' && presSource.trim()) {
@@ -1488,6 +1582,8 @@ async function convertPresentationToPdfBuffer(
         [
           `-env:UserInstallation=${profileUrl}`,
           '--headless',
+          '--nodefault',
+          '--nolockcheck',
           '--norestore',
           '--convert-to',
           'pdf',
@@ -1594,10 +1690,21 @@ async function convertPresentationToPdfBuffer(
       });
     });
 
-    const pdfBuffer = await fsp.readFile(outPdfPath);
-    return pdfBuffer;
-  } finally {
-    await fsp.rm(workDir, { recursive: true, force: true }).catch(() => {});
+    const outStat = await fsp.stat(outPdfPath).catch(() => null);
+    if (!outStat || !outStat.isFile() || outStat.size <= 0) {
+      throw createHttpError(`soffice 轉換 ${safeExt} 未產生有效的 PDF 輸出檔`, 400);
+    }
+
+    // Remove LibreOffice profile and copied input immediately; keep only the converted PDF until cleanup().
+    await fsp.rm(profileDir, { recursive: true, force: true }).catch(() => {});
+    if (inPath.startsWith(`${workDir}${path.sep}`)) {
+      await fsp.unlink(inPath).catch(() => {});
+    }
+
+    return { pdfPath: outPdfPath, cleanup };
+  } catch (err) {
+    await cleanup();
+    throw err;
   }
 }
 
@@ -1630,21 +1737,25 @@ export async function renderPptxFullSlidesToPngBuffers(
       : parsed.pages.map((p) => p.pageNumber);
 
   let stripped = null;
+  let converted = null;
   try {
     if (isDisk && Array.isArray(parsed.skippedMediaEntries) && parsed.skippedMediaEntries.length > 0) {
       stripped = await createMediaStrippedPptxForSoffice(pptxSource, parsed.skippedMediaEntries, {
         signal,
       });
     }
-    const pdfBuffer = await convertPresentationToPdfBuffer(
+    converted = await convertPresentationToPdfFile(
       stripped ? stripped.strippedPptxPath : pptxSource,
       {
         ext: '.pptx',
         signal,
       }
     );
-    return await renderPdfPagesToPngBuffers(pdfBuffer, targetSlides, { maxImages, signal });
+    return await renderPdfPagesToPngBuffers(converted.pdfPath, targetSlides, { maxImages, signal });
   } finally {
+    if (converted?.cleanup) {
+      await converted.cleanup();
+    }
     if (stripped?.cleanup) {
       await stripped.cleanup();
     }
@@ -1727,6 +1838,7 @@ export async function renderPdfPagesToPngBuffers(
             `-dFirstPage=${pageNum}`,
             `-dLastPage=${pageNum}`,
             `-sOutputFile=${outPngPath}`,
+            '-f',
             inPdfPath,
           ],
           {
@@ -1874,8 +1986,12 @@ export async function renderPdfPagesToPngBuffers(
 async function extractPdfDocument(
   buffer,
   decodedName,
-  { enableVision = false, retainBuffer = true } = {}
+  { enableVision = false, retainBuffer = true, signal = null } = {}
 ) {
+  if (signal?.aborted) {
+    throw createExtractorAbortError(signal, 'PDF 解析');
+  }
+
   // Verify %PDF- magic header within the first 1024 bytes before invoking pdfjs.
   const headerSlice = buffer.subarray(0, Math.min(buffer.length, 1024));
   if (headerSlice.indexOf('%PDF-') === -1) {
@@ -1907,76 +2023,102 @@ async function extractPdfDocument(
     verbosity: 0,
   });
 
-  const pdf = await loadingTask.promise;
-  const imageOps = new Set(
-    [
-      pdfjsLib.OPS?.paintImageXObject,
-      pdfjsLib.OPS?.paintInlineImageXObject,
-      pdfjsLib.OPS?.paintImageMaskXObject,
-      pdfjsLib.OPS?.paintJpegXObject,
-    ].filter((v) => typeof v === 'number')
-  );
-
+  let pdf = null;
+  let numPages = 0;
   const pages = [];
   const textBlocks = [];
   let visionCandidateCount = 0;
 
-  for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
-    const page = await pdf.getPage(pageNum);
-    const textContent = await page.getTextContent();
-    const lines = [];
-    let currentLine = '';
+  try {
+    pdf = await loadingTask.promise;
+    numPages = pdf.numPages;
 
-    for (const item of textContent.items) {
-      if (!('str' in item)) continue;
-      currentLine += item.str;
-      if (item.hasEOL) {
-        lines.push(currentLine.trimEnd());
-        currentLine = '';
-      } else if (item.str && !item.str.endsWith(' ')) {
-        currentLine += ' ';
+    const imageOps = new Set(
+      [
+        pdfjsLib.OPS?.paintImageXObject,
+        pdfjsLib.OPS?.paintInlineImageXObject,
+        pdfjsLib.OPS?.paintImageMaskXObject,
+        pdfjsLib.OPS?.paintJpegXObject,
+      ].filter((v) => typeof v === 'number')
+    );
+
+    for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {
+      if (signal?.aborted) {
+        throw createExtractorAbortError(signal, 'PDF 解析');
       }
-    }
-    if (currentLine.trim()) {
-      lines.push(currentLine.trimEnd());
-    }
 
-    const pageText = stripControlChars(
-      lines.join('\n').replace(/[ \t]+\n/g, '\n')
-    ).trim();
-
-    let hasPaintedImages = false;
-    if (enableVision && imageOps.size > 0) {
+      let page = null;
       try {
-        const opList = await page.getOperatorList();
-        if (Array.isArray(opList?.fnArray)) {
-          hasPaintedImages = opList.fnArray.some((fn) => imageOps.has(fn));
+        page = await pdf.getPage(pageNum);
+        if (signal?.aborted) {
+          throw createExtractorAbortError(signal, 'PDF 解析');
         }
-      } catch {
-        // Fallback to low-text heuristic below.
+
+        const textContent = await page.getTextContent();
+        const lines = [];
+        let currentLine = '';
+
+        for (const item of textContent.items) {
+          if (!('str' in item)) continue;
+          currentLine += item.str;
+          if (item.hasEOL) {
+            lines.push(currentLine.trimEnd());
+            currentLine = '';
+          } else if (item.str && !item.str.endsWith(' ')) {
+            currentLine += ' ';
+          }
+        }
+        if (currentLine.trim()) {
+          lines.push(currentLine.trimEnd());
+        }
+
+        const pageText = stripControlChars(
+          lines.join('\n').replace(/[ \t]+\n/g, '\n')
+        ).trim();
+
+        let hasPaintedImages = false;
+        if (enableVision && imageOps.size > 0) {
+          try {
+            const opList = await page.getOperatorList();
+            if (Array.isArray(opList?.fnArray)) {
+              hasPaintedImages = opList.fnArray.some((fn) => imageOps.has(fn));
+            }
+          } catch {
+            // Fallback to low-text heuristic below.
+          }
+        }
+
+        const needsVisionRender = Boolean(enableVision && (hasPaintedImages || pageText.length < 180));
+        if (needsVisionRender) {
+          visionCandidateCount += 1;
+        }
+
+        const formatted = pageText
+          ? `--- [Page ${pageNum}] ---\n${pageText}`
+          : `--- [Page ${pageNum}] ---\n[本頁為圖片或低文字頁，請搭配頁面截圖判讀]`;
+
+        if (pageText || needsVisionRender) {
+          textBlocks.push(formatted);
+          pages.push({
+            pageNumber: pageNum,
+            marker: `Page ${pageNum}`,
+            text: formatted,
+            rawTextLength: pageText.length,
+            images: [],
+            needsVisionRender,
+          });
+        }
+      } finally {
+        try {
+          page?.cleanup?.();
+        } catch {
+          // Ignore page cleanup errors during abort/shutdown.
+        }
       }
     }
-
-    const needsVisionRender = Boolean(enableVision && (hasPaintedImages || pageText.length < 180));
-    if (needsVisionRender) {
-      visionCandidateCount += 1;
-    }
-
-    const formatted = pageText
-      ? `--- [Page ${pageNum}] ---\n${pageText}`
-      : `--- [Page ${pageNum}] ---\n[本頁為圖片或低文字頁，請搭配頁面截圖判讀]`;
-
-    if (pageText || needsVisionRender) {
-      textBlocks.push(formatted);
-      pages.push({
-        pageNumber: pageNum,
-        marker: `Page ${pageNum}`,
-        text: formatted,
-        rawTextLength: pageText.length,
-        images: [],
-        needsVisionRender,
-      });
-    }
+  } finally {
+    await pdf?.destroy?.().catch(() => {});
+    await loadingTask?.destroy?.().catch(() => {});
   }
 
   const tools = enableVision ? await detectConversionTools() : null;
@@ -1993,7 +2135,7 @@ async function extractPdfDocument(
   return {
     text: textBlocks.join('\n\n').trim(),
     format: 'pdf',
-    pageCount: pdf.numPages,
+    pageCount: numPages,
     filename: decodedName,
     pages,
     totalImages: hasGs ? visionCandidateCount : 0,
@@ -2334,7 +2476,7 @@ export async function extractDocumentFromBuffer(
               console.warn(`[local-admin] ${mediaStripWarning}`);
             }
           }
-          const pdfBuffer = await convertPresentationToPdfBuffer(
+          const converted = await convertPresentationToPdfFile(
             stripped ? stripped.strippedPptxPath : hasDiskPath ? diskPath : buffer,
             {
               ext: '.pptx',
@@ -2346,7 +2488,9 @@ export async function extractDocumentFromBuffer(
             pptxVisionMode: 'full_slide',
             requestedPptxVisionMode: 'full_slide',
             visionFallbackWarning: mediaStripWarning,
-            pdfBuffer,
+            pdfPath: converted.pdfPath,
+            pdfBuffer: null,
+            cleanup: converted.cleanup,
           };
         } finally {
           if (stripped?.cleanup) {
@@ -2416,15 +2560,35 @@ export async function extractDocumentFromBuffer(
       );
     }
 
-    const pdfBuffer = await convertPresentationToPdfBuffer(hasDiskPath ? diskPath : buffer, {
+    const converted = await convertPresentationToPdfFile(hasDiskPath ? diskPath : buffer, {
       ext: '.ppt',
       signal,
     });
-    const pdfDoc = await extractPdfDocument(pdfBuffer, decodedName, { enableVision });
-    return {
-      ...pdfDoc,
-      format: 'ppt',
-    };
+    try {
+      const pdfBuf = await fsp.readFile(converted.pdfPath);
+      const pdfDoc = await extractPdfDocument(pdfBuf, decodedName, {
+        enableVision,
+        retainBuffer: false,
+        signal,
+      });
+      if (!enableVision) {
+        await converted.cleanup();
+        return {
+          ...pdfDoc,
+          format: 'ppt',
+          pdfPath: null,
+        };
+      }
+      return {
+        ...pdfDoc,
+        format: 'ppt',
+        pdfPath: converted.pdfPath,
+        cleanup: converted.cleanup,
+      };
+    } catch (err) {
+      await converted.cleanup();
+      throw err;
+    }
   }
 
   if (isPdf) {
@@ -2442,6 +2606,7 @@ export async function extractDocumentFromBuffer(
     const extractedPdf = await extractPdfDocument(pdfBuf, decodedName, {
       enableVision,
       retainBuffer: !hasDiskPath,
+      signal,
     });
     if (hasDiskPath) {
       // Ghostscript renders directly from diskPath so Node does not retain a multi-hundred-MB pdfBuffer
@@ -2465,12 +2630,18 @@ export const extractDocumentFromFile = extractDocumentFromBuffer;
  */
 export async function extractTextFromBuffer(file, { signal = null } = {}) {
   const doc = await extractDocumentFromBuffer(file, { enableVision: false, signal });
-  return {
-    text: doc.text,
-    format: doc.format,
-    pageCount: doc.pageCount,
-    filename: doc.filename,
-  };
+  try {
+    return {
+      text: doc.text,
+      format: doc.format,
+      pageCount: doc.pageCount,
+      filename: doc.filename,
+    };
+  } finally {
+    if (typeof doc?.cleanup === 'function') {
+      await doc.cleanup();
+    }
+  }
 }
 
 function splitLongPiece(piece, targetChars, maxBytes) {

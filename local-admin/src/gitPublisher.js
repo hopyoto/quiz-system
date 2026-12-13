@@ -11,6 +11,7 @@ import {
   createHttpError,
   readQuestionBank,
   validateQuestionBank,
+  withQuestionBankLock,
 } from './questionStore.js';
 
 let publishInProgress = false;
@@ -268,71 +269,82 @@ export async function publishQuestionsBank({
 
   publishInProgress = true;
   try {
-    const status = await inspectPublishStatus({
-      repoRoot,
-      questionsFilePath,
-      targetRelPath,
-    });
-
-    if (status.isDetachedHead || status.branch !== 'main') {
-      throw createHttpError(
-        `拒絕發布：目前分支為「${status.branch || 'detached HEAD'}」，僅允許在 main 分支發布題庫`,
-        400
-      );
-    }
-    if (status.hasMergeConflicts) {
-      throw createHttpError('拒絕發布：偵測到尚未解決的 Git 合併衝突', 409);
-    }
-    if (status.otherStagedFiles.length > 0) {
-      throw createHttpError(
-        `拒絕發布：Git 暫存區（staged）含有其他非題庫檔案（${status.otherStagedFiles.slice(0, 5).join(', ')}），請先取消暫存以避免誤推程式碼`,
-        409
-      );
-    }
-    if (!status.bankValid) {
-      throw createHttpError(
-        `拒絕發布：questions.json 結構驗證失敗（${status.bankErrors.slice(0, 3).join('；')}）`,
-        400
-      );
-    }
-    if (status.aheadCount > 0 && status.otherAheadFiles.length > 0) {
-      throw createHttpError(
-        `拒絕發布：本地含有非題庫檔案的未推送提交（${status.otherAheadFiles.slice(0, 5).join(', ')}），請改於終端機手動確認推送`,
-        409
-      );
-    }
-    if (!status.hasUnpublishedChanges) {
-      throw createHttpError(
-        `目前 ${targetRelPath} 沒有未提交或未推送的變更，已拒絕空提交`,
-        400
-      );
-    }
-
-    const commitMessage = buildSafePublishCommitMessage(note, status.questionCount);
-    let committed = false;
-
-    if (status.hasWorkingChanges) {
-      await runGit(['add', '--', targetRelPath], { cwd: repoRoot });
-
-      // Double-check staged files right before committing
-      const verifyStaged = await runGit(['diff', '--cached', '--name-only'], {
-        cwd: repoRoot,
+    // Share the question-bank write lock across inspect -> git add -> git commit
+    // so concurrent bank mutations cannot race with staging/committing questions.json.
+    // Network git push remains outside the bank lock (still protected by publishInProgress).
+    const { status, commitMessage, committed } = await withQuestionBankLock(async () => {
+      const lockedStatus = await inspectPublishStatus({
+        repoRoot,
+        questionsFilePath,
+        targetRelPath,
       });
-      const stagedNow = splitNonEmptyLines(verifyStaged.stdout);
-      const unexpected = stagedNow.filter((f) => f !== targetRelPath);
-      if (unexpected.length > 0) {
+
+      if (lockedStatus.isDetachedHead || lockedStatus.branch !== 'main') {
         throw createHttpError(
-          `安全攔截：暫存區出現非預期檔案（${unexpected.join(', ')}），已中止提交`,
+          `拒絕發布：目前分支為「${lockedStatus.branch || 'detached HEAD'}」，僅允許在 main 分支發布題庫`,
+          400
+        );
+      }
+      if (lockedStatus.hasMergeConflicts) {
+        throw createHttpError('拒絕發布：偵測到尚未解決的 Git 合併衝突', 409);
+      }
+      if (lockedStatus.otherStagedFiles.length > 0) {
+        throw createHttpError(
+          `拒絕發布：Git 暫存區（staged）含有其他非題庫檔案（${lockedStatus.otherStagedFiles.slice(0, 5).join(', ')}），請先取消暫存以避免誤推程式碼`,
           409
         );
       }
-      if (!stagedNow.includes(targetRelPath)) {
-        throw createHttpError('暫存後未偵測到實質題庫內容差異，已取消空提交', 400);
+      if (!lockedStatus.bankValid) {
+        throw createHttpError(
+          `拒絕發布：questions.json 結構驗證失敗（${lockedStatus.bankErrors.slice(0, 3).join('；')}）`,
+          400
+        );
+      }
+      if (lockedStatus.aheadCount > 0 && lockedStatus.otherAheadFiles.length > 0) {
+        throw createHttpError(
+          `拒絕發布：本地含有非題庫檔案的未推送提交（${lockedStatus.otherAheadFiles.slice(0, 5).join(', ')}），請改於終端機手動確認推送`,
+          409
+        );
+      }
+      if (!lockedStatus.hasUnpublishedChanges) {
+        throw createHttpError(
+          `目前 ${targetRelPath} 沒有未提交或未推送的變更，已拒絕空提交`,
+          400
+        );
       }
 
-      await runGit(['commit', '-m', commitMessage], { cwd: repoRoot });
-      committed = true;
-    }
+      const safeCommitMessage = buildSafePublishCommitMessage(note, lockedStatus.questionCount);
+      let didCommit = false;
+
+      if (lockedStatus.hasWorkingChanges) {
+        await runGit(['add', '--', targetRelPath], { cwd: repoRoot });
+
+        // Double-check staged files right before committing
+        const verifyStaged = await runGit(['diff', '--cached', '--name-only'], {
+          cwd: repoRoot,
+        });
+        const stagedNow = splitNonEmptyLines(verifyStaged.stdout);
+        const unexpected = stagedNow.filter((f) => f !== targetRelPath);
+        if (unexpected.length > 0) {
+          throw createHttpError(
+            `安全攔截：暫存區出現非預期檔案（${unexpected.join(', ')}），已中止提交`,
+            409
+          );
+        }
+        if (!stagedNow.includes(targetRelPath)) {
+          throw createHttpError('暫存後未偵測到實質題庫內容差異，已取消空提交', 400);
+        }
+
+        await runGit(['commit', '-m', safeCommitMessage], { cwd: repoRoot });
+        didCommit = true;
+      }
+
+      return {
+        status: lockedStatus,
+        commitMessage: safeCommitMessage,
+        committed: didCommit,
+      };
+    });
 
     await runGit(['push', 'origin', 'main'], { cwd: repoRoot });
 

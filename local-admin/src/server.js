@@ -30,6 +30,7 @@ import {
   MAX_QUESTIONS_PER_BATCH,
   MAX_REQUEST_DURATION_MS,
   MAX_SOURCE_LABEL_CHARS,
+  MAX_STRUCTURED_IMPORT_BYTES,
   MAX_STYLE_INSTRUCTIONS_CHARS,
   MAX_TAG_LENGTH,
   MAX_TAGS_COUNT,
@@ -124,10 +125,22 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
+const EFFECTIVE_STRUCTURED_IMPORT_BYTES = Math.min(
+  MAX_UPLOAD_FILE_BYTES,
+  MAX_STRUCTURED_IMPORT_BYTES
+);
+
 const uploadSingleFile = createSingleDiskUploadMiddleware({
   fieldName: 'file',
   maxFileBytes: MAX_UPLOAD_FILE_BYTES,
 });
+
+const uploadStructuredImportFile = createSingleDiskUploadMiddleware({
+  fieldName: 'file',
+  maxFileBytes: EFFECTIVE_STRUCTURED_IMPORT_BYTES,
+});
+
+let reviewCommitInProgress = false;
 
 const ALLOWED_HOSTS = new Set([
   ...(PORT === 80
@@ -618,16 +631,9 @@ app.post('/api/questions/batch', async (req, res, next) => {
       throw createHttpError('請至少提供 1 筆欲寫入的題目', 400);
     }
 
-    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
-    const duplicates = findDuplicateQuestions(questions, bank.questions);
-    if (duplicates.length > 0 && !allowDuplicates) {
-      return res.status(409).json({
-        error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，請確認後再決定是否強制寫入。`,
-        duplicates,
-      });
-    }
-
-    const result = await appendQuestions(questions, QUESTIONS_FILE_PATH);
+    const result = await appendQuestions(questions, QUESTIONS_FILE_PATH, {
+      allowDuplicates,
+    });
     return res.status(201).json({
       added: result.added,
       total: result.total,
@@ -635,6 +641,12 @@ app.post('/api/questions/batch', async (req, res, next) => {
       questions: result.questions,
     });
   } catch (err) {
+    if (err?.statusCode === 409 && Array.isArray(err?.duplicates)) {
+      return res.status(409).json({
+        error: err.message,
+        duplicates: err.duplicates,
+      });
+    }
     return next(err);
   }
 });
@@ -767,14 +779,17 @@ async function handleAbortUpload(req, res, next) {
 app.post('/api/uploads/:uploadId/abort', handleAbortUpload);
 app.delete('/api/uploads/:uploadId', handleAbortUpload);
 
-app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
+app.post('/api/import/structured', uploadStructuredImportFile, async (req, res, next) => {
   try {
     let format = String(req.body?.format ?? '')
       .trim()
       .toLowerCase();
     let rawText = typeof req.body?.rawText === 'string' ? req.body.rawText : '';
 
-    const uploadedFile = await resolveRequestUploadedFile(req, { purpose: 'structured' });
+    const uploadedFile = await resolveRequestUploadedFile(req, {
+      purpose: 'structured',
+      maxFileBytes: EFFECTIVE_STRUCTURED_IMPORT_BYTES,
+    });
     if (uploadedFile) {
       const filename = decodeUploadFilename(uploadedFile.originalname);
       const ext = path.extname(filename).toLowerCase();
@@ -801,9 +816,6 @@ app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
       allowEmptyTags: !commit,
     });
 
-    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
-    const duplicates = findDuplicateQuestions(validQuestions, bank.questions);
-
     if (commit) {
       if (rowErrors.length > 0) {
         return res.status(400).json({
@@ -815,15 +827,25 @@ app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
       if (validQuestions.length === 0) {
         throw createHttpError('沒有可寫入的有效題目', 400);
       }
-      if (duplicates.length > 0 && !allowDuplicates) {
-        return res.status(409).json({
-          error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，建議先上傳至待審核區確認或選擇強制寫入。`,
-          duplicates,
-          rowErrors: [],
+
+      let saved;
+      try {
+        saved = await appendQuestions(validQuestions, QUESTIONS_FILE_PATH, {
+          allowDuplicates,
+          duplicateMessage:
+            '偵測到與現有題庫或同批題目高度相似／重複，建議先上傳至待審核區確認或選擇強制寫入。',
         });
+      } catch (appendErr) {
+        if (appendErr?.statusCode === 409 && Array.isArray(appendErr?.duplicates)) {
+          return res.status(409).json({
+            error: `偵測到 ${appendErr.duplicates.length} 題與現有題庫或同批題目高度相似／重複，建議先上傳至待審核區確認或選擇強制寫入。`,
+            duplicates: appendErr.duplicates,
+            rowErrors: [],
+          });
+        }
+        throw appendErr;
       }
 
-      const saved = await appendQuestions(validQuestions, QUESTIONS_FILE_PATH);
       await cleanupRequestTempFiles(req);
       return res.status(201).json({
         committed: true,
@@ -831,10 +853,13 @@ app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
         total: saved.total,
         updatedAt: saved.bank.updatedAt,
         questions: saved.questions,
-        duplicates,
+        duplicates: saved.duplicates || [],
         rowErrors: [],
       });
     }
+
+    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
+    const duplicates = findDuplicateQuestions(validQuestions, bank.questions);
 
     let reviewItems = [];
     if (validQuestions.length > 0) {
@@ -863,12 +888,12 @@ app.post('/api/import/structured', uploadSingleFile, async (req, res, next) => {
 
 app.post('/api/ai/generate', uploadSingleFile, async (req, res, next) => {
   const abortCtx = createRequestAbortContext(req, res);
+  let doc = null;
   try {
     const enableVision = parseBooleanFlag(req.body?.enableVision, true);
     const pptxVisionMode = VALID_PPTX_VISION_MODES.includes(req.body?.pptxVisionMode)
       ? req.body.pptxVisionMode
       : 'embedded';
-    let doc = null;
     let fileText = '';
     let sourceFormat = 'text';
     let pageCount = null;
@@ -1230,6 +1255,9 @@ app.post('/api/ai/generate', uploadSingleFile, async (req, res, next) => {
     next(err);
   } finally {
     abortCtx.cleanup();
+    if (typeof doc?.cleanup === 'function') {
+      await doc.cleanup();
+    }
     await cleanupRequestTempFiles(req);
   }
 });
@@ -1436,6 +1464,9 @@ app.post('/api/ai/parse-past-exam', uploadSingleFile, async (req, res, next) => 
     next(err);
   } finally {
     abortCtx.cleanup();
+    if (typeof doc?.cleanup === 'function') {
+      await doc.cleanup();
+    }
     await cleanupRequestTempFiles(req);
   }
 });
@@ -1477,16 +1508,24 @@ app.put('/api/review-queue/:reviewId', async (req, res, next) => {
       const existing = state.items[idx];
       let nextQuestion = existing.question;
       if (req.body?.question && typeof req.body.question === 'object') {
+        const updates = req.body.question;
+        const nextSourceType = ['ai_generated', 'past_exam'].includes(updates?.sourceType)
+          ? updates.sourceType
+          : existing.question.sourceType;
+        const nextSourceLabel =
+          typeof updates?.sourceLabel === 'string' && updates.sourceLabel.trim().length > 0
+            ? updates.sourceLabel.trim()
+            : existing.question.sourceLabel;
         const merged = normalizeCandidateQuestion(
           {
             ...existing.question,
-            ...req.body.question,
+            ...updates,
             id: existing.question.id,
             createdAt: existing.question.createdAt,
           },
           {
-            sourceType: existing.question.sourceType,
-            sourceLabel: existing.question.sourceLabel,
+            sourceType: nextSourceType,
+            sourceLabel: nextSourceLabel,
           }
         );
         const check = validateQuestion(merged, { allowEmptyTags: true });
@@ -1637,6 +1676,13 @@ app.delete('/api/review-queue', async (req, res, next) => {
 });
 
 app.post('/api/review-queue/commit', async (req, res, next) => {
+  if (reviewCommitInProgress) {
+    return res.status(409).json({
+      error: '目前已有待審核題目寫入作業進行中，請勿重複點擊。',
+    });
+  }
+
+  reviewCommitInProgress = true;
   try {
     const requestedIds = Array.isArray(req.body?.reviewIds)
       ? req.body.reviewIds.map((id) => String(id ?? '').trim()).filter(Boolean)
@@ -1690,16 +1736,21 @@ app.post('/api/review-queue/commit', async (req, res, next) => {
       }
     }
 
-    const bank = await readQuestionBank(QUESTIONS_FILE_PATH);
-    const duplicates = findDuplicateQuestions(candidateQuestions, bank.questions);
-    if (duplicates.length > 0 && !allowDuplicates) {
-      return res.status(409).json({
-        error: `偵測到 ${duplicates.length} 題與現有題庫或同批題目高度相似／重複，請確認後再決定是否強制寫入。`,
-        duplicates,
+    let saved;
+    try {
+      saved = await appendQuestions(candidateQuestions, QUESTIONS_FILE_PATH, {
+        allowDuplicates,
       });
+    } catch (appendErr) {
+      if (appendErr?.statusCode === 409 && Array.isArray(appendErr?.duplicates)) {
+        return res.status(409).json({
+          error: appendErr.message,
+          duplicates: appendErr.duplicates,
+        });
+      }
+      throw appendErr;
     }
 
-    const saved = await appendQuestions(candidateQuestions, QUESTIONS_FILE_PATH);
     const committedIdSet = new Set(targetItems.map((i) => i.reviewId));
     const remaining = await mutateReviewQueueState((state) => {
       state.items = state.items.filter((i) => !committedIdSet.has(i.reviewId));
@@ -1715,6 +1766,8 @@ app.post('/api/review-queue/commit', async (req, res, next) => {
     });
   } catch (err) {
     return next(err);
+  } finally {
+    reviewCommitInProgress = false;
   }
 });
 
@@ -2053,12 +2106,17 @@ app.use((err, req, res, _next) => {
   if (err instanceof multer.MulterError) {
     if (err.code === 'LIMIT_FILE_SIZE') {
       res.setHeader('Connection', 'close');
-      const maxLabel = formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES);
+      const limitBytes =
+        Number.isFinite(Number(err.maxFileBytes)) && Number(err.maxFileBytes) > 0
+          ? Number(err.maxFileBytes)
+          : MAX_UPLOAD_FILE_BYTES;
+      const limitMb = Math.round((limitBytes / (1024 * 1024)) * 100) / 100;
+      const maxLabel = formatBytesAsMbLabel(limitBytes);
       return res.status(413).json({
         error: `單檔大小超過 ${maxLabel} 上限，請壓縮或拆分檔案後再上傳`,
         code: 'FILE_TOO_LARGE',
-        maxUploadBytes: MAX_UPLOAD_FILE_BYTES,
-        maxUploadMb: MAX_UPLOAD_FILE_MB,
+        maxUploadBytes: limitBytes,
+        maxUploadMb: limitMb,
       });
     }
     return res.status(400).json({

@@ -7,12 +7,15 @@ import type { QuestionUserRecord, QuizSession } from '../types/records';
 import { isAnswerCorrect } from '../utils/quizEngine';
 import { getQuestionRecord } from '../utils/storage';
 
+const EXAM_RESULTS_PAGE_SIZE = 30;
+
 interface QuizPageProps {
   session: QuizSession | null;
   records: Record<string, QuestionUserRecord>;
   shortcutsDisabled?: boolean;
   storageError?: string | null;
   onRecordAnswer: (questionId: string, correct: boolean) => void;
+  onRecordAnswersBatch?: (results: Array<{ questionId: string; correct: boolean }>) => void;
   onSetNeedsReview: (questionId: string, needsReview: boolean) => void;
   onToggleFavorite: (questionId: string) => void;
   onSaveNote: (questionId: string, nextNote: string) => void;
@@ -29,6 +32,7 @@ export default function QuizPage({
   shortcutsDisabled = false,
   storageError = null,
   onRecordAnswer,
+  onRecordAnswersBatch,
   onSetNeedsReview,
   onToggleFavorite,
   onSaveNote,
@@ -39,6 +43,7 @@ export default function QuizPage({
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [instantCompleted, setInstantCompleted] = useState(false);
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong'>('all');
+  const [resultVisibleCount, setResultVisibleCount] = useState(EXAM_RESULTS_PAGE_SIZE);
   const [masteryDecisions, setMasteryDecisions] = useState<
     Record<string, 'mastered' | 'keep'>
   >({});
@@ -50,8 +55,13 @@ export default function QuizPage({
     setExamSubmitted(false);
     setInstantCompleted(false);
     setResultFilter('all');
+    setResultVisibleCount(EXAM_RESULTS_PAGE_SIZE);
     setMasteryDecisions({});
   }, [session?.id]);
+
+  useEffect(() => {
+    setResultVisibleCount(EXAM_RESULTS_PAGE_SIZE);
+  }, [resultFilter]);
 
   const questions = session?.questions ?? [];
   const currentQuestion = questions[currentIndex];
@@ -88,15 +98,27 @@ export default function QuizPage({
 
   const handleSubmitExam = useCallback(() => {
     if (!session || examSubmitted) return;
+    const batchResults: Array<{ questionId: string; correct: boolean }> = [];
     for (const q of session.questions) {
       const picked = selections[q.id] ?? [];
       if (picked.length > 0) {
-        const correct = isAnswerCorrect(q, picked);
-        onRecordAnswer(q.id, correct);
+        batchResults.push({
+          questionId: q.id,
+          correct: isAnswerCorrect(q, picked),
+        });
+      }
+    }
+    if (batchResults.length > 0) {
+      if (onRecordAnswersBatch) {
+        onRecordAnswersBatch(batchResults);
+      } else {
+        for (const item of batchResults) {
+          onRecordAnswer(item.questionId, item.correct);
+        }
       }
     }
     setExamSubmitted(true);
-  }, [session, examSubmitted, selections, onRecordAnswer]);
+  }, [session, examSubmitted, selections, onRecordAnswersBatch, onRecordAnswer]);
 
   const handleNext = useCallback(() => {
     if (!session) return;
@@ -221,6 +243,25 @@ export default function QuizPage({
     return { correct, wrong, unanswered, total, score };
   }, [session, selections]);
 
+  const indexedSessionQuestions = useMemo(
+    () => (session?.questions ?? []).map((question, origIndex) => ({ question, origIndex })),
+    [session?.questions]
+  );
+
+  const displayedResults = useMemo(() => {
+    if (!examSubmitted || session?.feedbackMode !== 'exam') return [];
+    return indexedSessionQuestions.filter(({ question: q }) => {
+      if (resultFilter === 'all') return true;
+      const picked = selections[q.id] ?? [];
+      return picked.length === 0 || !isAnswerCorrect(q, picked);
+    });
+  }, [examSubmitted, session?.feedbackMode, indexedSessionQuestions, resultFilter, selections]);
+
+  const visibleResults = useMemo(
+    () => displayedResults.slice(0, resultVisibleCount),
+    [displayedResults, resultVisibleCount]
+  );
+
   const answeredTotal = useMemo(
     () => questions.filter((q) => (selections[q.id] ?? []).length > 0).length,
     [questions, selections]
@@ -291,11 +332,7 @@ export default function QuizPage({
 
   // Exam mode full results screen after submission
   if (examSubmitted && session.feedbackMode === 'exam') {
-    const displayed = session.questions.filter((q) => {
-      if (resultFilter === 'all') return true;
-      const picked = selections[q.id] ?? [];
-      return picked.length === 0 || !isAnswerCorrect(q, picked);
-    });
+    const remainingResultsCount = Math.max(0, displayedResults.length - visibleResults.length);
 
     return (
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
@@ -348,8 +385,7 @@ export default function QuizPage({
         </section>
 
         <section className="space-y-4">
-          {displayed.map((q) => {
-            const origIndex = session.questions.findIndex((item) => item.id === q.id);
+          {visibleResults.map(({ question: q, origIndex }) => {
             const picked = selections[q.id] ?? [];
             const correct = picked.length > 0 && isAnswerCorrect(q, picked);
             const rec = getQuestionRecord(records, q.id);
@@ -491,6 +527,33 @@ export default function QuizPage({
             );
           })}
         </section>
+
+        {remainingResultsCount > 0 && (
+          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:px-6">
+            <p className="text-xs font-medium text-slate-600">
+              目前已載入 <strong className="text-slate-900">{visibleResults.length}</strong> /{' '}
+              {displayedResults.length} 題（尚有 {remainingResultsCount} 題）
+            </p>
+            <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setResultVisibleCount((prev) => prev + EXAM_RESULTS_PAGE_SIZE)}
+                className="min-h-[42px] flex-1 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white hover:bg-indigo-700 sm:flex-initial"
+              >
+                載入更多（+{Math.min(EXAM_RESULTS_PAGE_SIZE, remainingResultsCount)} 題）
+              </button>
+              {remainingResultsCount > EXAM_RESULTS_PAGE_SIZE && remainingResultsCount <= 150 && (
+                <button
+                  type="button"
+                  onClick={() => setResultVisibleCount(displayedResults.length)}
+                  className="min-h-[42px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  一次展開全部
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </main>
     );
   }
@@ -533,7 +596,7 @@ export default function QuizPage({
         </div>
 
         {session.feedbackMode === 'exam' && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex max-h-28 flex-wrap gap-1.5 overflow-y-auto pr-1">
             {questions.map((q, idx) => {
               const hasAns = (selections[q.id] ?? []).length > 0;
               const isCurrent = idx === currentIndex;

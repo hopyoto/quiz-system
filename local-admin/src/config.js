@@ -149,10 +149,11 @@ export function resolveBoundedIntEnv(
   return defaultValue;
 }
 
-export const MAX_UPLOAD_FILE_BYTES = resolveMaxUploadFileBytes(); // Default 250 MB (env-overridable)
+export const MAX_UPLOAD_FILE_BYTES = resolveMaxUploadFileBytes(); // Default 1024 MB (env-overridable)
 export const MAX_UPLOAD_FILE_MB =
   Math.round((MAX_UPLOAD_FILE_BYTES / (1024 * 1024)) * 100) / 100;
 export const MAX_UPLOAD_SIZE_LABEL = formatBytesAsMbLabel(MAX_UPLOAD_FILE_BYTES);
+export const MAX_STRUCTURED_IMPORT_BYTES = 20 * 1024 * 1024; // 20 MB independent cap for CSV / JSON structured import
 
 // Chunked upload limits (<= 8 MB per chunk by default to stay well below VS Code Dev Tunnels' 16 MB hard cap;
 // env-overridable for low-memory testing without allocating large buffers)

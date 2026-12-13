@@ -14,6 +14,7 @@ import {
   MAX_PAST_EXAM_REF_CHARS,
   MAX_QUESTIONS_PER_BATCH,
   MAX_VISION_IMAGES_PER_BATCH,
+  ORPHAN_TMP_UPLOAD_MAX_AGE_MS,
   QUESTIONS_FILE_PATH,
   VALID_DIFFICULTIES,
   VALID_EFFORT_LEVELS,
@@ -49,10 +50,12 @@ import {
   renderPdfPagesToPngBuffers,
   stripControlChars,
 } from './textExtractor.js';
+import { cleanupOrphanTmpUploads } from './uploadManager.js';
 
 let activeRun = null;
 let reservingLock = false;
 let schedulerTimer = null;
+let orphanCleanupTimer = null;
 
 const defaultExecutors = Object.freeze({
   extractDocumentFn: extractDocumentFromBuffer,
@@ -339,7 +342,14 @@ export async function createMaterialFromUpload({
     enableVision,
     pptxVisionMode: normalizedPptxVisionMode,
   });
-  const structuredChunks = buildStructuredChunks(doc);
+  let structuredChunks;
+  try {
+    structuredChunks = buildStructuredChunks(doc);
+  } finally {
+    if (typeof doc?.cleanup === 'function') {
+      await doc.cleanup();
+    }
+  }
 
   if (structuredChunks.length === 0) {
     throw createHttpError('無法從上傳的教材切分出任何有效段落或頁面', 400);
@@ -559,9 +569,10 @@ async function executeLockedMaterialBatch({
   runEntry,
 }) {
   let currentStage = 'extract';
+  let doc = null;
   try {
     const storedPath = resolveStoredUploadPath(material.storedFilename);
-    const doc = await executors.extractDocumentFn(
+    doc = await executors.extractDocumentFn(
       {
         path: storedPath,
         originalname: material.originalFilename,
@@ -760,6 +771,10 @@ async function executeLockedMaterialBatch({
       err.classifiedFailure = classified;
     }
     throw err;
+  } finally {
+    if (typeof doc?.cleanup === 'function') {
+      await doc.cleanup();
+    }
   }
 }
 
@@ -1298,6 +1313,9 @@ export async function runSchedulerTickIfDue({
     await finalizeSchedulerTickSuccess();
     return { executedBatches: batchesDone };
   } catch (err) {
+    if (err?.statusCode === 409) {
+      return { skipped: 'busy', executedBatches: batchesDone };
+    }
     const safeMsg = await finalizeSchedulerTickError(err);
     return { executedBatches: batchesDone, error: safeMsg };
   }
@@ -1322,18 +1340,31 @@ export async function getSchedulerOverview() {
 }
 
 export function startSchedulerLoop() {
-  if (schedulerTimer) return;
-  schedulerTimer = setInterval(() => {
-    runSchedulerTickIfDue({ force: false }).catch((err) => {
-      console.warn('[local-admin] 排程檢查失敗：', err?.message || err);
-    });
-  }, 60 * 1000);
-  schedulerTimer.unref();
+  if (!schedulerTimer) {
+    schedulerTimer = setInterval(() => {
+      runSchedulerTickIfDue({ force: false }).catch((err) => {
+        console.warn('[local-admin] 排程檢查失敗：', err?.message || err);
+      });
+    }, 60 * 1000);
+    schedulerTimer.unref();
+  }
+  if (!orphanCleanupTimer) {
+    orphanCleanupTimer = setInterval(() => {
+      cleanupOrphanTmpUploads(ORPHAN_TMP_UPLOAD_MAX_AGE_MS).catch((err) => {
+        console.warn('[local-admin] 定期清理孤兒上傳暫存失敗：', err?.message || err);
+      });
+    }, 60 * 60 * 1000);
+    orphanCleanupTimer.unref();
+  }
 }
 
 export function stopSchedulerLoop() {
   if (schedulerTimer) {
     clearInterval(schedulerTimer);
     schedulerTimer = null;
+  }
+  if (orphanCleanupTimer) {
+    clearInterval(orphanCleanupTimer);
+    orphanCleanupTimer = null;
   }
 }

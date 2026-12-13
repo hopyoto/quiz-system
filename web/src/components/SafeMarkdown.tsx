@@ -27,13 +27,110 @@ export function sanitizeHttpUrl(rawUrl: string): string | null {
   }
 }
 
+const SAFE_FORMULA_ALLOWED_CHARS = /^[A-Za-z0-9+\-=/.,()%\s_{}^πΔηαβγμ×∝≈≤≥±→]+$/;
+const FORMULA_TEXT_CMD_REGEX = /\\text\{([^{}\n]{1,40})\}/g;
+const FORMULA_SYMBOL_MAP: Record<string, string> = {
+  '\\pi': 'π',
+  '\\Delta': 'Δ',
+  '\\eta': 'η',
+  '\\alpha': 'α',
+  '\\beta': 'β',
+  '\\gamma': 'γ',
+  '\\mu': 'μ',
+  '\\times': '×',
+  '\\propto': '∝',
+  '\\approx': '≈',
+  '\\leq': '≤',
+  '\\le': '≤',
+  '\\geq': '≥',
+  '\\ge': '≥',
+  '\\pm': '±',
+  '\\rightarrow': '→',
+  '\\to': '→',
+};
+const FORMULA_SYMBOL_REGEX =
+  /\\(?:pi|Delta|eta|alpha|beta|gamma|mu|times|propto|approx|leq|le|geq|ge|pm|rightarrow|to)\b/g;
+const FORMULA_SCRIPT_TOKEN_REGEX =
+  /(_\{([^{}]{1,12})\}|_([A-Za-z0-9+-])|\^\{([^{}]{1,12})\}|\^([A-Za-z0-9+-]))/g;
+
 /**
- * Render inline markdown (`code`, **bold**, *italic*, [label](https://...)) purely with React JSX nodes.
- * Preserves `<`, `>`, `&` literally without dangerouslySetInnerHTML, and blocks non-HTTP(S) schemes.
+ * Lightweight, strictly whitelisted pure-JSX chemical / physiological formula renderer
+ * for inline `$...$` snippets (e.g., `$O_2$`, `$CO_2$`, `$PaO_2$`, `$H^+$`, `$Ca^{2+}$`, `$\text{SpO}_2$`).
+ * Returns `null` for non-matching or malformed expressions so callers fall back safely to plain text.
  */
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+function renderSafeInlineFormula(rawInner: string, keyPrefix: string): React.ReactNode | null {
+  if (!rawInner || rawInner.length > 80 || /^\s|\s$/.test(rawInner)) {
+    return null;
+  }
+
+  let hasFormulaSyntax = false;
+  const unwrapped = rawInner
+    .replace(FORMULA_TEXT_CMD_REGEX, (_full, innerText: string) => {
+      hasFormulaSyntax = true;
+      return innerText;
+    })
+    .replace(FORMULA_SYMBOL_REGEX, (sym) => {
+      hasFormulaSyntax = true;
+      return FORMULA_SYMBOL_MAP[sym] ?? sym;
+    });
+
+  const hasScriptMarker = /[_^]/.test(unwrapped);
+  if (!hasFormulaSyntax && !hasScriptMarker) {
+    return null;
+  }
+
+  if (!SAFE_FORMULA_ALLOWED_CHARS.test(unwrapped)) {
+    return null;
+  }
+
+  const parts: React.ReactNode[] = [];
+  let lastIdx = 0;
+  let partIdx = 0;
+  FORMULA_SCRIPT_TOKEN_REGEX.lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = FORMULA_SCRIPT_TOKEN_REGEX.exec(unwrapped)) !== null) {
+    if (match.index > lastIdx) {
+      const plain = unwrapped.slice(lastIdx, match.index);
+      if (/[{}^_]/.test(plain)) {
+        return null;
+      }
+      parts.push(plain);
+    }
+
+    const subText = match[2] ?? match[3];
+    const supText = match[4] ?? match[5];
+    const partKey = `${keyPrefix}-f-${partIdx}`;
+    partIdx += 1;
+
+    if (subText !== undefined) {
+      parts.push(<sub key={partKey}>{subText}</sub>);
+    } else if (supText !== undefined) {
+      parts.push(<sup key={partKey}>{supText}</sup>);
+    }
+
+    lastIdx = match.index + match[0].length;
+  }
+
+  if (lastIdx < unwrapped.length) {
+    const tail = unwrapped.slice(lastIdx);
+    if (/[{}^_]/.test(tail)) {
+      return null;
+    }
+    parts.push(tail);
+  }
+
+  return <span key={keyPrefix}>{parts}</span>;
+}
+
+/**
+ * Render inline markdown (`code`, **bold**, *italic*, [label](https://...), and safe `$...$` formulas)
+ * purely with React JSX nodes. Preserves `<`, `>`, `&` literally without dangerouslySetInnerHTML,
+ * and blocks non-HTTP(S) schemes.
+ */
+function renderInline(text: string, keyPrefix: string, depth = 0): React.ReactNode[] {
   const tokenRegex =
-    /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[([^\]\n]+)\]\(([^)\s\n]+)\))/g;
+    /(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[([^\]\n]+)\]\(([^)\s\n]+)\)|\$([^$\n]{1,80})\$)/g;
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -57,15 +154,17 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
         </code>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
+      const inner = token.slice(2, -2);
       nodes.push(
         <strong key={key} className="font-semibold text-slate-900">
-          {token.slice(2, -2)}
+          {depth < 1 ? renderInline(inner, `${key}-b`, depth + 1) : inner}
         </strong>
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
+      const inner = token.slice(1, -1);
       nodes.push(
         <em key={key} className="italic">
-          {token.slice(1, -1)}
+          {depth < 1 ? renderInline(inner, `${key}-i`, depth + 1) : inner}
         </em>
       );
     } else if (match[2] !== undefined && match[3] !== undefined) {
@@ -88,6 +187,9 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
         // Unsafe scheme (e.g. javascript:, data:) falls back to inert plain text.
         nodes.push(token);
       }
+    } else if (match[4] !== undefined) {
+      const formulaNode = renderSafeInlineFormula(match[4], key);
+      nodes.push(formulaNode ?? token);
     } else {
       nodes.push(token);
     }
@@ -111,45 +213,74 @@ function renderTextLines(lines: string[], keyPrefix: string): React.ReactNode {
   ));
 }
 
+const UNORDERED_LIST_LINE_REGEX = /^\s*[-*]\s+/;
+const ORDERED_LIST_LINE_REGEX = /^\s*\d+\.\s+/;
+
+type SubBlock =
+  | { kind: 'p'; lines: string[] }
+  | { kind: 'ul'; lines: string[] }
+  | { kind: 'ol'; lines: string[] };
+
 function renderBlock(blockText: string, blockIdx: number): React.ReactNode {
-  const lines = blockText.split('\n');
-  const trimmedLines = lines.map((l) => l.trimEnd());
+  const trimmedLines = blockText.split('\n').map((l) => l.trimEnd());
+  const subBlocks: SubBlock[] = [];
 
-  if (trimmedLines.every((l) => /^\s*[-*]\s+/.test(l))) {
-    return (
-      <ul key={`b-${blockIdx}`} className="my-1.5 list-disc space-y-1 pl-5">
-        {trimmedLines.map((l, idx) => (
-          <li key={`b-${blockIdx}-ul-${idx}`}>
-            {renderInline(l.replace(/^\s*[-*]\s+/, ''), `b-${blockIdx}-ul-${idx}`)}
-          </li>
-        ))}
-      </ul>
-    );
-  }
+  for (const line of trimmedLines) {
+    let kind: SubBlock['kind'] = 'p';
+    if (UNORDERED_LIST_LINE_REGEX.test(line)) {
+      kind = 'ul';
+    } else if (ORDERED_LIST_LINE_REGEX.test(line)) {
+      kind = 'ol';
+    }
 
-  if (trimmedLines.every((l) => /^\s*\d+\.\s+/.test(l))) {
-    return (
-      <ol key={`b-${blockIdx}`} className="my-1.5 list-decimal space-y-1 pl-5">
-        {trimmedLines.map((l, idx) => (
-          <li key={`b-${blockIdx}-ol-${idx}`}>
-            {renderInline(l.replace(/^\s*\d+\.\s+/, ''), `b-${blockIdx}-ol-${idx}`)}
-          </li>
-        ))}
-      </ol>
-    );
+    const prev = subBlocks[subBlocks.length - 1];
+    if (prev && prev.kind === kind) {
+      prev.lines.push(line);
+    } else {
+      subBlocks.push({ kind, lines: [line] });
+    }
   }
 
   return (
-    <p key={`b-${blockIdx}`} className="my-1.5 first:mt-0 last:mb-0">
-      {renderTextLines(trimmedLines, `b-${blockIdx}`)}
-    </p>
+    <React.Fragment key={`b-${blockIdx}`}>
+      {subBlocks.map((sub, subIdx) => {
+        const subKey = `b-${blockIdx}-s-${subIdx}`;
+        if (sub.kind === 'ul') {
+          return (
+            <ul key={subKey} className="my-1.5 list-disc space-y-1 pl-5">
+              {sub.lines.map((l, idx) => (
+                <li key={`${subKey}-ul-${idx}`}>
+                  {renderInline(l.replace(UNORDERED_LIST_LINE_REGEX, ''), `${subKey}-ul-${idx}`)}
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        if (sub.kind === 'ol') {
+          return (
+            <ol key={subKey} className="my-1.5 list-decimal space-y-1 pl-5">
+              {sub.lines.map((l, idx) => (
+                <li key={`${subKey}-ol-${idx}`}>
+                  {renderInline(l.replace(ORDERED_LIST_LINE_REGEX, ''), `${subKey}-ol-${idx}`)}
+                </li>
+              ))}
+            </ol>
+          );
+        }
+        return (
+          <p key={subKey} className="my-1.5 first:mt-0 last:mb-0">
+            {renderTextLines(sub.lines, subKey)}
+          </p>
+        );
+      })}
+    </React.Fragment>
   );
 }
 
 /**
  * Pure React JSX Markdown renderer without dangerouslySetInnerHTML.
  */
-export default function SafeMarkdown({ content, className = '' }: SafeMarkdownProps) {
+function SafeMarkdown({ content, className = '' }: SafeMarkdownProps) {
   const normalized = content.replace(/\r\n/g, '\n').trim();
   if (!normalized) return null;
 
@@ -198,3 +329,5 @@ export default function SafeMarkdown({ content, className = '' }: SafeMarkdownPr
     </div>
   );
 }
+
+export default React.memo(SafeMarkdown);

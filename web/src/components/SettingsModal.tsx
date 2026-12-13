@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import type { UserRecordsStore } from '../types/records';
 import {
   exportUserRecordsJson,
-  getLastStorageWriteError,
   MAX_IMPORT_FILE_BYTES,
   parseAndValidateImportedRecords,
 } from '../utils/storage';
@@ -11,7 +10,10 @@ interface SettingsModalProps {
   open: boolean;
   store: UserRecordsStore;
   onClose: () => void;
-  onImport: (imported: UserRecordsStore, mode: 'merge' | 'overwrite') => void;
+  onImport: (
+    imported: UserRecordsStore,
+    mode: 'merge' | 'overwrite'
+  ) => { ok: boolean; error: string | null };
   onClearAll: () => void;
 }
 
@@ -65,10 +67,11 @@ export default function SettingsModal({
       const text = await file.text();
       const validated = parseAndValidateImportedRecords(text);
       const count = Object.keys(validated.records).length;
-      onImport(validated, importMode);
-      const writeError = getLastStorageWriteError();
-      if (writeError) {
-        setImportError(writeError);
+      const result = onImport(validated, importMode);
+      if (!result.ok || result.error) {
+        setImportError(
+          result.error ?? '本機瀏覽器儲存空間受限，匯入紀錄無法寫入，請先匯出備份。'
+        );
       } else {
         setImportSuccess(
           `成功以「${importMode === 'merge' ? '合併' : '覆蓋'}」方式匯入 ${count} 筆題目紀錄。`

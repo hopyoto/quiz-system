@@ -11,9 +11,21 @@ export function isSafeRecordKey(key: string): boolean {
   return trimmed.length > 0 && trimmed.length <= 160 && !DANGEROUS_PROTO_KEYS.has(trimmed);
 }
 
+export interface StorageWriteResult {
+  ok: boolean;
+  store: UserRecordsStore;
+  error: string | null;
+}
+
+export interface QuestionRecordUpdate {
+  questionId: string;
+  updater: (prev: QuestionUserRecord) => QuestionUserRecord;
+}
+
 type StorageWriteListener = (error: string | null) => void;
 
 let lastStorageWriteError: string | null = null;
+let lastKnownRawJson: string | null = null;
 const storageWriteListeners = new Set<StorageWriteListener>();
 
 function notifyStorageWriteStatus(error: string | null): void {
@@ -50,14 +62,16 @@ export function getQuestionRecord(
   records: Record<string, QuestionUserRecord>,
   questionId: string
 ): QuestionUserRecord | undefined {
+  const cleanId = questionId.trim();
   if (
     !records ||
-    DANGEROUS_PROTO_KEYS.has(questionId) ||
-    !Object.prototype.hasOwnProperty.call(records, questionId)
+    !cleanId ||
+    DANGEROUS_PROTO_KEYS.has(cleanId) ||
+    !Object.prototype.hasOwnProperty.call(records, cleanId)
   ) {
     return undefined;
   }
-  return records[questionId];
+  return records[cleanId];
 }
 
 export function setQuestionRecordEntry(
@@ -65,10 +79,11 @@ export function setQuestionRecordEntry(
   questionId: string,
   value: QuestionUserRecord
 ): void {
-  if (!isSafeRecordKey(questionId)) {
+  const cleanId = questionId.trim();
+  if (!isSafeRecordKey(cleanId)) {
     return;
   }
-  Object.defineProperty(records, questionId, {
+  Object.defineProperty(records, cleanId, {
     value,
     writable: true,
     enumerable: true,
@@ -130,11 +145,18 @@ function normalizeRecord(raw: unknown): QuestionUserRecord | null {
   };
 }
 
-export function loadUserRecords(): UserRecordsStore {
+function readRawStorageJson(): string | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createEmptyStore();
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 
+function parseRawUserRecords(raw: string | null): UserRecordsStore {
+  if (!raw) return createEmptyStore();
+
+  try {
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return createEmptyStore();
@@ -152,10 +174,11 @@ export function loadUserRecords(): UserRecordsStore {
 
     const records = createNullProtoRecords();
     for (const [id, value] of Object.entries(storeObj.records as Record<string, unknown>)) {
-      if (!isSafeRecordKey(id)) continue;
+      const cleanId = id.trim();
+      if (!isSafeRecordKey(cleanId)) continue;
       const normalized = normalizeRecord(value);
       if (normalized) {
-        setQuestionRecordEntry(records, id, normalized);
+        setQuestionRecordEntry(records, cleanId, normalized);
       }
     }
 
@@ -170,13 +193,41 @@ export function loadUserRecords(): UserRecordsStore {
   }
 }
 
-export function saveUserRecords(store: UserRecordsStore): UserRecordsStore {
+export function loadUserRecords(): UserRecordsStore {
+  const raw = readRawStorageJson();
+  lastKnownRawJson = raw;
+  return parseRawUserRecords(raw);
+}
+
+function persistUserRecords(next: UserRecordsStore): StorageWriteResult {
+  try {
+    const serialized = JSON.stringify(next);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    lastKnownRawJson = serialized;
+    notifyStorageWriteStatus(null);
+    return { ok: true, store: next, error: null };
+  } catch (err) {
+    const isQuota =
+      err instanceof DOMException &&
+      (err.name === 'QuotaExceededError' ||
+        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        err.code === 22);
+    const errorMsg = isQuota
+      ? '瀏覽器本機儲存空間已滿（QuotaExceededError），最新作答與筆記無法寫入，請立即點擊「紀錄與設定」匯出 JSON 備份。'
+      : '本機瀏覽器儲存空間受限（localStorage 寫入失敗），目前作答與筆記無法持久保存，請先匯出備份。';
+    notifyStorageWriteStatus(errorMsg);
+    return { ok: false, store: next, error: errorMsg };
+  }
+}
+
+export function saveUserRecordsWithStatus(store: UserRecordsStore): StorageWriteResult {
   const safeRecords = createNullProtoRecords();
   for (const [id, rec] of Object.entries(store.records)) {
-    if (!isSafeRecordKey(id)) continue;
+    const cleanId = id.trim();
+    if (!isSafeRecordKey(cleanId)) continue;
     const normalized = normalizeRecord(rec);
     if (normalized) {
-      setQuestionRecordEntry(safeRecords, id, normalized);
+      setQuestionRecordEntry(safeRecords, cleanId, normalized);
     }
   }
 
@@ -186,23 +237,11 @@ export function saveUserRecords(store: UserRecordsStore): UserRecordsStore {
     records: safeRecords,
   };
 
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    notifyStorageWriteStatus(null);
-  } catch (err) {
-    const isQuota =
-      err instanceof DOMException &&
-      (err.name === 'QuotaExceededError' ||
-        err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
-        err.code === 22);
-    notifyStorageWriteStatus(
-      isQuota
-        ? '瀏覽器本機儲存空間已滿（QuotaExceededError），最新作答與筆記無法寫入，請立即點擊「紀錄與設定」匯出 JSON 備份。'
-        : '本機瀏覽器儲存空間受限（localStorage 寫入失敗），目前作答與筆記無法持久保存，請先匯出備份。'
-    );
-  }
+  return persistUserRecords(next);
+}
 
-  return next;
+export function saveUserRecords(store: UserRecordsStore): UserRecordsStore {
+  return saveUserRecordsWithStatus(store).store;
 }
 
 function getTimeMs(iso: string | null): number {
@@ -258,29 +297,113 @@ function mergeRecordDictionaries(
   return merged;
 }
 
+function resolveMutationBaseRecords(
+  store: UserRecordsStore
+): { baseRecords: Record<string, QuestionUserRecord>; syncedFromOtherTab: boolean } {
+  let currentRaw: string | null;
+  try {
+    currentRaw = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    currentRaw = lastKnownRawJson;
+  }
+
+  if (currentRaw === lastKnownRawJson) {
+    // No external tab modified localStorage: shallow-copy container only so all untouched
+    // question record objects preserve exact reference identity (enabling React.memo(ReviewCard)).
+    return {
+      baseRecords: Object.assign(createNullProtoRecords(), store.records),
+      syncedFromOtherTab: false,
+    };
+  }
+
+  // Another tab modified or cleared localStorage: use latest disk snapshot as sole source of truth
+  // without merging stale in-memory entries back (prevents resurrecting unfavorited/cleared data).
+  lastKnownRawJson = currentRaw;
+  const latestFromDisk = parseRawUserRecords(currentRaw);
+  return {
+    baseRecords: Object.assign(createNullProtoRecords(), latestFromDisk.records),
+    syncedFromOtherTab: true,
+  };
+}
+
+function isSameRecord(a: QuestionUserRecord | undefined, b: QuestionUserRecord): boolean {
+  if (!a) return false;
+  return (
+    a.wrongCount === b.wrongCount &&
+    a.correctCount === b.correctCount &&
+    a.needsReview === b.needsReview &&
+    a.isFavorite === b.isFavorite &&
+    a.personalNote === b.personalNote &&
+    a.lastAnsweredAt === b.lastAnsweredAt
+  );
+}
+
+export function batchUpdateQuestionRecords(
+  store: UserRecordsStore,
+  updates: QuestionRecordUpdate[]
+): UserRecordsStore {
+  if (updates.length === 0) {
+    return store;
+  }
+
+  const { baseRecords, syncedFromOtherTab } = resolveMutationBaseRecords(store);
+  let mutated = false;
+
+  for (const { questionId, updater } of updates) {
+    const cleanId = questionId.trim();
+    if (!isSafeRecordKey(cleanId)) continue;
+
+    const existing = getQuestionRecord(baseRecords, cleanId);
+    const prev = existing ?? createEmptyRecord();
+    const rawUpdated = updater(prev);
+    const updated: QuestionUserRecord = {
+      wrongCount:
+        typeof rawUpdated.wrongCount === 'number' &&
+        Number.isFinite(rawUpdated.wrongCount) &&
+        rawUpdated.wrongCount >= 0
+          ? Math.floor(rawUpdated.wrongCount)
+          : 0,
+      correctCount:
+        typeof rawUpdated.correctCount === 'number' &&
+        Number.isFinite(rawUpdated.correctCount) &&
+        rawUpdated.correctCount >= 0
+          ? Math.floor(rawUpdated.correctCount)
+          : 0,
+      needsReview: Boolean(rawUpdated.needsReview),
+      isFavorite: Boolean(rawUpdated.isFavorite),
+      personalNote: rawUpdated.personalNote.slice(0, MAX_PERSONAL_NOTE_CHARS),
+      lastAnsweredAt:
+        typeof rawUpdated.lastAnsweredAt === 'string' &&
+        !Number.isNaN(Date.parse(rawUpdated.lastAnsweredAt))
+          ? rawUpdated.lastAnsweredAt
+          : null,
+    };
+
+    if (!syncedFromOtherTab && isSameRecord(existing, updated)) {
+      continue;
+    }
+
+    setQuestionRecordEntry(baseRecords, cleanId, updated);
+    mutated = true;
+  }
+
+  if (!mutated && !syncedFromOtherTab) {
+    return store;
+  }
+
+  return persistUserRecords({
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    records: baseRecords,
+  }).store;
+}
+
 export function updateQuestionRecord(
   store: UserRecordsStore,
   questionId: string,
   updater: (prev: QuestionUserRecord) => QuestionUserRecord
 ): UserRecordsStore {
-  // M6 Defense: Read latest localStorage before mutating so concurrent tabs never overwrite each other.
-  const latestFromDisk = loadUserRecords();
-  const baseRecords = mergeRecordDictionaries(store.records, latestFromDisk.records);
-
-  const prev = getQuestionRecord(baseRecords, questionId) ?? createEmptyRecord();
-  const rawUpdated = updater(prev);
-  const updated: QuestionUserRecord = {
-    ...rawUpdated,
-    personalNote: rawUpdated.personalNote.slice(0, MAX_PERSONAL_NOTE_CHARS),
-  };
-
-  setQuestionRecordEntry(baseRecords, questionId, updated);
-
-  return saveUserRecords({
-    version: 1,
-    updatedAt: new Date().toISOString(),
-    records: baseRecords,
-  });
+  return batchUpdateQuestionRecords(store, [{ questionId, updater }]);
 }
 
 export function exportUserRecordsJson(store: UserRecordsStore): string {
@@ -319,14 +442,15 @@ export function parseAndValidateImportedRecords(rawText: string): UserRecordsSto
 
   const validatedRecords = createNullProtoRecords();
   for (const [id, entry] of entries) {
-    if (DANGEROUS_PROTO_KEYS.has(id.trim())) {
-      throw new Error(`匯入失敗：偵測到禁止使用的系統保留鍵名「${id.trim()}」（原型污染防護）。`);
+    const cleanId = id.trim();
+    if (DANGEROUS_PROTO_KEYS.has(cleanId)) {
+      throw new Error(`匯入失敗：偵測到禁止使用的系統保留鍵名「${cleanId}」（原型污染防護）。`);
     }
-    if (!isSafeRecordKey(id)) {
+    if (!isSafeRecordKey(cleanId)) {
       throw new Error('匯入失敗：發現空白或過長的題目 ID 索引。');
     }
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-      throw new Error(`匯入失敗：題目「${id}」的紀錄格式必須為物件。`);
+      throw new Error(`匯入失敗：題目「${cleanId}」的紀錄格式必須為物件。`);
     }
     const r = entry as Record<string, unknown>;
     if (
@@ -336,16 +460,16 @@ export function parseAndValidateImportedRecords(rawText: string): UserRecordsSto
       typeof r.isFavorite !== 'boolean' ||
       typeof r.personalNote !== 'string'
     ) {
-      throw new Error(`匯入失敗：題目「${id}」缺少必要欄位或欄位型別錯誤。`);
+      throw new Error(`匯入失敗：題目「${cleanId}」缺少必要欄位或欄位型別錯誤。`);
     }
     if (r.personalNote.length > MAX_PERSONAL_NOTE_CHARS) {
-      throw new Error(`匯入失敗：題目「${id}」個人筆記超過 ${MAX_PERSONAL_NOTE_CHARS.toLocaleString()} 字元上限。`);
+      throw new Error(`匯入失敗：題目「${cleanId}」個人筆記超過 ${MAX_PERSONAL_NOTE_CHARS.toLocaleString()} 字元上限。`);
     }
     const normalized = normalizeRecord(r);
     if (!normalized) {
-      throw new Error(`匯入失敗：題目「${id}」資料無效。`);
+      throw new Error(`匯入失敗：題目「${cleanId}」資料無效。`);
     }
-    setQuestionRecordEntry(validatedRecords, id, normalized);
+    setQuestionRecordEntry(validatedRecords, cleanId, normalized);
   }
 
   return {
@@ -355,21 +479,32 @@ export function parseAndValidateImportedRecords(rawText: string): UserRecordsSto
   };
 }
 
-export function mergeUserRecords(
+export function mergeUserRecordsWithStatus(
   current: UserRecordsStore,
   incoming: UserRecordsStore
-): UserRecordsStore {
-  const latestFromDisk = loadUserRecords();
-  const base = mergeRecordDictionaries(current.records, latestFromDisk.records);
-  const mergedRecords = mergeRecordDictionaries(base, incoming.records);
+): StorageWriteResult {
+  const { baseRecords } = resolveMutationBaseRecords(current);
+  // mergeRecordDictionaries is strictly reserved for explicit backup file imports.
+  const mergedRecords = mergeRecordDictionaries(baseRecords, incoming.records);
 
-  return saveUserRecords({
+  return saveUserRecordsWithStatus({
     version: 1,
     updatedAt: new Date().toISOString(),
     records: mergedRecords,
   });
 }
 
+export function mergeUserRecords(
+  current: UserRecordsStore,
+  incoming: UserRecordsStore
+): UserRecordsStore {
+  return mergeUserRecordsWithStatus(current, incoming).store;
+}
+
+export function clearUserRecordsWithStatus(): StorageWriteResult {
+  return saveUserRecordsWithStatus(createEmptyStore());
+}
+
 export function clearUserRecords(): UserRecordsStore {
-  return saveUserRecords(createEmptyStore());
+  return clearUserRecordsWithStatus().store;
 }

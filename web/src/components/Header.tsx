@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface HeaderProps {
@@ -6,7 +7,7 @@ interface HeaderProps {
   onOpenSettings: () => void;
 }
 
-export default function Header({
+function Header({
   needsReviewCount,
   favoriteCount,
   onOpenSettings,
@@ -69,3 +70,5 @@ export default function Header({
     </header>
   );
 }
+
+export default memo(Header);

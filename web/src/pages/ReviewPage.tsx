@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import NoteEditor from '../components/NoteEditor';
 import SafeMarkdown from '../components/SafeMarkdown';
 import type { Question } from '../types/question';
@@ -176,6 +176,7 @@ export default function ReviewPage({
 }: ReviewPageProps) {
   const [activeTab, setActiveTab] = useState<ReviewTab>('needs_review');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedTag, setSelectedTag] = useState('');
   const [expandAll, setExpandAll] = useState(true);
   const [perCardExpanded, setPerCardExpanded] = useState<Record<string, boolean>>({});
@@ -183,16 +184,40 @@ export default function ReviewPage({
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [activeTab, searchQuery, selectedTag]);
+  }, [activeTab, deferredSearchQuery, selectedTag]);
+
+  // Precompute static per-question lowercase search index & sorted tag list once per question bank load.
+  const { allTags, staticSearchIndex } = useMemo(() => {
+    const tagSet = new Set<string>();
+    const searchMap = new Map<string, string>();
+    for (const q of questions) {
+      for (const t of q.tags) {
+        tagSet.add(t);
+      }
+      const staticText = [
+        q.id,
+        q.question,
+        q.explanation,
+        q.sourceLabel,
+        ...q.tags,
+        ...q.options.map((o) => o.text),
+      ]
+        .join('\n')
+        .toLowerCase();
+      searchMap.set(q.id, staticText);
+    }
+    return {
+      allTags: Array.from(tagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      staticSearchIndex: searchMap,
+    };
+  }, [questions]);
 
   const counts = useMemo(() => {
     let needsReview = 0;
     let historicalWrong = 0;
     let favorites = 0;
-    const tagSet = new Set<string>();
 
     for (const q of questions) {
-      q.tags.forEach((t) => tagSet.add(t));
       const rec = getQuestionRecord(records, q.id);
       if (!rec) continue;
       if (rec.needsReview) needsReview += 1;
@@ -204,12 +229,11 @@ export default function ReviewPage({
       needsReview,
       historicalWrong,
       favorites,
-      allTags: Array.from(tagSet).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
     };
   }, [questions, records]);
 
   const filteredQuestions = useMemo(() => {
-    const kw = searchQuery.trim().toLowerCase();
+    const kw = deferredSearchQuery.trim().toLowerCase();
     return questions.filter((q) => {
       const rec = getQuestionRecord(records, q.id);
       if (activeTab === 'needs_review' && !rec?.needsReview) return false;
@@ -219,23 +243,18 @@ export default function ReviewPage({
       if (selectedTag && !q.tags.includes(selectedTag)) return false;
 
       if (kw) {
-        const haystack = [
-          q.id,
-          q.question,
-          q.explanation,
-          q.sourceLabel,
-          rec?.personalNote ?? '',
-          ...q.tags,
-          ...q.options.map((o) => o.text),
-        ]
-          .join('\n')
-          .toLowerCase();
-        if (!haystack.includes(kw)) return false;
+        const staticHit = staticSearchIndex.get(q.id)?.includes(kw) ?? false;
+        if (!staticHit) {
+          const noteHit = rec?.personalNote
+            ? rec.personalNote.toLowerCase().includes(kw)
+            : false;
+          if (!noteHit) return false;
+        }
       }
 
       return true;
     });
-  }, [questions, records, activeTab, selectedTag, searchQuery]);
+  }, [questions, records, activeTab, selectedTag, deferredSearchQuery, staticSearchIndex]);
 
   const visibleQuestions = useMemo(
     () => filteredQuestions.slice(0, visibleCount),
@@ -344,7 +363,7 @@ export default function ReviewPage({
             className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
           >
             <option value="">全部標籤</option>
-            {counts.allTags.map((tag) => (
+            {allTags.map((tag) => (
               <option key={tag} value={tag}>
                 {tag}
               </option>

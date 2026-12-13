@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import Header from './components/Header';
 import SettingsModal from './components/SettingsModal';
@@ -14,12 +14,13 @@ import type {
 } from './types/records';
 import { loadQuestionBank } from './utils/questionLoader';
 import {
-  clearUserRecords,
+  batchUpdateQuestionRecords,
+  clearUserRecordsWithStatus,
   getLastStorageWriteError,
   getQuestionRecord,
   loadUserRecords,
-  mergeUserRecords,
-  saveUserRecords,
+  mergeUserRecordsWithStatus,
+  saveUserRecordsWithStatus,
   STORAGE_KEY,
   subscribeStorageWriteStatus,
   updateQuestionRecord,
@@ -31,6 +32,9 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [userStore, setUserStore] = useState<UserRecordsStore>(() => loadUserRecords());
+  const userStoreRef = useRef<UserRecordsStore>(userStore);
+  userStoreRef.current = userStore;
+  const [headerStatsVersion, setHeaderStatsVersion] = useState(0);
   const [storageError, setStorageError] = useState<string | null>(() => getLastStorageWriteError());
   const [activeSession, setActiveSession] = useState<QuizSession | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -41,7 +45,10 @@ export default function App() {
     });
     const onWindowStorage = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY || e.key === null) {
-        setUserStore(loadUserRecords());
+        const synced = loadUserRecords();
+        userStoreRef.current = synced;
+        setUserStore(synced);
+        setHeaderStatsVersion((v) => v + 1);
       }
     };
     window.addEventListener('storage', onWindowStorage);
@@ -69,43 +76,80 @@ export default function App() {
   }, [fetchBank]);
 
   const handleRecordAnswer = useCallback((questionId: string, correct: boolean) => {
-    setUserStore((prev) =>
-      updateQuestionRecord(prev, questionId, (rec) => ({
-        ...rec,
-        correctCount: correct ? rec.correctCount + 1 : rec.correctCount,
-        wrongCount: correct ? rec.wrongCount : rec.wrongCount + 1,
-        // Answering wrong marks needsReview=true; answering right keeps current needsReview until user confirms mastery.
-        needsReview: correct ? rec.needsReview : true,
-        lastAnsweredAt: new Date().toISOString(),
-      }))
-    );
+    const answeredAt = new Date().toISOString();
+    const next = updateQuestionRecord(userStoreRef.current, questionId, (rec) => ({
+      ...rec,
+      correctCount: correct ? rec.correctCount + 1 : rec.correctCount,
+      wrongCount: correct ? rec.wrongCount : rec.wrongCount + 1,
+      // Answering wrong marks needsReview=true; answering right keeps current needsReview until user confirms mastery.
+      needsReview: correct ? rec.needsReview : true,
+      lastAnsweredAt: answeredAt,
+    }));
+    userStoreRef.current = next;
+    setUserStore(next);
+    setHeaderStatsVersion((v) => v + 1);
   }, []);
 
+  const handleRecordAnswersBatch = useCallback(
+    (results: Array<{ questionId: string; correct: boolean }>) => {
+      if (results.length === 0) return;
+      const answeredAt = new Date().toISOString();
+      const next = batchUpdateQuestionRecords(
+        userStoreRef.current,
+        results.map(({ questionId, correct }) => ({
+          questionId,
+          updater: (rec) => ({
+            ...rec,
+            correctCount: correct ? rec.correctCount + 1 : rec.correctCount,
+            wrongCount: correct ? rec.wrongCount : rec.wrongCount + 1,
+            needsReview: correct ? rec.needsReview : true,
+            lastAnsweredAt: answeredAt,
+          }),
+        }))
+      );
+      userStoreRef.current = next;
+      setUserStore(next);
+      setHeaderStatsVersion((v) => v + 1);
+    },
+    []
+  );
+
   const handleSetNeedsReview = useCallback((questionId: string, needsReview: boolean) => {
-    setUserStore((prev) =>
-      updateQuestionRecord(prev, questionId, (rec) => ({
-        ...rec,
-        needsReview,
-      }))
-    );
+    const next = updateQuestionRecord(userStoreRef.current, questionId, (rec) => ({
+      ...rec,
+      needsReview,
+    }));
+    userStoreRef.current = next;
+    setUserStore(next);
+    setHeaderStatsVersion((v) => v + 1);
   }, []);
 
   const handleToggleFavorite = useCallback((questionId: string) => {
-    setUserStore((prev) =>
-      updateQuestionRecord(prev, questionId, (rec) => ({
-        ...rec,
-        isFavorite: !rec.isFavorite,
-      }))
-    );
+    const next = updateQuestionRecord(userStoreRef.current, questionId, (rec) => ({
+      ...rec,
+      isFavorite: !rec.isFavorite,
+    }));
+    userStoreRef.current = next;
+    setUserStore(next);
+    setHeaderStatsVersion((v) => v + 1);
   }, []);
 
   const handleSaveNote = useCallback((questionId: string, nextNote: string) => {
-    setUserStore((prev) =>
-      updateQuestionRecord(prev, questionId, (rec) => ({
-        ...rec,
-        personalNote: nextNote,
-      }))
-    );
+    const next = updateQuestionRecord(userStoreRef.current, questionId, (rec) => ({
+      ...rec,
+      personalNote: nextNote,
+    }));
+    if (next === userStoreRef.current) return;
+    userStoreRef.current = next;
+    setUserStore(next);
+  }, []);
+
+  const handleOpenSettings = useCallback(() => {
+    setSettingsOpen(true);
+  }, []);
+
+  const handleCloseSettings = useCallback(() => {
+    setSettingsOpen(false);
   }, []);
 
   const handleStartQuiz = useCallback(
@@ -134,30 +178,42 @@ export default function App() {
   );
 
   const handleImportRecords = useCallback(
-    (imported: UserRecordsStore, mode: 'merge' | 'overwrite') => {
-      setUserStore((prev) =>
-        mode === 'merge' ? mergeUserRecords(prev, imported) : saveUserRecords(imported)
-      );
+    (
+      imported: UserRecordsStore,
+      mode: 'merge' | 'overwrite'
+    ): { ok: boolean; error: string | null } => {
+      const result =
+        mode === 'merge'
+          ? mergeUserRecordsWithStatus(userStoreRef.current, imported)
+          : saveUserRecordsWithStatus(imported);
+      userStoreRef.current = result.store;
+      setUserStore(result.store);
+      setHeaderStatsVersion((v) => v + 1);
+      return { ok: result.ok, error: result.error };
     },
     []
   );
 
   const handleClearRecords = useCallback(() => {
-    setUserStore(clearUserRecords());
+    const result = clearUserRecordsWithStatus();
+    userStoreRef.current = result.store;
+    setUserStore(result.store);
+    setHeaderStatsVersion((v) => v + 1);
   }, []);
 
   const headerCounts = useMemo(() => {
     let needsReviewCount = 0;
     let favoriteCount = 0;
     const targetQuestions = bank?.questions ?? [];
+    const currentRecords = userStoreRef.current.records;
     for (const q of targetQuestions) {
-      const rec = getQuestionRecord(userStore.records, q.id);
+      const rec = getQuestionRecord(currentRecords, q.id);
       if (!rec) continue;
       if (rec.needsReview) needsReviewCount += 1;
       if (rec.isFavorite) favoriteCount += 1;
     }
     return { needsReviewCount, favoriteCount };
-  }, [bank, userStore.records]);
+  }, [bank, headerStatsVersion]);
 
   const loadWarnings = bank?.loadWarnings ?? [];
 
@@ -166,7 +222,7 @@ export default function App() {
       <Header
         needsReviewCount={headerCounts.needsReviewCount}
         favoriteCount={headerCounts.favoriteCount}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={handleOpenSettings}
       />
 
       {storageError && (
@@ -244,6 +300,7 @@ export default function App() {
                 shortcutsDisabled={settingsOpen}
                 storageError={storageError}
                 onRecordAnswer={handleRecordAnswer}
+                onRecordAnswersBatch={handleRecordAnswersBatch}
                 onSetNeedsReview={handleSetNeedsReview}
                 onToggleFavorite={handleToggleFavorite}
                 onSaveNote={handleSaveNote}
@@ -271,7 +328,7 @@ export default function App() {
       <SettingsModal
         open={settingsOpen}
         store={userStore}
-        onClose={() => setSettingsOpen(false)}
+        onClose={handleCloseSettings}
         onImport={handleImportRecords}
         onClearAll={handleClearRecords}
       />
