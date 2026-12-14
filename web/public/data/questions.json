@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-14T10:43:45.063Z",
+  "updatedAt": "2026-12-14T17:58:03.326Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -11677,6 +11677,516 @@
       "sourceType": "ai_generated",
       "sourceLabel": "Guyton and Hall Textbook of Medical Physiology 14th Ed - Unit IV The Circulation (Ch. 14-19)",
       "createdAt": "2026-12-14T10:30:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-001",
+      "question": "一名患者因關節滑液囊腔內慢性發炎，導致關節囊內層組織發生嚴重退化且分泌功能喪失。依據典型滑液關節（synovial joint）的組織學構造推論，此次受損的內層結構屬於何種結締組織，且對相鄰骨端關節軟骨（articular cartilage）最直接的代謝影響為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "緻密不規則結締組織受損，導致外層骨膜連續性中斷並使骨端承受拉扯而分離"
+        },
+        {
+          "key": "B",
+          "text": "疏鬆結締組織受損，導致滑液分泌不足而使無血管分布的透明軟骨細胞缺乏營養"
+        },
+        {
+          "key": "C",
+          "text": "緻密規則結締組織受損，導致關節面間膠原纖維束斷裂並引發異常的骨性融合"
+        },
+        {
+          "key": "D",
+          "text": "纖維軟骨組織受損，導致關節腔內新月形緩衝墊萎縮並喪失分散壓縮應力的能力"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 典型滑液關節的關節囊（articular capsule）分為外層纖維層（fibrous capsule，由緻密不規則結締組織構成）與內層滑液膜（synovial membrane，由疏鬆結締組織構成）。滑液膜覆蓋所有未被軟骨包覆的關節腔內表面並負責分泌滑液（synovial fluid）。由於覆蓋在骨端的關節軟骨屬於無血管（avascular）的透明軟骨（hyaline cartilage），其軟骨細胞（chondrocytes）仰賴滑液提供養分、潤滑並平均分散壓力；因此滑液膜受損將直接危及關節軟骨細胞的營養供應。\n\n**各選項解析：**\n- **(A)** 錯誤。緻密不規則結締組織且與骨膜（periosteum）連續者為關節囊「外層」的纖維層，而非負責分泌滑液的內層滑液膜。\n- **(B)** 正確。內層滑液膜由疏鬆結締組織（loose connective tissue）組成，其分泌的滑液負責滋養無血管的透明關節軟骨細胞。\n- **(C)** 錯誤。緻密規則結締組織主要見於纖維關節（fibrous joints）與韌帶／肌腱，並非滑液膜的組織成分。\n- **(D)** 錯誤。纖維軟骨構成的新月形緩衝墊為半月板（meniscus），並非關節囊內層的分泌構造。\n\n**出處：** Slides 7, 10, 11",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-002",
+      "question": "比較一名 8 歲兒童與一名 28 歲成人的骨骼影像，可見兒童長骨骨骺端存在軟骨性生長帶（epiphyseal plate），而在成人相同位置已轉變為骨骺線（epiphyseal line），且該成人的額骨骨縫（frontal suture）交界亦已完全消失融合。從兒童至成人時期，長骨骨骺端在關節結構與功能分類上對應下列何種轉變？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "由纖維軟骨構成的聯合（symphysis，微動關節）轉變為骨性結合（synostosis，不動關節）"
+        },
+        {
+          "key": "B",
+          "text": "由透明軟骨構成的軟骨結合（synchondrosis，微動關節）轉變為韌帶聯合（syndesmosis，不動關節）"
+        },
+        {
+          "key": "C",
+          "text": "由緻密纖維構成的骨縫（suture，不動關節）轉變為纖維軟骨聯合（symphysis，微動關節）"
+        },
+        {
+          "key": "D",
+          "text": "由透明軟骨構成的軟骨結合（synchondrosis，不動關節）轉變為骨性結合（synostosis，不動關節）"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 兒童時期長骨的骨骺板（epiphyseal plate）由透明軟骨（hyaline cartilage）連結相鄰骨部，屬於軟骨關節中的軟骨結合（synchondrosis），功能上為不動關節（synarthrosis）。成年後骨骺板鈣化並形成成熟長骨的骨骺線（epiphyseal line），與額骨融合消失的額縫（frontal suture）相同，兩骨間交界消失而形成完全剛性的骨性結合（synostosis，bony fusion），功能上同樣屬於不動關節（synarthrosis）。\n\n**各選項解析：**\n- **(A)** 錯誤。聯合（symphysis）是由纖維軟骨連結的微動關節（如恥骨聯合與椎間盤），並非兒童長骨骨骺板的分類。\n- **(B)** 錯誤。軟骨結合在功能上屬於不動關節而非微動關節，且成熟骨骺線屬於骨性結合（synostosis），而非以韌帶相連的韌帶聯合（syndesmosis）。\n- **(C)** 錯誤。骨縫（suture）僅見於顱骨，且成熟後額骨骨縫與骨骺線是形成骨性結合，而非纖維軟骨聯合。\n- **(D)** 正確。骨骺板屬於透明軟骨構成的軟骨結合（synchondrosis，synarthrosis），成年骨化後與融合的額縫皆轉變為骨性結合（synostosis，synarthrosis）。\n\n**出處：** Slides 9, 16",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-003",
+      "question": "胸腔外科醫師在前胸壁重建手術中，評估第一對肋骨與胸骨交界處、第二至第七對肋骨與胸骨交界處，以及肋骨與其自身肋軟骨交界處（costochondral joints）的活動特性，發現前兩者在解剖結構與可動度上截然不同。下列關於此三處胸廓關節的結構與功能配對，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一胸肋關節與肋軟骨關節同屬不動的軟骨結合（synchondrosis），第二至七胸肋關節為可動的雙平面滑液關節"
+        },
+        {
+          "key": "B",
+          "text": "第一胸肋關節與第二至七胸肋關節同屬可動的平面滑液關節，唯獨肋軟骨關節屬於不動的透明軟骨結合"
+        },
+        {
+          "key": "C",
+          "text": "第一胸肋關節屬於微動的纖維軟骨聯合（symphysis），而第二至七胸肋關節與肋軟骨關節皆為滑液平面關節"
+        },
+        {
+          "key": "D",
+          "text": "第一胸肋關節與肋軟骨關節同屬不動的纖維骨縫（suture），第二至七胸肋關節則為微動的韌帶聯合關節"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 胸廓前壁的關節存在重要的區段差異：第一胸肋關節（first sternocostal joint，第一肋與胸骨柄之間）與所有肋軟骨關節（costochondral joints，肋骨與其肋軟骨之間）皆由透明軟骨直接連結且無關節腔，同屬軟骨關節中的軟骨結合（synchondrosis），功能為不動關節（synarthrosis）；相對地，第二至第七胸肋關節（sternocostal joints 2–7）則屬於滑液關節中的雙平面關節（double plane synovial joint），功能為可動關節（diarthrosis），可進行滑動（gliding）。\n\n**各選項解析：**\n- **(A)** 正確。精準區分第一胸肋關節與肋軟骨關節為 synchondrosis（synarthrosis），而第二至第七胸肋關節為 double plane 滑液關節（diarthrosis）。\n- **(B)** 錯誤。第一胸肋關節並非滑液平面關節，而是無關節腔的不動軟骨結合（synchondrosis）。\n- **(C)** 錯誤。第一胸肋關節是由透明軟骨連結的 synchondrosis，而非纖維軟骨聯合（symphysis）；且肋軟骨關節並非滑液關節。\n- **(D)** 錯誤。骨縫（suture）僅存於顱骨，且第二至第七胸肋關節屬於滑液關節而非纖維性韌帶聯合。\n\n**出處：** Slides 8, 9, 22",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-004",
+      "question": "解剖實驗室取得四份關節連結組織檢體進行比較：甲來自牙根與下顎齒槽突間的固定帶；乙來自前臂橈骨與尺骨間具較長膠原纖維的骨間膜；丙來自鄰近椎體間能抗壓抗拉的緩衝墊；丁來自蝶骨體與枕骨基部之間的不動軟骨橋。下列關於甲、乙、丙、丁之結構細類與功能分類的對應，何者完全正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "甲為嵌合關節（微動）、乙為骨縫（不動）、丙為軟骨結合（微動）、丁為聯合（不動）"
+        },
+        {
+          "key": "B",
+          "text": "甲為韌帶聯合（不動）、乙為嵌合關節（微動）、丙為聯合（微動）、丁為軟骨結合（微動）"
+        },
+        {
+          "key": "C",
+          "text": "甲為嵌合關節（不動）、乙為韌帶聯合（微動）、丙為聯合（微動）、丁為軟骨結合（不動）"
+        },
+        {
+          "key": "D",
+          "text": "甲為骨縫（不動）、乙為韌帶聯合（微動）、丙為軟骨結合（不動）、丁為聯合（微動）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 纖維關節與軟骨關節各有明確的次分類與對應功能：甲（牙根與齒槽突藉牙周韌帶 periodontal ligament 相連）為釘槽狀的嵌合關節（gomphosis），屬不動關節（synarthrosis）；乙（橈尺骨間的骨間膜 interosseous membrane，纖維長度大於骨縫）為韌帶聯合（syndesmosis），屬微動關節（amphiarthrosis）；丙（鄰近椎體間的椎間盤，由纖維軟骨構成以抗壓抗拉）為聯合（symphysis），屬微動關節（amphiarthrosis）；丁（蝶骨體與枕骨基部間的透明軟骨橋）為軟骨結合（synchondrosis），屬不動關節（synarthrosis）。\n\n**各選項解析：**\n- **(A)** 錯誤。嵌合關節為不動關節而非微動，橈尺骨間膜為韌帶聯合而非僅存於顱骨的骨縫，且丙、丁的軟骨關節次類互調。\n- **(B)** 錯誤。甲、乙兩者的纖維關節次類互換，且丁（軟骨結合）功能上屬不動關節而非微動關節。\n- **(C)** 正確。四者依序對應 gomphosis（synarthrosis）、syndesmosis（amphiarthrosis）、symphysis（amphiarthrosis）與 synchondrosis（synarthrosis）。\n- **(D)** 錯誤。牙齒與齒槽屬於嵌合關節而非骨縫，且椎體間與蝶枕間的軟骨關節次類及功能皆誤置。\n\n**出處：** Slides 8, 9, 15, 16",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-005",
+      "question": "復健科醫師以運動軸向分析上肢三處滑液關節的力學特徵：關節 X 允許前後屈伸與左右外展內收兩軸向動作及環轉，但骨骼無法繞其自身長軸旋轉；關節 Y 由兩側均具凸面與凹面的關節面互嵌而成，可完成獨特的對掌動作；關節 Z 則是一骨圓端嵌於另一骨與環狀韌帶圍成的環內，僅能繞縱軸單軸旋轉。關節 X、Y、Z 依序最符合下列何組關節？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "橈腕關節（radiocarpal joint）、第一腕掌關節（1st CMC joint）、近端橈尺關節（proximal radioulnar joint）"
+        },
+        {
+          "key": "B",
+          "text": "第一腕掌關節（1st CMC joint）、第二掌指關節（2nd MCP joint）、肘關節（elbow joint）"
+        },
+        {
+          "key": "C",
+          "text": "腕骨間關節（intercarpal joint）、肩峰鎖骨關節（AC joint）、近端橈尺關節（proximal radioulnar joint）"
+        },
+        {
+          "key": "D",
+          "text": "第二掌指關節（2nd MCP joint）、橈腕關節（radiocarpal joint）、肩盂肱關節（glenohumeral joint）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 依據滑液關節的關節面幾何形狀與運動軸向：關節 X 為雙軸向且不能繞長軸自轉的髁狀關節（condyloid joint），代表包括橈腕關節（radiocarpal joint）與第 2–5 掌指關節（MCP 2–5）；關節 Y 為具凹凸互嵌面且促成拇指對掌（opposition）的鞍狀關節（saddle joint），對應大多角骨（trapezium）與第一掌骨構成的第一腕掌關節（first carpometacarpal joint）；關節 Z 為圓端套入骨與韌帶環中執行單軸縱軸旋轉的車軸關節（pivot joint），上肢典型代表為近端橈尺關節（proximal radioulnar joint）。\n\n**各選項解析：**\n- **(A)** 正確。依序精準對應髁狀關節（橈腕關節）、鞍狀關節（第一腕掌關節）與車軸關節（近端橈尺關節）。\n- **(B)** 錯誤。第一腕掌關節與第二掌指關節的類型互調，且肘關節為單軸屈伸的樞紐關節（hinge joint），並非繞縱軸旋轉的車軸關節。\n- **(C)** 錯誤。腕骨間關節與肩峰鎖骨關節皆屬無軸向滑動的平面關節（plane joint），不符 X 與 Y 的雙軸特徵。\n- **(D)** 錯誤。橈腕關節屬髁狀關節而非鞍狀關節，且肩盂肱關節為多軸球窩關節（ball-and-socket joint），並非單軸車軸關節。\n\n**出處：** Slides 12, 13, 17, 20",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-006",
+      "question": "一名 42 歲男性因高位頸椎創傷接受手術，外科醫師將其第一頸椎（atlas, C1）與第二頸椎（axis, C2）之間的關節進行融合固定，但完整保留枕骨與第一頸椎之間的關節活動度。術後復原評估時，該患者最可能呈現何種頭部動作缺損與保留表現，且其解剖學分類機制為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "點頭示好（nodding 'yes'）受限而搖頭拒絕（nodding 'no'）保留，因受固定者為雙軸向的髁狀關節"
+        },
+        {
+          "key": "B",
+          "text": "點頭與搖頭動作皆完全喪失，因枕骨與第一頸椎之間屬於僅能微幅滑動的平面關節"
+        },
+        {
+          "key": "C",
+          "text": "搖頭拒絕（nodding 'no'）受限而點頭示好（nodding 'yes'）保留，因受固定者為單軸向的車軸關節"
+        },
+        {
+          "key": "D",
+          "text": "搖頭拒絕（nodding 'no'）受限而點頭示好（nodding 'yes'）保留，因受固定者為微動的纖維軟骨聯合"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 顱頸交界處兩大滑液關節分工明確：第一與第二頸椎（C1–C2）構成的寰樞關節（atlantoaxial joint）屬於單軸車軸關節（pivot joint），負責頭部繞縱軸的左右旋轉（搖頭表示 'no'）；而枕骨與第一頸椎（C1）構成的寰枕關節（atlanto-occipital joint）屬於雙軸髁狀關節（condyloid joint），負責頭部的屈曲、伸展、側屈與環轉（點頭表示 'yes'）。融合固定 C1–C2 後，搖頭旋轉動作將顯著受限，而點頭屈伸動作則得以保留。\n\n**各選項解析：**\n- **(A)** 錯誤。點頭（屈伸）與搖頭（旋轉）對應的關節功能相反，且 C1–C2 屬於單軸車軸關節而非雙軸髁狀關節。\n- **(B)** 錯誤。枕骨與第一頸椎間為雙軸可動的髁狀關節，並非平面關節，因此點頭動作不會因 C1–C2 固定而完全喪失。\n- **(C)** 正確。固定 C1–C2 寰樞關節（單軸車軸關節）會使搖頭旋轉受限，而保留的寰枕關節（雙軸髁狀關節）仍可執行點頭屈伸。\n- **(D)** 錯誤。C1 與 C2 之間無椎間盤（椎間盤始於 C2 以下），並非纖維軟骨聯合（symphysis），而是滑液車軸關節。\n\n**出處：** Slides 12, 22, 25, 26",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-007",
+      "question": "一名籃球員落地時足底突然朝內側翻轉，同時足部向下壓低並抬起足跟造成扭傷；急診理學檢查時，醫師請患者先旋轉前臂使手掌朝前且橈骨與尺骨呈平行排列，隨後再請其伸直手臂以肩關節為支點，讓遠端上肢在空間中畫出一個圓錐體軌跡。上述四個動作依序對應的標準解剖學名詞為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "外翻（eversion）、背屈（dorsiflexion）、旋前（pronation）、旋轉（rotation）"
+        },
+        {
+          "key": "B",
+          "text": "內翻（inversion）、蹠屈（plantar flexion）、旋後（supination）、環轉（circumduction）"
+        },
+        {
+          "key": "C",
+          "text": "內翻（inversion）、背屈（dorsiflexion）、旋後（supination）、旋轉（rotation）"
+        },
+        {
+          "key": "D",
+          "text": "外翻（eversion）、蹠屈（plantar flexion）、旋前（pronation）、環轉（circumduction）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 依滑液關節的動作定義逐項解析：(1) 將足底轉向內側（turning the sole of the foot medially）稱為內翻（inversion）；(2) 將足部下壓並抬起足跟（depressing the foot, elevating the heel）稱為蹠屈（plantar flexion）；(3) 旋轉前臂使手掌朝前且橈骨與尺骨平行（palm faces anteriorly, radius and ulna parallel）稱為旋後（supination）；(4) 肢體近端不動而遠端在空間描繪圓錐軌跡（describes a cone in space）屬特殊角度運動，稱為環轉（circumduction），不同於骨骼僅繞自身縱軸自轉的旋轉（rotation）。\n\n**各選項解析：**\n- **(A)** 錯誤。四項動作全數與題幹敘述相反或混淆（外翻為足底朝外、背屈為足背靠近脛骨、旋前為手掌朝後且橈骨交叉於尺骨上、旋轉為繞自身縱軸自轉）。\n- **(B)** 正確。依序完全符合內翻、蹠屈、旋後與環轉的解剖定義。\n- **(C)** 錯誤。足部下壓抬起足跟屬於蹠屈而非背屈，且在空間描繪圓錐軌跡屬於環轉而非繞縱軸的旋轉。\n- **(D)** 錯誤。足底朝內翻轉為內翻而非外翻，手掌朝前且橈尺骨平行則為旋後而非旋前。\n\n**出處：** Slides 17, 19, 20",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-008",
+      "question": "一名 26 歲女性在大口打哈欠將嘴巴張到最大時，突感雙側耳前疼痛且下顎卡住無法閉合，診斷為顳顎關節（temporomandibular joint, TMJ）前脫位。若從關節盤（articular disc）分隔出的上下兩個腔室功能與關節窩解剖特性分析，下列敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "透明軟骨關節盤下方的腔室負責大張口時向前滑動，上方腔室則僅執行下顎壓低與抬高的樞紐運動"
+        },
+        {
+          "key": "B",
+          "text": "顳骨的關節結節（articular tubercle）位於下顎窩（mandibular fossa）後方，深陷的關節窩使此處極難脫位"
+        },
+        {
+          "key": "C",
+          "text": "緊繃厚實的關節囊嚴格限制下顎側向滑動，故該關節僅允許單一平面的張口與閉口動作"
+        },
+        {
+          "key": "D",
+          "text": "纖維軟骨關節盤上方的腔室於大張口時隨下顎骨頭向前滑動，下方腔室則執行壓低與抬高的樞紐運動"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 顳顎關節（TMJ）是顱骨間唯一可動的關節，其鬆弛的關節囊（loose articular capsule）與較淺的關節窩（shallow socket）提供廣泛活動度，但也使其成為人體最容易脫位的關節。關節內由纖維軟骨（fibrous cartilage）構成的關節盤（articular disc）將滑液腔分為上下兩室：上方腔室（顳骨與關節盤之間）在嘴巴張大時會伴隨下顎骨頭向前滑動（glide anteriorly，移向前方的關節結節 articular tubercle）；下方腔室（關節盤與下顎骨之間）則執行下顎壓低（depression）與抬高（elevation）的樞紐樣運動。\n\n**各選項解析：**\n- **(A)** 錯誤。關節盤由纖維軟骨（而非透明軟骨）構成，且上下兩腔室的滑動與樞紐功能敘述顛倒。\n- **(B)** 錯誤。關節結節位於下顎窩的「前方」（anteriorly）而非後方，且 TMJ 因關節窩淺而是人體最容易脫位的關節。\n- **(C)** 錯誤。TMJ 具有「鬆弛」的關節囊與平坦的關節面，除樞紐運動外也允許輕微側向滑動與軸轉以利咀嚼。\n- **(D)** 正確。纖維軟骨關節盤分隔出上方滑動室（大張口時向前滑行）與下方樞紐室（壓低與抬高下顎）。\n\n**出處：** Slides 22, 23, 24",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-009",
+      "question": "口腔顎面外科醫師為患者進行右側下顎枝截骨與顳顎關節周邊探查時，需精準辨識並保護三條支撐顳顎關節的韌帶，其附著目標分別位於：(1) 下顎枝內側面（medial surface of mandibular ramus）；(2) 下顎角（mandibular angle）；(3) 關節囊外側壁。上述三個解剖位置依序對應的韌帶與形態特徵為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "莖下顎韌帶（細薄帶狀）、蝶下顎韌帶（粗厚帶狀）、側韌帶（單一長帶）"
+        },
+        {
+          "key": "B",
+          "text": "蝶下顎韌帶（細薄帶狀）、莖下顎韌帶（粗厚帶狀）、側／顳下顎韌帶（兩條短帶）"
+        },
+        {
+          "key": "C",
+          "text": "側／顳下顎韌帶（兩條短帶）、蝶下顎韌帶（細薄帶狀）、莖下顎韌帶（粗厚帶狀）"
+        },
+        {
+          "key": "D",
+          "text": "蝶下顎韌帶（粗厚帶狀）、側／顳下顎韌帶（兩條短帶）、莖下顎韌帶（細薄帶狀）"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 顳顎關節（TMJ）由三條主要韌帶提供支撐：(1) 蝶下顎韌帶（sphenomandibular ligament）為一細薄帶狀構造（thin band），自蝶骨向前下方延伸至下顎枝（mandibular ramus）的內側面；(2) 莖下顎韌帶（stylomandibular ligament）為一粗厚帶狀構造（thick band），自顳骨莖突（styloid process）延伸至下顎角（mandibular angle）；(3) 側韌帶或稱顳下顎韌帶（lateral / temporomandibular ligament）由兩條短帶（two short bands）組成，直接強化關節囊的外側部。\n\n**各選項解析：**\n- **(A)** 錯誤。蝶下顎韌帶與莖下顎韌帶的附著位置與厚薄特徵顛倒，且側韌帶是由兩條短帶而非單一長帶構成。\n- **(B)** 正確。三個下顎與關節囊解剖位點依序精確對應蝶下顎韌帶（細薄）、莖下顎韌帶（粗厚）與側／顳下顎韌帶（兩條短帶）。\n- **(C)** 錯誤。側韌帶位於關節囊外側而非下顎枝內側面，且其餘兩條韌帶的位置亦錯置。\n- **(D)** 錯誤。蝶下顎韌帶為細薄而非粗厚，莖下顎韌帶應附著於下顎角而非關節囊外側。\n\n**出處：** Slides 23, 24",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-010",
+      "question": "一名 76 歲女性主訴近二十年身高縮水約 3 公分，脊椎影像顯示多節椎間盤明顯變薄，但在第一與第二頸椎之間未見椎間盤構造。依據椎間關節（intervertebral joint）的解剖構造與分類原則，下列關於椎間盤老化變薄機制及相鄰脊椎關節結構的敘述何者最正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "身高變矮源於富含水分的髓核（nucleus pulposus）失水萎縮，且椎間盤僅分布於樞椎（C2）至薦骨間的微動聯合關節"
+        },
+        {
+          "key": "B",
+          "text": "身高變矮源於外層纖維環（anulus fibrosus）透明軟骨脫水，且鄰近脊椎關節突之間亦屬纖維軟骨構成的微動聯合"
+        },
+        {
+          "key": "C",
+          "text": "身高變矮源於脊椎終板（vertebral endplates）緻密纖維崩解，且所有椎體之間皆屬可動的滑液平面關節"
+        },
+        {
+          "key": "D",
+          "text": "身高變矮源於髓核膠原纖維大量增生硬化，且第一至第二頸椎間因屬於骨性結合而不具椎間盤"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 椎間盤（intervertebral discs）分布於樞椎（axis, C2）至薦骨（sacrum）之間的所有鄰近椎體間（故寰椎 C1 與樞椎 C2 之間無椎間盤），構成軟骨關節中的微動聯合（symphysis, amphiarthrosis），而鄰近脊椎的關節突（articular processes）之間則屬於可動的滑液平面關節（synovial plane joint）。每個椎間盤包含外層纖維軟骨構成的纖維環（anulus fibrosus）、上下表面由透明與纖維軟骨組成的脊椎終板（vertebral endplates），以及中央主要由水分（搭配散在網狀與彈性纖維）構成的膠狀髓核（nucleus pulposus）。隨著年齡增長，椎間盤（特別是髓核）流失水分導致脊柱縮短，即為老年人身高變矮的解剖原因。\n\n**各選項解析：**\n- **(A)** 正確。精準指出髓核失水為脊柱縮短主因，且椎間盤分布範圍為 C2 至薦骨之間的微動聯合（symphysis）。\n- **(B)** 錯誤。纖維環由纖維軟骨（非透明軟骨）構成，且鄰近關節突之間為滑液平面關節（diarthrosis），並非微動聯合。\n- **(C)** 錯誤。脊椎終板由透明軟骨與纖維軟骨構成，且椎體之間為軟骨聯合而非滑液平面關節。\n- **(D)** 錯誤。身高變矮是因水分流失而非髓核膠原硬化，且 C1–C2 之間是滑液車軸關節，並非骨性結合。\n\n**出處：** Slides 9, 22, 26",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-011",
+      "question": "麻醉科醫師於患者腰椎 L2–L3 節段正中線由後向前進行脊椎穿刺，針尖先依序穿過連結相鄰棘突尖端、連結相鄰棘突本體，以及連結相鄰椎板（laminae）的三層韌帶後進入脊髓腔；若針尖不慎繼續向前穿透至椎體與椎間盤的後表面，將會碰觸到第四條縱行韌帶。上述針尖依序經過的四條韌帶順序為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "項韌帶（ligamentum nuchae）→ 棘間韌帶 → 黃韌帶 → 後縱韌帶"
+        },
+        {
+          "key": "B",
+          "text": "棘上韌帶 → 黃韌帶 → 棘間韌帶 → 前縱韌帶"
+        },
+        {
+          "key": "C",
+          "text": "棘上韌帶 → 棘間韌帶 → 後縱韌帶 → 黃韌帶"
+        },
+        {
+          "key": "D",
+          "text": "棘上韌帶（supraspinous ligament）→ 棘間韌帶 → 黃韌帶 → 後縱韌帶"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "**正確答案機制：** 由腰椎 L2–L3 後側正中線由淺入深往前推進時，依解剖層次與附著構造依序經過：(1) 棘上韌帶（supraspinous ligament），連結 C7 至 L3 或 L4 的相鄰棘突尖端（tips of spinous processes）；(2) 棘間韌帶（interspinous ligament），連結相鄰脊椎的棘突之間；(3) 成對的黃韌帶（ligamenta flava），位於椎弓內連結相鄰脊椎的椎板（laminae）；進入椎管後若繼續向前抵及椎體與椎間盤的「後表面」，則會觸及 (4) 後縱韌帶（posterior longitudinal ligament），而前縱韌帶位於椎體最前方表面。\n\n**各選項解析：**\n- **(A)** 錯誤。項韌帶（ligamentum nuchae）是棘上韌帶在頸部自 C7 向上延伸至顱底（枕外隆突）的特化構造，不會出現在腰椎 L2–L3 節段。\n- **(B)** 錯誤。棘間韌帶位於黃韌帶之前（較淺層），且椎體後表面為後縱韌帶而非前縱韌帶。\n- **(C)** 錯誤。黃韌帶連結後方椎弓的椎板，位置較淺；後縱韌帶貼附於椎管前壁的椎體後表面，位置較深，兩者順序顛倒。\n- **(D)** 正確。完整符合 L2–L3 正中線由後向前穿過棘上、棘間、黃韌帶並抵及後縱韌帶的解剖順序。\n\n**出處：** Slides 26, 27",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-012",
+      "question": "一名體操選手在吊環項目中執行肩部高舉抬升（shoulder elevation）動作，使中軸骨骼與上肢帶骨之間唯一的骨性連接——胸鎖關節（sternoclavicular joint）承受強大向上牽張應力，卻仍維持穩定而未脫位。在此「肩部抬高」過程中，最關鍵防止該關節脫位的韌帶及其起止附著位置為何？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鎖骨間韌帶（interclavicular ligament），橫跨左右鎖骨內側端並強化兩側關節囊上方區域"
+        },
+        {
+          "key": "B",
+          "text": "前胸鎖韌帶（anterior sternoclavicular ligament），自胸骨體前緣延伸至鎖骨上表面以防止向上移位"
+        },
+        {
+          "key": "C",
+          "text": "肋鎖韌帶（costoclavicular ligament），自第一肋軟骨（first costal cartilage）延伸至鎖骨下表面"
+        },
+        {
+          "key": "D",
+          "text": "後胸鎖韌帶（posterior sternoclavicular ligament），自第一肋骨頸部延伸至胸骨柄後上緣以穩定關節盤"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 胸鎖關節（sternoclavicular joint）是中軸骨骼與上肢帶骨（pectoral girdle）之間唯一的骨性連接，內部具關節盤（articular disc）分隔關節腔，周圍由四條韌帶強化：前與後胸鎖韌帶強化關節囊前後壁；鎖骨間韌帶（interclavicular ligament）連接左右鎖骨內側端以強化相鄰關節囊上方；而肋鎖韌帶（costoclavicular ligament）自第一肋軟骨（first costal cartilage）延伸至鎖骨下表面（inferior surface of the clavicle），負責穩定關節並在肩部抬高（shoulder elevation）時防止脫位。\n\n**各選項解析：**\n- **(A)** 錯誤。鎖骨間韌帶的解剖位置敘述正確，但其主要功能為強化關節囊上方，而非肩部抬高時防止脫位的主力韌帶。\n- **(B)** 錯誤。前胸鎖韌帶連接胸骨柄與鎖骨以強化關節囊前壁，並非防止肩部抬高脫位的主要韌帶，且非起自胸骨體。\n- **(C)** 正確。肋鎖韌帶連接第一肋軟骨與鎖骨下表面，是穩定胸鎖關節並在肩部抬高時防止脫位的關鍵韌帶。\n- **(D)** 錯誤。後胸鎖韌帶連接胸骨柄與鎖骨以強化關節囊後壁，並非起自第一肋骨頸部。\n\n**出處：** Slides 22, 29",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-013",
+      "question": "解剖學討論會探討人體極少數的鞍狀關節（saddle joint），其相鄰關節面各自同時具備凸面與凹面，活動度優於髁狀關節與樞紐關節。除了大多角骨與第一掌骨構成的第一腕掌關節外，人體另兩處被歸類為鞍狀關節的構造為何，且其中參與上肢帶骨活動者具備何種獨特的結構與運動特徵？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "胸鎖關節與砧骨錘骨關節（incudomalleolar joint）；其中胸鎖關節內具關節盤分隔且可進行多軸向活動"
+        },
+        {
+          "key": "B",
+          "text": "胸鎖關節與肩峰鎖骨關節（acromioclavicular joint）；其中胸鎖關節不含關節盤且僅允許雙軸向屈伸"
+        },
+        {
+          "key": "C",
+          "text": "顳顎關節與砧骨錘骨關節（incudomalleolar joint）；其中顳顎關節內具關節盤且屬於多軸向鞍狀關節"
+        },
+        {
+          "key": "D",
+          "text": "胸鎖關節與橈腕關節（radiocarpal joint）；其中胸鎖關節內具透明軟骨半月板且僅限於單軸向旋轉"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "**正確答案機制：** 人體內典型的鞍狀關節（saddle joint）共有三處：第一腕掌關節（first carpometacarpal joint，位於 trapezium 與 metacarpal 1 之間）、胸鎖關節（sternoclavicular joint）以及中耳聽小骨間的砧骨錘骨關節（incudomalleolar joint）。其中胸鎖關節結構上屬於淺鞍狀關節（shallow saddle），關節腔內含有一片關節盤（articular disc）將腔室分隔，在功能上允許鎖骨在所有軸向進行多軸向活動（multiaxial，包含 elevation、depression、protraction、retraction 與 posterior rotation）。\n\n**各選項解析：**\n- **(A)** 正確。完整列出其餘兩處鞍狀關節（胸鎖關節、砧骨錘骨關節），並準確描述胸鎖關節具關節盤與多軸向活動特徵。\n- **(B)** 錯誤。肩峰鎖骨關節為平面關節而非鞍狀關節，且胸鎖關節內含關節盤並具多軸向活動能力。\n- **(C)** 錯誤。顳顎關節（TMJ）屬於改良式樞紐關節（modified hinge joint），並非鞍狀關節。\n- **(D)** 錯誤。橈腕關節屬於髁狀關節而非鞍狀關節，且胸鎖關節內的分隔構造為纖維軟骨性關節盤，運動亦非單軸旋轉。\n\n**出處：** Slides 13, 22, 29",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-014",
+      "question": "一名 55 歲建築工人因長期反覆跪地與負重作業，導致膝部與肢體滑液關節的三種附屬構造出現勞損：構造甲為包繞在肌腱周圍、內含滑液的管狀減摩構造；構造乙為分隔滑液關節腔、可補償關節面形狀差異或限制動作的新月形軟骨墊；構造丙為位於關節囊外部、連結兩塊相鄰骨骼的緻密結締組織強化帶。上述甲、乙、丙依序對應下列何組構造？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "脂肪墊（fat pad）、透明關節軟骨（articular cartilage）、肌腱（tendon）"
+        },
+        {
+          "key": "B",
+          "text": "囊狀滑液囊（saclike bursa）、纖維軟骨半月板（meniscus）、囊內韌帶（intracapsular ligament）"
+        },
+        {
+          "key": "C",
+          "text": "腱鞘（tendon sheath）、纖維軟骨半月板（meniscus）、囊外韌帶（extracapsular ligament）"
+        },
+        {
+          "key": "D",
+          "text": "腱鞘（tendon sheath）、透明關節軟骨（articular cartilage）、肌腱（tendon）"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "**正確答案機制：** 滑液關節擁有多種功能各異的附屬構造：(1) 腱鞘（tendon sheath）本質上是包繞於肌腱周圍的管狀滑液囊（tubular bursae that surround tendons），內部充滿滑液以減少肌腱滑動摩擦；(2) 半月板（meniscus）為新月形的纖維軟骨墊（crescent-shaped pads of fibrous cartilage），可分隔滑液腔、補償關節面形狀不吻合或限制特定動作；(3) 連結骨與骨的緻密結締組織為韌帶，依相對於關節囊的位置分為囊外韌帶（extracapsular ligaments，如髕韌帶 patellar ligament）與囊內韌帶（intracapsular ligaments，如十字韌帶 cruciate ligaments）。\n\n**各選項解析：**\n- **(A)** 錯誤。脂肪墊僅作為填充緩衝材料（packing material），關節軟骨覆蓋骨端而非分隔腔室的新月形墊，且肌腱連結的是肌肉與骨骼而非骨與骨。\n- **(B)** 錯誤。包繞於肌腱周圍的管狀滑液囊特稱為腱鞘（tendon sheath），且位於關節囊外部連結骨與骨者應為囊外韌帶而非囊內韌帶。\n- **(C)** 正確。依序精準對應腱鞘、纖維軟骨半月板與囊外韌帶的結構與解剖定位。\n- **(D)** 錯誤。分隔關節腔的新月形墊為纖維軟骨構成的半月板（非透明關節軟骨），且連結骨與骨者為韌帶而非肌腱。\n\n**出處：** Slides 10, 11",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "q-20261215-joints-015",
+      "question": "一名神經肌肉疾病患者因周邊神經病變導致肩部周圍肌肉張力（muscle tone）顯著下降，即使未曾遭受撞擊外傷，仍頻繁發生肩盂肱關節（glenohumeral joint）不穩定與半脫位，但其肘關節、椎間關節與顱骨骨縫皆維持良好穩定。結合關節的活動度－穩定度光譜與滑液關節穩定機制分析，下列推論何者最合理？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "滑液關節的穩定度僅取決於滑液黏稠度、關節軟骨厚度與脂肪墊體積，故肌張力喪失與半脫位無直接因果關係"
+        },
+        {
+          "key": "B",
+          "text": "肌肉張力為滑液關節三大穩定因素之一，肩盂肱關節因處於最高活動度與最低穩定度端點而對其高度依賴"
+        },
+        {
+          "key": "C",
+          "text": "髖關節與肩盂肱關節同屬多軸球窩關節，故在活動度－穩定度光譜上髖關節較肩關節更易因肌張力下降而脫位"
+        },
+        {
+          "key": "D",
+          "text": "椎間關節藉厚實纖維軟骨墊緩衝應力，在活動度－穩定度光譜上其穩定度高於顱骨骨縫而居人體最穩定之首"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "**正確答案機制：** 人體關節的活動度（mobility）與穩定度（stability）呈反比光譜：由最高活動度／最不穩定至完全不動／最穩定，依序為肩盂肱關節（glenohumeral joint）→ 髖關節（hip joint）→ 肘關節（elbow joint）→ 椎間關節（intervertebral joints）→ 顱骨骨縫（suture）。滑液關節的穩定度取決於三大核心因素：(1) 關節面的形狀（shapes of the articular surfaces）、(2) 穩定韌帶的數量與位置（number and position of stabilizing ligaments），以及 (3) 肌肉張力（muscle tone）。由於肩盂肱關節為追求極致活動度而犧牲骨性關節面與韌帶束縛，因此對周圍肌肉張力高度依賴，一旦失神經導致肌張力喪失便極易發生不穩定與半脫位。\n\n**各選項解析：**\n- **(A)** 錯誤。滑液關節的三大穩定因素為關節面形狀、韌帶數量與位置、肌肉張力，而非滑液黏稠度、軟骨厚度或脂肪墊體積。\n- **(B)** 正確。精準連結肌肉張力作為滑液關節三大穩定決定因子之一，並對應肩盂肱關節位於最高活動度、最低穩定度光譜端點的特性。\n- **(C)** 錯誤。在活動度－穩定度光譜上，肩盂肱關節較髖關節更具活動度但也更不穩定，並非髖關節較不穩定。\n- **(D)** 錯誤。椎間關節屬於微動關節，其穩定度仍低於以骨緣互鎖且極短纖維連結的不動顱骨骨縫（suture，位於最穩定端點）。\n\n**出處：** Slides 3, 5, 8, 10",
+      "tags": [
+        "Anatomy 3rd",
+        "Joints [蔣偉程]"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "Joints (20261201)",
+      "createdAt": "2026-12-15T00:00:00.000Z"
     }
   ]
 }
