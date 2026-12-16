@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-16T13:05:12.103Z",
+  "updatedAt": "2026-12-16T14:06:02.879Z",
   "questions": [
     {
       "id": "q-ai-20261206-363a7c",
@@ -10016,7 +10016,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 27 文字與冠狀切面圖（圖 A、圖 B），胚胎第 5 週時具有 4 對咽裂（pharyngeal clefts），但僅有第一咽裂會保留並形成成人的確定構造。第一咽裂的背側部會穿透下方的間葉組織，發育為外耳道（external auditory meatus），而外耳道底部由外胚層構成的上皮襯裡則會參與形成鼓膜（eardrum），與內側源自第一咽囊的原始鼓室相鄰。\n\n【逐項誤選項排除】\n- A：四對咽裂並非皆保留為永久性外胚層管道；第二、三、四咽裂會在後續發育中與外界失去聯繫並於第 7 週結束時消失，僅第一咽裂形成確定構造。\n- C：中耳鼓室（tympanic cavity）與耳咽管（auditory tube）源自第一咽囊（pharyngeal pouch）的內胚層上皮（見 Page 26、27），而非第一咽裂的外胚層。\n- D：與第二咽弓融合並封閉形成頸竇（cervical sinus）的是第二、三、四咽裂（見 Page 28），而非第一咽裂。\n\n【教材出處頁碼】\n出處：Page 26, 27",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10051,7 +10051,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 28 說明與圖 A、圖 B，第二咽弓（2nd arch）內的間葉組織活躍增生，使其向下延伸並覆蓋第三與第四咽弓，最終在頸部下方與心外膜脊（epicardial ridge）融合。此過程使第二、三、四咽裂與外界失去聯繫，在深層形成一個由外胚層上皮襯裡的空腔，稱為頸竇（cervical sinus），該構造隨後會於第 7 週結束時消失。\n\n【逐項誤選項排除】\n- A：頸竇的襯裡上皮為外胚層上皮（源自第二、三、四咽裂），並非咽囊的內胚層上皮，且其正常消失時間為第 7 週結束時，而非第 5 週。\n- B：是第二咽弓主動增生並向下覆蓋第三與第四咽弓，而非第三與第四咽弓向上包覆第二咽弓；第二咽裂亦是與第三、四咽裂共同被封閉於頸竇內。\n- D：頸竇屬於暫時性的胚胎構造，正常情況下會在第 7 週結束時消失，並不會持續存在至出生前，亦非甲狀腺濾泡旁細胞（源自第四咽囊後鰓體）的遷移通道。\n\n【教材出處頁碼】\n出處：Page 28",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10086,7 +10086,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 29 圖 B（頭頸部側面位置示意圖）與右側臨床照片，側部頸囊腫（lateral cervical cyst）與外鰓瘻（external branchial fistula）的典型好發部位位於胸鎖乳突肌（sternocleidomastoid muscle）前緣。其胚胎機轉為第二咽弓未能向尾端正常生長覆蓋第三與第四咽弓，導致頸竇或咽裂殘留未閉合，進而形成囊腫或向體表開口的瘻管（圖 A）。\n\n【逐項誤選項排除】\n- B：依據 Page 29 圖 C，內鰓瘻（internal branchial fistula）是向內連通至咽部，其內側開口位於腭扁桃體（palatine tonsil）附近，而非外耳道底部或鼓膜。\n- C：依據 Page 29 圖 B，耳前瘻管（preauricular fistulas）位於耳廓前方，而側部頸囊腫與鰓瘻位於胸鎖乳突肌前緣（非後緣下方），且側部頸囊腫與第二咽弓覆蓋異常／頸竇殘留相關，而非第一咽囊殘留。\n- D：由第一咽裂穿透間葉組織形成的是外耳道（Page 27），並非側部頸囊腫；且圖 A、C 顯示側部頸囊腫可單獨存在，或分別伴隨外鰓瘻（圖 A）或內鰓瘻（圖 C），並非必然同時合併內外開口。\n\n【教材出處頁碼】\n出處：Page 29",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10121,7 +10121,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 30 與 Page 31 臨床照片，左側患童呈現極小的下頜骨（very small mandible），符合羅賓氏症候群（Robin sequence，發生率約 1/8500）；此症候群主要影響第一咽弓（1st arch）構造，臨床典型三聯徵表現為小頜畸形（micrognathia）、裂顎（cleft palate）與舌後垂（glossoptosis）。右側患童則為眼耳脊椎發育譜系（oculoauriculovertebral spectrum，又稱 Goldenhar syndrome），表現為半臉發育異常（hemifacial microsomia）、異常耳廓合併皮贅（skin tags）及小下巴。\n\n【逐項誤選項排除】\n- A：Goldenhar 症候群（發生率約 1/5600）除了影響上頜骨、顳骨與顴骨及造成無耳／小耳症外，還常伴隨眼球腫瘤與皮樣囊腫（dermoids），以及融合脊椎、半脊椎（hemivertebrae）與脊柱裂（spina bifida）。\n- B：羅賓氏症候群的小頜畸形源自第一咽弓構造異常（非第二咽弓）；而胸腺發育不全與主動脈弓異常則是 22q11.2 缺失症候群（DiGeorge 症候群）的典型特徵。\n- C：右側患童為 Goldenhar 症候群（發生率 1/5600），其上頜骨、顳骨與顴骨呈「小而扁平（small and flat）」，並非過度肥大，且 22q11.2 缺失症候群的發生率為 1/4000。\n\n【教材出處頁碼】\n出處：Page 30, 31",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10156,7 +10156,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 30 與 Page 32 圖 B、圖 C 臨床照片，22q11.2 缺失症候群（發生率 1/4000）為最常見的相關缺失症候群。患者面部常呈現小嘴、平滑人中（smooth philtrum）、小頜畸形（micrognathia）、明顯鼻樑（prominent nasal bridge）、後旋耳或大耳、輕度顴骨發育不全（mild malar hypoplasia）與明顯上唇；臨床上因胸腺發育不全或無發育（thymic hypoplasia or aplasia）導致反覆感染，並常合併先天性心臟與主動脈弓異常及學習障礙。\n\n【逐項誤選項排除】\n- A：22q11.2 缺失症候群屬於一個疾病譜（spectrum of syndromes），同時涵蓋 DiGeorge 症候群、Shprintzen 症候群、圓錐動脈幹異常臉部症候群（conotruncal anomaly face syndrome）、顎心臉症候群（velo-cardio-facial syndrome）及先天性胸腺無發育／發育不全。\n- C：患者頻繁感染的主因是胸腺發育不全或無發育（與第三咽囊相關），且極常合併先天性心臟與主動脈弓異常及學習障礙，而非僅為第一咽囊發育障礙。\n- D：患者面部特徵為小嘴（small mouth）與小頜畸形（micrognathia），而非巨口症與下頜骨過度突出；眼球皮樣囊腫與脊柱裂則是 Goldenhar 症候群（Page 30）的表現。\n\n【教材出處頁碼】\n出處：Page 30, 32",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10191,7 +10191,7 @@
       "explanation": "【最佳正解解析】\nTreacher Collins syndrome（下顎顏面成骨不全，mandibulofacial dysostosis）為體染色體顯性遺傳疾病（發生率約 1/50,000 活產兒）。根據 Page 33 教材與臨床插圖所示，其典型頭頸部異常包含：下斜瞼裂（downward slanting palpebral fissures）、下眼瞼缺損（coloboma of lower eyelids）且於缺損內側可見睫毛缺失（absence of eyelashes medial to the defect）、顴骨（zygomatic bones）與上／下頜骨發育不全、顎裂（cleft palate），以及外耳畸形（microtia）合併外耳道閉鎖與中耳聽小骨異常，進而導致雙側傳導性聽力喪失（bilateral conductive hearing loss）。\n\n【逐項誤選項排除】\n- A 選項：錯在遺傳模式與耳部病理。本症為體染色體顯性遺傳（非隱性），且聽力障礙主因為外耳道閉鎖與中耳聽小骨異常引起的「傳導性」聽力喪失，而非內耳感覺神經性聽力喪失。\n- C 選項：錯在眼瞼睫毛缺失的位置與顎裂發生率。Page 33 插圖明確標示睫毛缺失位於下眼瞼缺損的「內側（medial to the defect）」而非外側，且本症常見顎裂（cleft palate is common）。\n- D 選項：錯在瞼裂方向與發生率。本症特徵為「下斜」瞼裂（downward slanting palpebral fissures）而非上斜，且發生率約為 1/50,000 活產兒（1/4,000 為 22q11.2 缺失症候群之發生率）。\n\n【教材出處頁碼】\n出處：Page 33",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10226,7 +10226,7 @@
       "explanation": "【最佳正解解析】\n根據 Page 34 與 Page 35 圖文內容，第 4 週結束時原口（stomodeum）周圍出現 5 個由神經脊細胞衍生間葉（neural crest-derived mesenchyme）構成的顏面隆突（1 個鼻額隆突、2 個上頜隆突、2 個下頜隆突），同時鼻額隆突兩側的表面外胚層增厚形成鼻基板（nasal placodes）。進入第 5 週後，鼻基板向內凹陷形成鼻窩（nasal pits，嗅窩），其周圍脊狀構造形成外側鼻隆突（圖 A 藍色）與內側鼻隆突（圖 A 黃色）；隨後第 6 週上頜隆突（圖 B 紅色）體積增大並向內側生長，將鼻隆突推向中線，使內側鼻隆突與上頜隆突之間的裂隙消失並彼此融合。\n\n【逐項誤選項排除】\n- A 選項：錯在鼻基板的胚層來源與時間點。鼻基板是由「表面外胚層（surface ectoderm）」增厚形成（非中胚層），且於第 4 週結束時即出現在鼻額隆突兩側，第 5 週時則是凹陷形成鼻窩。\n- B 選項：錯在隆突組成與位置。顏面隆突是由「神經脊細胞衍生的間葉」構成（非體節旁中胚層），且一對上頜隆突位於原口的「外側（lateral）」，位於原口尾側（caudal）的則是兩個下頜隆突。\n- D 選項：錯在融合對象。第 6 週時消失並融合的是「內側鼻隆突（黃色）」與「上頜隆突（紅色）」之間的裂隙；外側鼻隆突（藍色）與上頜隆突之間則維持為深溝狀的鼻淚溝（nasolacrimal groove）。\n\n【教材出處頁碼】\n出處：Page 34, 35",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10261,7 +10261,7 @@
       "explanation": "【最佳正解解析】\n根據 Page 36 教材與第 7 週（圖 A）、第 10 週（圖 B）顏色標記圖譜，上頜隆突（紅色）與外側鼻隆突（藍色）之間隔著一條深溝，稱為鼻淚溝（nasolacrimal groove）。溝底的外胚層會形成一條實心上皮索（solid epithelial cord），並與其上方的覆蓋外胚層分離；此上皮索隨後形成鼻淚管（nasolacrimal duct），其上端膨大形成淚囊（lacrimal sac）。此外，圖 B 亦清楚顯示人中（philtrum，黃色）及上唇中央由兩個內側鼻隆突融合形成，而上頜隆突（紅色）則形成上唇兩側、臉頰與上頜骨。\n\n【逐項誤選項排除】\n- B 選項：錯在形成部位與胚胎來源。實心上皮索是源自鼻淚溝底部的「外胚層（ectoderm）」，位於「上頜隆突與外側鼻隆突」之間，而非內側鼻隆突與上頜隆突之間的中胚層。\n- C 選項：錯在鼻淚管與淚囊的構造對應。鼻淚溝上皮索本體形成「鼻淚管」，其「上端（upper end）」膨大形成淚囊，而非下端膨大。\n- D 選項：錯在上唇人中的來源。由 Page 36 圖 B 可見，人中（philtrum）呈黃色標記，源自兩個「內側鼻隆突（medial nasal prominences）」在中線融合；上頜隆突（紅色）則形成兩側上唇與臉頰，下唇與下頜則由下頜隆突在中線合併形成。\n\n【教材出處頁碼】\n出處：Page 36",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10296,7 +10296,7 @@
       "explanation": "【最佳正解解析】\n根據 Page 37 教材文字與第 5 週、第 6 週掃描式電子顯微鏡影像，外鼻（nose）由 5 個顏面隆突共同發育而成：額隆突（frontal prominence，即鼻額隆突）形成鼻樑（bridge）；在中線合併的兩個內側鼻隆突（merged medial nasal prominences）形成鼻脊與鼻尖（crest and tips）；兩個外側鼻隆突（lateral nasal prominences）則構成鼻翼／鼻兩側（sides / alae）。\n\n【逐項誤選項排除】\n- A 選項：將鼻樑與鼻翼的來源顛倒。鼻樑源自額隆突（frontal prominence），鼻翼才源自外側鼻隆突。\n- B 選項：錯將上頜隆突納入外鼻五個構成隆突之一，且將鼻脊與鼻尖誤植為外側鼻隆突所形成；上頜隆突主要形成臉頰、上頜骨與兩側上唇。\n- C 選項：錯在將鼻翼歸因於合併的內側鼻隆突，且誤認上頜隆突形成鼻樑；實際上額隆突形成鼻樑，合併的內側鼻隆突形成鼻脊與鼻尖。\n\n【教材出處頁碼】\n出處：Page 37",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10331,7 +10331,7 @@
       "explanation": "【最佳正解解析】\n依據 Page 38 教材與矢狀切面示意圖（圖 A 至圖 D），第 6 週時鼻窩（nasal pit）向深部凹陷，最初由口鼻膜（oronasal membrane）將其與原始口腔隔開（圖 A）；隨後口鼻膜破裂（圖 B），使第 7 週胚胎的原始鼻腔經由原始後鼻孔（primitive choanae，圖 C 紅圈標示，位於初級顎後方）與口腔相通。隨著次級顎（secondary palate）形成，最終的永久後鼻孔（definitive choanae）位於鼻腔與咽部（pharynx）的交界處（圖 D）。此外，鼻腔外側壁（圖 D 紅圈標示有鼻甲 conchae）會向外長出憩室（diverticula），分別延伸進入上頜骨（maxilla）、篩骨（ethmoid）、額骨（frontal）與蝶骨（sphenoid）形成副鼻竇（paranasal air sinuses）。\n\n【逐項誤選項排除】\n- A 選項：錯在口鼻膜的作用與永久後鼻孔位置。口鼻膜於第 6 週後會「破裂消失」而非保留為永久篩板，且第 7 週經由原始後鼻孔相通後，永久後鼻孔最終是位於鼻腔與「咽部」交界處（次級顎後方）。\n- C 選項：錯在副鼻竇的胚胎起源與侵犯骨骼。副鼻竇是由「鼻腔外側壁」的憩室延伸進入上頜骨、篩骨、額骨與蝶骨（Page 38 未包含顴骨與下頜骨，且非由口腔頂部黏膜長出）。\n- D 選項：錯在時間軸與構造位置。口鼻膜破裂發生於第 6 至第 7 週之間（使第 7 週出現原始後鼻孔），並非第 10 週才破裂；且圖 C 顯示原始後鼻孔位於初級顎後方，圖 D 則顯示永久後鼻孔位於次級顎後方、鼻腔與咽部交界。\n\n【教材出處頁碼】\n出處：Page 38",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10366,7 +10366,7 @@
       "explanation": "【最佳正解解析】\n根據舌頭發育圖譜（Page 39–40 圖 A 與圖 B），胚胎第 4 週時，第一咽弓形成 2 個舌側腫大（lateral lingual swellings）與 1 個位於正中的單結節（tuberculum impar）。隨後兩個舌側腫大體積增大，向上覆蓋並超越單結節而融合，形成位於界溝（terminal sulcus，V 字形溝）前方的舌前 2/3（舌體，body of tongue）；界溝頂端正對圖中標示的盲孔（foramen cecum）。此外，第 4 咽弓後部形成第 3 個正中腫大——會厭腫大（epiglottis swelling），發育為會厭；其後方的喉口（laryngeal orifice）兩側則由杓狀隆起（arytenoid swellings）夾峙。\n\n【逐項誤選項排除】\n- A：單結節（tuberculum impar）由第 1 咽弓形成而非第 2 咽弓，且是由舌側腫大「覆蓋超越（overgrow）」單結節，並非單結節覆蓋舌側腫大。\n- C：聯桁（copula / hypobranchial eminence）由第 2、第 3 及部分第 4 咽弓組成，參與形成舌後 1/3（舌根），而非界溝前方的舌前 2/3。\n- D：盲孔位於 V 字形界溝的頂端（舌體與舌根交界處），而非會厭後方；杓狀隆起位於喉口兩側，並不發育為舌根。\n\n【教材出處頁碼】\n出處：Page 39, 40",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10401,7 +10401,7 @@
       "explanation": "【最佳正解解析】\n依據舌頭神經支配與肌肉起源教材（Page 40–41），舌頭不同區域的「一般感覺」、「味覺（特殊感覺）」與「運動」支配各有明確的胚胎來源：\n1. 舌前 2/3（舌體）的特殊感覺（味覺）由顏面神經鼓索支（chorda tympani branch of the facial nerve）負責；因此若該分支受損，會出現舌前 2/3 味覺喪失。\n2. 舌前 2/3 的一般感覺則由第 1 咽弓神經——三叉神經下頜支（mandibular branch of the trigeminal nerve）支配，故仍可保留。\n3. 舌部大多數肌肉源自枕部體節（occipital somites）的肌母細胞（myoblasts），由舌下神經（hypoglossal nerve）支配運動，因此舌肌運動功能不受影響。\n\n【逐項誤選項排除】\n- A：舌前 2/3 的一般感覺由三叉神經下頜支負責，而非顏面神經鼓索支；鼓索支受損影響的是舌前 2/3 的味覺。\n- B：舌後 1/3 的味覺與一般感覺皆由第 3 咽弓神經——舌咽神經（glossopharyngeal nerve）支配，而非顏面神經鼓索支。\n- D：會厭與舌極後部由迷走神經的上喉頭神經（superior laryngeal nerve）支配（源自第 4 咽弓），且舌肌由源自枕部體節的肌母細胞發育並受舌下神經支配，並非由第 1 咽弓神經控制運動。\n\n【教材出處頁碼】\n出處：Page 40, 41",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10436,7 +10436,7 @@
       "explanation": "【最佳正解解析】\n根據上顎骨間片段（intermaxillary segment）圖譜（Page 42 圖 A 與圖 B），兩個內側鼻隆突（medial nasal prominences）在深層融合形成黃色標記的上顎骨間片段，其包含三個部分並與鼻膈（nasal septum）頭端相連：\n1. 唇部（labial component）：形成上唇的人中（philtrum of lip）。\n2. 上頷部（upper jaw component）：承載 4 顆門齒（4 incisor teeth，圖 B 中黃色區域包覆正中 4 顆門齒）。\n3. 顎部（palatal component）：形成三角形的初級顎（primary palate）。\n\n【逐項誤選項排除】\n- B：犬齒與臼齒區及融合的顎板（fused palatal plates）屬於圖 B 中橘紅色的上頜突（maxillary process）衍生構造，並非上顎骨間片段。\n- C：外鼻翼源自外側鼻隆突（先前章節內容），下唇與下門齒則源自下頜構造，皆非上顎骨間片段的三個組成部分。\n- D：次級顎與懸雍垂（uvula）由上頜突向內生長的顎架（palatine shelves）融合而成（Page 43–44），且上顎骨間片段是與鼻膈的頭端（rostral portion）相連，而非與懸雍垂相接。\n\n【教材出處頁碼】\n出處：Page 42",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10471,7 +10471,7 @@
       "explanation": "【最佳正解解析】\n根據次級顎（secondary palate）發育時序圖譜（Page 43 第 6 週與第 7 週之圖 A 冠狀切面與圖 B 腹側觀）：\n1. 第 6 週時，由上頜突（maxillary prominences）長出兩個架狀突起，稱為顎架（palatine shelves），此時舌頭位置較高，兩個顎架在舌頭兩側朝向斜下方（obliquely downward）生長。\n2. 到了第 7 週，隨著舌頭下降，顎架向上抬升（ascend）至舌頭上方的水平位置，並在中線融合形成次級顎（secondary palate）。\n\n【逐項誤選項排除】\n- A：顎架是由上頜突（maxillary prominences）長出，而非內側鼻隆突（後者形成初級顎）。\n- B：時間與方向皆相反；第 6 週顎架是位於舌頭兩側「斜向下」指向口腔底部，第 7 週才抬升至舌頭上方呈水平位置。\n- C：顎架最終是在舌頭「上方（above the tongue）」呈水平位並融合，將鼻腔與口腔分隔，而非在舌頭下方融合。\n\n【教材出處頁碼】\n出處：Page 43",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10506,7 +10506,7 @@
       "explanation": "【最佳正解解析】\n檢視胚胎第 6.5 週次級顎融合示意圖（Page 44 圖 A 冠狀切面與圖 B 腹側觀）：\n1. 圖 B 顯示兩側融合的顎架（fused palatal shelves，橘紅色）向前與三角形的初級顎（黃色）融合，兩者之間在中線上的解剖界線標誌即為門牙孔（incisive foramen）。\n2. 圖 A 冠狀切面顯示，鼻中隔（nasal septum）自上方朝下生長，並與已融合顎部的頭端面（cephalic aspect）相連接，將左右鼻腔完全分隔並與口腔隔開。\n\n【逐項誤選項排除】\n- A：懸雍垂（uvula）位於融合顎架的最後端中線（圖 B 最下方），並非初級顎與次級顎之間的分界標誌；分界標誌為門牙孔。\n- B：鼻中隔是向下生長並連接至融合顎部的「頭端面（cephalic aspect，即面向鼻腔的上方表面）」，而非面向舌頭的腹側／口腔面。\n- D：鼻甲（nasal conchae）位於左右鼻腔的外側壁上（圖 A 左側標示），並非在口腔側與門牙孔相接；且顎架必須與三角形初級顎融合，門牙孔即為兩者融合後的中線標誌。\n\n【教材出處頁碼】\n出處：Page 44",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10541,7 +10541,7 @@
       "explanation": "【最佳正解解析】：依據 Page 45 與 Page 47 教材，切牙孔（incisive foramen）為區分前裂（anterior cleft）與後裂（posterior cleft）的重要解剖界線。題幹所述病變僅波及次級顎（secondary palate）與懸雍垂（uvula），而切牙孔前方的初級顎與上唇皆完整（對應 Page 47 圖 E 之孤立性顎裂 isolated cleft palate），因此屬於「後裂（posterior cleft）」。其胚胎成因為兩側顎架（palatine shelves）未能正常向中線融合所致，且單純顎裂的發生率低於唇裂，約為每 1500 名新生兒 1 例。\n【逐項誤選項排除】：\n- A：錯誤。前裂主要包含外側唇裂、上頜裂及初級顎與次級顎之間的裂隙，成因才是上頜隆突與內側鼻隆突融合失敗，且單純顎裂發生率低於唇裂。\n- C：錯誤。前後混合裂（如 Page 47 圖 F）會同時存在於切牙孔前方與後方，與本題初級顎完整、僅局限於切牙孔後方的表現不符。\n- D：錯誤。後裂的成因是兩側顎架（palatine shelves）未融合，而非上頜隆突與外側鼻隆突未融合，且後裂位於切牙孔後方，不會延伸至切牙孔前方。\n出處：Page 45, 47",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10576,7 +10576,7 @@
       "explanation": "【最佳正解解析】：依據 Page 45 與 Page 46 教材，前裂（anterior cleft）包含外側唇裂、上頜裂以及初級顎與次級顎之間的裂隙，其胚胎成因是單側或雙側的上頜隆突（maxillary prominence）與內側鼻隆突（medial nasal prominence）發生部分或完全融合失敗。在 Page 46 照片 A 與圖 D 的雙側唇顎裂中，正是因為兩側上頜隆突皆未能與內側鼻隆突融合，導致中央由內側鼻隆突融合形成的人中（philtrum of lip）與初級顎（primary palate）被雙側裂隙獨立出來。\n【逐項誤選項排除】：\n- B：錯誤。從 Page 46 右下角顏面隆突發育圖（圖 A 與圖 B）的顏色標記可見，人中（philtrum）與初級顎是由黃色的內側鼻隆突（medial nasal prominence）融合形成，而非紅色的上頜隆突。\n- C：錯誤。正中唇裂（midline cleft lip，Page 46 照片 D）位於上唇正中線，而鼻淚溝（nasolacrimal groove）位於上頜隆突與外側鼻隆突之間（Page 46 右下角圖 A），並非正中唇裂的發生位置。\n- D：錯誤。斜面裂（oblique facial cleft，Page 46 照片 C）係沿著上頜隆突與外側鼻隆突之間的部位向眼部延伸，並非下頜隆突與上頜隆突在中線未癒合所致。\n出處：Page 45, 46",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10611,7 +10611,7 @@
       "explanation": "【最佳正解解析】：依據 Page 48 文字與插圖，甲狀腺起源於咽底上皮細胞的增生，位置介於奇結節（tuberculum impar）與聯體（copula）之間，即舌盲孔（foramen cecum）所在處。隨後甲狀腺在咽腸（pharyngeal gut）前方下降，下降過程中經由一條狹窄的甲狀舌管（thyroglossal duct，之後會消失）與舌部相連，並於胚胎第 7 週抵達氣管環前方的最終位置，最後於第 3 個月底開始具備功能。\n【逐項誤選項排除】：\n- B：錯誤。甲狀腺起源於奇結節與聯體之間（而非奇結節與外側舌腫大之間），且是沿著咽腸「前方」下降（Page 48 圖 A），並於第 7 週（而非第 10 週）抵達最終位置。\n- C：錯誤。並非起源於會厭腫大前方的內胚層凹陷；此外，第 7 週是甲狀腺抵達最終位置的時間，而非開始具備功能的時間（功能成熟為第 3 個月底）。\n- D：錯誤。甲狀腺並非起源於聯體與喉口之間，且並非第 5 週抵達最終位置；另外，甲狀舌管在正常發育中於下降後便會消失，而非持續存在至出生後才閉鎖。\n出處：Page 48",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10646,7 +10646,7 @@
       "explanation": "【最佳正解解析】：依據 Page 49 教材與矢狀切面圖，甲狀舌管囊腫（thyroglossal cyst）為甲狀舌管殘留形成的囊腫，可位於甲狀腺遷移路徑上的任何位置，靠近頸部正中線（如圖中舌根舌盲孔、舌骨上下及甲狀軟骨前方之紅點所示），其中約有 50% 位於舌骨體（body of the hyoid bone）附近或其下方。\n【逐項誤選項排除】：\n- B：錯誤。甲狀舌管囊腫位於頸部「正中線」附近（頸部外側胸鎖乳突肌前緣為鰓裂囊腫／側部頸囊腫的典型位置），且有 50% 位於舌骨體附近或下方，並非超過 80% 位於舌盲孔後方。\n- C：錯誤。甲狀舌管瘻管（thyroglossal fistula）是指甲狀舌管囊腫藉由瘻管通道（fistulous canal）向「體外」相通，而非穿透環狀軟骨與氣管腔相通。\n- D：錯誤。異位甲狀腺組織（aberrant thyroid tissue）可發現於甲狀腺下降路徑沿線的任何部位（包括舌骨附近），而非僅限於甲狀腺最終位置下方的前縱膈腔。\n出處：Page 49",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -10681,7 +10681,7 @@
       "explanation": "【最佳正解解析】：依據 Page 50 教材與圖 A、圖 B，牙齒是由口腔上皮（oral epithelium）與其下方源自神經嵴細胞（neural crest cells）的間葉組織之間，透過上皮—間葉交互作用（epithelial-mesenchymal interaction）發育而成。在胚胎第 6 週時，口腔內上皮細胞的基底層會向深層間葉組織內陷形成一個 C 形的構造，稱為齒葉或齒板（dental lamina），後續並進一步形成牙蕾（tooth bud，如圖 B 所示）。\n【逐項誤選項排除】：\n- B：錯誤。牙齒下方的間葉組織源自神經嵴細胞（neural crest cells），而非軸旁中胚層；且齒板形成於第 6 週（非第 4 週），是由口腔上皮基底層形成，而非深層間葉細胞聚集形成。\n- C：錯誤。從 Page 50 圖 A 可見齒板是口腔上皮（藍色）內陷形成，上下顎皆有齒板構造，並非由第一咽弓軟骨直接分化而來。\n- D：錯誤。齒板出現於第 6 週（非第 8 週），間葉源自神經嵴細胞（非脊索中胚層），且是先形成齒板（圖 A）再於其上發育出牙蕾（圖 B），順序不可顛倒。\n出處：Page 50",
       "tags": [
         "Development of head and neck 王先逸",
-        "CV block",
+        "CV Block",
         "Embryology"
       ],
       "sourceType": "ai_generated",
@@ -24505,6 +24505,346 @@
       "sourceType": "ai_generated",
       "sourceLabel": "1130_anal triangle [傅毓秀]",
       "createdAt": "2026-12-16T12:49:00.000Z"
+    },
+    {
+      "id": "q-ai-20261215-060a0e",
+      "question": "一名病患因雙側喉部神經受損出現聲門裂（rima glottidis）開啟受限與呼吸困難，耳鼻喉科醫師結合喉部內在肌群「由上往下（superior view）」的生物力學示意圖與肌肉起止點表格，分析杓狀軟骨（arytenoid cartilage）於環杓關節之旋轉方向與聲帶韌帶（vocal ligaments）外展或內收機轉。下列關於各喉部內在肌附著構造與收縮效應之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "環杓側肌（lateral crico-arytenoid muscle）起自環狀軟骨板後面之卵圓形凹陷，止於杓狀軟骨肌突後面，收縮時使杓狀軟骨內旋以內收聲帶韌帶"
+        },
+        {
+          "key": "B",
+          "text": "環杓後肌（posterior crico-arytenoid muscle）起自環狀軟骨板後面之卵圓形凹陷，止於杓狀軟骨肌突後面，收縮時使杓狀軟骨外展並外旋，為開啟聲門裂的主要肌群"
+        },
+        {
+          "key": "C",
+          "text": "杓橫肌（transverse arytenoid muscle）起自一側杓狀軟骨肌突後面，止於對側杓狀軟骨尖端後面並延伸進入杓會厭皺襞（ary-epiglottic fold），主要功能為外展雙側杓狀軟骨"
+        },
+        {
+          "key": "D",
+          "text": "環杓側肌（lateral crico-arytenoid muscle）與環杓後肌（posterior crico-arytenoid muscle）分別受外喉神經與喉返神經支配，兩者協同使杓狀軟骨肌突向前旋轉以關閉聲門裂"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據喉部內在肌群「由上往下（superior view）」生物力學圖譜與 Table 8.19，環杓後肌（posterior crico-arytenoid muscle）起自環狀軟骨板後面之卵圓形凹陷（oval depression on posterior surface of lamina of cricoid cartilage），止於杓狀軟骨肌突後面（posterior surface of muscular process of arytenoid cartilage）。收縮時向後內側拉動肌突，使杓狀軟骨產生外展與外旋（abduction and external rotation），帶動聲帶突向外側張開，使聲帶韌帶外展，為聲帶最主要的外展肌，亦即開啟聲門裂（rima glottidis）的主要肌群。\n\n【逐項誤選項排除】\n- A 選項錯誤：環杓側肌（lateral crico-arytenoid muscle）雖可使杓狀軟骨內旋以內收聲帶，但其起點為環狀軟骨弓上面（superior surface of arch of cricoid cartilage），且止點為杓狀軟骨肌突「前面」（anterior surface of muscular process），而非環狀軟骨板後面凹陷與肌突後面（該起止點屬於環杓後肌）。\n- C 選項錯誤：「起自杓狀軟骨肌突後面、止於對側杓狀軟骨尖端後面並延伸進入杓會厭皺襞」屬於杓斜肌（oblique arytenoid muscle）而非杓橫肌（transverse arytenoid muscle，其連接雙側杓狀軟骨後面之外側緣）；且不論杓橫肌或杓斜肌，在由上往下作用圖中皆產生聲帶韌帶與杓狀軟骨之「內收（adduction）」，而非外展。\n- D 選項錯誤：依據 Table 8.19，除環甲肌受上喉神經外支（external branch of SLN）支配外，環杓後肌與環杓側肌皆受迷走神經之喉返神經支（recurrent laryngeal branch of CN X）支配；且兩者作用互為拮抗，環杓後肌使杓狀軟骨外旋以開啟聲門裂，環杓側肌則使杓狀軟骨內旋以關閉聲門裂，並非協同作用。\n\n【教材出處頁碼】\n出處：Page 31, 32",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-15T12:50:58.833Z"
+    },
+    {
+      "id": "q-ai-20261215-474c1f",
+      "question": "喉科研究團隊透過喉部內在肌群解剖表格與「由上往下（superior view）」作用方向圖，探討吞嚥保護反射中喉入口（laryngeal inlet）與喉前庭（vestibule）的括約閉合機制，以及發聲時調節聲帶韌帶（vocal ligaments）長度與張力的肌群配置。下列關於相關肌肉起止點與生理功能之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "聲帶肌（vocalis muscle）起自環狀軟骨弓前外側，止於甲狀軟骨角與環甲韌帶，收縮時藉由拉長聲帶韌帶以精細調節聲帶張力"
+        },
+        {
+          "key": "B",
+          "text": "環甲肌（cricothyroid muscle）之斜部（oblique part）止於甲狀軟骨下緣，直部（straight part）止於甲狀軟骨下角，收縮時使甲狀軟骨在環甲關節處向後上方旋轉"
+        },
+        {
+          "key": "C",
+          "text": "杓斜肌（oblique arytenoid muscle）起自甲狀軟骨角與鄰近環甲韌帶，部分纖維延伸入杓會厭皺襞（ary-epiglottic folds）至會厭外側緣，主要作為喉前庭與聲門裂開啟之括約肌"
+        },
+        {
+          "key": "D",
+          "text": "甲杓肌（thyro-arytenoid muscle）起自甲狀軟骨角與鄰近環甲韌帶，止於杓狀軟骨前外側並有部分纖維沿杓會厭皺襞延伸至會厭外側緣，兼具縮短鬆弛聲帶韌帶與作為喉前庭及喉入口括約肌之功能"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Table 8.19 與喉部內在肌群由上往下作用圖，甲杓肌（thyro-arytenoid muscle）起自甲狀軟骨角與鄰近環甲韌帶（thyroid angle and adjacent cricothyroid ligament），止於杓狀軟骨前外側（anterolateral surface of arytenoid cartilage），且部分肌纖維延續進入杓會厭皺襞（ary-epiglottic folds）附著至會厭外側緣（lateral margin of the epiglottis）。在功能上，其縱行收縮可將杓狀軟骨向前拉近甲狀軟骨以縮短並鬆弛聲帶韌帶（shortening/relaxation of vocal ligaments），同時作為喉前庭（vestibule）與喉入口（laryngeal inlet）之括約肌。\n\n【逐項誤選項排除】\n- A 選項錯誤：聲帶肌（vocalis muscle）起自杓狀軟骨聲帶突外側（lateral surface of vocal process of arytenoid cartilage），止於聲帶韌帶與甲狀軟骨角（起自環狀軟骨弓前外側者為環甲肌）；且在由上往下作用示意圖中，聲帶肌與甲杓肌收縮係使聲帶韌帶「縮短（鬆弛）」而非拉長，並據此微調聲帶張力（adjusts tension in vocal folds）。\n- B 選項錯誤：環甲肌（cricothyroid muscle）之兩部分止點與旋轉方向皆被顛倒。依據 Table 8.19，環甲肌之「斜部（oblique part）」止於甲狀軟骨下角（inferior horn），「直部（straight part）」止於甲狀軟骨下緣（inferior margin），收縮時使甲狀軟骨在環甲關節處向「前下方（forward and downward）」旋轉，而非向後上方旋轉。\n- C 選項錯誤：起自甲狀軟骨角與鄰近環甲韌帶且延伸至會厭外側緣者為甲杓肌，而非杓斜肌（oblique arytenoid muscle 起自杓狀軟骨肌突後面，止於對側杓狀軟骨尖端後面並延伸入杓會厭皺襞）；此外，杓斜肌之功能為喉入口括約肌（sphincter of the laryngeal inlet）並協助內收聲帶，並不負責開啟聲門裂。\n\n【教材出處頁碼】\n出處：Page 31, 32",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-15T12:50:58.833Z"
+    },
+    {
+      "id": "q-ai-20261215-d9bd2b",
+      "question": "頭頸外科醫師進行甲狀腺切除併喉部周邊血管探查手術時，依據喉部動靜脈解剖圖譜辨識供應及引流喉部上下半部的血管來源、穿行界標與匯流靜脈，以防止術中出血與鄰近神經損傷。下列關於喉部動靜脈解剖路徑與來源匯流之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "喉上動脈（superior laryngeal artery）源自頸外動脈系統（經甲狀腺上動脈分支），與內喉神經伴行穿過甲狀舌骨膜（thyrohyoid membrane）進入喉部；喉下動脈（inferior laryngeal artery）則源自鎖骨下動脈之甲狀頸幹（thyrocervical trunk）系統"
+        },
+        {
+          "key": "B",
+          "text": "喉上靜脈（superior laryngeal vein）穿過環甲韌帶（cricothyroid ligament）離開喉部後匯入頸外靜脈（external jugular vein）；喉下靜脈（inferior laryngeal vein）則經甲狀腺下靜脈直接匯入右側頸內靜脈（right internal jugular vein）"
+        },
+        {
+          "key": "C",
+          "text": "喉下動脈（inferior laryngeal artery）直接源自頸總動脈（common carotid artery）並沿氣管前緣上行穿過甲狀舌骨膜；喉下靜脈（inferior laryngeal vein）則伴隨甲狀腺上靜脈回流至頸內靜脈（internal jugular vein）"
+        },
+        {
+          "key": "D",
+          "text": "喉上動脈（superior laryngeal artery）源自頸內動脈（internal carotid artery）且於咽下縮肌（inferior constrictor muscle of pharynx）下緣鑽入喉部；喉上靜脈則經由甲狀腺下靜脈匯入左頭臂靜脈（brachiocephalic vein）"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 33 喉部動靜脈文字說明與側面／前面觀解剖圖譜：喉上動脈（superior laryngeal artery）源自頸外動脈（external carotid artery，圖譜顯示經由甲狀腺上動脈 superior thyroid artery 分出），並與內喉神經（internal laryngeal nerve）伴行穿過甲狀舌骨膜（thyrohyoid membrane）進入喉部；喉下動脈（inferior laryngeal artery）則源自鎖骨下動脈（subclavian artery）之甲狀頸幹（thyrocervical trunk，圖譜顯示經由甲狀腺下動脈 inferior thyroid artery 分出），由咽下縮肌下緣深處進入喉部。\n\n【逐項誤選項排除】\n- B 選項錯誤：喉上靜脈（superior laryngeal vein）係穿過「甲狀舌骨膜（thyrohyoid membrane）」離開喉部（而非環甲韌帶），經由甲狀腺上靜脈匯入「頸內靜脈（internal jugular vein）」（而非頸外靜脈）；喉下靜脈（inferior laryngeal vein）則經由甲狀腺下靜脈匯入「左頭臂靜脈（brachiocephalic vein）」，而非直接匯入右側頸內靜脈。\n- C 選項錯誤：喉下動脈源自鎖骨下動脈之甲狀頸幹系統（經甲狀腺下動脈分出），並自咽下縮肌下緣進入喉部，既非直接源自頸總動脈，亦不穿過甲狀舌骨膜；喉下靜脈則是經甲狀腺下靜脈匯入左頭臂靜脈，而非伴隨甲狀腺上靜脈回流至頸內靜脈。\n- D 選項錯誤：喉上動脈源自頸外動脈系統（非頸內動脈）且穿過甲狀舌骨膜進入喉部（非由咽下縮肌下緣鑽入）；喉上靜脈則是經甲狀腺上靜脈匯入頸內靜脈，而非經甲狀腺下靜脈匯入左頭臂靜脈。\n\n【教材出處頁碼】\n出處：Page 33",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-15T12:50:58.833Z"
+    },
+    {
+      "id": "q-ai-20261215-5add3e",
+      "question": "一名胸腔縱膈腔病灶患者因病變壓迫繞行於主動脈弓（arch of aorta）下方之神經結構，並併發氣管旁淋巴結（paratracheal lymph nodes）腫大；另一名患者則於頸部手術中在甲狀舌骨膜（thyrohyoid membrane）穿孔處發生神經損傷。對照喉部神經支配與頸部淋巴血管解剖圖譜，針對此兩名患者受損神經的起源、路徑與功能缺損推論，下列何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "繞行主動脈弓下方受壓迫者為左側外喉神經（external laryngeal nerve），受損後將導致聲帶以下黏膜感覺喪失及同側環甲肌（cricothyroid muscle）麻痺，但聲門裂外展功能不受影響"
+        },
+        {
+          "key": "B",
+          "text": "穿過甲狀舌骨膜受損者為上喉神經之內支（internal laryngeal nerve），其源自上迷走神經節（superior vagal ganglion），受損後將同時造成聲帶以上黏膜感覺喪失與環甲肌無力"
+        },
+        {
+          "key": "C",
+          "text": "繞行主動脈弓下方受壓迫者為左側喉返神經（left recurrent laryngeal nerve），其向上延續為喉下神經（inferior laryngeal nerve），受損會導致聲帶以下之喉部感覺喪失以及除環甲肌以外之喉部內在肌麻痺，而穿過甲狀舌骨膜受損之內喉神經（ILN）則僅造成聲帶以上之純感覺缺損"
+        },
+        {
+          "key": "D",
+          "text": "支配喉部內在肌群的鰓弓運動纖維係源自副神經脊髓部（spinal part of CN XI），於迷走神經下神經節處併入迷走神經，故縱膈腔病灶會合併同側胸鎖乳突肌（SCM）與斜方肌（trapezius）無力"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 34 喉部神經支配文字與解剖圖譜，左側喉返神經（left recurrent laryngeal nerve）自迷走神經（CN X）分出後繞行於主動脈弓（arch of aorta）下方，沿氣管與氣管旁淋巴結（paratracheal lymph nodes）周邊上行並延續為喉下神經（inferior laryngeal nerve）進入喉部；其功能包含下半喉部（聲帶以下）黏膜感覺，以及除環甲肌（cricothyroid muscle）以外之喉部內在肌運動支配。另一方面，穿過甲狀舌骨膜（thyrohyoid membrane）之神經為上喉神經內支（internal laryngeal nerve, ILN），屬純感覺神經，負責上半喉部（聲帶以上）感覺，故受損時僅造成聲帶以上之感覺缺損。\n\n【逐項誤選項排除】\n- A 選項錯誤：繞行主動脈弓下方者為左側喉返神經（RLN），而非外喉神經（ELN）；外喉神經係由上喉神經分出之純運動神經，僅支配環甲肌且不負責聲帶以下感覺，反之喉返神經受損會保留環甲肌但使環杓後肌麻痺而影響聲門裂外展。\n- B 選項錯誤：上喉神經（superior laryngeal nerve）係自迷走神經「下神經節（inferior vagal ganglion）」分出，而非上神經節；且其分出之內喉神經（ILN）為「純感覺」神經（聲帶以上），並不支配環甲肌（環甲肌由純運動之 ELN 支配）。\n- D 選項錯誤：依據 Page 34 左下角 CN 11 說明，併入迷走神經形成鰓弓運動系統（branchial motor system）以控制軟顎肌與喉部肌群者為副神經「顱部（cranial part）」；副神經「脊髓部（spinal part）」則是支配胸鎖乳突肌（SCM）與斜方肌（trapezius），因此縱膈腔壓迫左側喉返神經不會造成胸鎖乳突肌或斜方肌無力。\n\n【教材出處頁碼】\n出處：Page 34",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-15T12:50:58.833Z"
+    },
+    {
+      "id": "q-ai-20261215-7ac1b9",
+      "question": "耳鼻喉科醫師以軟式纖維內視鏡由鼻孔（nostril）經鼻腔深入咽部（pharynx）並向下觀察喉部（larynx）與食道入口，同時對照咽喉立體通道示意圖與正中矢狀切面圖譜進行結構定位。下列關於咽部各分區邊界、黏膜與連通開口構造之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "鼻咽（nasopharynx）位於鼻腔後方且於軟顎（soft palate）下方，經由口咽峽（oropharyngeal isthmus）與鼻腔相通，內壁可見顎扁桃體（palatine tonsil）與咽鼓管開口（opening of pharyngotympanic tube）"
+        },
+        {
+          "key": "B",
+          "text": "咽部作為氣體通道（air gateway），上起顱底（cranial base）、下至第六頸椎（C6）並延續為食道，其黏膜內襯隨區域而異（mucosal lining is variable）；其中口咽經口咽峽與口腔相通且鄰近顎扁桃體與舌扁桃體，喉咽則位於喉部後方並向前經喉入口（laryngeal inlet）與作為發聲箱（voice box）之喉部相連"
+        },
+        {
+          "key": "C",
+          "text": "喉咽（laryngopharynx）位於氣管正前方且上起軟顎水平、下至環狀軟骨下緣直接延續為氣管（trachea），其內可見前庭皺襞（vestibular fold）與聲帶皺襞（vocal fold）以負責發聲功能"
+        },
+        {
+          "key": "D",
+          "text": "鼻咽、口咽與喉咽三區段具有相同之單一黏膜內襯型態，其中咽扁桃體（pharyngeal tonsil）與咽鼓管開口位於口咽側壁，而喉部則透過後鼻孔（posterior nasal aperture）直接與鼻腔相連"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】\n依據 Page 36 咽部與喉部文字、立體通道示意圖及正中矢狀切面圖譜：咽部（pharynx）為氣體通道（air gateway），上界為顱底（cranial base），下界至第六頸椎（C6）並向下延續為食道（esophagus），其內壁黏膜內襯隨區段不同而具變異性（mucosal lining is variable）。三段分區中，口咽（oropharynx）位於口腔後方，經由口咽峽（oropharyngeal isthmus）與口腔連通，周邊可見顎扁桃體（palatine tonsil）與舌扁桃體（lingual tonsil）；喉咽（laryngopharynx）位於喉部後方，向前透過喉入口（laryngeal inlet）與作為發聲箱（voice box）的喉部（larynx）相通。\n\n【逐項誤選項排除】\n- A 選項錯誤：鼻咽（nasopharynx）位於鼻腔後方且在軟顎「上方」（superior to the soft palate，非下方），係經由「後鼻孔（posterior nasal aperture）」與鼻腔相通（口咽峽為口腔與口咽之交界），其內壁可見咽扁桃體（pharyngeal tonsil）與咽鼓管開口，而顎扁桃體位於口咽。\n- C 選項錯誤：喉咽（laryngopharynx）位於喉部「後方」（非氣管正前方）且下界於 C6 延續為「食道（esophagus）」；位於前方、向下延續為氣管（trachea）且內部具前庭皺襞（vestibular fold）與聲帶皺襞（vocal fold）負責發聲者為「喉部（larynx）」，而非喉咽。\n- D 選項錯誤：教材明載咽部黏膜內襯具有變異性（mucosal lining is variable），並非三區段一致之單一型態；此外，咽扁桃體與咽鼓管開口位於「鼻咽」（非口咽），且後鼻孔係連接鼻腔與「鼻咽」，並非使喉部直接與鼻腔相連。\n\n【教材出處頁碼】\n出處：Page 36",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-15T12:50:58.833Z"
+    },
+    {
+      "id": "q-ai-20261216-aba696",
+      "question": "頭頸外科醫師進行咽壁外層（external layer of pharyngeal wall）手術探查，對照咽縮肌群（constrictor muscles of the pharynx）附著點表格與顱底後面觀、側面觀圖譜，評估 C1–C6 範圍內之咽筋膜、咽縫及三對縮咽肌的解剖配置。下列關於各構造附著點與支配神經之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "上縮咽肌（superior pharyngeal constrictor）前方附著於翼突鉤（pterygoid hamulus）與翼下頷縫（pterygomandibular raphe），其肌纖維向正中上方延伸並取代咽筋膜（pharyngeal fascia）直接包覆鼻咽（nasopharynx）最上方。"
+        },
+        {
+          "key": "B",
+          "text": "中縮咽肌（middle pharyngeal constrictor）前方附著於舌骨大角上緣、鄰近之舌骨小角邊緣及莖突舌骨韌帶（stylohyoid ligament），後方則與上、下縮咽肌同樣附著於咽縫（pharyngeal raphe）並由迷走神經（CN X）支配。"
+        },
+        {
+          "key": "C",
+          "text": "下縮咽肌（inferior pharyngeal constrictor）前方附著於環狀軟骨、甲狀軟骨斜線（oblique line of thyroid cartilage）及跨越甲狀舌骨肌（thyrohyoid muscle）表面之韌帶，後方匯入咽縫並改由舌咽神經（CN IX）支配。"
+        },
+        {
+          "key": "D",
+          "text": "咽縫（pharyngeal raphe）為咽壁外層三對縮咽肌之後方共同附著線，其最上界止於顱底之翼突鉤（pterygoid hamulus），且咽壁後方肌肉層在解剖位置上涵蓋第一頸椎至第七頸椎（C1–C7）之前方。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據咽縮肌群附著表格（Table 8.17）與咽壁後面觀圖譜，咽壁外層由上、中、下三對縮咽肌（superior, middle, inferior pharyngeal constrictors）構成，三者後方皆共同匯入正中線之咽縫（pharyngeal raphe，其中上縮咽肌並向上延伸附著至咽結節），且三對縮咽肌之運動神經支配皆為迷走神經（CN X）。中縮咽肌（middle pharyngeal constrictor）的前方附著點即為舌骨大角上緣（upper margin of greater horn of hyoid bone）、鄰近之舌骨小角邊緣及莖突舌骨韌帶（stylohyoid ligament），故選項 B 完全正確。\n\n【逐項誤選項排除】：\n- A 錯誤：上縮咽肌前方確實附著於翼下頷縫（pterygomandibular raphe）、鄰近下頷骨及翼突鉤（pterygoid hamulus），但由後面觀圖譜可見，鼻咽（nasopharynx）最上方區域係由咽筋膜（pharyngeal fascia）所包覆，上縮咽肌並未取代咽筋膜向上完整包覆鼻咽最頂端。\n- C 錯誤：依據 Table 8.17，下縮咽肌前方附著於環狀軟骨（cricoid cartilage）、甲狀軟骨斜線（oblique line of thyroid cartilage），以及一條連接兩處並跨越「環甲肌（cricothyroid muscle）」而非甲狀舌骨肌表面之韌帶；此外，下縮咽肌之運動支配仍為迷走神經（CN X），並非舌咽神經（CN IX）。\n- D 錯誤：咽縫（pharyngeal raphe）的最上界止於枕骨基底部之「咽結節（pharyngeal tubercle）」，而非蝶骨之翼突鉤（pterygoid hamulus）；且咽壁後方肌肉層之椎骨對應高度為第一至第六頸椎（C1–C6），而非 C1–C7。\n\n【教材出處頁碼】：出處：Page 37",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-16T13:08:16.099Z"
+    },
+    {
+      "id": "q-ai-20261216-a88b70",
+      "question": "一名病患因莖突（styloid process）基部鄰近病灶造成單側舌咽神經（CN IX）傳導受損，但同側迷走神經（CN X）功能完好。依據咽壁內層縱行肌群（longitudinal muscles of the pharynx）解剖表格與咽部後面觀剝離圖譜，評估患側咽壁內層肌群之解剖路徑與功能變化，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "患側咽鼓管咽肌（salpingopharyngeus）因與舌咽神經（CN IX）伴行而同步麻痺，該肌起自耳咽管咽部末端下緣，向後下走行並併入下縮咽肌（inferior pharyngeal constrictor）外層以協助吞嚥。"
+        },
+        {
+          "key": "B",
+          "text": "患側於吞嚥時將喪失縮小口腔至口咽開口（closure of the oropharyngeal isthmus）之功能，因執行該動作之咽腭肌（palatopharyngeus）起自顎腱膜（palatine aponeurosis）下面且由舌咽神經（CN IX）支配。"
+        },
+        {
+          "key": "C",
+          "text": "患側莖突咽肌（stylopharyngeus）因失去運動支配而功能受損，該肌起自莖突基部內側面（medial side of base of styloid process），與舌咽神經（CN IX）伴行並由上、中縮咽肌之間鑽入咽壁內層。"
+        },
+        {
+          "key": "D",
+          "text": "患側莖突咽肌（stylopharyngeus）雖因舌咽神經（CN IX）受損而無力，但該肌係由中、下縮咽肌（middle and inferior pharyngeal constrictors）之間隙進入咽腔，且主要負責收縮咽腔以向下推送食團。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "【最佳正解解析】：依據咽部縱行肌群表格（Table 8.18）及咽壁後面觀剝離圖譜，咽壁內層由三條縱行肌（stylopharyngeus、salpingopharyngeus、palatopharyngeus）組成，主要功能為將咽部與喉部上舉以協助吞嚥與說話。其中唯一由舌咽神經（CN IX）支配者為莖突咽肌（stylopharyngeus），該肌起自莖突基部內側面（medial side of base of styloid process），沿途與舌咽神經（CN IX）伴行，並由上縮咽肌與中縮咽肌（superior and middle pharyngeal constrictors）之間鑽入咽壁內層；當單側 CN IX 受損而 CN X 完好時，患側莖突咽肌會失去運動支配，故選項 C 正確。\n\n【逐項誤選項排除】：\n- A 錯誤：咽鼓管咽肌（salpingopharyngeus）起自耳咽管咽部末端下緣（inferior aspect of pharyngeal end of pharyngotympanic tube），向後下走行至咽腭肌（palatopharyngeus）並附著於咽壁內層，且其運動支配為迷走神經（CN X），並非由 CN IX 支配，亦未併入下縮咽肌外層，因此單純 CN IX 受損時不會導致該肌麻痺。\n- B 錯誤：依據 Table 8.18，負責縮小口腔至口咽開口（closure of the oropharyngeal isthmus）與上舉咽部的咽腭肌（palatopharyngeus），係起自顎腱膜「上面（upper surface of palatine aponeurosis）」而非下面，且其運動神經支配為迷走神經（CN X）而非 CN IX，故在 CN X 完好時此功能不受影響。\n- D 錯誤：莖突咽肌係由「上、中縮咽肌（superior and middle pharyngeal constrictors）」之間隙鑽入咽壁，而非中、下縮咽肌之間；且身為咽壁內層縱行肌，其功能為上舉咽部與喉部（elevation of the pharynx），而非負責環狀收縮咽腔（此為外層縮咽肌群之功能）。\n\n【教材出處頁碼】：出處：Page 38, 39",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-16T13:08:16.099Z"
+    },
+    {
+      "id": "q-ai-20261216-a16f13",
+      "question": "一名長期有抽菸、飲酒與嚼檳榔習慣之 58 歲男性因吞嚥異物感就醫，內視鏡檢查於喉咽部（laryngopharynx）之梨狀窩（piriform fossa）發現黏膜潰瘍病灶。頭頸外科醫師於術前對照咽腔三區內容物（扁桃腺、隱窩與皺襞／弓）及梨狀窩深層剝離圖譜評估手術風險，下列敘述何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "梨狀窩（piriform fossa）為與菸酒及嚼檳榔相關之下咽癌好發部位，其黏膜深層緊鄰穿過甲狀舌骨膜（thyrohyoid membrane，位於舌骨與甲狀軟骨之間）的內喉神經（internal laryngeal nerve）。"
+        },
+        {
+          "key": "B",
+          "text": "咽隱窩（pharyngeal recess）位於喉咽部側壁、與菸酒嚼檳榔相關而為下咽癌好發處，而位於鼻咽天花板外側之梨狀窩（piriform fossa）則為鼻咽癌（nasopharyngeal carcinoma）之典型好發區域。"
+        },
+        {
+          "key": "C",
+          "text": "於梨狀窩（piriform fossa）深層行經並穿過甲狀舌骨膜（thyrohyoid membrane）之神經為外喉神經（external laryngeal nerve），該神經分支自迷走神經之上喉神經後直接分布於梨狀窩黏膜下層。"
+        },
+        {
+          "key": "D",
+          "text": "咽部側壁由上而下排列之黏膜皺襞與弓柱中，位於上方之顎咽弓（palatopharyngeal arch）內含咽鼓管咽肌（salpingopharyngeus），而位於下方之咽鼓管咽襞（salpingopharyngeal fold）則內含咽腭肌（palatopharyngeus）。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "【最佳正解解析】：依據咽腔三區內容物與梨狀窩深層剝離圖譜，梨狀窩（piriform fossa/recess）位於喉咽部（laryngopharynx），臨床上為下咽癌的好發處，且與抽菸、飲酒及嚼檳榔高度相關。由左下角剝離圖譜可見，迷走神經上喉神經所分出之內喉神經（internal laryngeal nerve / internal branch of superior laryngeal nerve）穿過位於舌骨（hyoid bone）與甲狀軟骨（thyroid cartilage）之間的甲狀舌骨膜（thyrohyoid membrane），緊貼梨狀窩黏膜深層走行，故選項 A 完全正確。\n\n【逐項誤選項排除】：\n- B 錯誤：將鼻咽癌與下咽癌之好發部位顛倒。咽隱窩（pharyngeal recess）位於鼻咽（nasopharynx）側壁，為「鼻咽癌」好發處；梨狀窩（piriform fossa）則位於喉咽部（laryngopharynx），為「下咽癌」好發處。\n- C 錯誤：穿過甲狀舌骨膜（thyrohyoid membrane）並位於梨狀窩黏膜深層的神經為「內喉神經（internal laryngeal nerve）」，而非外喉神經（external laryngeal nerve）。\n- D 錯誤：將口咽側壁上下兩處皺襞／弓柱的相對位置與內部肌肉成分顛倒。位於上方者為咽鼓管咽襞（salpingopharyngeal fold），內含咽鼓管咽肌（salpingopharyngeus m.）；位於下方者為顎咽弓（palatopharyngeal arch），內含咽腭肌（palatopharyngeus m.）。\n\n【教材出處頁碼】：出處：Page 39, 40",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-16T13:08:16.099Z"
+    },
+    {
+      "id": "q-ai-20261216-ec43ed",
+      "question": "耳鼻喉科團隊利用咽部後面觀（posterior view）解剖圖譜，評估由黏膜相關淋巴組織（mucosa-associated lymphoid tissue）所構成之咽扁桃體環（pharyngeal tonsillar ring / Waldeyer's ring）與周邊淋巴組織的立體分布。下列關於各扁桃腺位置與組織延續關係之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "咽扁桃體環（Waldeyer's ring）由四組扁桃腺構成，依解剖高度由上而下分別為咽扁桃腺（pharyngeal tonsil）、顎扁桃腺（palatine tonsil）、舌扁桃腺（lingual tonsil）及位於喉咽側壁之梨狀窩扁桃腺（piriform tonsil）。"
+        },
+        {
+          "key": "B",
+          "text": "顎扁桃腺（palatine tonsil）位於鼻咽天花板中央且後鼻孔（choanae）上方，而咽扁桃腺（pharyngeal tonsil）則位於口咽側壁之顎舌弓（palatoglossal arch）與顎咽弓（palatopharyngeal arch）之間。"
+        },
+        {
+          "key": "C",
+          "text": "除咽扁桃體環之主要扁桃腺外，咽部黏膜相關淋巴組織主要集中於後鼻孔（choanae）內側緣，而咽隱窩（pharyngeal recess）區域與咽鼓管咽襞（salpingopharyngeal folds）沿線則缺乏淋巴組織分布。"
+        },
+        {
+          "key": "D",
+          "text": "耳咽管扁桃腺（tubal tonsil）分布於耳咽管開口（opening of pharyngotympanic tube）附近且可視為咽扁桃腺（pharyngeal tonsil）之延伸，而舌扁桃腺（lingual tonsil）位於舌後 1/3 之舌根表面並可經由咽峽（isthmus of fauces）自後方觀察。"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "【最佳正解解析】：依據咽部後面觀扁桃腺分布圖譜，扁桃腺屬於黏膜相關淋巴組織，共同組成咽扁桃體環（pharyngeal tonsillar ring / Waldeyer's ring），包含咽扁桃腺（pharyngeal tonsil）、耳咽管扁桃腺（tubal tonsil）、顎扁桃腺（palatine tonsil）與舌扁桃腺（lingual tonsil）。其中，耳咽管扁桃腺位於耳咽管開口（opening of pharyngotympanic tube）附近，亦可視為咽扁桃腺的延伸；舌扁桃腺則位於舌後 1/3 之舌根表面，於後面觀圖譜中可透過咽峽（isthmus of fauces）觀察到，故選項 D 正確。\n\n【逐項誤選項排除】：\n- A 錯誤：組成 Waldeyer's ring 的四個結構為咽扁桃腺、耳咽管扁桃腺（tubal tonsil）、顎扁桃腺與舌扁桃腺，並不包含所謂的「梨狀窩扁桃腺（piriform tonsil）」。\n- B 錯誤：將咽扁桃腺與顎扁桃腺的解剖位置互換。咽扁桃腺（pharyngeal tonsil）位於鼻咽天花板中央且在後鼻孔（choanae）上方；顎扁桃腺（palatine tonsil）則位於口咽側壁，介於顎舌弓（palatoglossal arch）與顎咽弓（palatopharyngeal arch）之間。\n- C 錯誤：咽部後面觀圖譜明確標示出，除四大主要扁桃腺外，於咽隱窩區域（lymphatic tissue in region of pharyngeal recess）以及咽鼓管咽襞沿線（lymphatic tissue along salpingopharyngeal folds）皆分布有淋巴組織，並非缺乏淋巴組織。\n\n【教材出處頁碼】：出處：Page 40, 41",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-16T13:08:16.099Z"
+    },
+    {
+      "id": "q-ai-20261216-8f9abc",
+      "question": "神經科與耳鼻喉科醫師共同評估一名咽神經叢（pharyngeal plexus）周邊病變患者之咽部各區感覺反射與咽喉、軟顎肌肉運動功能，並對照咽壁神經支配側面觀圖譜進行病灶定位。下列關於咽壁感覺分區、咽神經叢組成及運動支配例外之敘述，何者最為正確？",
+      "type": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "咽神經叢（pharyngeal plexus）中，舌咽神經咽支（pharyngeal branch of CN IX）負責提供運動與副交感纖維，迷走神經咽支（pharyngeal branches of CN X）負責提供黏膜感覺纖維，而頸上神經節（superior cervical ganglion）則提供交感纖維。"
+        },
+        {
+          "key": "B",
+          "text": "咽壁黏膜由上而下之感覺支配依序為：鼻咽部由上頷神經咽支（pharyngeal branch of CN V2）支配、口咽部由舌咽神經（CN IX）支配、喉咽部由迷走神經（CN X）支配；且咽神經叢中之交感纖維來自頸上神經節（superior cervical ganglion）。"
+        },
+        {
+          "key": "C",
+          "text": "鼻咽、口咽與喉咽三區之黏膜一般感覺皆統一經由咽神經叢內之舌咽神經咽支（pharyngeal branch of CN IX）傳遞，而軟顎處唯一不由咽神經叢支配之肌肉為提腭帆肌（levator veli palatini，由 CN V3 支配）。"
+        },
+        {
+          "key": "D",
+          "text": "咽壁所有肌肉皆由迷走神經（CN X）經咽神經叢支配，唯獨咽鼓管咽肌（salpingopharyngeus）例外由舌咽神經（CN IX）支配，且該肌由外鑽入中、下縮咽肌（middle and inferior pharyngeal constrictors）之間隙。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "【最佳正解解析】：依據咽壁神經支配側面觀圖譜與咽神經叢（pharyngeal plexus）整理，咽壁黏膜之感覺神經支配由上而下呈分段分布：鼻咽部（nasopharynx）由上頷神經之咽支（pharyngeal branch of CN V2）支配，口咽部（oropharynx）由舌咽神經（CN IX）支配，喉咽部（laryngopharynx）則由迷走神經（CN X）支配。此外，咽神經叢由三部分組成：舌咽神經咽支（感覺）、迷走神經咽支（運動與副交感），以及來自頸上神經節（superior cervical ganglion）的交感纖維，故選項 B 完全正確。\n\n【逐項誤選項排除】：\n- A 錯誤：將咽神經叢中 CN IX 與 CN X 的神經纖維功能顛倒。於咽神經叢內，舌咽神經咽支（pharyngeal branch of CN IX）係提供「感覺（sensory）」纖維，而迷走神經咽支（pharyngeal branches of CN X）則提供「運動與副交感（motor and parasympathetic）」纖維。\n- C 錯誤：咽部三區的感覺並非皆由 CN IX 支配，而是由上而下依序為 CN V2（鼻咽）→ CN IX（口咽）→ CN X（喉咽）；另外，軟顎處不由咽神經叢支配而改由三叉神經下頷支（CN V3）支配的例外肌肉為「張腭帆肌（tensor veli palatini）」，而非提腭帆肌（levator veli palatini）。\n- D 錯誤：咽壁肌肉中唯一不由迷走神經（CN X）支配而改由舌咽神經（CN IX）支配的例外為「莖突咽肌（stylopharyngeus）」，而非咽鼓管咽肌（salpingopharyngeus）；且由圖譜標註可知，莖突咽肌係由外鑽進「上、中縮咽肌（superior and middle pharyngeal constrictors）」之間，而非中、下縮咽肌之間。\n\n【教材出處頁碼】：出處：Page 38, 42",
+      "tags": [
+        "mouth tongue larynx pharynx [侯珮珊]",
+        "Anatomy 3rd"
+      ],
+      "sourceType": "ai_generated",
+      "sourceLabel": "mouth_tongue_larynx_Hou",
+      "createdAt": "2026-12-16T13:08:16.099Z"
     }
   ]
 }
